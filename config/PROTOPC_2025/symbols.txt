@@ -109445,3 +109445,5 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?Free@?$ArrayDynamic@UIKLimbInfo@proto@@UAllocatorNew@container@@@container@@QAEXXZ = 0x10073E90 ; function size:0x28 | public: void __thiscall container::ArrayDynamic<struct proto::IKLimbInfo,struct container::AllocatorNew>::Free(void) (kept copy)
 ?Free@?$ArrayDynamic@UIKSupportingLimbInfo@proto@@UAllocatorNew@container@@@container@@QAEXXZ = 0x10074E20 ; function size:0x34 | public: void __thiscall container::ArrayDynamic<struct proto::IKSupportingLimbInfo,struct container::AllocatorNew>::Free(void) (kept copy)
 ??2SetDrawableVisionFlags@proto@@SAPAXI@Z = 0x10075A70 ; function size:0x5 | public: static void * __cdecl proto::SetDrawableVisionFlags::operator new(unsigned int) (kept copy)
+?SetButtonHint@FrontEndHud@proto@@QAEXHHPBD@Z = 0x104B1150 ; function size:0x12 | proto::FrontEndHud::SetButtonHint (name guess)
+?ShowButtonHint@FrontEndHud@proto@@QAEXHHPBD@Z = 0x104B1170 ; function size:0x12 | proto::FrontEndHud::ShowButtonHint (name guess)
