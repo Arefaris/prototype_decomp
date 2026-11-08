@@ -18,6 +18,39 @@ namespace pure3d
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x1074DB90
+	bool RenderScheme::RegisterPass(Pass* newPass)
+	{
+		if (passes.Find(newPass->name).node != 0)
+		{
+			return false;
+		}
+		passes[newPass->name].pass = newPass;
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x1074DBE0
+	bool RenderScheme::RegisterRootPass(Pass* newPass)
+	{
+		if (RegisterPass(newPass))
+		{
+			pass = newPass;
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1074DC80
+	RenderScheme::~RenderScheme()
+	{
+		for (PassMap::Iterator it = passes.Begin(); it.node != 0; ++it)
+		{
+			delete it->value.pass;
+			it->value.pass = 0;
+		}
+		pass = 0;
+	}
+
 	// FUNCTION: ENGINE 0x1074D860
 	void RenderScheme::Begin()
 	{
@@ -52,3 +85,29 @@ namespace pure3d
 		return gRootPass;
 	}
 }
+
+// ---- the instances of the tree of passes ----
+
+	// FUNCTION: ENGINE 0x1074D9C0
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Pair::Pair(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074D9F0
+	template int container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::CompareNodes(const container::TreeBase::Node*, const container::TreeBase::Node*);
+
+	// FUNCTION: ENGINE 0x1074DA30
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::MapNode::MapNode(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074DA80
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Iterator container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Insert(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074DB30
+	template pure3d::PassSlot& container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::operator[](const core::Name<core::CaseSensitiveKey>&);
+
+	// FUNCTION: ENGINE 0x1074DB80
+	template bool container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::DeleteNode(container::TreeBase::Node*, void*);
+
+	// FUNCTION: ENGINE 0x1074DBD0
+	template void container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::Clear();
+
+	// FUNCTION: ENGINE 0x1074DC10
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::~Map();

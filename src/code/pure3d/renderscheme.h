@@ -3,6 +3,8 @@
 #ifndef PURE3D_RENDERSCHEME_H
 #define PURE3D_RENDERSCHEME_H
 
+#include <new>
+
 #include "code/container/map.h"
 #include "code/pure3d/context.h"
 #include "code/pure3d/pass.h"
@@ -75,6 +77,42 @@ namespace pure3d
 		bool flag;
 	};
 
+	// The nodes of a scheme's tree of passes come from the global array new and delete
+	struct PassMapAllocator
+	{
+		static void* Alloc(unsigned int size)
+		{
+			return operator new[](size);
+		}
+		static void Free(void* block)
+		{
+			operator delete[](block);
+		}
+	};
+
+	// What the tree of a scheme keeps for a name: the pass (the engine's names are 8-byte aligned words, so the pair
+	// of a name and a pointer has a word of padding; the copies leave it alone)
+	struct PassSlot
+	{
+		PassSlot() : pass(0)
+		{
+		}
+		PassSlot(const PassSlot& other) : pass(other.pass)
+		{
+		}
+		PassSlot& operator=(const PassSlot& other)
+		{
+			pass = other.pass;
+			return *this;
+		}
+
+		Pass* pass;
+		int unknown4;
+	};
+
+	// The passes of a scheme by their names
+	typedef container::Map<core::Name<core::CaseSensitiveKey>, PassSlot, PassMapAllocator> PassMap;
+
 	class RenderScheme
 	{
 	public:
@@ -91,17 +129,16 @@ namespace pure3d
 		// Slot 6 (0x1074D920)
 		virtual void Unknown6();
 
-		// 0x1074DB90 / 0x1074DBE0 (not reconstructed): hold a pass the scheme made, false when it cannot be kept; the
+		// 0x1074DB90 / 0x1074DBE0: hold a pass the scheme made, false when one of that name is held already; the
 		// second takes the root pass (names guessed)
 		bool RegisterPass(Pass* newPass);
 		bool RegisterRootPass(Pass* newPass);
 
-		// 0x1074DC20 (the key names the scheme, the flag is kept at +0x38), 0x1074DC80 (frees the passes the tree holds)
+		// 0x1074DC20 (the key names the scheme, the flag is kept at +0x38)
 		RenderScheme(const ContextKey& newKey, bool newFlag);
 
 		ContextKey key;
-		container::TreeBase passes;
-		int unknown30;
+		PassMap passes;
 		Pass* pass;
 		bool flag;
 		unsigned char unknown39[3];
