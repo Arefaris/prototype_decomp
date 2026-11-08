@@ -71,7 +71,11 @@ namespace music
 		om::ClassName name;  // 8
 		int index;  // 0x10
 		Cue* cue;  // 0x14
-		void* unknown18;
+		FollowAction GetFollowAction() const
+		{
+			return followAction;
+		}
+		FollowAction followAction;  // 0x18: what the cue does when the part is over
 		om::TreeNode node;  // 0x1C
 	};
 

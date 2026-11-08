@@ -2,6 +2,9 @@
 // layers.
 #include "code/music/cue.h"
 #include "code/core/hash.h"
+#include "code/om/invoke.h"
+#include "code/om/metaproperty.h"
+#include "code/om/reflection.h"
 
 namespace music
 {
@@ -329,7 +332,7 @@ namespace music
 	{
 		cue = owner;
 		index = newIndex;
-		unknown18 = 0;
+		followAction.type = FollowAction::TypeStop;
 		cue->parts.InsertByIndex(this);
 		if (newIndex >= cue->grid.partCount)
 		{
@@ -681,6 +684,59 @@ namespace music
 	{
 		players.Remove(player != 0 ? &player->link : 0);
 	}
+
+	// The name of a part or layer goes out as its 64-bit key followed by a zero byte
+	static __forceinline bool WriteName(om::BinaryStream* stream, const om::ClassName& name)
+	{
+		unsigned __int64 value = name.key;
+		if (stream->buffer->Write(&value, 8))
+		{
+			return om::WriteBinary(stream, false);
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x105DF4F0
+	// NONMATCHING: register choices and the order the name words are loaded in differ, the empty cell's text is read through the constructor's result (64.2 %)
+#ifdef NONMATCHING
+	bool Cue::Slot7(void* argument)
+	{
+		om::BinaryOutput* output = static_cast<om::BinaryOutput*>(argument);
+		om::BinaryOutput cellOutput = *output;
+		om::BinaryStream* stream = &output->stream;
+		bool ok = om::WriteBinary(stream, GetBPM()) && om::WriteBinary(stream, grid.partCount) && om::WriteBinary(stream, grid.layerCount);
+		for (unsigned int part = 0; part < grid.partCount; part++)
+		{
+			Part* entry = parts.FindByIndex<Part>(reinterpret_cast<const int*>(&part));
+			ok = ok && WriteName(stream, entry->name) && om::WriteBinary(stream, entry->GetFollowAction());
+		}
+		for (unsigned int layer = 0; layer < grid.layerCount; layer++)
+		{
+			Layer* entry = layers.FindByIndex<Layer>(reinterpret_cast<const int*>(&layer));
+			ok = ok && WriteName(stream, entry->name);
+		}
+		for (unsigned int part = 0; part < grid.partCount; part++)
+		{
+			for (unsigned int layer = 0; layer < grid.layerCount; layer++)
+			{
+				Cell* cell = grid.cells[grid.partCount * layer + part];
+				if (cell == 0)
+				{
+					ok = ok && WriteName(stream, om::MakeClassName(om::String("EmptyCell", 0)));
+				}
+				else if (ok)
+				{
+					ok = WriteName(stream, cell->GetMetaType()->GetName()) && cell->WriteBinary(&cellOutput.stream);
+				}
+				else
+				{
+					ok = false;
+				}
+			}
+		}
+		return ok;
+	}
+#endif
 
 	// FUNCTION: ENGINE 0x105DD500
 	Cue::Cue(const om::ClassName& newName) :
