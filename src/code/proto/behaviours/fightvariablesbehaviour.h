@@ -112,6 +112,9 @@ namespace proto
 		void WriteName(core::Name<core::CaseSensitiveKey>* name);
 		void ReadInt(int* value);
 		void ReadName(core::Name<core::CaseSensitiveKey>* name);
+		// 0x1047D880 / 0x1047D8A0 (names guessed): one byte
+		void WriteBool(bool* value);
+		void ReadBool(bool* value);
 	};
 
 	// RTTI: proto::CheckpointMessage: the base of the messages that save and load the state of an object in a
