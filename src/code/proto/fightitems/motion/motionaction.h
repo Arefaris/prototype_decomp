@@ -48,6 +48,8 @@ namespace engine
 	void AssignRefCountedCopy2(core::IRefCount** slot, core::IRefCount* value);
 	// 0x100ECE60: the magnetic boots unit's copy of AssignRefCounted
 	void AssignRefCountedCopy4(core::IRefCount** slot, core::IRefCount* value);
+	// 0x100F76F0: the obstacle unit's copy of AssignRefCounted
+	void AssignRefCountedObstacleCopy(core::IRefCount** slot, core::IRefCount* value);
 }
 
 namespace core

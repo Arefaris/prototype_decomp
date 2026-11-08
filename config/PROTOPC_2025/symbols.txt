@@ -108243,6 +108243,7 @@ _sPowersClip = 0x110983E4 ; data size:0x4 | proto::FEHudPowerNodeQuick clip name
 ??_7ObstacleAvoidExitAction@motion@fightitems@proto@@6B@ = 0x10DA4A00 ; data size:0x24 | proto::fightitems::motion::ObstacleAvoidExitAction vftable
 ??_R0?AVObstacleAvoidExitAction@motion@fightitems@proto@@@8 = 0x10FF8194 ; data size:0x8 | proto::fightitems::motion::ObstacleAvoidExitAction RTTI type descriptor
 ?SafeReleaseRefCopy6@core@@YAXPAPAUIRefCount@1@@Z = 0x100F7730 ; function size:0x1A | core::SafeReleaseRefCopy6: the obstacle unit's copy of SafeReleaseRef (name guess)
+?AssignRefCountedObstacleCopy@engine@@YAXPAPAUIRefCount@core@@PAU23@@Z = 0x100F76F0 ; function size:0x28 | engine::AssignRefCountedObstacleCopy (the obstacle unit's copy of AssignRefCounted; name guess)
 ?GetObstacleIntersection@motion@fightitems@proto@@YAHPAVGameObject@engine@@@Z = 0x100F70C0 ; function size:0x46 | proto::fightitems::motion::GetObstacleIntersection (name guess)
 ?Slot5@ObstacleTestAction@motion@fightitems@proto@@UAE_NHM@Z = 0x100F9850 ; function size:0x42 | proto::fightitems::motion::ObstacleTestAction::Slot5 vftable slot
 ?Slot6@ObstacleTestAction@motion@fightitems@proto@@UAEXXZ = 0x100F7600 ; function size:0x1 | proto::fightitems::motion::ObstacleTestAction::Slot6 vftable slot

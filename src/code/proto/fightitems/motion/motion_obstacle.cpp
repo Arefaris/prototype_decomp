@@ -15,6 +15,23 @@ namespace engine
 	}
 }
 
+namespace engine
+{
+	// FUNCTION: ENGINE 0x100F76F0
+	void AssignRefCountedObstacleCopy(core::IRefCount** slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}
+
 namespace core
 {
 	// FUNCTION: ENGINE 0x100F7730
@@ -1391,6 +1408,35 @@ namespace proto
 			// FUNCTION: ENGINE 0x100F9AC0
 			PushFromObstacleAction::~PushFromObstacleAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100FBAE0
+			ObstacleAvoidExitAction::ObstacleAvoidExitAction(ObstacleAvoidExitTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown34(0.0f, 0.0f, 0.0f)
+			{
+				engine::AssignRefCountedObstacleCopy(&event, newEvent);
+			}
+
+			// FUNCTION: ENGINE 0x100FCBC0
+			ObstacleTestAction::ObstacleTestAction(ObstacleTestTrack* newTrack, fight::Track* listener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget) : fight::Action(0x1600), link(newTrack), watch(listener), effect(newEffect), target(newTarget), intersection(0)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100FCC60
+			ObstacleTestAction::~ObstacleTestAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100FCCB0
+			ObstacleAvoidAction::ObstacleAvoidAction(ObstacleAvoidTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), direction(0.0f, 0.0f, 0.0f), speed(0.0f), unknown44(0), unknown48(0.0f), unknown88(0.0f), unknown8C(0.0f), unknown90(0.0f), unknown94(0.0f)
+			{
+				engine::AssignRefCountedObstacleCopy(&event, newEvent);
+			}
+
+			// FUNCTION: ENGINE 0x100FCD90
+			ObstacleAvoidAction::~ObstacleAvoidAction()
+			{
+				core::SafeReleaseRefCopy6(&event);
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
 			}
 
 			// FUNCTION: ENGINE 0x100FCE60
