@@ -512,6 +512,10 @@ namespace om
 	template MetaTypeBase* DelegateProperty<music::Time>::GetMetaType();
 	// FUNCTION: ENGINE 0x105D9040
 	template DelegateProperty<music::Time>::~DelegateProperty();
+	// FUNCTION: ENGINE 0x105D9ED0
+	template music::FollowAction::Type* GarbageList::Hold<music::FollowAction::Type>(music::FollowAction::Type*);
+	// FUNCTION: ENGINE 0x105D9F20
+	template music::Time* GarbageList::Hold<music::Time>(music::Time*);
 	// FUNCTION: ENGINE 0x105D9210
 	template void MetaClass<music::Time>::Create(const ClassName&, MetaClassBase*);
 	// FUNCTION: ENGINE 0x105D92D0

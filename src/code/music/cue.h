@@ -103,6 +103,18 @@ namespace music
 		om::TreeNode node;  // 0x1C
 	};
 
+	// What plays a cue as a whole (names guessed after the events that make and destroy it): it keeps the cue's tempo
+	// and enters itself into the list of players of the cue through the link at 0x44 (only the members known so far)
+	class CuePlayer
+	{
+	public:
+		Cue* cue;  // 0
+		int unknown4;
+		float bpm;  // 8
+		char unknownC[0x38];
+		om::GarbageLink link;  // 0x44: the entry in the cue's list of players
+	};
+
 	// A cue: an entity that plays cells (0x68 bytes)
 	class Cue : public om::Entity
 	{
@@ -142,6 +154,15 @@ namespace music
 		bool SetCell(unsigned int part, unsigned int layer, Cell* cell);
 		// 0x105DDCB0: deletes all cells, parts and layers (name guessed)
 		void Clear();
+		// 0x105DBFE0 / 0x105DCDF0: the tempo; a new one is kept between 1 and 400 and handed on to every player
+		float GetBPM() const;
+		void SetBPM(float newBPM);
+		// 0x105DCBC0 / 0x105DCBD0: the first player of the list of players, and the one after another (names guessed)
+		CuePlayer* GetFirstPlayer();
+		CuePlayer* GetNextPlayer(CuePlayer* player);
+		// 0x105DCB60 / 0x105DCB90: enters a player at the end of the list, and takes it out (names guessed)
+		void AddPlayer(CuePlayer* player);
+		void RemovePlayer(CuePlayer* player);
 		// 0x105DD6B0: stops the players of the cell (left to the engine; name guessed)
 		void StopCellPlayers(unsigned int part, unsigned int layer);
 		// 0x105DDF50: deletes the cell of a part and layer (name guessed)
@@ -156,7 +177,7 @@ namespace music
 		CellGrid grid;  // 0x20
 		om::TreeHead layers;  // 0x2C: the layers by their index
 		om::TreeHead parts;  // 0x40: the parts by their index
-		om::GarbageList unknown54;
+		om::GarbageList players;  // 0x54: the players of the cue, linked at 0x44
 		float bpm;  // 0x5C
 		TimeSignature timeSignature;  // 0x60
 	};

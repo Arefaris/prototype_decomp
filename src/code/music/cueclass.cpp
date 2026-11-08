@@ -522,8 +522,8 @@ namespace music
 #ifdef NONMATCHING
 	void Cue::Clear()
 	{
-		unknown54.head = 0;
-		unknown54.tail = 0;
+		players.head = 0;
+		players.tail = 0;
 		for (unsigned int part = 0; part < grid.partCount; ++part)
 		{
 			for (unsigned int layer = 0; layer < grid.layerCount; ++layer)
@@ -631,6 +631,56 @@ namespace music
 		new Layer(this, &om::ClassName(core::Hash64(MakeUniqueLayerName(om::String("Layer", 0)).GetText(), 0)), index);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105DBFE0
+	float Cue::GetBPM() const
+	{
+		return bpm;
+	}
+
+	// FUNCTION: ENGINE 0x105DCBC0
+	CuePlayer* Cue::GetFirstPlayer()
+	{
+		if (players.head != 0)
+		{
+			return reinterpret_cast<CuePlayer*>(reinterpret_cast<char*>(players.head) - 0x44);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DCBD0
+	CuePlayer* Cue::GetNextPlayer(CuePlayer* player)
+	{
+		om::GarbageLink* link = player != 0 ? &player->link : 0;
+		om::GarbageLink* next = link->next;
+		if (next != 0)
+		{
+			return reinterpret_cast<CuePlayer*>(reinterpret_cast<char*>(next) - 0x44);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DCDF0
+	void Cue::SetBPM(float newBPM)
+	{
+		bpm = (newBPM >= 1.0f && newBPM <= 400.0f) ? newBPM : (newBPM > 400.0f ? 400.0f : 1.0f);
+		for (CuePlayer* player = GetFirstPlayer(); player != 0; player = GetNextPlayer(player))
+		{
+			player->bpm = newBPM;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105DCB60
+	void Cue::AddPlayer(CuePlayer* player)
+	{
+		players.Append(player != 0 ? &player->link : 0);
+	}
+
+	// FUNCTION: ENGINE 0x105DCB90
+	void Cue::RemovePlayer(CuePlayer* player)
+	{
+		players.Remove(player != 0 ? &player->link : 0);
+	}
 
 	// FUNCTION: ENGINE 0x105DD500
 	Cue::Cue(const om::ClassName& newName) :
