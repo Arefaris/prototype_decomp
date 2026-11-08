@@ -6,6 +6,76 @@
 
 namespace pure3d
 {
+	// FUNCTION: ENGINE 0x1073ED80
+	VertexOffsetList::ColourOffset::ColourOffset()
+	{
+		x = 0;
+		y = 0;
+		z = 0;
+		w = 0;
+	}
+
+	// FUNCTION: ENGINE 0x1073EDB0
+	VertexOffsetList::ColourOffset& VertexOffsetList::ColourOffset::operator=(const ColourOffset& other)
+	{
+		x = other.x;
+		y = other.y;
+		z = other.z;
+		w = other.w;
+		return *this;
+	}
+
+	// FUNCTION: ENGINE 0x1073EDE0
+	VertexOffsetList::ColourOffset VertexOffsetList::ColourOffset::operator+(const ColourOffset& other) const
+	{
+		ColourOffset result;
+		result.x = other.x + x;
+		result.y = other.y + y;
+		result.z = other.z + z;
+		result.w = other.w + w;
+		return result;
+	}
+
+	// FUNCTION: ENGINE 0x1073EE30
+	VertexOffsetList::ColourOffset VertexOffsetList::ColourOffset::operator-(const ColourOffset& other) const
+	{
+		ColourOffset result;
+		result.x = x - other.x;
+		result.y = y - other.y;
+		result.z = z - other.z;
+		result.w = w - other.w;
+		return result;
+	}
+
+	// FUNCTION: ENGINE 0x1073EE80
+	VertexOffsetList::ColourOffset& VertexOffsetList::ColourOffset::operator+=(const ColourOffset& other)
+	{
+		x = x + other.x;
+		y = y + other.y;
+		z = z + other.z;
+		w = w + other.w;
+		return *this;
+	}
+
+	// FUNCTION: ENGINE 0x1073EEB0
+	VertexOffsetList::ColourOffset& VertexOffsetList::ColourOffset::operator-=(const ColourOffset& other)
+	{
+		x = x - other.x;
+		y = y - other.y;
+		z = z - other.z;
+		w = w - other.w;
+		return *this;
+	}
+
+	// FUNCTION: ENGINE 0x1073EEE0
+	void VertexOffsetList::ColourOffset::Clear()
+	{
+		x = 0;
+		y = 0;
+		z = 0;
+		w = 0;
+	}
+
 	// FUNCTION: ENGINE 0x1072EAA0
 	void VertexOffsetList::SetPosition(int vertex, const math::Vector* offset)
 	{

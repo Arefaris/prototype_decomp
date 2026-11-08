@@ -201,6 +201,8 @@ namespace pure3d
 		void Evaluate(FrameTime time, math::Quaternion* out);
 		// 0x106E6FC0: the rotation that takes the value at the first time to the one at the second
 		void GetDelta(FrameTime from, FrameTime to, math::Quaternion* out);
+		// 0x106E6F20: the rotation at a time as a matrix
+		void GetMatrix(float time, float* matrix);
 		// 0x10734E40: the same for two times given as numbers
 		void GetDelta(float previousTime, float time, math::Quaternion* out);
 
