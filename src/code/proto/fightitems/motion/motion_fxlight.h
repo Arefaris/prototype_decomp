@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -65,6 +66,37 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				bool GetAbortWhenInterrupted() const;
+				const fight::Name& GetParentObjectName() const;
+				float GetWait() const;
+				float GetFadeIn() const;
+				float GetDuration() const;
+				float GetFadeOut() const;
+				float GetWaitRand() const;
+				float GetFadeInRand() const;
+				float GetDurationRand() const;
+				float GetFadeOutRand() const;
+				float GetIntensity() const;
+				float GetRadius() const;
+				float GetIntensityRand() const;
+				float GetRadiusRand() const;
+				float GetFlickerIntensityFreq() const;
+				float GetFlickerIntensityFreqRand() const;
+				float GetFlickerIntensityMag() const;
+				float GetFlickerIntensityMagRand() const;
+				float GetFlickerRadiusFreq() const;
+				float GetFlickerRadiusFreqRand() const;
+				float GetFlickerRadiusMag() const;
+				float GetFlickerRadiusMagRand() const;
+				int GetEmitSpace() const;
+				math::Vector GetOffset() const;
+				int GetAttachSpace() const;
+				const fight::Name& GetAttachJoint() const;
+				bool GetFalloff() const;
+				math::Colour128 GetStartColour() const;
+				math::Colour128 GetEndColour() const;
+
 					fight::Name attachJoint;  // +0x10
 					fight::Name parentObjectName;  // +0x18
 					math::Colour128 endColour;  // +0x20
@@ -103,6 +135,18 @@ namespace proto
 			fight::TrackFactory* CreateFXLight_PointTrackFactory(const char* name);
 			void RegisterFXLight_PointTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+			// ---- actions begin
+			// RTTI: proto::fightitems::motion::FXLight_PointAction (0x30 bytes); its constructor stays the engine's
+			class FXLight_PointAction : public fight::Action
+			{
+			public:
+				// 0x100C1560
+				FXLight_PointAction(FXLight_PointTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// ---- actions end
 		}
 	}
 }

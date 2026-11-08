@@ -27,6 +27,8 @@ namespace om
 	void RemoveExtension(const char* path, char* result, size_t size);
 	// 0x105CB050
 	void RemoveTrailingSeparator(char* path);
+	// 0x105CB020 (name guessed): the system time as one 64-bit value
+	unsigned __int64 GetCurrentFileTime();
 	// 0x105CAD40: removes the "." and ".." parts
 	String* ResolveDotSegments(String* path);
 	// 0x105CAEF0: separators one backslash, no dot parts, no trailing separator, small letters

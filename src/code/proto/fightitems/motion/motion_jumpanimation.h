@@ -70,6 +70,9 @@ namespace proto
 				float GetPeakVerticalVelocity() const { return peakVerticalVelocity; }
 				float GetStartFrameClimb() const { return startFrameClimb; }
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetAnimation() const;
+
 					fight::Name animation;  // +0x10
 					fight::Name partition;  // +0x18
 					float blendInTime;  // +0x20

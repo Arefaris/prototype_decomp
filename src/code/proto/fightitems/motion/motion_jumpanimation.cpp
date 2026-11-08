@@ -495,6 +495,13 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x100DFFC0
+			const fight::Name& JumpAnimationTrack::GetAnimation() const
+			{
+				return animation;
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JumpAnimationTrack>;
 			template class fight::PropertyName<JumpAnimationTrack>;

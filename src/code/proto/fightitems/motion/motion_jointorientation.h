@@ -36,6 +36,13 @@ namespace proto
 				static void ClearProperties();
 
 					unsigned char unknownC[0x4];
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetJoint() const;
+				math::Vector GetFacing() const;
+				math::Vector GetUp() const;
+				float GetThreshold() const;
+				bool GetMatchFacing() const;
+
 					fight::Name joint;  // +0x10
 					math::Vector facing;  // +0x18
 					math::Vector up;  // +0x24

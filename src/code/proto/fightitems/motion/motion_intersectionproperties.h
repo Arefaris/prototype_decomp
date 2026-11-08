@@ -33,6 +33,11 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetType() const;
+				int GetColliderBits() const;
+				bool GetMatch() const;
+
 					int type;  // +0xC
 					int colliderBits;  // +0x10
 					bool match;  // +0x14

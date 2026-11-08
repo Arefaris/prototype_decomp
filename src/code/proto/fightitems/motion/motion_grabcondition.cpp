@@ -2111,6 +2111,18 @@ namespace proto
 	{
 		namespace motion
 		{
+			// FUNCTION: ENGINE 0x100C1ED0
+			bool HaveGrabTargetCondition::GetHave() const
+			{
+				return have;
+			}
+
+			// FUNCTION: ENGINE 0x100C1EE0
+			bool HaveGrabTargetCondition::GetUseStoredProperties() const
+			{
+				return useStoredProperties;
+			}
+
 		}
 	}
 }

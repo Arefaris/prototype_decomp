@@ -7,6 +7,8 @@
 #include "code/om/delegate.h"
 #include "code/om/metaclass.h"
 #include "code/om/reflection.h"
+#include "code/om/classtypecache.h"
+#include "code/om/treesearch.h"
 
 #pragma warning(disable: 4661)
 
@@ -429,4 +431,46 @@ namespace om
 	template MetaClassBase* GetCachedClass<Name<CaseSensitive64BitKey>>();
 	// FUNCTION: ENGINE 0x105CCCA0
 	template MetaClassBase* GetCachedClass<audio::Mix>();
+	// FUNCTION: ENGINE 0x105CCCE0
+	template MetaClassBase* GetCachedClass<audio::MixStrip>();
+	// FUNCTION: ENGINE 0x105CCD60
+	template MetaClassBase* GetRegisteredClass<audio::Mix>();
+	// FUNCTION: ENGINE 0x105CCD80
+	template MetaClassBase* GetRegisteredClass<audio::MixStrip>();
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x105CE380
+	template audio::MixStrip* TreeHead::FindByClassName<audio::MixStrip>(const ClassName*);
+	// FUNCTION: ENGINE 0x105CE830
+	template bool TreeHead::InsertByClassName<audio::MixStrip>(audio::MixStrip*);
+
+	// The order of a name and the name of a strip
+	// FUNCTION: ENGINE 0x105CE000
+	int CompareNameToStrip(const ClassName* name, audio::MixStrip* strip)
+	{
+		return CompareNames(*name, strip->name);
+	}
+}
+
+namespace audio
+{
+	// FUNCTION: ENGINE 0x105CE040
+	void Mix::RemoveStripFromTree(MixStrip* strip)
+	{
+		stripsByName.Erase(strip != 0 ? &strip->node : 0);
+	}
+
+	// FUNCTION: ENGINE 0x105CEE60
+	MixStrip* Mix::FindStrip(const om::ClassName* name)
+	{
+		return stripsByName.FindByClassName<MixStrip>(name);
+	}
+
+	// FUNCTION: ENGINE 0x105CF7B0
+	bool Mix::InsertStrip(MixStrip* strip)
+	{
+		return stripsByName.InsertByClassName<MixStrip>(strip);
+	}
 }

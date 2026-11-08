@@ -59,6 +59,30 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetFlightTimeMin() const;
+				float GetFlightTimeMax() const;
+				float GetUpDistanceMin() const;
+				float GetUpDistanceMax() const;
+				float GetForwardDistanceMin() const;
+				float GetForwardDistanceMax() const;
+				float GetMaxFallSpeed() const;
+				float GetTurningVelocityMin() const;
+				float GetTurningVelocityMinForwardSpeedCap() const;
+				float GetTurningVelocityMax() const;
+				float GetTurningVelocityMaxForwardSpeedCap() const;
+				bool GetRedirect() const;
+				bool GetForceRedirect() const;
+				float GetForceRedirectAngle() const;
+				int GetUnlockableFirst() const;
+				int GetUnlockableLast() const;
+				float GetUnlockableFlightTimeMin() const;
+				float GetUnlockableUpDistanceMin() const;
+				float GetUnlockableForwardDistanceMin() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					float blendInTime;  // +0x10
 					float blendOutTime;  // +0x14
 					float flightTimeMax;  // +0x18

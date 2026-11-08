@@ -139,6 +139,30 @@ namespace proto
 				return new ImpulseAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100DAF90
+			math::Vector ImpulseTrack::GetImpulse() const
+			{
+				return impulse;
+			}
+
+			// FUNCTION: ENGINE 0x100DAFB0
+			const fight::Name& ImpulseTrack::GetJoint() const
+			{
+				return joint;
+			}
+
+			// FUNCTION: ENGINE 0x100DAFC0
+			math::Vector ImpulseTrack::GetOffset() const
+			{
+				return offset;
+			}
+
+			// FUNCTION: ENGINE 0x100DAFE0
+			math::Vector ImpulseTrack::GetOrientation() const
+			{
+				return orientation;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<ImpulseTrack>;
 			template class fight::PropertyVector<ImpulseTrack>;

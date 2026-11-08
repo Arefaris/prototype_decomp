@@ -193,6 +193,54 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100CDE20
+			float GroundSlideTrack::GetFacing() const
+			{
+				return facing;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE30
+			float GroundSlideTrack::GetDeceleration() const
+			{
+				return deceleration;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE40
+			float GroundSlideTrack::GetMinInitVelocity() const
+			{
+				return minInitVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE50
+			float GroundSlideTrack::GetMinVelocity() const
+			{
+				return minVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE60
+			float GroundSlideTrack::GetMaxVelocity() const
+			{
+				return maxVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE70
+			int GroundSlideTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE80
+			float GroundSlideTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100CDE90
+			float GroundSlideTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<GroundSlideTrack>;
 			template class fight::PropertyIntConstRange<GroundSlideTrack>;

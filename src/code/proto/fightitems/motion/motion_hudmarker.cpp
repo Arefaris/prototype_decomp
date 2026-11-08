@@ -312,6 +312,54 @@ namespace proto
 				return new HUDMarkerAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100D60E0
+			int HaveIconTypeCondition::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100D60F0
+			int HUDMarkerTrack::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100D6100
+			int HUDMarkerTrack::GetDisplayType() const
+			{
+				return displayType;
+			}
+
+			// FUNCTION: ENGINE 0x100D6110
+			int HUDMarkerTrack::GetAnimType() const
+			{
+				return animType;
+			}
+
+			// FUNCTION: ENGINE 0x100D6120
+			int HUDMarkerTrack::GetColor() const
+			{
+				return color;
+			}
+
+			// FUNCTION: ENGINE 0x100D6130
+			float HUDMarkerTrack::GetRadius() const
+			{
+				return radius;
+			}
+
+			// FUNCTION: ENGINE 0x100D6140
+			bool HUDMarkerTrack::GetUseGrabSlot() const
+			{
+				return useGrabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100D6150
+			const fight::Name& HUDMarkerTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<HaveIconTypeCondition>;
 			template class fight::ConditionFactoryTemplate<HaveIconTypeCondition>;

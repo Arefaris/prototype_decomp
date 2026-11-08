@@ -112,6 +112,36 @@ namespace proto
 			template class fight::PropertyBool<JointOrientationCondition>;
 			template class fight::ConditionFactoryTemplate<JointOrientationCondition>;
 			template class fight::ConditionFactoryCasterTemplate<JointOrientationCondition>;
+			// FUNCTION: ENGINE 0x100DED50
+			const fight::Name& JointOrientationCondition::GetJoint() const
+			{
+				return joint;
+			}
+
+			// FUNCTION: ENGINE 0x100DED60
+			math::Vector JointOrientationCondition::GetFacing() const
+			{
+				return facing;
+			}
+
+			// FUNCTION: ENGINE 0x100DED80
+			math::Vector JointOrientationCondition::GetUp() const
+			{
+				return up;
+			}
+
+			// FUNCTION: ENGINE 0x100DEDA0
+			float JointOrientationCondition::GetThreshold() const
+			{
+				return threshold;
+			}
+
+			// FUNCTION: ENGINE 0x100DEDB0
+			bool JointOrientationCondition::GetMatchFacing() const
+			{
+				return matchFacing;
+			}
+
 		}
 	}
 }
