@@ -76,12 +76,21 @@ namespace core
 		return mBits;
 	}
 
+	// Four bits per step: the word and its copies shifted by one, two and three
 	template<class T> int BitField<T>::CountSet() const
 	{
+		T bits = mBits;
+		T bits1 = bits >> 1;
+		T bits2 = bits >> 2;
+		T bits3 = bits >> 3;
 		int count = 0;
-		for (T bits = mBits; bits != 0; bits >>= 1)
+		while (bits != 0)
 		{
-			count += (int)(bits & 1);
+			count += (bits & 1) + (bits1 & 1) + (bits2 & 1) + (bits3 & 1);
+			bits >>= 4;
+			bits1 >>= 4;
+			bits2 >>= 4;
+			bits3 >>= 4;
 		}
 		return count;
 	}
