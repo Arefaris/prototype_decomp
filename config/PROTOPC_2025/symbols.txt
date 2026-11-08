@@ -109364,3 +109364,4 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?Remove@?$LinkList@VSimpleOpenStrafeRunTrack@ai@fightitems@proto@@@core@@QAEXPAU?$Link@VSimpleOpenStrafeRunTrack@ai@fightitems@proto@@@2@@Z = 0x10095300 ; function size:0x51 | core::LinkList<class proto::fightitems::ai::SimpleOpenStrafeRunTrack>::Remove (the engine's shared copy)
 ?Remove@?$LinkList@VPredefinedPatrolTrack@ai@fightitems@proto@@@core@@QAEXPAU?$Link@VPredefinedPatrolTrack@ai@fightitems@proto@@@2@@Z = 0x10095300 ; function size:0x51 | core::LinkList<class proto::fightitems::ai::PredefinedPatrolTrack>::Remove (the engine's shared copy)
 ??0GameObjectParams@engine@@QAE@VGameObjectHandle@1@PBV01@H@Z = 0x107FC740 ; function size:0x45 | engine::GameObjectParams::GameObjectParams (owner, source, value)
+?Compare@NameMetaType@content@@QAE_NPAUReadContext@2@PBD01HPAVTextWriter@2@@Z = 0x105FCCA0 ; function size:0xFD | content::NameMetaType::Compare (name guess)

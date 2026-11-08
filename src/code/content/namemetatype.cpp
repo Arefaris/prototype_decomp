@@ -16,6 +16,47 @@ namespace content
 		flag9 = unknown9;
 	}
 
+	// FUNCTION: ENGINE 0x105FCCA0
+	bool NameMetaType::Compare(ReadContext* first, const char* firstName, ReadContext* second,
+		const char* secondName, int unused, TextWriter* log)
+	{
+		unsigned int firstKey = 0;
+		if (first != 0)
+		{
+			first->reader->Read(&firstKey, 1, 4);
+		}
+		unsigned int secondKey = 0;
+		if (second != 0)
+		{
+			second->reader->Read(&secondKey, 1, 4);
+		}
+		if (firstKey == secondKey)
+		{
+			log->WriteUInt(&firstKey);
+			return true;
+		}
+		if (first != 0)
+		{
+			log->NewLine();
+			log->Write("*******************", false);
+			log->WriteChar(firstName);
+			log->NewLine();
+			log->WriteUInt(&firstKey);
+		}
+		if (second != 0)
+		{
+			log->NewLine();
+			log->Write("*******************", false);
+			log->Write(secondName, false);
+			log->NewLine();
+			log->WriteUInt(&secondKey);
+		}
+		log->NewLine();
+		log->Write("*******************", false);
+		log->NewLine();
+		return false;
+	}
+
 	// FUNCTION: ENGINE 0x105FCDE0
 	int NameMetaType::Unknown9(int a, int b)
 	{

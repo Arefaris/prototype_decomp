@@ -440,6 +440,9 @@ namespace content
 
 		// The slots as the engine's code takes them (see MatrixMetaType). A value is one of four kinds of name, selected by
 		// the two flags
+		// 0x105FCCA0 (slot 4): reads a key from each side that has one, writes the common key or the keys under their names
+		bool Compare(ReadContext* first, const char* firstName, ReadContext* second, const char* secondName,
+			int unused, TextWriter* log);
 		// 0x105FD350 (slot 7)
 		void Destroy(void* object);
 		// 0x105FCDE0 (slot 9): always 1
