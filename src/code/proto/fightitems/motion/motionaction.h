@@ -38,6 +38,8 @@ namespace engine
 	// 0x100953C0 / 0x100953E0: the animation blend unit's copies of the helpers that release a driver and replace one
 	void ReleaseDriverCopy4(choreo::Driver*& driver);
 	void AssignDriverCopy2(choreo::Driver*& driver, choreo::Driver* newDriver);
+	// 0x100E4F40: the copy of the locomotion units (the climb and strafe actions)
+	void AssignDriverLocomotionCopy(choreo::Driver*& driver, choreo::Driver* newDriver);
 	// 0x10095410: the same unit's copy for the second driver of the vertical aim strafe action
 	void ReleaseDriverCopy5(choreo::Driver*& driver);
 	// 0x100E0190: the same helper's other copy, which the stop of the reaction hit animation calls
@@ -48,6 +50,8 @@ namespace engine
 	void AssignRefCountedCopy2(core::IRefCount** slot, core::IRefCount* value);
 	// 0x100ECE60: the magnetic boots unit's copy of AssignRefCounted
 	void AssignRefCountedCopy4(core::IRefCount** slot, core::IRefCount* value);
+	// 0x100F76F0: the obstacle unit's copy of AssignRefCounted
+	void AssignRefCountedObstacleCopy(core::IRefCount** slot, core::IRefCount* value);
 }
 
 namespace core

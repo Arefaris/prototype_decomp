@@ -2129,8 +2129,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x100EDF40
-			// NONMATCHING: the engine keeps the dot product in the slot the compared angle takes later and orders the clamp as comiss x, 0 / jae (72 %)
-#ifdef NONMATCHING
 			bool OrientationNormalAngleCondition::Evaluate(int a, int b, int c, int d)
 			{
 				bool result = false;
@@ -2152,24 +2150,24 @@ namespace proto
 					{
 						dot = choreo::gMinusOne;
 					}
-					if (0.0f <= dot - engine::driving::gOne)
+					float limited = dot;
+					if (0.0f <= limited - engine::driving::gOne)
 					{
-						dot = engine::driving::gOne;
+						limited = engine::driving::gOne;
 					}
-					float wanted = angle;
-					float current = (float)acos(dot);
-					result = fight::CompareFloats(compare, &current, &wanted);
+					float current = (float)acos(limited);
+					limited = angle;
+					int op = compare;
+					result = fight::CompareFloats(op, &current, &limited);
 				}
 				return result;
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100ECC70
-			// NONMATCHING: the engine loads the owner into ecx after the prologue and sets al to false before the owner test, ours loads it into eax (same instructions otherwise)
-#ifdef NONMATCHING
 			bool MagneticBootsNextSurfaceNormalCondition::Evaluate(int a, int b, int c, int d)
 			{
-				NextSurfaceOwner* owner = (NextSurfaceOwner*)AsOwner(d);
+				bool result = false;
+				NextSurfaceOwner* owner = (NextSurfaceOwner*)AsOwner(c);
 				if (owner != 0 && owner->kind == 0x2100E)
 				{
 					math::Vector next;
@@ -2193,32 +2191,16 @@ namespace proto
 					}
 					dot = (float)acos(dot);
 					float half = arc * engine::driving::gHalf;
-					if (math::WORLD_MIN - half <= dot && dot <= half)
-					{
-						return true;
-					}
+					result = math::WORLD_MIN - half <= dot && dot <= half;
 				}
-				return false;
+				return result;
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100F46A0
-			// NONMATCHING: the engine schedules the address of the event slot and the pushes of the helper call behind the vector stores (85 %)
-#ifdef NONMATCHING
-			MagneticBootsJumpAction::MagneticBootsJumpAction(MagneticBootsJumpTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown30(0), driver(0)
+			MagneticBootsJumpAction::MagneticBootsJumpAction(MagneticBootsJumpTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown30(0), driver(0), unknown38(math::kZeroVector), unknown44(math::kZeroVector), unknown50(0.0f), unknown54(0.0f), unknown58(0.0f)
 			{
-				unknown38.x = math::kZeroVector.x;
-				unknown38.y = math::kZeroVector.y;
-				unknown38.z = math::kZeroVector.z;
-				unknown44.x = math::kZeroVector.x;
-				unknown44.y = math::kZeroVector.y;
-				unknown44.z = math::kZeroVector.z;
-				unknown50 = 0.0f;
-				unknown54 = 0.0f;
-				unknown58 = 0.0f;
 				engine::AssignRefCountedCopy4(&event, newEvent);
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100EDDD0
 			MagneticBootsJumpAction::~MagneticBootsJumpAction()
@@ -2355,6 +2337,24 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x100F0FA0
+			// NONMATCHING: the engine loads the constant one once, early between the vector stores, and pushes the arguments of the helper after the stores to the member (81 %)
+#ifdef NONMATCHING
+			MagneticBootsTurnCornerAction::MagneticBootsTurnCornerAction(MagneticBootsTurnCornerTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown34(math::kZeroVector), unknown40(math::kZeroVector), unknown4C(math::kZeroVector), unknown58(math::kZeroVector), unknown64(math::kZeroVector), unknown70(math::kZeroVector), unknown7C(0), unknown80(0), unknown84(math::kZeroVector), unknown90(math::kZeroVector), unknownBC(0.0f), unknownC0(0.0f), savedLength(0.0f), savedFollowsNormal(false), savedOrientation(0), driver(0)
+			{
+				unknown9C.z = 0.0f;
+				unknown9C.y = 0.0f;
+				unknown9C.x = 0.0f;
+				float one = engine::driving::gOne;
+				unknownA8 = one;
+				unknownAC.z = 0.0f;
+				unknownAC.y = 0.0f;
+				unknownAC.x = 0.0f;
+				unknownB8 = one;
+				engine::AssignRefCountedCopy4(&event, newEvent);
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x100ED940
 			MagneticBootsTurnCornerAction::~MagneticBootsTurnCornerAction()
 			{
@@ -2370,6 +2370,24 @@ namespace proto
 				return new MagneticBootsTurnCornerAction(this, handle, surface);
 			}
 
+			// FUNCTION: ENGINE 0x100F2370
+			// NONMATCHING: the engine loads the constant one once, early between the vector stores, and pushes the arguments of the helper after the stores to the member (80 %)
+#ifdef NONMATCHING
+			MagneticBootsStickToWallAction::MagneticBootsStickToWallAction(MagneticBootsStickToWallTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown38(math::kZeroVector), unknown44(math::kZeroVector), unknown50(math::kZeroVector), unknown5C(math::kZeroVector), unknown68(math::kZeroVector), unknown74(math::kZeroVector), unknown80(math::kZeroVector), unknownAC(0.0f), unknownB0(0.0f), savedFollowsNormal(false)
+			{
+				unknown8C.z = 0.0f;
+				unknown8C.y = 0.0f;
+				unknown8C.x = 0.0f;
+				float one = engine::driving::gOne;
+				unknown98 = one;
+				unknown9C.z = 0.0f;
+				unknown9C.y = 0.0f;
+				unknown9C.x = 0.0f;
+				unknownA8 = one;
+				engine::AssignRefCountedCopy4(&event, newEvent);
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x100EDAC0
 			MagneticBootsStickToWallAction::~MagneticBootsStickToWallAction()
 			{
@@ -2383,6 +2401,12 @@ namespace proto
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				core::IRefCount* surface = AsMagneticBootsEventOwner(owner);
 				return new MagneticBootsStickToWallAction(this, handle, surface);
+			}
+
+			// FUNCTION: ENGINE 0x100F3530
+			MagneticBootsDetachAction::MagneticBootsDetachAction(MagneticBootsDetachTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown38(math::Matrix::IDENTITY), unknown78(math::Matrix::IDENTITY), unknownB8(0.0f), unknownBC(0.0f)
+			{
+				engine::AssignRefCountedCopy4(&event, newEvent);
 			}
 
 			// FUNCTION: ENGINE 0x100EDC00
@@ -2464,6 +2488,95 @@ namespace proto
 					{
 						LimbDefinitionOf(limbMessage)->directionFollowsSurfaceNormal = savedFollowsNormal;
 					}
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100EC3D0
+			MagneticBootsParams::MagneticBootsParams(engine::GameObjectHandle owner, math::Vector newNormal, math::Vector newUnknown24, math::Vector newDirection, math::Vector newUnknown3C, int kind) : engine::GameObjectParams(owner, 0, kind), normal(newNormal), unknown24(newUnknown24), direction(newDirection), unknown3C(newUnknown3C)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100EFEC0
+			void MagneticBootsTestWallAction::ReportSurface(const math::Vector& position, const math::Vector& direction, const math::Vector& normal)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, position, direction, normal, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0E30
+			void MagneticBootsTestDetachAction::ReportSurface(const math::Vector& normal, const math::Vector& position, const math::Vector& direction)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, normal, position, direction, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0B90
+			void MagneticBootsTestJumpStuckAction::ReportSurface(const math::Vector& normal, const math::Vector& position, const math::Vector& direction)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, normal, position, direction, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0860
+			void MagneticBootsTestCornerAction::ReportCorner(const math::Vector& position, const math::Vector& direction, const math::Vector& normal, const math::Vector& edge)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, position, direction, normal, edge, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
 				}
 			}
 
@@ -2792,3 +2905,7 @@ template proto::fightitems::motion::MagneticBootsTestDetachTrack* core::Link<pro
 // FUNCTION: ENGINE 0x10192BB0
 // FUNCTION: ENGINE 0x10192BE0
 // FUNCTION: ENGINE 0x10192C00
+// FUNCTION: ENGINE 0x100EC4E0
+// FUNCTION: ENGINE 0x100ECA80
+// FUNCTION: ENGINE 0x100ECAC0
+// FUNCTION: ENGINE 0x100ECAD0

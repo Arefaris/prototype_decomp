@@ -101,6 +101,9 @@ namespace proto
 				// vftable slot 7 (0x100E3630)
 				virtual bool Slot7(int arg, float value);
 
+				// 0x100E3590: how fast the object may turn at a forward speed (name guess)
+				float GetTurningVelocity(float speed);
+
 				core::Link<JumpYTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				choreo::Driver* driver;  // +0x2C

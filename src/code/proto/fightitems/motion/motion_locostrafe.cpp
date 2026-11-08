@@ -1,5 +1,7 @@
 // Fight items of the motion group: LocoStrafeTrack (unit 0x1018C680 - 0x1018D500; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_locostrafe.h"
+#include "code/proto/fightitems/motion/motioncommon.h"
+#include <math.h>
 
 namespace proto
 {
@@ -338,6 +340,77 @@ namespace proto
 						}
 					}
 				}
+			}
+
+
+			// FUNCTION: ENGINE 0x100EC060
+			void LocoStrafeAction::LimitHeading(float elapsed, float target, float* result)
+			{
+				float current = ((choreo::LocomotionStrafeDriver*)driver)->mFirstHeading;
+				float turning = link.object->turningVelocity;
+				if (turning <= 0.0f)
+				{
+					*result = target;
+					return;
+				}
+				float difference = choreo::AngleDifference(current, target);
+				float limit = turning * elapsed;
+				if ((float)fabs(difference) <= limit)
+				{
+					*result = target;
+					return;
+				}
+				if (difference < 0.0f)
+				{
+					*result = current - limit;
+					return;
+				}
+				*result = limit + current;
+			}
+
+			// FUNCTION: ENGINE 0x100EC1B0
+			bool LocoStrafeAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (arg != 0)
+				{
+					return true;
+				}
+				if (driver == 0)
+				{
+					return false;
+				}
+				if (engine::GetPuppet(object) == 0)
+				{
+					return false;
+				}
+				float direction[2] = { 0.0f, 0.0f };
+				float target = 0.0f;
+				GetInput(direction, &target);
+				float heading = 0.0f;
+				LimitHeading(value, target, &heading);
+				math::Vector velocity;
+				BlendVelocity(value, direction, heading, &velocity);
+				((choreo::LocomotionStrafeDriver*)driver)->mFirstHeading = heading;
+				((choreo::LocomotionStrafeDriver*)driver)->SetVelocity(&velocity);
+				math::Matrix* matrix = object->transform->GetPointer();
+				math::Quaternion inverse;
+				choreo::InverseRotation(&inverse, *matrix);
+				math::Vector angular(0.0f, 0.0f, 0.0f);
+				if (value >= 0.00001f)
+				{
+					choreo::Transform rotation;
+					rotation.SetRotationY(heading);
+					engine::ComputeAngularVelocity(*matrix, rotation.ToMatrix(), engine::driving::gOne / value, angular);
+				}
+				choreo::DeltaTransform* delta = &((choreo::LocomotionStrafeDriver*)driver)->mDelta;
+				delta->SetVelocity(velocity, inverse);
+				delta->SetAngularVelocity(angular, inverse);
+				return true;
 			}
 
 			// ---- actions end

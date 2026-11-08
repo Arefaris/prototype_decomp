@@ -5,6 +5,9 @@
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
+#include "code/choreo/drivers.h"
+#include "code/choreo/deltatransform.h"
+#include "code/engine/motiontrackingfilter.h"
 
 namespace proto
 {
@@ -110,6 +113,13 @@ namespace proto
 				virtual void Slot6();
 				// vftable slot 7 (0x100EC1B0)
 				virtual bool Slot7(int arg, float value);
+
+				// 0x100EBB00 (names guess): reads what the player and the object ask for: the direction (x, z) and the heading it faces
+				void GetInput(float* direction, float* heading);
+				// 0x100EC060: the heading the object turns to this step, at most the turning velocity away from the current one
+				void LimitHeading(float elapsed, float target, float* result);
+				// 0x100EBE50: the velocity of the step in the direction, blended from the current one
+				void BlendVelocity(float elapsed, float* direction, float heading, math::Vector* result);
 
 				engine::GameObjectHandle target;  // +0x1C
 				choreo::Driver* driver;  // +0x20

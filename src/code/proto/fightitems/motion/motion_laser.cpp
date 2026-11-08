@@ -202,17 +202,9 @@ namespace proto
 
 			// ---- actions begin
 			// FUNCTION: ENGINE 0x100E40D0
-			// NONMATCHING: the engine stores the last component of the vector before the flag and the word behind it (92 %)
-#ifdef NONMATCHING
-			LaserAction::LaserAction(LaserTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), drawable(0xffffffff), unknown30(0.0f)
+			LaserAction::LaserAction(LaserTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), drawable(0xffffffff), unknown30(0.0f), unknown34(math::kZeroVector), unknown40(false), unknown44(0)
 			{
-				unknown34.x = math::kZeroVector.x;
-				unknown34.y = math::kZeroVector.y;
-				unknown34.z = math::kZeroVector.z;
-				unknown40 = false;
-				unknown44 = 0;
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100E3BB0
 			LaserAction::~LaserAction()
@@ -266,6 +258,8 @@ namespace proto
 }
 
 template proto::fightitems::motion::LaserTrack* core::Link<proto::fightitems::motion::LaserTrack>::Get() const;
+template core::Link<proto::fightitems::motion::LaserTrack>::Link(proto::fightitems::motion::LaserTrack*);
+template core::Link<proto::fightitems::motion::LaserTrack>::~Link();
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x100E3B20
@@ -289,3 +283,5 @@ template proto::fightitems::motion::LaserTrack* core::Link<proto::fightitems::mo
 // FUNCTION: ENGINE 0x10187BB0
 // FUNCTION: ENGINE 0x10187BE0
 // FUNCTION: ENGINE 0x10187C00
+// FUNCTION: ENGINE 0x100E3B30
+// FUNCTION: ENGINE 0x100E3B00

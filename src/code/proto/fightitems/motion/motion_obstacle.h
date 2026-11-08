@@ -6,6 +6,9 @@
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
 #include "code/choreo/rootdriver.h"
+#include "code/math/matrix3.h"
+#include "code/engine/fight/effecttrack.h"
+#include "code/math/plane.h"
 
 namespace proto
 {
@@ -13,6 +16,42 @@ namespace proto
 	{
 		namespace motion
 		{
+			// The obstacle event (owner kind 0x21007) the obstacle conditions and actions read: the engine's class is not named. The
+			// game object handle is at +0xC like in every track owner; the fields below are the ones the conditions use.
+			struct ObstacleEvent : TrackOwner
+			{
+				int unknown10[5];
+				math::Plane plane;  // +0x24
+				math::Vector position;  // +0x34
+				math::Matrix3 axes;  // +0x40
+				float unknown64;
+				float unknown68;
+				float unknown6C;
+				math::Vector unknown70;
+				float unknown7C;
+				float unknown80;
+				float unknown84;
+				unsigned int colliderMask;  // +0x88
+				float unknown8C;
+				int unknown90;
+				float unknown94;
+				int unknown98;
+				float unknown9C;
+
+				// The velocity in the axes of the obstacle (name guess)
+				void GetLocalVelocity(math::Vector& out) const
+				{
+					axes.TransformTransposed(unknown70, out);
+				}
+			};
+
+			// The obstacle event a condition's owner argument is (null when the owner is none or another kind of event); the kind test is an
+			// inline function in the engine, which decides where the compiler lays the failure return
+			inline bool IsObstacleEvent(const ObstacleEvent* event)
+			{
+				return event != 0 && event->kind == 0x21007;
+			}
+
 			// RTTI: proto::fightitems::motion::ObstacleDistanceCondition (10 vftable slots, 0x14 bytes)
 			class ObstacleDistanceCondition : public fight::Condition
 			{
@@ -515,12 +554,29 @@ namespace proto
 			int GetObstacleIntersection(engine::GameObject* object);
 
 			// ---- actions begin
+			// A buffer of 0x7000 bytes with a pointer behind it that the constructor points at the start of the buffer and the destructor
+			// resets (the engine's class is not named; the obstacle actions embed one)
+			struct ObstacleBuffer
+			{
+				ObstacleBuffer() : cursor(data)
+				{
+				}
+				~ObstacleBuffer()
+				{
+					cursor = data;
+				}
+
+				unsigned char data[0x7000];
+				unsigned char* cursor;
+			};
+
 			// RTTI: proto::fightitems::motion::ObstacleTestAction (9 vftable slots, 0x7044 bytes)
 			class ObstacleTestAction : public fight::Action
 			{
 			public:
-				// 0x100FCBC0 (not reconstructed)
+				// 0x100FCBC0
 				ObstacleTestAction(ObstacleTestTrack* newTrack, fight::Track* listener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget);
+				// 0x100FCC60
 				virtual ~ObstacleTestAction();
 
 				// vftable slot 5 (0x100F9850)
@@ -531,17 +587,18 @@ namespace proto
 				virtual bool Slot7(int arg, float value);
 
 				core::Link<ObstacleTestTrack> link;  // +0x1C
-				unsigned char unknown28[0x38 - 0x28];
+				engine::TrackWatch watch;  // +0x28
+				core::IRefCount* effect;  // +0x34
 				engine::GameObjectHandle target;  // +0x38
 				int intersection;  // +0x3C
-				unsigned char unknown40[0x7044 - 0x40];
+				ObstacleBuffer table;  // +0x40
 			};
 
 			// RTTI: proto::fightitems::motion::ObstacleAvoidAction (9 vftable slots, 0x709C bytes)
 			class ObstacleAvoidAction : public fight::Action
 			{
 			public:
-				// 0x100FCCB0 (not reconstructed)
+				// 0x100FCCB0
 				ObstacleAvoidAction(ObstacleAvoidTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
 				// 0x100FCD90
 				virtual ~ObstacleAvoidAction();
@@ -559,14 +616,21 @@ namespace proto
 				choreo::RootDriver* driver;  // +0x30
 				math::Vector direction;  // +0x34
 				float speed;  // +0x40
-				unsigned char unknown44[0x709C - 0x44];
+				int unknown44;  // +0x44
+				float unknown48;  // +0x48
+				unsigned char unknown4C[0x88 - 0x4C];
+				float unknown88;  // +0x88
+				float unknown8C;  // +0x8C
+				float unknown90;  // +0x90
+				float unknown94;  // +0x94
+				ObstacleBuffer table;  // +0x98
 			};
 
 			// RTTI: proto::fightitems::motion::ObstacleAvoidExitAction (9 vftable slots, 0x40 bytes)
 			class ObstacleAvoidExitAction : public fight::Action
 			{
 			public:
-				// 0x100FBAE0 (not reconstructed)
+				// 0x100FBAE0
 				ObstacleAvoidExitAction(ObstacleAvoidExitTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
 				// 0x100F99E0
 				virtual ~ObstacleAvoidExitAction();
@@ -582,7 +646,7 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 				core::IRefCount* event;  // +0x2C
 				choreo::Driver* driver;  // +0x30
-				unsigned char unknown34[0x40 - 0x34];
+				math::Vector unknown34;  // +0x34
 			};
 
 			// RTTI: proto::fightitems::motion::PushFromObstacleAction (9 vftable slots, 0x2C bytes)

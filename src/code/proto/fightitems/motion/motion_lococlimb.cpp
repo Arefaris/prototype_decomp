@@ -1,6 +1,23 @@
 // Fight items of the motion group: LocoClimbTrack (unit 0x10187C50 - 0x10188680; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_lococlimb.h"
 
+namespace engine
+{
+	// FUNCTION: ENGINE 0x100E4F40
+	void AssignDriverLocomotionCopy(choreo::Driver*& driver, choreo::Driver* newDriver)
+	{
+		if (newDriver != 0)
+		{
+			newDriver->AddRef();
+		}
+		if (driver != 0)
+		{
+			driver->Release();
+		}
+		driver = newDriver;
+	}
+}
+
 namespace proto
 {
 	namespace fightitems
