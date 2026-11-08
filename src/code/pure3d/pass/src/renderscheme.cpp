@@ -5,6 +5,19 @@ namespace pure3d
 {
 	extern core::Name<core::CaseSensitiveKey> gRootPass;
 
+	// FUNCTION: ENGINE 0x1074DC20
+	// NONMATCHING: the engine stores the flag byte between the pass and the three words, ours after them (86 %)
+#ifdef NONMATCHING
+	RenderScheme::RenderScheme(const ContextKey& newKey, bool newFlag) : key(newKey)
+	{
+		pass = 0;
+		unknown40 = 0;
+		flag = newFlag;
+		unknown44 = 0;
+		unknown48 = 0;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x1074D860
 	void RenderScheme::Begin()
 	{

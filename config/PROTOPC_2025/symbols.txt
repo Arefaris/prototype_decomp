@@ -109292,3 +109292,4 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ??0ParticleIndexList@pure3d@@QAE@XZ = 0x107462C0 ; function size:0x2E | pure3d::ParticleIndexList constructor (name guess)
 ??1ParticleIndexList@pure3d@@QAE@XZ = 0x107462F0 ; function size:0x18 | pure3d::ParticleIndexList destructor (name guess)
 ?Reserve@ParticleIndexList@pure3d@@QAE_NH@Z = 0x10742610 ; function size:0x61 | pure3d::ParticleIndexList::Reserve (name guess)
+??0RenderScheme@pure3d@@QAE@ABUContextKey@1@_N@Z = 0x1074DC20 ; function size:0x39 | pure3d::RenderScheme constructor (name guess)

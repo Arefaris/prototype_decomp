@@ -3,6 +3,8 @@
 #ifndef PURE3D_RENDERSCHEME_H
 #define PURE3D_RENDERSCHEME_H
 
+#include "code/container/map.h"
+#include "code/pure3d/context.h"
 #include "code/pure3d/pass.h"
 #include "code/pure3d/pddi.h"
 #include "code/pure3d/framebufferpass.h"
@@ -94,8 +96,19 @@ namespace pure3d
 		bool RegisterPass(Pass* newPass);
 		bool RegisterRootPass(Pass* newPass);
 
-		unsigned char unknown4[0x30];
+		// 0x1074DC20 (the key names the scheme, the flag is kept at +0x38), 0x1074DC80 (frees the passes the tree holds)
+		RenderScheme(const ContextKey& newKey, bool newFlag);
+
+		ContextKey key;
+		container::TreeBase passes;
+		int unknown30;
 		Pass* pass;
+		bool flag;
+		unsigned char unknown39[3];
+		int unknown3C;
+		int unknown40;
+		int unknown44;
+		int unknown48;
 	};
 
 	// The schemes (RTTI names; the vftables are those of the base class with the destructor and a few slots replaced).
