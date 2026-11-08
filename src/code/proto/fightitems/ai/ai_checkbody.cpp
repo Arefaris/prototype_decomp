@@ -1,5 +1,6 @@
 // Fight items of the ai group: CheckBodyTrack (unit 0x1021C920 - 0x1021CD90; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_checkbody.h"
+#include "code/proto/heightmap.h"
 
 namespace proto
 {
@@ -144,3 +145,22 @@ namespace proto
 // FUNCTION: ENGINE 0x1021CCF0
 // FUNCTION: ENGINE 0x1021CD20
 // FUNCTION: ENGINE 0x1021CD40
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x101E0B30
+	// NONMATCHING: the engine stores the height and reads it back from the vector for the sum, ours keeps it on the x87 stack (best 58.8 % by bytes)
+#ifdef NONMATCHING
+	math::Vector* Heightmap::GetCellCorner(math::Vector* out, int x, int z, bool invalidOutside) const
+	{
+		float step = gridSize;
+		float cellX = x * step;
+		out->x = cellX;
+		out->y = GetHeight(x, z, invalidOutside);
+		out->x = minVec.x + cellX;
+		out->y = minVec.y + out->y;
+		out->z = z * step + minVec.z;
+		return out;
+	}
+#endif
+}
