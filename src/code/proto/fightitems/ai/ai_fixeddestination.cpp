@@ -684,9 +684,6 @@ namespace proto
 				}
 			}
 
-			// 0x103BAD20: sends the object to a jump destination (name guess)
-			void Unknown103BAD20(engine::GameObject* object, const JumpDestination* destination);
-
 			// FUNCTION: ENGINE 0x101F1E40
 			bool FixedDestinationJumpToAction::Slot5(int arg, float value)
 			{

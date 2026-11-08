@@ -46,7 +46,7 @@ namespace pure3d
 		}
 		else
 		{
-			primitive->Draw(shader, state, &worldMatrix, parameters, binding);
+			primitive->Draw(shader, state, &batch.worldMatrix, parameters, binding);
 		}
 	}
 
@@ -134,7 +134,7 @@ namespace pure3d
 			{
 				part->primitive->GetCentre(&sphere.centre);
 			}
-			sphere.centre.Transform(part->worldMatrix);
+			sphere.centre.Transform(part->batch.worldMatrix);
 			float dy = sphere.centre.y - cameraPosition.y;
 			float dz = sphere.centre.z - cameraPosition.z;
 			float dx = sphere.centre.x - cameraPosition.x;
@@ -174,7 +174,7 @@ namespace pure3d
 				{
 					part->primitive->GetCentre(&sphere.centre);
 				}
-				sphere.centre.Transform(part->worldMatrix);
+				sphere.centre.Transform(part->batch.worldMatrix);
 				float dx = sphere.centre.x - cameraPosition.x;
 				float dy = sphere.centre.y - cameraPosition.y;
 				float dz = sphere.centre.z - cameraPosition.z;
@@ -197,7 +197,7 @@ namespace pure3d
 					}
 					else
 					{
-						part->primitive->Draw(&gShaderLit, part->state, &part->worldMatrix, &parameters, part->binding);
+						part->primitive->Draw(&gShaderLit, part->state, &part->batch.worldMatrix, &parameters, part->binding);
 					}
 				}
 			}
@@ -259,7 +259,7 @@ namespace pure3d
 			}
 			else
 			{
-				part->primitive->Draw(&gShaderZFill, part->state, &part->worldMatrix, parameters, part->binding);
+				part->primitive->Draw(&gShaderZFill, part->state, &part->batch.worldMatrix, parameters, part->binding);
 			}
 		}
 	}
@@ -278,7 +278,7 @@ namespace pure3d
 			}
 			else
 			{
-				part->primitive->Draw(&gShaderZFill, part->state, &part->worldMatrix, parameters, part->binding);
+				part->primitive->Draw(&gShaderZFill, part->state, &part->batch.worldMatrix, parameters, part->binding);
 			}
 		}
 	}
@@ -350,8 +350,8 @@ namespace pure3d
 		const void* viewState = params->GetViewState(view);
 		SetViewport(viewState);
 		Unknown107678D0();
-		pddi->drawFlags |= 1;
-		pddi->drawFlags |= 8;
+		pddi->drawFlags.mBits |= 1;
+		pddi->drawFlags.mBits |= 8;
 		const core::Name<core::CaseInsensitiveKey32>* shader;
 		if (params->GetUnknown14() == 1)
 		{
@@ -388,7 +388,7 @@ namespace pure3d
 		{
 			DrawablePart* part = *it;
 			part->renderBits.Set(10, false);
-			SetObjectSpaceLightPosition(camera, &part->worldMatrix);
+			SetObjectSpaceLightPosition(camera, &part->batch.worldMatrix);
 			float* joint = pddi->GetConstant(gConstantProtoJointMatrix.index, pddiBaseContext::CONSTANT_MATRIX);
 			const float* from = &part->jointMatrix.m[0][0];
 			float* to = joint;
@@ -425,8 +425,8 @@ namespace pure3d
 			}
 		}
 		manager->Unknown10715AC0(viewState);
-		pddi->drawFlags &= ~8;
-		pddi->drawFlags &= ~1;
+		pddi->drawFlags.mBits &= ~8;
+		pddi->drawFlags.mBits &= ~1;
 	}
 
 	// FUNCTION: ENGINE 0x1076AF90
@@ -483,11 +483,11 @@ namespace pure3d
 				}
 				else
 				{
-					part->primitive->Draw(&gShaderLit, part->state, &part->worldMatrix, parameters, part->binding);
+					part->primitive->Draw(&gShaderLit, part->state, &part->batch.worldMatrix, parameters, part->binding);
 				}
 			}
 		}
-		pddi->drawFlags &= ~4;
+		pddi->drawFlags.mBits &= ~4;
 	}
 
 	namespace

@@ -44,9 +44,6 @@ namespace proto
 		// 0x10384BA0: makes the request of a kind for a player (name guess)
 		void Unknown10384BA0(int kind, engine::GameObject* player, engine::GameObjectHandle requester);
 
-		unsigned char unknown0[4];
-		PlayerRequest requests[64];  // +0x4; the kinds of requests follow one another from the number of the player
-
 		// 0x10383FF0: gives the object a token for a time (name guess)
 		bool Unknown10383FF0(engine::GameObjectHandle handle, float time);
 		// 0x10381E10 / 0x10381E20: counts a commander in or out of combat (name guess)
@@ -67,11 +64,18 @@ namespace proto
 		bool Unknown103826D0(const math::Vector* place);
 		// 0x10382880: whether the place with a radius is free of the volumes of other objects than the given one (name guess)
 		bool Unknown10382880(const math::Vector* place, float radius, engine::GameObjectHandle handle);
+		// 0x10381F60: looks a value up in the table of four ranges (name guess)
+		float Unknown10381F60(float value);
 		// 0x10385420: releases the volume the object reserved (name guess)
 		void Unknown10385420(engine::GameObjectHandle handle);
 		// 0x10384460 / 0x103844F0: reserves a position for a time (name guesses)
 		void Unknown10384460(const math::Vector* position, float time, bool targets);
 		void Unknown103844F0(const math::Vector* position, float time);
+
+		unsigned char unknown0[4];
+		PlayerRequest requests[64];  // +0x4; the kinds of requests follow one another from the number of the player
+		unsigned char unknown704[0x19F4 - 0x704];
+		bool unknown19F4;
 	};
 
 	// The base alert (gAISystem +0x20; name guess)
@@ -107,6 +111,8 @@ namespace proto
 		BaseAlert* baseAlert;  // +0x20
 		unsigned char unknown24[4];
 		Heightmap* heightmap;  // +0x28
+		unsigned char unknown2C[0x1054 - 0x2C];
+		engine::GameObjectHandle unknown1054;  // +0x1054: an object the scenario messages fall back to (name guess)
 
 		// 0x10360C80: looks a point up for a position through the object at +0x30 (false when there is none; name guess)
 		bool Unknown10360C80(const math::Vector* position, math::Vector* result);
@@ -151,10 +157,10 @@ namespace proto
 	void Unknown103BB8A0(engine::GameObject* object, math::Vector* direction);
 	// 0x103B8DC0: the level of detail state of an object (name guess)
 	int Unknown103B8DC0(engine::GameObject* object);
-	// 0x103B9ED0: whether a position is in the view of the first player's camera, with a margin (name guess)
-	bool Unknown103B9ED0(const math::Vector* position, float margin);
-	// 0x103B8C10: makes the object press its crouch button (name guess)
-	void Unknown103B8C10(engine::GameObject* object);
+	// 0x103B9ED0: whether a point is in the view of the first player's camera, with a margin (name guess)
+	bool IsPointVisibleToCamera(const math::Vector* point, float radius);
+	// 0x103B8C10: makes the object press its button 6, the crouch button (name guess)
+	void SendButton6(engine::GameObject* object);
 	// 0x103BDB60: aims the object at a target with the weapon of a grab slot (name guess)
 	void Unknown103BDB60(engine::GameObject* object, engine::GameObjectHandle target, const fight::Name* weaponGrabSlot);
 	// 0x103B8B80: the handle of the object's target (name guess)
