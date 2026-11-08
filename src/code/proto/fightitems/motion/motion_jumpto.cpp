@@ -6,6 +6,12 @@
 
 namespace proto
 {
+	// 0x102B50C0 (another unit; name guess): the object an object is aiming at
+	engine::GameObjectHandle GetCurrentTarget(engine::GameObject* object);
+}
+
+namespace proto
+{
 	namespace fightitems
 	{
 		namespace motion
@@ -264,6 +270,19 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x100E1330
+			bool JumpToAction::UpdateTarget()
+			{
+				engine::GameObjectHandle current = GetCurrentTarget(target.Get());
+				if (current.Get() == 0)
+				{
+					return false;
+				}
+				destination.target = current;
+				destination.Update();
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100E0EF0
 			void JumpToAction::OnCollision(int first, int second, int third)
 			{

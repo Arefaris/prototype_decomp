@@ -119,6 +119,8 @@ namespace proto
 				virtual bool Slot7(int arg, float value);
 
 				// 0x100E2520 / 0x100E22E0 (not reconstructed; names guess): plan the jump from the destination and the charge, then advance it
+				// 0x100E1330 (name guess): takes the object the action's object is aiming at as the destination, answering whether it has one
+				bool UpdateTarget();
 				bool PlanJump();
 				void Advance(float elapsed);
 
