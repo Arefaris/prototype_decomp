@@ -1605,11 +1605,8 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x100F8EB0
-			// NONMATCHING: the engine keeps the event in ecx and the lookup entry in edx where ours swaps them (75 %)
-#ifdef NONMATCHING
 			bool ObstacleVelocityCondition::Evaluate(int a, int b, int c, int d)
 			{
-				math::Vector local;
 				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
 				if (!IsObstacleEvent(event))
 				{
@@ -1620,10 +1617,13 @@ namespace proto
 				{
 					return false;
 				}
+				math::Vector local;
 				event->axes.TransformTransposed(event->unknown70, local);
-				return fight::CompareVectorMeasure(compare, &local, direction, velocity);
+				float wanted = velocity;
+				int selector = direction;
+				int op = compare;
+				return fight::CompareVectorMeasure(op, &local, selector, wanted);
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100F97B0
 			bool ObstacleColliderTypeCondition::Evaluate(int a, int b, int c, int d)

@@ -2130,17 +2130,12 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x100EDF40
-			// NONMATCHING: the engine keeps the angle of the surface in a stack slot of its own and the wanted angle in the slot of the dead argument, ours the other way round (96 %)
-#ifdef NONMATCHING
 			bool OrientationNormalAngleCondition::Evaluate(int a, int b, int c, int d)
 			{
 				bool result = false;
-				float wanted;
 				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
 				if (object != 0)
 				{
-
-					float limited;
 					math::Matrix& transform = object->transform->value;
 					math::Vector up;
 					up.x = transform.m[1][0];
@@ -2156,18 +2151,18 @@ namespace proto
 					{
 						dot = choreo::gMinusOne;
 					}
-					limited = dot;
+					float limited = dot;
 					if (0.0f <= limited - engine::driving::gOne)
 					{
 						limited = engine::driving::gOne;
 					}
 					float current = (float)acos(limited);
-					wanted = angle;
-					result = fight::CompareFloats(compare, &current, &wanted);
+					limited = angle;
+					int op = compare;
+					result = fight::CompareFloats(op, &current, &limited);
 				}
 				return result;
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100ECC70
 			bool MagneticBootsNextSurfaceNormalCondition::Evaluate(int a, int b, int c, int d)
@@ -2408,6 +2403,12 @@ namespace proto
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				core::IRefCount* surface = AsMagneticBootsEventOwner(owner);
 				return new MagneticBootsStickToWallAction(this, handle, surface);
+			}
+
+			// FUNCTION: ENGINE 0x100F3530
+			MagneticBootsDetachAction::MagneticBootsDetachAction(MagneticBootsDetachTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown38(math::Matrix::IDENTITY), unknown78(math::Matrix::IDENTITY), unknownB8(0.0f), unknownBC(0.0f)
+			{
+				engine::AssignRefCountedCopy4(&event, newEvent);
 			}
 
 			// FUNCTION: ENGINE 0x100EDC00

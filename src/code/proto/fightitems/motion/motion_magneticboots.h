@@ -875,7 +875,7 @@ namespace proto
 			class MagneticBootsDetachAction : public fight::Action
 			{
 			public:
-				// 0x100F3530 (not reconstructed)
+				// 0x100F3530
 				MagneticBootsDetachAction(MagneticBootsDetachTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
 				// 0x100EDC00
 				virtual ~MagneticBootsDetachAction();
@@ -890,9 +890,12 @@ namespace proto
 				core::Link<MagneticBootsDetachTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				core::IRefCount* event;  // +0x2C
-				unsigned char unknown30[4];
+				int unknown30;  // +0x30
 				choreo::Driver* driver;  // +0x34
-				unsigned char unknown38[0xC0 - 0x38];
+				math::Matrix unknown38;  // +0x38
+				math::Matrix unknown78;  // +0x78
+				float unknownB8;  // +0xB8
+				float unknownBC;  // +0xBC
 			};
 
 			// ---- actions end
