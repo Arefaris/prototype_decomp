@@ -69,6 +69,7 @@ namespace proto
 				float GetWashEffectFrequency() const;
 				int GetPriority() const;
 				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
 
 					math::Vector maximum;  // +0x10
 					math::Vector minimum;  // +0x1C

@@ -530,6 +530,18 @@ namespace proto
 				return targetOffset;
 			}
 
+			// FUNCTION: ENGINE 0x100DD210
+			const fight::Name& JointLookAtCondition::GetJoint() const
+			{
+				return joint;
+			}
+
+			// FUNCTION: ENGINE 0x100DD280
+			const fight::Name& JointLookAtTrack::GetJoint() const
+			{
+				return joint;
+			}
+
 			// ---- actions end
 			template class fight::PropertyNameList<JointLookAtCondition>;
 			template class fight::PropertyVector<JointLookAtCondition>;

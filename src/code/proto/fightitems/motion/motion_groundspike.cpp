@@ -1081,6 +1081,150 @@ namespace proto
 				return isForSuperSpike;
 			}
 
+			// FUNCTION: ENGINE 0x100CE7B0
+			bool GroundSpikeClusterDescendTrack::GetApplyToOffshoots() const
+			{
+				return applyToOffshoots;
+			}
+
+			// FUNCTION: ENGINE 0x100CE7C0
+			float GroundSpikeClusterDescendTrack::GetDescendDuration() const
+			{
+				return descendDuration;
+			}
+
+			// FUNCTION: ENGINE 0x100CE7D0
+			float GroundSpikeClusterDescendTrack::GetDescendDelayMin() const
+			{
+				return descendDelayMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CE7E0
+			float GroundSpikeClusterDescendTrack::GetDescendDelayMax() const
+			{
+				return descendDelayMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CE7F0
+			const fight::Name& GroundSpikeConfigureAutoOffshootsTrack::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100CE800
+			float GroundSpikeConfigureAutoOffshootsTrack::GetStep() const
+			{
+				return step;
+			}
+
+			// FUNCTION: ENGINE 0x100CE810
+			float GroundSpikeConfigureAutoOffshootsTrack::GetMaxDistance() const
+			{
+				return maxDistance;
+			}
+
+			// FUNCTION: ENGINE 0x100CE820
+			float GroundSpikeConfigureAutoOffshootsTrack::GetOffsetAngleMin() const
+			{
+				return offsetAngleMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CE830
+			float GroundSpikeConfigureAutoOffshootsTrack::GetOffsetAngleMax() const
+			{
+				return offsetAngleMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CE840
+			const fight::Name& GroundSpikeSpawnClusterTrack::GetLargeType() const
+			{
+				return largeType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE940
+			float GroundSpikeAnimateClusterRadiiTrack::GetDelay() const
+			{
+				return delay;
+			}
+
+			// FUNCTION: ENGINE 0x100CE950
+			int GroundSpikeAnimateClusterRadiiTrack::GetSpawnRadiusVelocityType() const
+			{
+				return spawnRadiusVelocityType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE960
+			float GroundSpikeAnimateClusterRadiiTrack::GetSpawnEndRadiusScalar() const
+			{
+				return spawnEndRadiusScalar;
+			}
+
+			// FUNCTION: ENGINE 0x100CE970
+			int GroundSpikeAnimateClusterRadiiTrack::GetSpreadRadiusVelocityType() const
+			{
+				return spreadRadiusVelocityType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE980
+			float GroundSpikeAnimateClusterRadiiTrack::GetSpreadEndRadiusScalar() const
+			{
+				return spreadEndRadiusScalar;
+			}
+
+			// FUNCTION: ENGINE 0x100CE990
+			int GroundSpikeAnimateClusterRadiiTrack::GetOffsetVelocityType() const
+			{
+				return offsetVelocityType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9A0
+			float GroundSpikeAnimateClusterRadiiTrack::GetOffsetAtEnd() const
+			{
+				return offsetAtEnd;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9B0
+			float GroundSpikeAnimateClusterRadiiTrack::GetAnimationTimeMin() const
+			{
+				return animationTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9C0
+			float GroundSpikeAnimateClusterRadiiTrack::GetAnimationTimeMax() const
+			{
+				return animationTimeMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9D0
+			const fight::Name& GroundSpikeSpawnOffshootTrack::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9E0
+			int GroundSpikeSpawnOffshootTrack::GetNumMin() const
+			{
+				return numMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CEA10
+			float GroundSpikeSpawnOffshootTrack::GetMaxArc() const
+			{
+				return maxArc;
+			}
+
+			// FUNCTION: ENGINE 0x100CEA20
+			float GroundSpikeSpawnOffshootTrack::GetAngleOffsetMin() const
+			{
+				return angleOffsetMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CEA30
+			float GroundSpikeSpawnOffshootTrack::GetAngleOffsetMax() const
+			{
+				return angleOffsetMax;
+			}
+
 			// ---- actions end
 			// FUNCTION: ENGINE 0x100CEDD0
 			void RegisterGroundSpikeTestStateFactories(fight::TrackRegistry* registry)

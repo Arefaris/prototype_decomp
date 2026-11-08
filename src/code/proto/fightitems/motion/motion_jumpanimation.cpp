@@ -501,6 +501,7 @@ namespace proto
 				return animation;
 			}
 
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JumpAnimationTrack>;
 			template class fight::PropertyName<JumpAnimationTrack>;

@@ -46,6 +46,17 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
 					fight::Name parentJoint;  // +0x20
@@ -262,6 +273,8 @@ namespace proto
 				const fight::Name& GetChildJoint() const;
 				math::Vector GetChildPositionOffset() const;
 				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name giverGrabSlot;  // +0x18
@@ -608,6 +621,14 @@ namespace proto
 				// Getters of the members (the engine keeps their copies)
 				int GetObject() const;
 				bool GetReverseAttachment() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
@@ -895,6 +916,7 @@ namespace proto
 				math::Vector GetChildRotationOffset() const;
 				float GetBlendTime() const;
 				int GetPhysicsMode() const;
+				math::Vector GetParentPositionOffset() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name parentJoint;  // +0x18
@@ -1032,6 +1054,8 @@ namespace proto
 				math::Vector GetChildAlternateRotationOffset() const;
 				float GetBlendTime() const;
 				int GetPhysicsMode() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name childTranslationJoint;  // +0x18
@@ -1096,6 +1120,16 @@ namespace proto
 				// Getters of the members (the engine keeps their copies)
 				bool GetUseLocalSpace() const;
 				int GetGrabbingPlayer() const;
+				int GetGrabbedPlayer() const;
+				int GetActionOnEnd() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18

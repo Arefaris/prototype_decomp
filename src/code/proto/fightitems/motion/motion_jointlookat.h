@@ -43,6 +43,7 @@ namespace proto
 				math::Vector GetPrimaryRotationAxis() const;
 				float GetPrimaryAngleMin() const;
 				float GetPrimaryAngleMax() const;
+				const fight::Name& GetJoint() const;
 
 					fight::Name joint;  // +0x10
 					math::Vector heading;  // +0x18
@@ -118,6 +119,7 @@ namespace proto
 				bool GetUseFreeAimWhenNoTarget() const;
 				bool GetUseLocalAngelsInIntention() const;
 				math::Vector GetTargetOffset() const;
+				const fight::Name& GetJoint() const;
 
 					fight::Name joint;  // +0x10
 					fight::Name useGrabSlot;  // +0x18

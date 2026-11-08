@@ -98,6 +98,12 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				bool GetApplyToOffshoots() const;
+				float GetDescendDuration() const;
+				float GetDescendDelayMin() const;
+				float GetDescendDelayMax() const;
+
 					float descendDelayMax;  // +0x10
 					float descendDelayMin;  // +0x14
 					float descendDuration;  // +0x18
@@ -140,6 +146,13 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetType() const;
+				float GetStep() const;
+				float GetMaxDistance() const;
+				float GetOffsetAngleMin() const;
+				float GetOffsetAngleMax() const;
 
 					fight::Name type;  // +0x10
 					float maxDistance;  // +0x18
@@ -210,6 +223,7 @@ namespace proto
 				float GetTwistMin() const;
 				float GetTwistMax() const;
 				float GetTimeEnd() const;
+				const fight::Name& GetLargeType() const;
 
 					fight::Name largeType;  // +0x10
 					fight::Name midType;  // +0x18
@@ -268,6 +282,17 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetDelay() const;
+				int GetSpawnRadiusVelocityType() const;
+				float GetSpawnEndRadiusScalar() const;
+				int GetSpreadRadiusVelocityType() const;
+				float GetSpreadEndRadiusScalar() const;
+				int GetOffsetVelocityType() const;
+				float GetOffsetAtEnd() const;
+				float GetAnimationTimeMin() const;
+				float GetAnimationTimeMax() const;
+
 					float animationTimeMax;  // +0x10
 					float animationTimeMin;  // +0x14
 					float delay;  // +0x18
@@ -320,6 +345,11 @@ namespace proto
 				// Getters of the members (the engine keeps their copies)
 				int GetNumMax() const;
 				bool GetIsForSuperSpike() const;
+				const fight::Name& GetType() const;
+				int GetNumMin() const;
+				float GetMaxArc() const;
+				float GetAngleOffsetMin() const;
+				float GetAngleOffsetMax() const;
 
 					fight::Name type;  // +0x10
 					float angleOffsetMax;  // +0x18

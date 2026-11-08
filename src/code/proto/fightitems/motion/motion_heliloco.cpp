@@ -398,6 +398,12 @@ namespace proto
 				return blendInTime;
 			}
 
+			// FUNCTION: ENGINE 0x100D29A0
+			float HeliLocoTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<HeliLocoTrack>;
 			template class fight::PropertyVector<HeliLocoTrack>;

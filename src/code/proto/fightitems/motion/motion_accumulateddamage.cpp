@@ -894,6 +894,36 @@ namespace proto
 				return value;
 			}
 
+			// FUNCTION: ENGINE 0x100D0FB0
+			float HealthSetMultiplierTrack::GetMultiplier() const
+			{
+				return multiplier;
+			}
+
+			// FUNCTION: ENGINE 0x100D0FC0
+			bool HealthSetMultiplierTrack::GetRestoreOriginalOnEnd() const
+			{
+				return restoreOriginalOnEnd;
+			}
+
+			// FUNCTION: ENGINE 0x100D0FD0
+			float TempRegenerationTrack::GetRegenRate() const
+			{
+				return regenRate;
+			}
+
+			// FUNCTION: ENGINE 0x100D0FE0
+			float TempRegenerationTrack::GetRegenMaxHealthPercentage() const
+			{
+				return regenMaxHealthPercentage;
+			}
+
+			// FUNCTION: ENGINE 0x100D0FF0
+			float TempRegenerationTrack::GetExpiry() const
+			{
+				return expiry;
+			}
+
 			// ---- actions end
 			// FUNCTION: ENGINE 0x100D1CF0
 			bool AccumulatedDamageCondition::Evaluate(int a, int b, int c, int d)
