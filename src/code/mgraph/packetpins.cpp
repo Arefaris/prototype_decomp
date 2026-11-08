@@ -358,4 +358,20 @@ namespace om
 	// END ARRBLOCKOM
 	// FUNCTION: ENGINE 0x10B09D60
 	template char const* DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::AllocationTag();
+	// FUNCTION: ENGINE 0x10B0BD00
+	template void DynamicArray<mgraph::Packet<DynamicArray<bool,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<bool,unsigned short> >*, mgraph::Packet<DynamicArray<bool,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0BFA0
+	template void DynamicArray<mgraph::Packet<DynamicArray<float,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<float,unsigned short> >*, mgraph::Packet<DynamicArray<float,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0CDD0
+	template void DynamicArray<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<unsigned int,unsigned short> >*, mgraph::Packet<DynamicArray<unsigned int,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0DC30
+	template void DynamicArray<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >*, mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0EAE0
+	template void DynamicArray<mgraph::Packet<DynamicArray<String,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<String,unsigned short> >*, mgraph::Packet<DynamicArray<String,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0F250
+	template void DynamicArray<mgraph::Packet<DynamicArray<Vector,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<Vector,unsigned short> >*, mgraph::Packet<DynamicArray<Vector,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0F9A0
+	template void DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >*, mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B10830
+	template void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >*, mgraph::Packet<DynamicArray<Complex,unsigned short> > const*, unsigned short);
 }

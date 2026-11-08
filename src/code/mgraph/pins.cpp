@@ -1649,4 +1649,10 @@ namespace om
 	template DynamicArray<mgraph::Packet<mgraph::TriggerData>,unsigned short>::~DynamicArray();
 	// FUNCTION: ENGINE 0x10B04B60
 	template DynamicArray<mgraph::Packet<unsigned int>,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B0C690
+	template void DynamicArray<mgraph::Packet<unsigned int >,unsigned short>::CopyElements(mgraph::Packet<unsigned int >*, mgraph::Packet<unsigned int > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0D4D0
+	template void DynamicArray<mgraph::Packet<unsigned __int64 >,unsigned short>::CopyElements(mgraph::Packet<unsigned __int64 >*, mgraph::Packet<unsigned __int64 > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0E3B0
+	template void DynamicArray<mgraph::Packet<String >,unsigned short>::CopyElements(mgraph::Packet<String >*, mgraph::Packet<String > const*, unsigned short);
 }
