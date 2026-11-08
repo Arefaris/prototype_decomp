@@ -5,6 +5,8 @@
 #ifndef PURE3D_EFFECTS_PARTICLEDATA_H
 #define PURE3D_EFFECTS_PARTICLEDATA_H
 
+#include <new>
+
 #include "code/core/bitfield.h"
 #include "code/core/name.h"
 #include "code/math/vector.h"
@@ -87,6 +89,11 @@ namespace pure3d
 		ParticleSlotTable();
 		// 0x10748500: the slot of the kind (0 - 3 say the region) in the region
 		unsigned int GetSlot(const int& region, int kind);
+		// 0x10748150 / 0x10748160 / 0x10748170 / 0x10748180: the slot of a kind in each of the regions
+		unsigned int GetSlot0(int kind);
+		unsigned int GetSlot1(int kind);
+		unsigned int GetSlot2(int kind);
+		unsigned int GetSlot3(int kind);
 		// 0x1074AA20: numbers the kinds the masks hold in the order of their bits
 		void Build(const ParticleMasks& masks);
 
@@ -261,11 +268,65 @@ namespace pure3d
 		RotationChannel* channel;
 	};
 
+	// The arrays a list of generator curves is made of (0x8C bytes; the destructor is 0x1074D140, the deleting one
+	// 0x1074D1C0; the name and the layout are guesses): a list of arrays that frees them with itself, a few words, one more
+	// array and the block behind the curves
+	class ParticleCurveSet
+	{
+	public:
+		// A growable list of arrays that gives the arrays up with itself (the engine's list inlines both functions)
+		struct ArrayList
+		{
+			~ArrayList()
+			{
+				if (begin != 0)
+				{
+					ParticleArray* last = end;
+					for (ParticleArray* current = begin; current != last; current++)
+					{
+						current->Free();
+					}
+					operator delete[](begin);
+				}
+			}
+
+			void Clear()
+			{
+				ParticleArray* last = end;
+				for (ParticleArray* current = begin; current != last; current++)
+				{
+					current->Free();
+				}
+				if (begin != 0)
+				{
+					operator delete[](begin);
+				}
+				begin = 0;
+				end = 0;
+			}
+
+			ParticleArray* begin;
+			ParticleArray* end;
+		};
+
+		~ParticleCurveSet();
+
+		ArrayList lists;
+		unsigned char unknown8[0x44];
+		ParticleArray array;
+		void* block;
+	};
+
 	// What a generator reads its curves from (RTTI pure3d::ParticleGeneratorData): the arrays behind the pointer at +8
 	class ParticleGeneratorData : public RefCounted
 	{
 	public:
-		void* arrays;
+		// 0x1074A980 (the argument is not read)
+		explicit ParticleGeneratorData(unsigned int unused);
+		// 0x1074D1E0 (the deleting destructor is 0x1074D220)
+		virtual ~ParticleGeneratorData();
+
+		ParticleCurveSet* arrays;
 	};
 }
 

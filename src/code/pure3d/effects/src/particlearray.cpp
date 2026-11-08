@@ -85,6 +85,30 @@ namespace pure3d
 		return slot;
 	}
 
+	// FUNCTION: ENGINE 0x10748150
+	unsigned int ParticleSlotTable::GetSlot0(int kind)
+	{
+		return slots0[kind];
+	}
+
+	// FUNCTION: ENGINE 0x10748160
+	unsigned int ParticleSlotTable::GetSlot1(int kind)
+	{
+		return slots1[kind];
+	}
+
+	// FUNCTION: ENGINE 0x10748170
+	unsigned int ParticleSlotTable::GetSlot2(int kind)
+	{
+		return slots2[kind];
+	}
+
+	// FUNCTION: ENGINE 0x10748180
+	unsigned int ParticleSlotTable::GetSlot3(int kind)
+	{
+		return slots3[kind];
+	}
+
 	// FUNCTION: ENGINE 0x1074AA20
 	// NONMATCHING: the engine does not unroll the loop over the three kinds of the last region (54.1 %)
 #ifdef NONMATCHING
@@ -491,4 +515,29 @@ namespace pure3d
 		return true;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1074D140
+	ParticleCurveSet::~ParticleCurveSet()
+	{
+		lists.Clear();
+		if (block != 0)
+		{
+			core::FreeAligned(block);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1074A980
+	ParticleGeneratorData::ParticleGeneratorData(unsigned int unused) : arrays(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074D1E0
+	ParticleGeneratorData::~ParticleGeneratorData()
+	{
+		if (arrays != 0)
+		{
+			delete arrays;
+		}
+		arrays = 0;
+	}
 }
