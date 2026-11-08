@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -134,6 +135,18 @@ namespace proto
 			fight::TrackFactory* CreateFXLight_PointTrackFactory(const char* name);
 			void RegisterFXLight_PointTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+			// ---- actions begin
+			// RTTI: proto::fightitems::motion::FXLight_PointAction (0x30 bytes); its constructor stays the engine's
+			class FXLight_PointAction : public fight::Action
+			{
+			public:
+				// 0x100C1560
+				FXLight_PointAction(FXLight_PointTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// ---- actions end
 		}
 	}
 }

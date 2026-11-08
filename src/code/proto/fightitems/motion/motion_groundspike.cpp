@@ -1225,6 +1225,14 @@ namespace proto
 				return angleOffsetMax;
 			}
 
+			// FUNCTION: ENGINE 0x100D0AE0
+			fight::Action* GroundSpikeSpawnClusterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				GroundSpikeEventOwner* event = static_cast<GroundSpikeEventOwner*>(AsReactionEventOwner(static_cast<TrackOwner*>(owner)));
+				return new GroundSpikeSpawnClusterAction(this, handle, event != 0 ? event->unknown1C : engine::GameObjectHandle());
+			}
+
 			// ---- actions end
 			// FUNCTION: ENGINE 0x100CEDD0
 			void RegisterGroundSpikeTestStateFactories(fight::TrackRegistry* registry)

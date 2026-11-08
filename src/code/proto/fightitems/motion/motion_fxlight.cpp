@@ -1,5 +1,6 @@
 // Fight items of the motion group: FXLight_PointTrack (unit 0x10162970 - 0x10163BA0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_fxlight.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 
 namespace proto
 {
@@ -548,6 +549,24 @@ namespace proto
 				return endColour;
 			}
 
+			// ---- actions begin
+			// FUNCTION: ENGINE 0x100C1660
+			fight::Action* FXLight_PointTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				if (!parentObjectName.IsEmpty())
+				{
+					engine::GameObjectHandle parent = engine::FindGameObject(parentObjectName, *(const content::ObjectName*)"");
+					if (!parent.IsValid())
+					{
+						return 0;
+					}
+					handle = parent;
+				}
+				return new FXLight_PointAction(this, handle);
+			}
+
+			// ---- actions end
 		}
 	}
 }
