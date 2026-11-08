@@ -28,10 +28,15 @@ namespace container
 		}
 		~ArrayDynamicNew()
 		{
+			T* last = end;
+			for (T* element = begin; element != last; element++)
+			{
+				element->~T();
+			}
 			end = begin;
 			if (begin != 0)
 			{
-				delete[] begin;
+				operator delete[](begin);
 			}
 		}
 		unsigned int Size() const

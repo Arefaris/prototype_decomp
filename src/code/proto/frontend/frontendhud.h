@@ -19,6 +19,9 @@ namespace proto
 	public:
 		// 0x104B0CC0
 		MarkerList* GetMarkers();
+		// 0x104B1150 / 0x104B1170 (names guessed): the button hint widget shows a hint for a button with a text
+		void SetButtonHint(int button, int pressType, const char* text);
+		void ShowButtonHint(int button, int pressType, const char* text);
 	};
 
 	// 0x104B0A00

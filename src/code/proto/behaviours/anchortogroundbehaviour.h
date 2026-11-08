@@ -65,6 +65,11 @@ namespace proto
 		void ReleaseConstraints();
 		// 0x100605E0 (name guess): moves the anchor point of the ball in socket constraint
 		void SetAnchorPoint(const math::Vector* point);
+		// Names guessed: 0x10060530 wakes the physics object up, 0x10060580 puts its intersection properties back to the
+		// defaults unless told otherwise, 0x10061110 switches its simulation on or off (and wakes it when on)
+		void WakeUp();
+		void ResetIntersection(bool keep);
+		void SetPhysicsEnabled(bool enabled);
 		// 0x10061900: anchors the object to the ground (or to the joint) or lets it go
 		void ApplyAnchor(bool anchor, bool zeroHeight);
 

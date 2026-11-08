@@ -9,6 +9,72 @@ namespace proto
 #define PROTO_NAME_OFFSET(type, member) \
 	content::MemberOffset((core::Name<core::CaseSensitiveKey>*)&((type*)0)->member, (int)&((type*)0)->member)
 
+	// FUNCTION: ENGINE 0x10066EB0
+	void FightVariablesBehaviour::Save(CheckpointStream* stream)
+	{
+		int count = 0;
+		int ints = varInts.Size();
+		for (int i = 0; i < ints; i++)
+		{
+			if (varInts.begin[i].unknownC)
+			{
+				count++;
+			}
+		}
+		stream->WriteInt(&count);
+		for (int i = 0; i < ints; i++)
+		{
+			if (varInts.begin[i].unknownC)
+			{
+				stream->WriteName(&varInts.begin[i].name);
+				stream->WriteInt(&varInts.begin[i].value);
+			}
+		}
+		int nameCount = 0;
+		int names = varNames.Size();
+		for (int i = 0; i < names; i++)
+		{
+			if (varNames.begin[i].unknown10)
+			{
+				nameCount++;
+			}
+		}
+		stream->WriteInt(&nameCount);
+		for (int i = 0; i < names; i++)
+		{
+			if (varNames.begin[i].unknown10)
+			{
+				stream->WriteName(&varNames.begin[i].name);
+				stream->WriteName(&varNames.begin[i].value);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10067000
+	void FightVariablesBehaviour::Load(CheckpointStream* stream)
+	{
+		int count;
+		stream->ReadInt(&count);
+		for (int i = 0; i < count; i++)
+		{
+			core::Name<core::CaseSensitiveKey> name;
+			int value;
+			stream->ReadName(&name);
+			stream->ReadInt(&value);
+			SetInt(name, value, true);
+		}
+		int nameCount;
+		stream->ReadInt(&nameCount);
+		for (int i = 0; i < nameCount; i++)
+		{
+			core::Name<core::CaseSensitiveKey> name;
+			core::Name<core::CaseSensitiveKey> value;
+			stream->ReadName(&name);
+			stream->ReadName(&value);
+			SetName(name, value, true);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10068C20
 	FightVariablesBehaviour::FightVariablesBehaviour(engine::GameObject* newOwner) : engine::Behaviour(newOwner),
 		outOfCombatTimer(0.0f)
@@ -582,3 +648,11 @@ namespace proto
 // FUNCTION: ENGINE 0x10068A10
 // FUNCTION: ENGINE 0x10068A30
 // FUNCTION: ENGINE 0x10068FC0
+
+// Kept copies (inline members and template instances of this unit):
+// FUNCTION: ENGINE 0x10068190
+// FUNCTION: ENGINE 0x100681D0
+// FUNCTION: ENGINE 0x10068210
+// FUNCTION: ENGINE 0x10068500
+// FUNCTION: ENGINE 0x10068510
+// FUNCTION: ENGINE 0x10068520

@@ -105,7 +105,17 @@ namespace container
 namespace proto
 {
 	// The stream the checkpoint messages carry (a buffer with a cursor at +4; the class is not reconstructed, the name is a guess)
-	struct CheckpointStream;
+	struct CheckpointStream
+	{
+		// 0x1047D8C0 / 0x1047DAF0 / 0x1047D8E0 / 0x1047DC40 (names guessed): write or read a value (a name as its 64 bit hash)
+		void WriteInt(int* value);
+		void WriteName(core::Name<core::CaseSensitiveKey>* name);
+		void ReadInt(int* value);
+		void ReadName(core::Name<core::CaseSensitiveKey>* name);
+		// 0x1047D880 / 0x1047D8A0 (names guessed): one byte
+		void WriteBool(bool* value);
+		void ReadBool(bool* value);
+	};
 
 	// RTTI: proto::CheckpointMessage: the base of the messages that save and load the state of an object in a
 	// checkpoint (message type 0x39; ids 0 and 1 are the serialize and unserialize messages)
