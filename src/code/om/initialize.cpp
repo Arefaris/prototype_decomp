@@ -24,6 +24,11 @@ namespace om
 		PlatformPs3
 	};
 
+	// 0x10AAE330, 0x105C1F10, 0x105B51E0 (names guessed): the parts of the shut-down that nothing names yet
+	void StopFileSystem();
+	void StopContent();
+	void StopRegistries();
+
 	// 0x10AAE3A0: starts the file system of the content, with the core library when the flag is set (names guessed)
 	void StartFileSystem(char startCore);
 	// 0x105B51A0 / 0x105C2260: the library's own start-up before the descriptions are made, and after the enumerations
@@ -62,6 +67,58 @@ namespace om
 	{ \
 		String text(Text, false); \
 		Call(ClassName(core::Hash64(text.GetText(), 0))); \
+	}
+
+	// Lets go of the description of an enumeration (the engine expands it)
+	template<class E> inline void ReleaseEnumType()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(E));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10AA6A60
+	void Stop()
+	{
+		MetaSimpleType<unsigned char>::ReleaseType();
+		MetaSimpleType<unsigned short>::ReleaseType();
+		MetaSimpleType<unsigned int>::ReleaseType();
+		MetaSimpleType<unsigned __int64>::ReleaseType();
+		MetaSimpleType<char>::ReleaseType();
+		MetaSimpleType<short>::ReleaseType();
+		MetaSimpleType<int>::ReleaseType();
+		MetaSimpleType<__int64>::ReleaseType();
+		MetaSimpleType<float>::ReleaseType();
+		MetaSimpleType<bool>::ReleaseType();
+		MetaSimpleType<String>::ReleaseType();
+		MetaSimpleType<Vector>::ReleaseType();
+		MetaSimpleType<Name<CaseInsensitive64BitKey> >::ReleaseType();
+		MetaSimpleType<ClassName>::ReleaseType();
+		MetaSimpleType<Name<CaseSensitive32BitKey> >::ReleaseType();
+		MetaSimpleType<NameDictionary>::ReleaseType();
+		gPropertyFactories->Unregister<DynamicProperty<unsigned char> >();
+		gPropertyFactories->Unregister<DynamicProperty<unsigned short> >();
+		gPropertyFactories->Unregister<DynamicProperty<unsigned int> >();
+		gPropertyFactories->Unregister<DynamicProperty<unsigned __int64> >();
+		gPropertyFactories->Unregister<DynamicProperty<char> >();
+		gPropertyFactories->Unregister<DynamicProperty<short> >();
+		gPropertyFactories->Unregister<DynamicProperty<int> >();
+		gPropertyFactories->Unregister<DynamicProperty<__int64> >();
+		gPropertyFactories->Unregister<DynamicProperty<float> >();
+		gPropertyFactories->Unregister<DynamicProperty<bool> >();
+		gPropertyFactories->Unregister<DynamicProperty<String> >();
+		gPropertyFactories->Unregister<DynamicProperty<Vector> >();
+		gPropertyFactories->Unregister<DynamicProperty<FloatList> >();
+		gPropertyFactories->Unregister<DynamicProperty<StringList> >();
+		gPropertyFactories->Unregister<DynamicProperty<UIntList> >();
+		PropertyFactories::Destroy();
+		ReleaseEnumType<Endian>();
+		ReleaseEnumType<Platform>();
+		StopContent();
+		StopRegistries();
+		StopFileSystem();
 	}
 
 	// FUNCTION: ENGINE 0x10AA8CA0
