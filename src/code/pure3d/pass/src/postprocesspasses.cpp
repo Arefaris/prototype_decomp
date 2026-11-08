@@ -1118,6 +1118,17 @@ namespace pure3d
 	{
 	}
 
+	// FUNCTION: ENGINE 0x1075F1B0
+	void ProtoFBPass::SetTextures(Texture* first, Texture* second, Texture* third)
+	{
+		texture13C = first;
+		texture140 = second;
+		texture144 = third;
+		texture13C->AddRef();
+		texture140->AddRef();
+		texture144->AddRef();
+	}
+
 	// FUNCTION: ENGINE 0x1075F510
 	void ProtoToneMapPass::Begin()
 	{
