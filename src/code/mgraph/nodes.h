@@ -114,6 +114,12 @@ namespace mgraph
 			value()
 		{
 		}
+		// A packet holding one value
+		Packet(const T& initial) :
+			blocks(0),
+			value(initial)
+		{
+		}
 		Packet(const Packet& other) :
 			blocks(0),
 			value()

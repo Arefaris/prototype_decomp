@@ -13,6 +13,8 @@ namespace mgraph
 
 	// FUNCTION: ENGINE 0x10B33E60
 	template mgraph::Packet<unsigned int>::Packet(mgraph::Packet<unsigned int> const&);
+	// FUNCTION: ENGINE 0x10B04A20
+	template mgraph::Packet<unsigned int>::Packet(unsigned int const&);
 }
 
 namespace om
