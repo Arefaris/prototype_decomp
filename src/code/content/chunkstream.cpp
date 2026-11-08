@@ -124,4 +124,15 @@ namespace content
 	{
 		return stream->GetPosition() - 12 - entries[chunk].start;
 	}
+
+	// FUNCTION: ENGINE 0x1060BB40
+	ChunkStream* ChunkReader::GetStream()
+	{
+		return stream;
+	}
+
+	// FUNCTION: ENGINE 0x1060BB50
+	void ChunkReader::ReleaseStream(ChunkStream* wrapped)
+	{
+	}
 }
