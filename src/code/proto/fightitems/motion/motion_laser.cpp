@@ -266,6 +266,8 @@ namespace proto
 }
 
 template proto::fightitems::motion::LaserTrack* core::Link<proto::fightitems::motion::LaserTrack>::Get() const;
+template core::Link<proto::fightitems::motion::LaserTrack>::Link(proto::fightitems::motion::LaserTrack*);
+template core::Link<proto::fightitems::motion::LaserTrack>::~Link();
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x100E3B20
@@ -289,3 +291,5 @@ template proto::fightitems::motion::LaserTrack* core::Link<proto::fightitems::mo
 // FUNCTION: ENGINE 0x10187BB0
 // FUNCTION: ENGINE 0x10187BE0
 // FUNCTION: ENGINE 0x10187C00
+// FUNCTION: ENGINE 0x100E3B30
+// FUNCTION: ENGINE 0x100E3B00

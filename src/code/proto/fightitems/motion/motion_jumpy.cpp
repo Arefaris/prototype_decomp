@@ -1,5 +1,34 @@
 // Fight items of the motion group: JumpYTrack (unit 0x101865E0 - 0x10187250; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_jumpy.h"
+#include "code/proto/fightitems/motion/motioncommon.h"
+#include "code/choreo/deltatransform.h"
+#include "code/engine/gameobject/gameobjectmessages.h"
+#include "code/math/worldbounds.h"
+#include <math.h>
+
+namespace math
+{
+	// 0x1006FBA0 (another unit): -1, 0 or 1 by the sign of the value (name guess)
+	float Sign(float value);
+}
+
+namespace engine
+{
+	// 0x1005E140 (another unit): the intention of a character (asks the object with a query message)
+	CharacterIntention* GetCharacterIntention(GameObject* object);
+}
+
+namespace choreo
+{
+	// 0x111EBCB0: the direction a transform faces without a rotation
+	extern const math::Vector gForward;
+}
+
+namespace proto
+{
+	// 0x104E7900 (protoutil.cpp)
+	float InterpolateClamped(float x0, float y0, float x1, float y1, float x);
+}
 
 namespace proto
 {
@@ -291,6 +320,96 @@ namespace proto
 					engine::ReleaseDriverCopy2(&driver);
 				}
 			}
+
+			// FUNCTION: ENGINE 0x100E3590
+			float JumpYAction::GetTurningVelocity(float speed)
+			{
+				JumpYTrack* track = link.object;
+				float maxCap = track->turningVelocityMaxForwardSpeedCap;
+				float max = track->turningVelocityMax;
+				float minCap = track->turningVelocityMinForwardSpeedCap;
+				float min = track->turningVelocityMin;
+				return InterpolateClamped(minCap, min, maxCap, max, speed);
+			}
+
+
+			// FUNCTION: ENGINE 0x100E3630
+			// NONMATCHING: the engine loads the three components of the facing before it subtracts them, and keeps the strength and the input components in the stack slots of the argument (43 %)
+#ifdef NONMATCHING
+			bool JumpYAction::Slot7(int arg, float value)
+			{
+				if (arg != 0)
+				{
+					return true;
+				}
+				if (driver == 0)
+				{
+					return false;
+				}
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::CharacterIntention* intention = engine::GetCharacterIntention(object);
+				float inputX = math::WORLD_MIN - intention->GetAxisCopy(1)->x;
+				float inputZ = math::WORLD_MIN - intention->GetAxisCopy(0)->x;
+				math::Vector input;
+				input.x = inputX;
+				input.y = 0.0f;
+				input.z = inputZ;
+				float length = input.Normalize();
+				float strength = (1.0f < length) ? engine::driving::gOne : length;
+				float fx = object->transform->value.m[2][0];
+				float fy = object->transform->value.m[2][1];
+				float fz = object->transform->value.m[2][2];
+				math::Matrix* matrix = object->transform->GetPointer();
+				math::Vector facing(math::WORLD_MIN - fx, math::WORLD_MIN - fy, math::WORLD_MIN - fz);
+				float current = choreo::Heading(facing);
+				float wanted = choreo::Heading(input) + current;
+				float heading = current;
+				if (choreo::gZero < strength)
+				{
+					float difference = choreo::AngleDifference(current, wanted);
+					float distance = (float)fabs(difference);
+					if (distance < 2.3561945f || unknown30 <= 5.0f)
+					{
+						float limit = GetTurningVelocity(unknown30);
+						heading = wanted;
+						if (0.0f <= limit)
+						{
+							limit = limit * value;
+							if (limit < distance)
+							{
+								heading = math::Sign(difference) * limit + current;
+							}
+						}
+					}
+				}
+				math::Quaternion inverse;
+				choreo::InverseRotation(&inverse, object->transform->value);
+				choreo::DeltaTransform* delta = &((choreo::RootDriver*)driver)->mDelta;
+				delta->SetOrientation(heading, inverse);
+				float fall = link.object->maxFallSpeed * choreo::gMinusOne;
+				unknown34 = unknown34 - unknown38 * value;
+				if (fall < unknown34)
+				{
+					fall = unknown34;
+				}
+				unknown34 = fall;
+				math::Vector velocity;
+				velocity.x = choreo::gForward.x * unknown30;
+				velocity.y = fall;
+				velocity.z = choreo::gForward.z * unknown30;
+				choreo::RotateY(heading, velocity);
+				delta->SetVelocity(velocity, inverse);
+				return true;
+			}
+#endif
 
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JumpYTrack>;

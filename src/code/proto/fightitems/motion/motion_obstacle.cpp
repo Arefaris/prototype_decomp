@@ -1,6 +1,19 @@
 // Fight items of the motion group: ObstacleDistanceCondition, ObstacleTimeToObstacleCondition, ObstacleSlopeCondition, ObstacleFaceHeightSlopeCondition, ObstacleFaceHeightCondition, ObstacleColliderTypeCondition, ObstacleVelocityCondition, ObstacleLengthCondition, ObstacleWidthCondition, ObstacleHeightCondition, ObstacleAvoidExitTrack, ObstacleAvoidTrack, PushFromObstacleTrack, ObstacleTestTrack (unit 0x10193D60 - 0x10198800; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_obstacle.h"
 #include "code/engine/physics/getintersectionpropertiesmessage.h"
+#include "code/proto/fightitems/motion/motioncommon.h"
+#include "code/math/worldbounds.h"
+#include <math.h>
+
+namespace engine
+{
+	namespace driving
+	{
+		// 0x10D94CC4: one half, 0x10D95578: two (pooled constants)
+		extern const float gHalf;
+		extern const float gTwo;
+	}
+}
 
 namespace core
 {
@@ -1484,6 +1497,164 @@ namespace proto
 						}
 					}
 				}
+			}
+#endif
+
+
+			// FUNCTION: ENGINE 0x100F9280
+			bool ObstacleLengthCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				if (handle.Get() == 0)
+				{
+					return false;
+				}
+				float current = event->unknown6C * engine::driving::gTwo;
+				float wanted = length;
+				int op = compare;
+				return fight::CompareFloats(op, &current, &wanted);
+			}
+
+			// FUNCTION: ENGINE 0x100F9320
+			bool ObstacleWidthCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				if (handle.Get() == 0)
+				{
+					return false;
+				}
+				float current = event->unknown64 * engine::driving::gTwo;
+				float wanted = width;
+				int op = compare;
+				return fight::CompareFloats(op, &current, &wanted);
+			}
+
+			// FUNCTION: ENGINE 0x100F8EB0
+			// NONMATCHING: the engine keeps the event in ecx and the lookup entry in edx where ours swaps them (75 %)
+#ifdef NONMATCHING
+			bool ObstacleVelocityCondition::Evaluate(int a, int b, int c, int d)
+			{
+				math::Vector local;
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				if (handle.Get() == 0)
+				{
+					return false;
+				}
+				event->axes.TransformTransposed(event->unknown70, local);
+				return fight::CompareVectorMeasure(compare, &local, direction, velocity);
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x100F97B0
+			bool ObstacleColliderTypeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				if (handle.Get() == 0)
+				{
+					return false;
+				}
+				unsigned int hit = event->colliderMask & colliderType;
+				bool result = false;
+				switch (compare)
+				{
+					case 0:
+						result = hit != 0;
+						break;
+					case 1:
+						result = hit == 0;
+						break;
+				}
+				return result;
+			}
+
+			// FUNCTION: ENGINE 0x100F9500
+			bool ObstacleSlopeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				if (handle.Get() == 0)
+				{
+					return false;
+				}
+				float current = (float)atan2(event->unknown7C, event->unknown80);
+				float wanted = slope;
+				int op = compare;
+				return fight::CompareFloats(op, &current, &wanted);
+			}
+
+			// FUNCTION: ENGINE 0x100F9140
+			// NONMATCHING: the engine loads the three coordinates of the object before the products and adds the plane offset before the height term (68 %)
+#ifdef NONMATCHING
+			bool ObstacleHeightCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				engine::GameObject* object = handle.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				const math::Plane& plane = event->plane;
+				float current = event->position.y * plane.normal.y + event->position.z * plane.normal.z + event->position.x * plane.normal.x + plane.d + event->unknown68;
+				math::Matrix* matrix = object->transform->GetPointer();
+				current = (current - (plane.normal.x * matrix->m[3][0] + plane.normal.y * matrix->m[3][1] + plane.normal.z * matrix->m[3][2] + plane.d)) + event->unknown94 * engine::driving::gHalf;
+				float wanted = height;
+				int op = compare;
+				return fight::CompareFloats(op, &current, &wanted);
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x100F93C0
+			// NONMATCHING: the engine loads the three coordinates of the object before the products and adds the plane offset before the face height term (68 %)
+#ifdef NONMATCHING
+			bool ObstacleFaceHeightCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ObstacleEvent* event = (ObstacleEvent*)AsOwner(c);
+				if (!IsObstacleEvent(event))
+				{
+					return false;
+				}
+				engine::GameObjectHandle handle = event->handle;
+				engine::GameObject* object = handle.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				const math::Plane& plane = event->plane;
+				float current = event->position.y * plane.normal.y + event->position.z * plane.normal.z + event->position.x * plane.normal.x + plane.d + event->unknown84;
+				math::Matrix* matrix = object->transform->GetPointer();
+				current = (current - (plane.normal.x * matrix->m[3][0] + plane.normal.y * matrix->m[3][1] + plane.normal.z * matrix->m[3][2] + plane.d)) + event->unknown94 * engine::driving::gHalf;
+				float wanted = height;
+				int op = compare;
+				return fight::CompareFloats(op, &current, &wanted);
 			}
 #endif
 

@@ -81794,6 +81794,7 @@ _floorf = 0x10087E90 ; function size:0x13 | _floorf (name guess)
 ?Slot7@JumpYAction@motion@fightitems@proto@@UAE_NHM@Z = 0x100E3630 ; function size:0x2C5 | proto::fightitems::motion::JumpYAction::Slot7 vftable slot (another unit)
 ??_7JumpYAction@motion@fightitems@proto@@6B@ = 0x10DA37D0 ; data size:0x24 | proto::fightitems::motion::JumpYAction vftable
 ??_GJumpYAction@motion@fightitems@proto@@UAEPAXI@Z = 0x100E3020 ; function size:0x1E | proto::fightitems::motion::JumpYAction::scalar deleting destructor vftable slot 2
+?GetTurningVelocity@JumpYAction@motion@fightitems@proto@@QAEMM@Z = 0x100E3590 ; function size:0x38 | proto::fightitems::motion::JumpYAction::GetTurningVelocity (name guess)
 ??_R0?AVJumpYAction@motion@fightitems@proto@@@8 = 0x10FF70E0 ; data size:0x8 | proto::fightitems::motion::JumpYAction RTTI type descriptor
 ??0?$Link@VJumpYTrack@motion@fightitems@proto@@@core@@QAE@PAVJumpYTrack@motion@fightitems@proto@@@Z = 0x100E2E10 ; function size:0x37 | kept template or inline copy of this unit
 ??1?$Link@VJumpYTrack@motion@fightitems@proto@@@core@@QAE@XZ = 0x100E2DE0 ; function size:0x10 | kept template or inline copy of this unit

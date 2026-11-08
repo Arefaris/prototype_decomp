@@ -6,6 +6,8 @@
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
 #include "code/choreo/rootdriver.h"
+#include "code/math/matrix3.h"
+#include "code/math/plane.h"
 
 namespace proto
 {
@@ -13,6 +15,42 @@ namespace proto
 	{
 		namespace motion
 		{
+			// The obstacle event (owner kind 0x21007) the obstacle conditions and actions read: the engine's class is not named. The
+			// game object handle is at +0xC like in every track owner; the fields below are the ones the conditions use.
+			struct ObstacleEvent : TrackOwner
+			{
+				int unknown10[5];
+				math::Plane plane;  // +0x24
+				math::Vector position;  // +0x34
+				math::Matrix3 axes;  // +0x40
+				float unknown64;
+				float unknown68;
+				float unknown6C;
+				math::Vector unknown70;
+				float unknown7C;
+				float unknown80;
+				float unknown84;
+				unsigned int colliderMask;  // +0x88
+				float unknown8C;
+				int unknown90;
+				float unknown94;
+				int unknown98;
+				float unknown9C;
+
+				// The velocity in the axes of the obstacle (name guess)
+				void GetLocalVelocity(math::Vector& out) const
+				{
+					axes.TransformTransposed(unknown70, out);
+				}
+			};
+
+			// The obstacle event a condition's owner argument is (null when the owner is none or another kind of event); the kind test is an
+			// inline function in the engine, which decides where the compiler lays the failure return
+			inline bool IsObstacleEvent(const ObstacleEvent* event)
+			{
+				return event != 0 && event->kind == 0x21007;
+			}
+
 			// RTTI: proto::fightitems::motion::ObstacleDistanceCondition (10 vftable slots, 0x14 bytes)
 			class ObstacleDistanceCondition : public fight::Condition
 			{
