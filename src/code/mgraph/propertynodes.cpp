@@ -13,6 +13,10 @@ namespace mgraph
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<String> >::CreateDelegate(unsigned int);
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::CreateDelegate(unsigned int);
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<Vector> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<unsigned int> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<Complex> >::CreateDelegate(unsigned int);
+	template<> void mgraph::PropertyNode<mgraph::Packet<Complex> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
 	template<> void mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::SetNumChannels(unsigned int);
 	template<> void mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
 
