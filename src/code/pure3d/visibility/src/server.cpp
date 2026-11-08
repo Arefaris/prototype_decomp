@@ -318,7 +318,10 @@ namespace pure3d
 					return;
 				}
 			}
-			begin = 0;
+			else
+			{
+				begin = 0;
+			}
 			end = 0;
 			capacity = 0;
 		}
