@@ -429,6 +429,16 @@ namespace proto
 				math::Vector unknown88;  // +0x88
 			};
 
+			// RTTI: proto::fightitems::motion::HunterShortRangeLocoAction (0x84 bytes); its constructor stays the engine's
+			class HunterShortRangeLocoAction : public fight::Action
+			{
+			public:
+				// 0x100D8070
+				HunterShortRangeLocoAction(HunterShortRangeLocoTrack* newTrack, fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x68];
+			};
+
 			// ---- actions end
 		}
 	}

@@ -916,6 +916,13 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x100D96D0
+			fight::Action* HunterShortRangeLocoTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = AsActionOwner(owner)->handle;
+				return new HunterShortRangeLocoAction(this, listener, effect, owner, handle);
+			}
+
 			// FUNCTION: ENGINE 0x100DA6E0
 			fight::Action* HunterLandedTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
