@@ -21,6 +21,11 @@ namespace core
 		void Clear(T bit);
 		bool Test(T bit) const;
 		void Set(T bit, bool value);
+		// The flags as a word (0x10747F00) and how many are set (0x10747F10)
+		T GetBits() const;
+		int CountSet() const;
+		// 0x10747EF0: takes the flags of another set (out of line, unlike the copy constructor)
+		BitField& Assign(const BitField& other);
 
 		// The users that set flags in place or a mask in
 		void SetMask(T mask)
@@ -58,6 +63,27 @@ namespace core
 		T mask = 1;
 		mask <<= bit;
 		mBits &= ~mask;
+	}
+
+	template<class T> BitField<T>& BitField<T>::Assign(const BitField& other)
+	{
+		mBits = other.mBits;
+		return *this;
+	}
+
+	template<class T> T BitField<T>::GetBits() const
+	{
+		return mBits;
+	}
+
+	template<class T> int BitField<T>::CountSet() const
+	{
+		int count = 0;
+		for (T bits = mBits; bits != 0; bits >>= 1)
+		{
+			count += (int)(bits & 1);
+		}
+		return count;
 	}
 
 	template<class T> bool BitField<T>::Test(T bit) const

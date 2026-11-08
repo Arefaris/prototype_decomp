@@ -24,32 +24,138 @@ namespace pure3d
 		float blend;
 	};
 
+	// The elements of the four regions of a particle array: two three-component values (13 kinds), two four-component
+	// values (one kind, and three kinds), two floats (26 kinds). Names are guesses.
+	struct ParticleRange3
+	{
+		float first[3];
+		float second[3];
+	};
+
+	struct ParticleRange4
+	{
+		float first[4];
+		float second[4];
+	};
+
+	struct ParticleRange1
+	{
+		float first;
+		float second;
+	};
+
+	// The fourth region copies its values as words
+	struct ParticleWord4
+	{
+		unsigned int words[4];
+	};
+
+	struct ParticleWordRange4
+	{
+		ParticleWord4 first;
+		ParticleWord4 second;
+	};
+
+	// Which kinds of attribute a particle array holds (one mask per region, 0x10 bytes; the name is a guess)
+	struct ParticleMasks
+	{
+		ParticleMasks()
+		{
+		}
+
+		ParticleMasks& operator=(const ParticleMasks& other)
+		{
+			bits0.Assign(other.bits0);
+			bits1.Assign(other.bits1);
+			bits2.Assign(other.bits2);
+			bits3.Assign(other.bits3);
+			return *this;
+		}
+
+		core::BitField<unsigned int> bits0;
+		core::BitField<unsigned int> bits1;
+		core::BitField<unsigned int> bits2;
+		core::BitField<unsigned int> bits3;
+	};
+
+	// Where in the array an attribute kind lives: one byte per kind and region, 0xFF for a kind the array does not hold
+	// (0x3C bytes; the masks of the array it was made for follow the slots; the name is a guess)
+	class ParticleSlotTable
+	{
+	public:
+		// 0x10748460
+		ParticleSlotTable();
+		// 0x10748500: the slot of the kind (0 - 3 say the region) in the region
+		unsigned int GetSlot(const int& region, int kind);
+		// 0x1074AA20: numbers the kinds the masks hold in the order of their bits
+		void Build(const ParticleMasks& masks);
+
+		unsigned char slots0[13];
+		unsigned char slots1[1];
+		unsigned char slots2[26];
+		unsigned char slots3[3];
+		unsigned char unknown2B[1];
+		ParticleMasks masks;
+	};
+
 	// An array of floats in groups of four (the generators' attribute curves): `begin` and `end` bound the values,
-	// `block` is the aligned allocation behind them (0x3C bytes; the constructor is 0x10742680)
+	// `block` is the aligned allocation behind them (0x3C bytes; the constructor is 0x10742680). The block holds four
+	// regions one after the other, `unknown0` ... `unknown1C` bound them (pairs of begin and end)
 	class ParticleArray
 	{
 	public:
 		// 0x10742680: empty arrays
 		ParticleArray();
+		~ParticleArray()
+		{
+			Free();
+		}
 		// 0x107485C0: frees the block and forgets the arrays
 		void Free();
 		// 0x10748980: this = b * a + c element by element (the three arrays have the length of this one)
 		void MultiplyAdd(const ParticleArray& a, const ParticleArray& b, const ParticleArray& c);
 
-		int unknown0;
-		int unknown4;
-		int unknown8;
-		int unknownC;
-		int unknown10;
-		int unknown14;
-		int unknown18;
-		int unknown1C;
+		// 0x10748600: the size of the block for the kinds the masks hold
+		static unsigned int GetBlockSize(const ParticleMasks& masks);
+		// 0x10748640: takes the masks and cuts the block of that size into the regions
+		void SetBlock(const ParticleMasks& masks, void* memory, unsigned int size);
+		// 0x1074AB30: allocates the block for the masks and cuts it
+		void Allocate(const ParticleMasks& masks);
+
+		// 0x10748190 / 0x107481A0 (region 1), 0x107481E0 / 0x107481F0 (region 3): the two values of an element
+		float* GetFirst1(int index);
+		float* GetSecond1(int index);
+		unsigned int* GetFirst3(int index);
+		unsigned int* GetSecond3(int index);
+		// 0x107481C0 / 0x107481D0 (region 2)
+		float GetFirst2(int index);
+		float GetSecond2(int index);
+		// 0x10748210 / 0x10748240 (region 0), 0x10748270 / 0x107482A0 (region 1), 0x107482D0 / 0x107482F0 (region 2),
+		// 0x10748310 / 0x10748340 (region 3)
+		void SetFirst0(int index, const float* value);
+		void SetSecond0(int index, const float* value);
+		void SetFirst1(int index, const float* value);
+		void SetSecond1(int index, const float* value);
+		void SetFirst2(int index, const float* value);
+		void SetSecond2(int index, const float* value);
+		// 0x10748B90: takes the values of another array of the same length
+		void CopyValues(const ParticleArray& other);
+		// 0x10748BC0: every value becomes the number
+		void Fill(float value);
+		void SetFirst3(int index, const unsigned int* value);
+		void SetSecond3(int index, const unsigned int* value);
+
+		ParticleRange3* unknown0;
+		ParticleRange3* unknown4;
+		ParticleRange4* unknown8;
+		ParticleRange4* unknownC;
+		ParticleRange1* unknown10;
+		ParticleRange1* unknown14;
+		ParticleWordRange4* unknown18;
+		ParticleWordRange4* unknown1C;
 		float* begin;
 		float* end;
-		core::BitField<unsigned int> bits0;
-		core::BitField<unsigned int> bits1;
-		core::BitField<unsigned int> bits2;
-		core::BitField<unsigned int> bits3;
+		ParticleMasks masks;
 		void* block;
 	};
 
@@ -58,18 +164,36 @@ namespace pure3d
 	class ParticleAttributes
 	{
 	public:
+		// 0x107426D0
+		ParticleAttributes();
+		// 0x10740E10
+		~ParticleAttributes();
 		// 0x1079CE80 (called with the update data, which it does not read): applies the scale and offset arrays
 		// to the current values when the flag is set
 		void Apply(ParticleUpdateData* data);
 		// 0x10748BF0: gives the arrays after the first their starting values
 		void ResetValues();
+		// 0x107490B0: the same without the argument
+		void ApplyValues();
+		// 0x10748C40 / 0x10748D00: the values of a kind in the first / third region (6 / 2 floats)
+		bool GetRange0(int kind, float* out);
+		bool GetRange2(int kind, float* out);
+		// 0x10748D40: the values of a kind in the fourth region (8 words)
+		bool GetRange3(int kind, ParticleWordRange4* out);
+		// 0x10748C90: the values the second region keeps for a kind the array does not hold (8 floats)
+		bool GetDefault1(int kind, float* out);
+		// 0x10748DB0 / 0x10748F30 / 0x10748FE0: one of the six values (the first and second of the key array, the
+		// scale array and the offset array, in that order) of a kind in the first / third / fourth region
+		bool GetRange0Part(int kind, int part, float* out);
+		bool GetRange2Part(int kind, int part, float* out);
+		bool GetRange3Part(int kind, int part, ParticleWord4* out);
 
 		ParticleArray values;
 		ParticleArray unknown3C;
 		ParticleArray unknown78;
 		ParticleArray scale;
 		ParticleArray offset;
-		ParticleArray unknown12C;
+		ParticleSlotTable slots;
 		bool apply;
 	};
 
