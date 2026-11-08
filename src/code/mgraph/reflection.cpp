@@ -2,6 +2,7 @@
 // node types, their pins and their properties, in the order the compiler emitted them (a guess: one translation unit).
 #include "code/audio/drivers.h"
 #include "code/mgraph/nodes.h"
+#include "code/mgraph/packetimpl.h"
 #include "code/mgraph/pins.h"
 #include "code/mgraph/listnodes.h"
 #include "code/om/delegate.h"
@@ -6380,56 +6381,6 @@ namespace mgraph
 	template mgraph::NodeTypeBase* mgraph::PinDataType<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::GetOutletType();
 	// FUNCTION: ENGINE 0x10AF5900
 	template mgraph::NodeTypeBase* mgraph::PinDataType<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::GetPropertyNodeType();
-
-	// The packet folds the values of its channels into one again
-	template<class T> void Packet<T>::Slot0(int count, om::Allocator* allocator)
-	{
-		if (blocks != 0)
-		{
-			value = blocks->data[255];
-			om::ReleaseFrom(allocator, blocks, sizeof(PacketBlock<T>), 4);
-			blocks = 0;
-			unknown4 = count + 1;
-		}
-	}
-	template<class T> T* Packet<T>::GetData()
-	{
-		if (blocks == 0)
-		{
-			return 0;
-		}
-		return blocks->data;
-	}
-	template<class T> const T* Packet<T>::GetData() const
-	{
-		if (blocks == 0)
-		{
-			return 0;
-		}
-		return blocks->data;
-	}
-	template<class T> void Packet<T>::Assign(const Packet& other, int count, om::Allocator* allocator)
-	{
-		if (blocks != 0)
-		{
-			om::ReleaseFrom(allocator, blocks, sizeof(PacketBlock<T>), 4);
-			blocks = 0;
-		}
-		if (other.blocks != 0 && other.blocks->data != 0)
-		{
-			blocks = new (allocator) PacketBlock<T>;
-			for (unsigned int i = 0; i < 256; i++)
-			{
-				GetData()[i] = other.GetData()[i];
-			}
-			unknown4 = count;
-		}
-		else
-		{
-			value = other.value;
-			unknown4 = count;
-		}
-	}
 
 	// FUNCTION: ENGINE 0x10AE15F0
 	template void mgraph::Packet<mgraph::TriggerData>::Slot0(int, om::Allocator*);

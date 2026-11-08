@@ -1,10 +1,73 @@
 // Pin and packet array members of the mgraph library that the engine keeps once in the translation units of the nodes (0x10B00000 - 0x10B14000):
 // the allocation operators of the pins, the element release and allocation of the packet arrays.
 #include "code/mgraph/nodes.h"
+#include "code/mgraph/packetimpl.h"
 #include "code/mgraph/throw.h"
 #include "code/mgraph/propertynode.h"
 
 #pragma warning(disable: 4661 4345)
+
+namespace om
+{
+	// The engine takes the packets out of these arrays without the virtual dispatch
+	template<> void DynamicArray<mgraph::Packet<unsigned __int64>,unsigned short>::DestroyElements(mgraph::Packet<unsigned __int64>* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<unsigned __int64>::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	template<> void DynamicArray<mgraph::Packet<Vector>,unsigned short>::DestroyElements(mgraph::Packet<Vector>* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<Vector>::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	template<> void DynamicArray<mgraph::Packet<Complex>,unsigned short>::DestroyElements(mgraph::Packet<Complex>* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<Complex>::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B07BA0
+	template<> void DynamicArray<mgraph::Packet<String>,unsigned short>::DestroyElements(mgraph::Packet<String>* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<String>::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+}
 
 namespace mgraph
 {
@@ -72,6 +135,138 @@ namespace mgraph
 	template void* mgraph::OutputPin<mgraph::Packet<Complex> >::operator new(size_t);
 	// FUNCTION: ENGINE 0x10B0B2B0
 	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B05150
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B05250
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B065F0
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B066F0
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B07240
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B07340
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B07F50
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<String,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B08050
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<String,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B08A90
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B08B90
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B09870
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B09970
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B0A510
+	template char const* mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B0A610
+	template void* mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10B0AED0
+	template char const* mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B0AF60
+	template void* mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::operator new(size_t);
+	// BEGIN ARRBLOCK
+	// FUNCTION: ENGINE 0x10B050E0
+	template mgraph::PacketBlock<DynamicArray<bool,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B05140
+	template char const* mgraph::PacketBlock<DynamicArray<bool,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B05210
+	template DynamicArray<bool,unsigned short>* mgraph::Packet<DynamicArray<bool,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B05220
+	template DynamicArray<bool,unsigned short> const* mgraph::Packet<DynamicArray<bool,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B05230
+	template void* mgraph::PacketBlock<DynamicArray<bool,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B053E0
+	template void mgraph::Packet<DynamicArray<bool,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B05430
+	template void mgraph::Packet<DynamicArray<bool,unsigned short> >::Assign(mgraph::Packet<DynamicArray<bool,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B06580
+	template mgraph::PacketBlock<DynamicArray<unsigned int,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B065E0
+	template char const* mgraph::PacketBlock<DynamicArray<unsigned int,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B066B0
+	template DynamicArray<unsigned int,unsigned short>* mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B066C0
+	template DynamicArray<unsigned int,unsigned short> const* mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B066D0
+	template void* mgraph::PacketBlock<DynamicArray<unsigned int,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B06810
+	template void mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B06860
+	template void mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::Assign(mgraph::Packet<DynamicArray<unsigned int,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B071D0
+	template mgraph::PacketBlock<DynamicArray<unsigned __int64,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B07230
+	template char const* mgraph::PacketBlock<DynamicArray<unsigned __int64,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B07300
+	template DynamicArray<unsigned __int64,unsigned short>* mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B07310
+	template DynamicArray<unsigned __int64,unsigned short> const* mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B07320
+	template void* mgraph::PacketBlock<DynamicArray<unsigned __int64,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B074D0
+	template void mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B07520
+	template void mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::Assign(mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B07EE0
+	template mgraph::PacketBlock<DynamicArray<String,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B07F40
+	template char const* mgraph::PacketBlock<DynamicArray<String,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B08010
+	template DynamicArray<String,unsigned short>* mgraph::Packet<DynamicArray<String,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B08020
+	template DynamicArray<String,unsigned short> const* mgraph::Packet<DynamicArray<String,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B08030
+	template void* mgraph::PacketBlock<DynamicArray<String,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B08160
+	template void mgraph::Packet<DynamicArray<String,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B081B0
+	template void mgraph::Packet<DynamicArray<String,unsigned short> >::Assign(mgraph::Packet<DynamicArray<String,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B08A20
+	template mgraph::PacketBlock<DynamicArray<Vector,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B08A80
+	template char const* mgraph::PacketBlock<DynamicArray<Vector,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B08B50
+	template DynamicArray<Vector,unsigned short>* mgraph::Packet<DynamicArray<Vector,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B08B60
+	template DynamicArray<Vector,unsigned short> const* mgraph::Packet<DynamicArray<Vector,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B08B70
+	template void* mgraph::PacketBlock<DynamicArray<Vector,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B08D20
+	template void mgraph::Packet<DynamicArray<Vector,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B08D70
+	template void mgraph::Packet<DynamicArray<Vector,unsigned short> >::Assign(mgraph::Packet<DynamicArray<Vector,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B09800
+	template mgraph::PacketBlock<DynamicArray<mgraph::TriggerData,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B09860
+	template char const* mgraph::PacketBlock<DynamicArray<mgraph::TriggerData,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B09930
+	template DynamicArray<mgraph::TriggerData,unsigned short>* mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B09940
+	template DynamicArray<mgraph::TriggerData,unsigned short> const* mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B09950
+	template void* mgraph::PacketBlock<DynamicArray<mgraph::TriggerData,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B09B00
+	template void mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B09B50
+	template void mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::Assign(mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B0A4A0
+	template mgraph::PacketBlock<DynamicArray<Complex,unsigned short> >::PacketBlock();
+	// FUNCTION: ENGINE 0x10B0A500
+	template char const* mgraph::PacketBlock<DynamicArray<Complex,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10B0A5D0
+	template DynamicArray<Complex,unsigned short>* mgraph::Packet<DynamicArray<Complex,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10B0A5E0
+	template DynamicArray<Complex,unsigned short> const* mgraph::Packet<DynamicArray<Complex,unsigned short> >::GetData() const;
+	// FUNCTION: ENGINE 0x10B0A5F0
+	template void* mgraph::PacketBlock<DynamicArray<Complex,unsigned short> >::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B0A7A0
+	template void mgraph::Packet<DynamicArray<Complex,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B0A7F0
+	template void mgraph::Packet<DynamicArray<Complex,unsigned short> >::Assign(mgraph::Packet<DynamicArray<Complex,unsigned short> > const&, int, om::Allocator*);
+	// END ARRBLOCK
 }
 
 namespace om
@@ -137,4 +332,28 @@ namespace om
 	template void DynamicArray<mgraph::Packet<Vector>,unsigned short>::ReleaseElements(mgraph::Packet<Vector>*, unsigned short);
 	// FUNCTION: ENGINE 0x10B0AC90
 	template void DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::ReleaseElements(mgraph::Packet<mgraph::EnvelopeData>*, unsigned short);
+	// FUNCTION: ENGINE 0x10B07C60
+	template DynamicArray<mgraph::Packet<String>,unsigned short>::DynamicArray();
+	// FUNCTION: ENGINE 0x10B07CB0
+	template void DynamicArray<mgraph::Packet<String>,unsigned short>::ReleaseElements(mgraph::Packet<String>*, unsigned short);
+	// FUNCTION: ENGINE 0x10B0E250
+	template char const* DynamicArray<mgraph::Packet<String>,unsigned short>::AllocationTag();
+	// FUNCTION: ENGINE 0x10B153C0
+	template DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::DynamicArray();
+	// FUNCTION: ENGINE 0x10B153D0
+	template void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::ReleaseElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >*, unsigned short);
+	// FUNCTION: ENGINE 0x10B10D20
+	template DynamicArray<mgraph::Packet<unsigned __int64>,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B10DF0
+	template DynamicArray<mgraph::Packet<String>,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B10EB0
+	template DynamicArray<mgraph::Packet<Vector>,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B11050
+	template DynamicArray<mgraph::Packet<Complex>,unsigned short>::~DynamicArray();
+	// BEGIN ARRBLOCKOM
+	// FUNCTION: ENGINE 0x10B05270
+	template DynamicArray<bool,unsigned short>& DynamicArray<bool,unsigned short>::operator=(DynamicArray<bool,unsigned short> const&);
+	// FUNCTION: ENGINE 0x10B09990
+	template DynamicArray<mgraph::TriggerData,unsigned short>& DynamicArray<mgraph::TriggerData,unsigned short>::operator=(DynamicArray<mgraph::TriggerData,unsigned short> const&);
+	// END ARRBLOCKOM
 }

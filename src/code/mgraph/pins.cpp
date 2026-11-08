@@ -1562,6 +1562,48 @@ namespace mgraph
 	template mgraph::ContextConnection<mgraph::Packet<Complex> >* mgraph::ContextConnection<mgraph::Packet<Complex> >::Create(mgraph::ConnectionOwner*, void*, mgraph::ConcreteInputPinBase*);
 	// FUNCTION: ENGINE 0x10B10590
 	template mgraph::ContextConnection<mgraph::Packet<DynamicArray<Complex,unsigned short> > >* mgraph::ContextConnection<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Create(mgraph::ConnectionOwner*, void*, mgraph::ConcreteInputPinBase*);
+	// FUNCTION: ENGINE 0x10B113F0
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11610
+	template void mgraph::InputPin<mgraph::Packet<unsigned int> >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11730
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11850
+	template void mgraph::InputPin<mgraph::Packet<unsigned __int64> >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11980
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11AA0
+	template void mgraph::InputPin<mgraph::Packet<String> >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11BD0
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<String,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11CF0
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11E10
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B11F30
+	template void mgraph::InputPin<mgraph::Packet<Complex> >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B12050
+	template void mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Slot4(mgraph::ConnectionOwner*, void*);
+	// FUNCTION: ENGINE 0x10B0BB30
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0BDD0
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<float,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0CC00
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0D340
+	template void mgraph::OutputPin<mgraph::Packet<unsigned __int64> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0DA60
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0E1F0
+	template void mgraph::OutputPin<mgraph::Packet<String> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0E930
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<String,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0F070
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0F7D0
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B10660
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::operator delete(void*);
 }
 
 namespace om
