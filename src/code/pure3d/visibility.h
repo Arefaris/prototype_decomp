@@ -8,6 +8,7 @@
 #include "code/core/asynctask.h"
 #include "code/core/bitfield.h"
 #include "code/math/aabb.h"
+#include "code/math/plane.h"
 #include "code/math/sphere.h"
 #include "code/math/vector.h"
 
@@ -22,6 +23,8 @@ namespace pure3d
 		PartAnimationState() : unknown18(0.0f, 0.0f, 0.0f)
 		{
 		}
+		// 0x1071A780 (the initialiser of the default state calls it): the box, the sphere and the flags
+		PartAnimationState(const math::AABB& box, const math::Sphere& sphere, unsigned int flags);
 
 		// The box and sphere the server tests (the sphere's centre and radius), then the part's flags
 		math::AABB bounds;
@@ -87,6 +90,10 @@ namespace pure3d
 			// 0x1060F6F0 / 0x1060F780: both sets' bits together / either's
 			void SetAnd(const BitSet* first, const BitSet* second);
 			void SetOr(const BitSet* first, const BitSet* second);
+			// 0x1071A620 / 0x1071A650 / 0x1071A680: whether a bit is set, sets or clears it, sets it
+			int Test(unsigned int bit);
+			void Set(unsigned int bit, bool value);
+			void SetBit(unsigned int bit);
 
 			unsigned int bitCount;
 			bool ownsBlock;
@@ -98,7 +105,8 @@ namespace pure3d
 		struct BitFieldStack
 		{
 			BitSet results[5];
-			BitSet flags[1];
+			// The flag sets (at least eight: the pass tests copy the last two over results 2 and 3)
+			BitSet flags[8];
 		};
 
 		// RTTI pure3d::visibility::VisibilityTestTaskCallBack (base core::AsyncTaskCallback, one slot): the callback of a
@@ -133,6 +141,11 @@ namespace pure3d
 			// 0x10726930 / 0x10726950: the first client of a region in the bits, from the tables at +0xA0 / +0x94
 			int GetRegionBase(int region);
 			int GetRegionBase2(int region);
+			// 0x10728E30: takes a free task slot (-1 when there is none), fills its test from the arguments (the input
+			// bits, the output bits, the planes, the viewer, the server, the smallest box) and starts the task; the
+			// answer is the slot (name guess)
+			int StartTest(BitSet* input, BitSet* output, const math::Plane* planes, unsigned int planeCount,
+				const math::Vector* viewer, Server* server, float minimumSize, int unknownB0, int unknown1, int unknown2);
 			// 0x10728350: waits until the test of a task slot is done and marks the slot free (nothing for -1; name guess)
 			void FinishTest(int slot);
 
@@ -166,7 +179,19 @@ namespace pure3d
 		class Client
 		{
 		public:
+			// Not registered with a server
+			Client() : index(-1), server(0)
+			{
+			}
 			virtual ~Client();
+			// 0x1071A7F0: a client in a region of the server at a place of it
+			Client(Server* newServer, int region, int slot);
+			// 0x1071A6E0 / 0x1071A730 / 0x1071A6F0 / 0x1071A710 (names guessed): the server, the index from a region and a
+			// place, and the unregistered state
+			void SetServer(Server* newServer);
+			Server* GetServer();
+			void SetIndex(int region, unsigned int slot);
+			void Clear();
 
 			// 0x1071A720 / 0x1071A740: the region of the client's index (its top four bits) and its place in the region
 			unsigned int GetRegion() const;

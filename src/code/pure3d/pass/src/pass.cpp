@@ -3,12 +3,14 @@
 // code/pure3d/pass.h.
 #include "code/pure3d/pass.h"
 #include "code/pure3d/context.h"
+#include "code/pure3d/camera.h"
 #include "code/pure3d/lighting.h"
 #include "code/pure3d/pass/rendertargetmanager.h"
 #include "code/pure3d/pddi.h"
 #include "code/pure3d/primstream.h"
 #include "code/pure3d/renderscheme.h"
 #include "code/pure3d/scene.h"
+#include "code/pure3d/visibility.h"
 
 namespace pure3d
 {
@@ -284,6 +286,46 @@ namespace pure3d
 		{
 			child->EndOnce();
 		}
+	}
+
+	// FUNCTION: ENGINE 0x10754D50
+	// NONMATCHING: the engine builds the viewer position and the bit set addresses before it pushes the last arguments (73 %)
+#ifdef NONMATCHING
+	void Pass::StartVisibilityTest(PassContext* context, bool unknown)
+	{
+		visibility::Server* server = (visibility::Server*)context->scene->GetUnknownD8();
+		if (unknown)
+		{
+			server->bits->results[4].CopyFrom(&server->bits->results[1]);
+		}
+		Camera* camera = (Camera*)context->shadowCamera;
+		if (camera == 0)
+		{
+			camera = (Camera*)context->camera;
+		}
+		math::Plane planes[6];
+		camera->GetWorldPlane(0x10, &planes[0]);
+		camera->GetWorldPlane(0x20, &planes[1]);
+		camera->GetWorldPlane(8, &planes[2]);
+		camera->GetWorldPlane(4, &planes[3]);
+		camera->GetWorldPlane(1, &planes[4]);
+		camera->GetWorldPlane(2, &planes[5]);
+		const math::Vector& position = camera->GetPosition();
+		math::Vector viewer(position.x, position.y, position.z);
+		gVisibilityTestHandle = server->StartTest(&server->bits->flags[6], &server->bits->flags[7], planes, 6, &viewer,
+			server, 0.0f, 0, gVisibilityTestWord0, gVisibilityTestWord1);
+		gVisibilityTestActive = true;
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x10754E60
+	void Pass::FinishVisibilityTest(PassContext* context)
+	{
+		visibility::Server* server = (visibility::Server*)context->scene->GetUnknownD8();
+		server->FinishTest(gVisibilityTestHandle);
+		server->bits->results[3].CopyFrom(&server->bits->flags[7]);
+		server->bits->results[2].CopyFrom(&server->bits->flags[6]);
+		gVisibilityTestActive = false;
 	}
 
 	// FUNCTION: ENGINE 0x10754780

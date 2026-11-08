@@ -3,6 +3,10 @@
 #ifndef PURE3D_RENDERSCHEME_H
 #define PURE3D_RENDERSCHEME_H
 
+#include <new>
+
+#include "code/container/map.h"
+#include "code/pure3d/context.h"
 #include "code/pure3d/pass.h"
 #include "code/pure3d/pddi.h"
 #include "code/pure3d/framebufferpass.h"
@@ -73,6 +77,42 @@ namespace pure3d
 		bool flag;
 	};
 
+	// The nodes of a scheme's tree of passes come from the global array new and delete
+	struct PassMapAllocator
+	{
+		static void* Alloc(unsigned int size)
+		{
+			return operator new[](size);
+		}
+		static void Free(void* block)
+		{
+			operator delete[](block);
+		}
+	};
+
+	// What the tree of a scheme keeps for a name: the pass (the engine's names are 8-byte aligned words, so the pair
+	// of a name and a pointer has a word of padding; the copies leave it alone)
+	struct PassSlot
+	{
+		PassSlot() : pass(0)
+		{
+		}
+		PassSlot(const PassSlot& other) : pass(other.pass)
+		{
+		}
+		PassSlot& operator=(const PassSlot& other)
+		{
+			pass = other.pass;
+			return *this;
+		}
+
+		Pass* pass;
+		int unknown4;
+	};
+
+	// The passes of a scheme by their names
+	typedef container::Map<core::Name<core::CaseSensitiveKey>, PassSlot, PassMapAllocator> PassMap;
+
 	class RenderScheme
 	{
 	public:
@@ -89,13 +129,27 @@ namespace pure3d
 		// Slot 6 (0x1074D920)
 		virtual void Unknown6();
 
-		// 0x1074DB90 / 0x1074DBE0 (not reconstructed): hold a pass the scheme made, false when it cannot be kept; the
+		// 0x1074DB90 / 0x1074DBE0: hold a pass the scheme made, false when one of that name is held already; the
 		// second takes the root pass (names guessed)
 		bool RegisterPass(Pass* newPass);
 		bool RegisterRootPass(Pass* newPass);
 
-		unsigned char unknown4[0x30];
-		Pass* pass;
+		// 0x1074DC20 (the key names the scheme, the flag is kept at +0x38)
+		RenderScheme(const ContextKey& newKey, bool newFlag);
+
+		// A node of the tree of the scheme's passes: the pass behind its name
+		typedef PassMap::MapNode PassNode;
+
+		ContextKey key;                           // +0x08
+		// The passes of the tree by name (+0x18)
+		PassMap passes;
+		Pass* pass;                               // +0x34
+		bool flag;                                // +0x38
+		unsigned char unknown39[7];
+		// The pass the last lookup by name found (FindPass keeps the answer)
+		unsigned int lastFoundHash[2];            // +0x40
+		Pass* lastFound;                          // +0x48
+		unsigned char unknown4C[4];
 	};
 
 	// The schemes (RTTI names; the vftables are those of the base class with the destructor and a few slots replaced).

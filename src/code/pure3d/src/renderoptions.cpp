@@ -1,8 +1,10 @@
 // pure3d::RenderOptions: the switches of a render (see the header). The file name is a guess.
 #include <string.h>
 
+#include "code/core/name.h"
 #include "code/engine/display.h"
 #include "code/pure3d/context.h"
+#include "code/pure3d/parameterhandler.h"
 #include "code/pure3d/renderoptions.h"
 
 namespace pure3d
@@ -27,6 +29,12 @@ namespace pure3d
 		isInCapturePass = 0;
 		enableOcclusionQueryConditionalRendering = 0;
 		enableShaderLOD = 0;
+	}
+
+	// FUNCTION: ENGINE 0x1074DD30
+	void RenderOptions::SetEnableLightsLOD(bool value)
+	{
+		enableLightsLOD = value;
 	}
 
 	// FUNCTION: ENGINE 0x1074DD40
@@ -151,4 +159,100 @@ namespace pure3d
 		memcpy(this, source, sizeof(TargetParams));
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1074E8F0
+	ParameterHandler<RenderOptions>* RenderOptions::CreateParameterHandler()
+	{
+		ParameterHandler<RenderOptions>* handler = new ParameterHandler<RenderOptions>();
+		handler->object = this;
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("EnableLightsLOD", 1), &RenderOptions::SetEnableLightsLOD, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("EnableShaderSorting", 1), &RenderOptions::SetEnableShaderSorting, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDebugLights", 1), &RenderOptions::SetShowDebugLights, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDebugLightsLOD", 1), &RenderOptions::SetShowDebugLightsLOD, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowLightBoundingSphere", 1), &RenderOptions::SetShowLightBoundingSphere, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDebugOverlays", 1), &RenderOptions::SetShowDebugOverlays, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDebugPose", 1), &RenderOptions::SetShowDebugPose, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDrawableAABB", 1), &RenderOptions::SetShowDrawableAABB, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowDrawableBoundingSphere", 1), &RenderOptions::SetShowDrawableBoundingSphere, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowNormals", 1), &RenderOptions::SetShowNormals, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowPrimitiveAABB", 1), &RenderOptions::SetShowPrimitiveAABB, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowPrimitiveBoundingSphere", 1), &RenderOptions::SetShowPrimitiveBoundingSphere, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("ShowWireframeOverlay", 1), &RenderOptions::SetShowWireframeOverlay, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("UseDebugLights", 1), &RenderOptions::SetUseDebugLights, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("IsInCapturePass", 1), &RenderOptions::SetIsInCapturePass, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("EnableOcclusionQueryConditionalRendering", 1), &RenderOptions::SetEnableOcclusionQueryConditionalRendering, 0);
+		handler->AddBool(&core::Name<core::CaseSensitiveKey>("EnableShaderLOD", 1), &RenderOptions::SetEnableShaderLOD, 0);
+		return handler;
+	}
 }
+
+// ---- the instances of the parameter handler ----
+
+	// FUNCTION: ENGINE 0x1074DFC0
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair::Pair(const core::Name<core::CaseSensitiveKey>&, const pure3d::ParameterHandler<pure3d::RenderOptions>::Entry&);
+
+	// FUNCTION: ENGINE 0x1074DFA0
+	template bool container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator::operator!=(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator&) const;
+
+	// FUNCTION: ENGINE 0x1074DFF0
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair& container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator::operator*() const;
+
+	// FUNCTION: ENGINE 0x1074E000
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair::Pair(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074DF80
+	template void pure3d::ParameterHandler<pure3d::RenderOptions>::SetObject(pure3d::RenderOptions*);
+
+	// FUNCTION: ENGINE 0x1074E130
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Map(pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator);
+
+	// FUNCTION: ENGINE 0x1074E140
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair* container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator::operator->() const;
+
+	// FUNCTION: ENGINE 0x1074E170
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::MapNode::MapNode(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074E150
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator::Iterator(container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::MapNode*, container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>*);
+
+	// FUNCTION: ENGINE 0x1074E2B0
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::End();
+
+	// FUNCTION: ENGINE 0x1074E2D0
+	template int container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::CompareNodes(const container::TreeBase::Node*, const container::TreeBase::Node*);
+
+	// FUNCTION: ENGINE 0x1074E310
+	template int container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::CompareKey(const void*, const container::TreeBase::Node*);
+
+	// FUNCTION: ENGINE 0x1074E430
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Insert(const container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Pair&);
+
+	// FUNCTION: ENGINE 0x1074E4A0
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Iterator container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Find(const core::Name<core::CaseSensitiveKey>&);
+
+	// FUNCTION: ENGINE 0x1074E4D0
+	template bool container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::DeleteNode(container::TreeBase::Node*, void*);
+
+	// FUNCTION: ENGINE 0x1074E630
+	template pure3d::ParameterHandler<pure3d::RenderOptions>::Entry& pure3d::ParameterHandler<pure3d::RenderOptions>::EntryMap::At(const core::Name<core::CaseSensitiveKey>&);
+
+	// FUNCTION: ENGINE 0x1074E6B0
+	template bool pure3d::ParameterHandler<pure3d::RenderOptions>::SetBoolAdapter(void*, const core::Name<core::CaseSensitiveKey>*, bool);
+
+	// FUNCTION: ENGINE 0x1074E710
+	template bool pure3d::ParameterHandler<pure3d::RenderOptions>::GetBoolAdapter(void*, const core::Name<core::CaseSensitiveKey>*, bool*);
+
+	// FUNCTION: ENGINE 0x1074E6A0
+	template void container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::Clear();
+
+	// FUNCTION: ENGINE 0x1074E820
+	template void pure3d::ParameterHandler<pure3d::RenderOptions>::AddBool(const core::Name<core::CaseSensitiveKey>*, void (pure3d::RenderOptions::*)(bool), bool (pure3d::RenderOptions::*)());
+
+	// FUNCTION: ENGINE 0x1074E890
+	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::RenderOptions>::Entry, pure3d::ParameterHandler<pure3d::RenderOptions>::EntryAllocator>::~Map();
+
+	// FUNCTION: ENGINE 0x1074E8A0
+	template pure3d::ParameterHandler<pure3d::RenderOptions>::ParameterHandler();
+
+	// FUNCTION: ENGINE 0x1074E8D0
+	template pure3d::ParameterHandler<pure3d::RenderOptions>::~ParameterHandler();

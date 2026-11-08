@@ -5,12 +5,19 @@
 
 namespace pure3d
 {
+	template<class T> class ParameterHandler;
+
 	struct RenderOptions
 	{
 		// 0x1074DF40: every switch off but the debug overlays
 		RenderOptions();
 
-		// 0x1074DD40 - 0x1074DF20 (the setter of the first switch is 0x1074DD30)
+		// 0x1074E8F0: makes the handler that sets the switches by their names
+		ParameterHandler<RenderOptions>* CreateParameterHandler();
+
+		// 0x1074DD30: the setter of the first switch
+		void SetEnableLightsLOD(bool value);
+		// 0x1074DD40 - 0x1074DF20
 		void SetEnableShaderSorting(bool value);
 		void SetShowDebugLights(bool value);
 		void SetShowDebugLightsLOD(bool value);

@@ -77,6 +77,14 @@ namespace pure3d
 
 	class LightingInputs;
 
+	// 0x111B8EC4: the handle of the visibility test a pass started, -1 when none is running (name guessed)
+	extern int gVisibilityTestHandle;
+	// 0x11282AA8 / 0x11282AAC: two words the visibility test is given (names guessed)
+	extern int gVisibilityTestWord0;
+	extern int gVisibilityTestWord1;
+	// 0x11282ABC: set while the visibility test of a pass runs
+	extern bool gVisibilityTestActive;
+
 	// 0x11282AB0 / 0x11282AB4: what GetLightingInputs and GetParts hand out (names guessed)
 	extern LightingInputs* gPassLightingInputs;
 	extern PartList* gPassParts;
@@ -138,6 +146,8 @@ namespace pure3d
 		const Pass* GetParent() const;
 		// 0x107546C0: makes the pass a child of this one, before the given child (the last when null)
 		void AddChild(Pass* child, Pass* before);
+		// 0x10719310 (the scheme's unit): the descendant of that name, the first found going down the children first
+		Pass* FindDescendant(const core::Name<core::CaseSensitiveKey>& name);
 		// 0x10754840: runs End and clears bit 0 of the second flag word
 		void EndOnce();
 		// 0x10754BD0: gives every part of the list its distance from the eye; 0x107561F0 does that and sorts the list

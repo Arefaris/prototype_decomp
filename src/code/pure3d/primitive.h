@@ -7,6 +7,7 @@
 #define PURE3D_PRIMITIVE_H
 
 #include "code/core/asynctask.h"
+#include "code/container/arraydynamic.h"
 #include "code/core/name.h"
 #include "code/math/pddicolour.h"
 #include "code/math/aabb.h"
@@ -22,6 +23,8 @@
 #include "code/pure3d/framecontroller.h"
 #include "code/pure3d/pose.h"
 #include "code/pure3d/shaderparameters.h"
+
+struct IDirect3DQuery9;
 
 namespace pure3d
 {
@@ -1087,7 +1090,39 @@ namespace pure3d
 
 	class PrimitiveState;
 
+	// A named parameter of the particle module: the name it is found by, the number the particle systems use it with and
+	// a second number (names guessed)
+	struct ParticleParameter
+	{
+		core::Name<core::CaseInsensitiveKey32> name;
+		unsigned int unknown4;
+		unsigned int index;
+		unsigned int unknownC;
+	};
+
+	// An entry of the particle module: a kind of particle task, found by its name (names guessed)
+	struct ParticleEntry
+	{
+		unsigned char unknown0[0x18];
+		core::Name<core::CaseInsensitiveKey32> name;
+		unsigned int unknown1C;
+		int number;
+	};
+
+	// A state the particle module keeps and whether it has been released (8 bytes)
+	struct ParticleStateRecord
+	{
+		// 0x106EDA00
+		explicit ParticleStateRecord(PrimitiveState* newState);
+
+		PrimitiveState* state;
+		bool released;
+		unsigned char unknown5[3];
+	};
+
 	// The particle module (0x106EDA80 returns the global at 0x1127EE4C; names guessed)
+	class ParticleTaskManager;
+
 	class ParticleManager
 	{
 	public:
@@ -1101,8 +1136,11 @@ namespace pure3d
 		int GetEntryNumber(int index);
 		// 0x106EF970: registers a state with the module
 		void RegisterState(PrimitiveState* state);
-		// 0x106EE6E0: the index of a parameter
+		// 0x106EE6E0: the index of a parameter; 0x106EE730: its second number (-1 for none; name guess)
 		unsigned int FindParameter(const core::Name<core::CaseInsensitiveKey32>& name);
+		unsigned int FindParameterUnknownC(const core::Name<core::CaseInsensitiveKey32>& name);
+		// 0x106EE780: how many entries there are (name guess)
+		unsigned int GetEntryCount();
 		// 0x106EECB0: the most parts a particle drawable may have
 		unsigned int GetMaxParts();
 		// 0x106EDBC0: stores the float at +0x19C
@@ -1116,6 +1154,12 @@ namespace pure3d
 		void Unknown106EE500();
 		// 0x106EEC50: the multisample mode the surfaces are made with, from the display's sample count
 		void Unknown106EEC50(int samples);
+		// 0x106EDCD0: starts the query of the current frame; 0x106EDCF0: ends it, marks it started and keeps what its
+		// result is scaled by (names guessed)
+		void StartQuery();
+		void StopQuery(float scale);
+		// 0x106EDC20: the value at +0x1A0 and the budget of the surfaces that goes with it (name guess)
+		void SetUnknown1A0(int value);
 
 		// 0x106EDAB0 / 0x106EDAA0, 0x106EDB20 / 0x106EDB30, 0x106EDAC0, 0x106EDB40, 0x106EDBE0: the flags at +0x184,
 		// +0x198 (cleared), +0x199 (set when the argument is clear) and +0x19A, and the float at +0x19C (names guessed)
@@ -1137,9 +1181,24 @@ namespace pure3d
 		float GetUnknown1B8();
 		void SetUnknown1B8(float value);
 
-		unsigned char unknown0[0x184];
+		// 0x106F2830 (the module is made by 0x106F2D00); 0x106F2AD0
+		ParticleManager();
+		~ParticleManager();
+
+		ParticleParameter** parameters;
+		ParticleParameter** parametersEnd;
+		unsigned char unknown8[8];
+		ParticleEntry** entries;
+		ParticleEntry** entriesEnd;
+		unsigned char unknown18[0x48];
+		container::ArrayDynamicHeap<ParticleStateRecord> states;
+		unsigned char unknown70[0x114];
 		bool unknown184;
-		unsigned char unknown185[0x13];
+		unsigned char unknown185[3];
+		unsigned char unknown188[8];
+		unsigned char unknown190[4];
+		// The tasks the particle systems update in
+		ParticleTaskManager* taskManager;
 		bool unknown198;
 		bool unknown199;
 		bool unknown19A;
@@ -1147,10 +1206,19 @@ namespace pure3d
 		float unknown19C;
 		int unknown1A0;
 		int unknown1A4;
-		unsigned char unknown1A8[8];
+		unsigned __int64 unknown1A8;
 		unsigned __int64 unknown1B0;
 		float unknown1B8;
 		float unknown1BC;
+		int unknown1C0;
+		// The two queries the module times its drawing with, whether each has been started and what its result is
+		// scaled by (names guessed)
+		IDirect3DQuery9* queries[2];
+		bool queryStarted[2];
+		unsigned char unknown1CE[2];
+		float queryScale[2];
+		unsigned char unknown1D8[8];
+		int unknown1E0;
 	};
 	// 0x106EDA80
 	ParticleManager* GetParticleManager();
@@ -1162,11 +1230,23 @@ namespace pure3d
 	class ParticleGridGenerator;
 	class ParticleMeshGenerator;
 
+	// The room of a list of indices (68 of them, aligned for the vector unit)
+	struct __declspec(align(16)) ParticleIndexStorage
+	{
+		unsigned int words[68];
+	};
+
 	// A list of indices that keeps room for 68 of them inside itself (0x120 bytes: begin, end and capacity pointers, a
 	// word and the storage; the name is a guess)
 	class ParticleIndexList
 	{
 	public:
+		// 0x107462C0 (the room is copied from an uninitialised object), 0x107462F0 (forgets the indices and gives back
+		// room that is not the list's own), 0x10742610 (makes room for that many; false when there is none)
+		ParticleIndexList();
+		~ParticleIndexList();
+		bool Reserve(int count);
+
 		// Appends the index when there is room
 		void PushBack(const unsigned int& value)
 		{
@@ -1190,7 +1270,7 @@ namespace pure3d
 		unsigned int* end;
 		unsigned int* capacity;
 		int unknownC;
-		unsigned int storage[68];
+		ParticleIndexStorage storage;
 	};
 
 	class ParticleGenerator : public Entity
@@ -1506,15 +1586,32 @@ namespace pure3d
 		class MeshData : public RefCounted
 		{
 		public:
-			void* unknown8;
+			// 0x107476C0 (its body is expanded where the generator makes the data)
+			MeshData()
+			{
+				unknown8 = 0;
+				unknownC = 0;
+				unknown14 = 0;
+				unknown18 = 0;
+				unknown20 = 0;
+				unknown24 = 0;
+			}
+			// 0x107476F0 (the deleting destructor is 0x10747850)
+			virtual ~MeshData();
+
+			char* unknown8;
 			void* unknownC;
 			unsigned char unknown10[4];
-			void* unknown14;
+			char* unknown14;
 			void* unknown18;
 			unsigned char unknown1C[4];
-			void* unknown20;
+			char* unknown20;
 			void* unknown24;
+			unsigned char unknown28[0x10];
 		};
+
+		// 0x107477F0: the data, made on first use
+		MeshData* GetMeshData();
 
 		// 0x107474F0 / 0x10747550 / 0x107475C0 / 0x10747640
 		ParticleMeshGenerator(unsigned int dataArgument, int maxParticles);
