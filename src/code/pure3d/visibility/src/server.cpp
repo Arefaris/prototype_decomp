@@ -160,6 +160,163 @@ namespace pure3d
 		}
 #endif
 
+		// Whether the search for a free client has failed once (the engine reports it only the first time)
+		static bool sNoUnusedClient;
+		static bool sNoUnseenClient;
+
+		// FUNCTION: ENGINE 0x107269D0
+		Client Server::FindUnusedClient(int region)
+		{
+			unsigned int first = offsets[region];
+			BitSet* set = &bits->results[0];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			unsigned int word = first >> 5;
+			Client result;
+			for (; word <= last; word++)
+			{
+				unsigned int value = set->words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							result.SetServer(this);
+							result.SetIndex(region, word * 32 + bit);
+							return result;
+						}
+					}
+				}
+			}
+			if (!sNoUnusedClient)
+			{
+				sNoUnusedClient = true;
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726AC0
+		Client Server::FindUnseenClient(int region)
+		{
+			unsigned int first = offsets[region];
+			BitSet* set = &bits->results[1];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			unsigned int word = first >> 5;
+			Client result;
+			for (; word <= last; word++)
+			{
+				unsigned int value = set->words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							result.SetServer(this);
+							result.SetIndex(region, word * 32 + bit);
+							return result;
+						}
+					}
+				}
+			}
+			if (!sNoUnseenClient)
+			{
+				sNoUnseenClient = true;
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726BB0
+		void Server::FindUnusedClients(ClientRange* range, int region)
+		{
+			Client* at = range->begin;
+			Client* end = range->end;
+			BitFieldStack* set = bits;
+			unsigned int first = offsets[region];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			for (unsigned int word = first >> 5; word <= last; word++)
+			{
+				if (at >= end)
+				{
+					return;
+				}
+				unsigned int value = set->results[0].words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32 && at < end; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							at->SetServer(this);
+							at->SetIndex(region, word * 32 + bit);
+							at++;
+						}
+					}
+				}
+			}
+			for (; at < end; at++)
+			{
+				*at = Client();
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10726CB0
+		Client Server::FindClient(int region, void* data)
+		{
+			Client result;
+			unsigned int end = counts[14 + region];
+			unsigned int first = offsets[region];
+			end += first;
+			for (unsigned int slot = first; slot < end; slot++)
+			{
+				if (userData[slot] == data)
+				{
+					unsigned int* word = &bits->results[0].words[slot >> 5];
+					unsigned int mask = 1 << (slot & 0x1F);
+					if ((*word & mask) != 0)
+					{
+						result.SetServer(this);
+						result.SetIndex(region, slot);
+						break;
+					}
+				}
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726D50
+		void Server::CopyLightBits(const BitSet* source)
+		{
+			BitSet* target = &bits->results[4];
+			unsigned int last = (unsigned int)(offsets[11] + counts[25] - 1) >> 5;
+			for (unsigned int word = (unsigned int)offsets[0] >> 5; word <= last; word++)
+			{
+				target->words[word] = source->words[word];
+			}
+			unsigned int second = (unsigned int)offsets[12];
+			unsigned int secondLast = (unsigned int)(counts[26] + offsets[12] - 1) >> 5;
+			BitSet* through = &bits->results[1];
+			for (unsigned int word = second >> 5; word <= secondLast; word++)
+			{
+				target->words[word] = through->words[word];
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10727430
+		void Server::PushResults()
+		{
+			ResultStack* saved = stack;
+			saved->sets[saved->count].CopyFrom(&bits->results[2]);
+			saved->count++;
+		}
+
+		// FUNCTION: ENGINE 0x10727460
+		void Server::PopResults()
+		{
+			bits->results[2].CopyFrom(&stack->sets[stack->count - 1]);
+			stack->count--;
+		}
+
 		// FUNCTION: ENGINE 0x10726590
 		unsigned int Server::GetFlagSetCount()
 		{

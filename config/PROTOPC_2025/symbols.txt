@@ -109374,3 +109374,13 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?GetInputName@ShaderLoader@pure3d@@QAEPBDI@Z = 0x107068F0 ; function size:0x68 | pure3d::ShaderLoader::GetInputName (name guess)
 ?GetMatrix@RotationKeys@pure3d@@QAEXMPAM@Z = 0x106E6F20 ; function size:0x86 | pure3d::RotationKeys::GetMatrix (name guess)
 ??9?$Name@UCaseInsensitiveKey32@core@@@core@@QBE_NABV01@@Z = 0x1007EEA0 ; function size:0x12 | core::Name<CaseInsensitiveKey32>::operator!= (other unit)
+??1Client@visibility@pure3d@@UAE@XZ = 0x1071A6D0 ; function size:0x7 | pure3d::visibility::Client destructor
+?SetServer@Client@visibility@pure3d@@QAEXPAVServer@23@@Z = 0x1071A6E0 ; function size:0xA | pure3d::visibility::Client::SetServer (name guess)
+?SetIndex@Client@visibility@pure3d@@QAEXII@Z = 0x1071A6F0 ; function size:0x11 | pure3d::visibility::Client::SetIndex (name guess)
+?FindUnusedClient@Server@visibility@pure3d@@QAE?AVClient@23@H@Z = 0x107269D0 ; function size:0xEE | pure3d::visibility::Server::FindUnusedClient (name guess)
+?FindUnseenClient@Server@visibility@pure3d@@QAE?AVClient@23@H@Z = 0x10726AC0 ; function size:0xEE | pure3d::visibility::Server::FindUnseenClient (name guess)
+?FindUnusedClients@Server@visibility@pure3d@@QAEXPAUClientRange@23@H@Z = 0x10726BB0 ; function size:0xF5 | pure3d::visibility::Server::FindUnusedClients (name guess)
+?FindClient@Server@visibility@pure3d@@QAE?AVClient@23@HPAX@Z = 0x10726CB0 ; function size:0x9E | pure3d::visibility::Server::FindClient (name guess)
+?CopyLightBits@Server@visibility@pure3d@@QAEXPBUBitSet@23@@Z = 0x10726D50 ; function size:0x7E | pure3d::visibility::Server::CopyLightBits (name guess)
+?PushResults@Server@visibility@pure3d@@QAEXXZ = 0x10727430 ; function size:0x22 | pure3d::visibility::Server::PushResults (name guess)
+?PopResults@Server@visibility@pure3d@@QAEXXZ = 0x10727460 ; function size:0x2E | pure3d::visibility::Server::PopResults (name guess)

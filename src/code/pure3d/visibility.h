@@ -114,7 +114,28 @@ namespace pure3d
 			unsigned char event[8];
 		};
 
+		// RTTI pure3d::visibility::Server::BitFieldStack (vftable 0x10E5C190): a stack of bit sets, saved and restored
+		// around a test (layout partial; the name is a guess because the other struct here carries the RTTI name)
+		struct ResultStack
+		{
+			virtual ~ResultStack();
+
+			BitSet* sets;
+			unsigned char unknown8[0x70];
+			int count;
+			int unknown7C;
+		};
+
 		// The bounds and bits of the clients (layout partial; the rest of the class lives in the server's unit)
+		class Client;
+
+		// A run of clients (the begin and the end of an array of them)
+		struct ClientRange
+		{
+			Client* begin;
+			Client* end;
+		};
+
 		class Server
 		{
 		public:
@@ -133,6 +154,22 @@ namespace pure3d
 			// 0x10726930 / 0x10726950: the first client of a region in the bits, from the tables at +0xA0 / +0x94
 			int GetRegionBase(int region);
 			int GetRegionBase2(int region);
+			// 0x107269D0 / 0x10726AC0: the first client of the region whose bit is not set in the first / the second result
+			// set (an unregistered client when there is none; names guessed)
+			Client FindUnusedClient(int region);
+			Client FindUnseenClient(int region);
+			// 0x10726BB0: fills the clients of a range with those of the region whose bit is not set in the first result
+			// set, and clears the rest (name guess)
+			void FindUnusedClients(ClientRange* range, int region);
+			// 0x10726CB0: the client of that region whose user data is the given word and that is active (an unregistered
+			// client when there is none; name guess)
+			Client FindClient(int region, void* data);
+			// 0x10726D50: copies the first and the second result set's words of the lights' regions into the third's
+			// (name guess)
+			void CopyLightBits(const BitSet* source);
+			// 0x10727430 / 0x10727460: save the third result set on the stack, and take it back from there (names guessed)
+			void PushResults();
+			void PopResults();
 			// 0x10728350: waits until the test of a task slot is done and marks the slot free (nothing for -1; name guess)
 			void FinishTest(int slot);
 
@@ -149,7 +186,10 @@ namespace pure3d
 			int* regionTable94;
 			unsigned char unknown98[8];
 			int* regionTableA0;
-			unsigned char unknownA4[0x9C];
+			unsigned char unknownA4[0x8C];
+			// The stack the test results are saved on
+			ResultStack* stack;
+			unsigned char unknown134[0xC];
 			// How many clients each region holds, and where each region starts in the slots
 			int counts[28];
 			int offsets[14];
@@ -166,6 +206,11 @@ namespace pure3d
 		class Client
 		{
 		public:
+			// Not registered: no slot and no server
+			Client() : index(-1), server(0)
+			{
+			}
+			// 0x1071A6D0 (the body only sets the vftable)
 			virtual ~Client();
 
 			// 0x1071A720 / 0x1071A740: the region of the client's index (its top four bits) and its place in the region
@@ -203,6 +248,10 @@ namespace pure3d
 			// 0x1071AA20 / 0x1071AA60: the bounds the server tests
 			void SetBox(const math::AABB& box);
 			void SetSphere(math::Sphere sphere);
+
+			// 0x1071A6E0 / 0x1071A6F0: point the client at a server, and at a slot of a region (names guessed)
+			void SetServer(Server* newServer);
+			void SetIndex(unsigned int region, unsigned int slot);
 
 			bool IsRegistered() const
 			{
