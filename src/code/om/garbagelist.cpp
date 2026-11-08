@@ -1,6 +1,7 @@
 // The list of the holders a reflected call made for its arguments (0x105CBDE0 - 0x105CF447, the unit of the reflection
 // library's method classes).
 #include "code/om/delegate.h"
+#include "code/om/dynamicobject.h"
 
 namespace om
 {
@@ -13,6 +14,33 @@ namespace om
 		{
 			tail = link;
 		}
+	}
+
+	// FUNCTION: ENGINE 0x105CBE20
+	void GarbageList::Append(GarbageLink* link)
+	{
+		link->next = 0;
+		if (tail == 0)
+		{
+			head = link;
+			tail = link;
+		}
+		else
+		{
+			tail->next = link;
+			tail = link;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105CBE90
+	unsigned int PropertyList::Count()
+	{
+		unsigned int count = 0;
+		for (GarbageLink* link = head; link != 0; link = link->next)
+		{
+			count++;
+		}
+		return count;
 	}
 
 	// FUNCTION: ENGINE 0x105CD920

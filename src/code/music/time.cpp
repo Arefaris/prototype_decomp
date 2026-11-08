@@ -8,6 +8,7 @@
 #include "code/om/invoke.h"
 #include "code/om/metaproperty.h"
 #include "code/om/reflection.h"
+#include "code/om/classtypecache.h"
 
 #pragma warning(disable: 4661)
 
@@ -641,4 +642,55 @@ namespace om
 	template MetaClassBase* GetCachedClass<music::FollowAction::Type>();
 	// FUNCTION: ENGINE 0x105D7C30
 	template MetaClassBase* GetCachedClass<music::Time>();
+	// FUNCTION: ENGINE 0x105D7E00
+	template MetaClassBase* GetRegisteredClass<music::Time>();
+	// FUNCTION: ENGINE 0x105D7E40
+	template MetaClassBase* GetRegisteredClass<music::TimeSignature>();
+	// FUNCTION: ENGINE 0x105D7E80
+	template MetaClassBase* GetRegisteredClass<music::FollowAction>();
+	// FUNCTION: ENGINE 0x105D7F10
+	template MetaClassBase* GetRegisteredClass<music::Fade>();
+}
+
+namespace music
+{
+	// FUNCTION: ENGINE 0x105DB290
+	// NONMATCHING: shrink-wrap: the engine saves the callee-saved registers before the first name hash, ours after the first lookup (96.2 %)
+#ifdef NONMATCHING
+	void RegisterFadeMeta()
+	{
+		{
+			om::String text("MusicFade", false);
+			om::MetaClass<Fade>::Create(om::MakeClassName(text), 0);
+		}
+		{
+			om::String getText("GetStart", true);
+			om::ClassName getName = om::MakeClassName(getText);
+			om::MetaClassBase* getOwner = om::GetRegisteredClass<Fade>();
+			om::String setText("SetStart", true);
+			om::ClassName setName = om::MakeClassName(setText);
+			om::MetaClassBase* setOwner = om::GetRegisteredClassInRegister<Fade>();
+			om::String propertyText("Start", true);
+			om::ClassName propertyName = om::MakeClassName(propertyText);
+			om::MetaClassBase* propertyOwner = om::GetRegisteredClassInRegister<Fade>();
+			om::MetaMethod0Const<Fade, Fade, const Time&>* getter = om::MetaMethod0Const<Fade, Fade, const Time&>::Create(getOwner, getName, &Fade::GetStart);
+			om::MetaMethod1<Fade, Fade, void, const Time&>* setter = om::MetaMethod1<Fade, Fade, void, const Time&>::Create(setOwner, setName, &Fade::SetStart);
+			om::MetaProperty<const Time&>::Create(propertyOwner, propertyName, setter, getter, 3);
+		}
+		{
+			om::String getText("GetLength", true);
+			om::ClassName getName = om::MakeClassName(getText);
+			om::MetaClassBase* getOwner = om::GetRegisteredClass<Fade>();
+			om::String setText("SetLength", true);
+			om::ClassName setName = om::MakeClassName(setText);
+			om::MetaClassBase* setOwner = om::GetRegisteredClassInRegister<Fade>();
+			om::String propertyText("Length", true);
+			om::ClassName propertyName = om::MakeClassName(propertyText);
+			om::MetaClassBase* propertyOwner = om::GetRegisteredClassInRegister<Fade>();
+			om::MetaMethod0Const<Fade, Fade, const Time&>* getter = om::MetaMethod0Const<Fade, Fade, const Time&>::Create(getOwner, getName, &Fade::GetLength);
+			om::MetaMethod1<Fade, Fade, void, const Time&>* setter = om::MetaMethod1<Fade, Fade, void, const Time&>::Create(setOwner, setName, &Fade::SetLength);
+			om::MetaProperty<const Time&>::Create(propertyOwner, propertyName, setter, getter, 3);
+		}
+	}
+#endif
 }

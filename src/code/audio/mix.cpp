@@ -7,6 +7,7 @@
 #include "code/om/delegate.h"
 #include "code/om/metaclass.h"
 #include "code/om/reflection.h"
+#include "code/om/classtypecache.h"
 
 #pragma warning(disable: 4661)
 
@@ -429,4 +430,10 @@ namespace om
 	template MetaClassBase* GetCachedClass<Name<CaseSensitive64BitKey>>();
 	// FUNCTION: ENGINE 0x105CCCA0
 	template MetaClassBase* GetCachedClass<audio::Mix>();
+	// FUNCTION: ENGINE 0x105CCCE0
+	template MetaClassBase* GetCachedClass<audio::MixStrip>();
+	// FUNCTION: ENGINE 0x105CCD60
+	template MetaClassBase* GetRegisteredClass<audio::Mix>();
+	// FUNCTION: ENGINE 0x105CCD80
+	template MetaClassBase* GetRegisteredClass<audio::MixStrip>();
 }
