@@ -109396,3 +109396,4 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?TestAtMost6Partial@Server@visibility@pure3d@@QAEHPBVPlane@math@@IPBVVector@5@M@Z = 0x107795F0 ; function size:0x21 | pure3d::visibility::Server::TestAtMost6Partial (name guess)
 ?TestBoxes@Server@visibility@pure3d@@QAEHPBVPlane@math@@IPBVVector@5@M_N@Z = 0x10727490 ; function size:0x7A | pure3d::visibility::Server::TestBoxes (name guess)
 ?TestCamera@Server@visibility@pure3d@@QAEHPAVCamera@3@_N@Z = 0x10726E50 ; function size:0xD0 | pure3d::visibility::Server::TestCamera (name guess)
+??_R0?AVClient@visibility@pure3d@@@8 = 0x11089B70 ; data | data RTTI type descriptor of pure3d::visibility::Client
