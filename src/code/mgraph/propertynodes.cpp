@@ -67,4 +67,10 @@ namespace mgraph
 	template mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
 	// FUNCTION: ENGINE 0x10B16140
 	template mgraph::PropertyNode<mgraph::Packet<Complex> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B13860
+	template void mgraph::PropertyNode<mgraph::Packet<unsigned int> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B14770
+	template void mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B16320
+	template void mgraph::PropertyNode<mgraph::Packet<Complex> >::operator delete(void*);
 }
