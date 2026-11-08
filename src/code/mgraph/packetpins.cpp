@@ -267,6 +267,56 @@ namespace mgraph
 	// FUNCTION: ENGINE 0x10B0A7F0
 	template void mgraph::Packet<DynamicArray<Complex,unsigned short> >::Assign(mgraph::Packet<DynamicArray<Complex,unsigned short> > const&, int, om::Allocator*);
 	// END ARRBLOCK
+	// FUNCTION: ENGINE 0x10B04D30
+	template void mgraph::Packet<bool >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B058F0
+	template void mgraph::Packet<float >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B061D0
+	template void mgraph::Packet<unsigned int >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B06D20
+	template void mgraph::Packet<unsigned __int64 >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B079F0
+	template void mgraph::Packet<String >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B08670
+	template void mgraph::Packet<Vector >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B09240
+	template void mgraph::Packet<mgraph::TriggerData >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0A000
+	template void mgraph::Packet<Complex >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0ACC0
+	template void mgraph::Packet<mgraph::EnvelopeData >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B05390
+	template void mgraph::Packet<DynamicArray<bool,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B05CE0
+	template void mgraph::Packet<DynamicArray<float,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B067C0
+	template void mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B07480
+	template void mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B08120
+	template void mgraph::Packet<DynamicArray<String,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B08CD0
+	template void mgraph::Packet<DynamicArray<Vector,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B09AB0
+	template void mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0A750
+	template void mgraph::Packet<DynamicArray<Complex,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0B1E0
+	template void mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B06570
+	template void mgraph::PacketBlock<DynamicArray<unsigned int,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B071C0
+	template void mgraph::PacketBlock<DynamicArray<unsigned __int64,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B07ED0
+	template void mgraph::PacketBlock<DynamicArray<String,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B08A10
+	template void mgraph::PacketBlock<DynamicArray<Vector,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B097F0
+	template void mgraph::PacketBlock<DynamicArray<mgraph::TriggerData,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B0A490
+	template void mgraph::PacketBlock<DynamicArray<Complex,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B0B130
+	template void mgraph::PacketBlock<DynamicArray<mgraph::EnvelopeData,unsigned short> >::operator delete(void*, om::Allocator*);
 }
 
 namespace om
