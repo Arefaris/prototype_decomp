@@ -522,6 +522,10 @@ namespace om
 	template void MetaClass<music::TimeSignature>::Create(const ClassName&, MetaClassBase*);
 	// FUNCTION: ENGINE 0x105D9390
 	template void MetaClass<music::FollowAction>::Create(const ClassName&, MetaClassBase*);
+	// FUNCTION: ENGINE 0x105D9450
+	template void MetaEnum<music::FollowAction::Type>::Create(const ClassName&);
+	// FUNCTION: ENGINE 0x105D94B0
+	template void MetaEnum<music::FollowAction::Type>::ReleaseType();
 	// FUNCTION: ENGINE 0x105D94E0
 	template void MetaEnum<music::FollowAction::Type>::WriteText(TextValue*, const void*);
 	// FUNCTION: ENGINE 0x105D94F0
