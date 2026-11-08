@@ -15,8 +15,8 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       █████████░░░░░░░░░░░░░░░░░░░░░  30.000 %
-Functions  ████████████████░░░░░░░░░░░░░░  52.270 %  (73360 / 140347)
+Code       █████████░░░░░░░░░░░░░░░░░░░░░  30.151 %
+Functions  ████████████████░░░░░░░░░░░░░░  52.448 %  (73609 / 140347)
   audio       899 functions matched, 34,620 bytes
   choreo      613 functions matched, 34,094 bytes
   compress     34 functions matched, 1,048 bytes
@@ -28,10 +28,10 @@ Functions  ████████████████░░░░░░░
   gfx         109 functions matched, 2,534 bytes
   lua         591 functions matched, 59,211 bytes
   math        206 functions matched, 25,612 bytes
-  mgraph     7536 functions matched, 295,664 bytes
+  mgraph     7710 functions matched, 303,156 bytes
   music      1278 functions matched, 43,599 bytes
   om         1147 functions matched, 45,356 bytes
-  proto     35203 functions matched, 1,276,999 bytes
+  proto     35278 functions matched, 1,284,270 bytes
   pure3d     4459 functions matched, 197,336 bytes
   ravenphysics  2414 functions matched, 94,287 bytes
   scaleformp3d    67 functions matched, 2,567 bytes
