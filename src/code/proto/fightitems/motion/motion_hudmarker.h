@@ -34,6 +34,9 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetType() const;
+
 					int type;  // +0xC
 			};
 
@@ -72,6 +75,15 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetType() const;
+				int GetDisplayType() const;
+				int GetAnimType() const;
+				int GetColor() const;
+				float GetRadius() const;
+				bool GetUseGrabSlot() const;
+				const fight::Name& GetGrabSlot() const;
 
 					fight::Name grabSlot;  // +0x10
 					float radius;  // +0x18

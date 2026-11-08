@@ -398,6 +398,138 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100DD220
+			math::Vector JointLookAtCondition::GetHeading() const
+			{
+				return heading;
+			}
+
+			// FUNCTION: ENGINE 0x100DD240
+			math::Vector JointLookAtCondition::GetPrimaryRotationAxis() const
+			{
+				return primaryRotationAxis;
+			}
+
+			// FUNCTION: ENGINE 0x100DD260
+			float JointLookAtCondition::GetPrimaryAngleMin() const
+			{
+				return primaryAngleMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DD270
+			float JointLookAtCondition::GetPrimaryAngleMax() const
+			{
+				return primaryAngleMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DD290
+			math::Vector JointLookAtTrack::GetHeading() const
+			{
+				return heading;
+			}
+
+			// FUNCTION: ENGINE 0x100DD2B0
+			math::Vector JointLookAtTrack::GetPrimaryRotationAxis() const
+			{
+				return primaryRotationAxis;
+			}
+
+			// FUNCTION: ENGINE 0x100DD2D0
+			float JointLookAtTrack::GetPrimaryTurnRate() const
+			{
+				return primaryTurnRate;
+			}
+
+			// FUNCTION: ENGINE 0x100DD2E0
+			float JointLookAtTrack::GetPrimaryAngleMin() const
+			{
+				return primaryAngleMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DD2F0
+			float JointLookAtTrack::GetPrimaryAngleMax() const
+			{
+				return primaryAngleMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DD300
+			float JointLookAtTrack::GetSecondaryTurnRate() const
+			{
+				return secondaryTurnRate;
+			}
+
+			// FUNCTION: ENGINE 0x100DD310
+			float JointLookAtTrack::GetSecondaryAngleMin() const
+			{
+				return secondaryAngleMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DD320
+			float JointLookAtTrack::GetSecondaryAngleMax() const
+			{
+				return secondaryAngleMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DD330
+			int JointLookAtTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100DD340
+			float JointLookAtTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100DD350
+			float JointLookAtTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
+			// FUNCTION: ENGINE 0x100DD360
+			const fight::Name& JointLookAtTrack::GetUseGrabSlot() const
+			{
+				return useGrabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100DD370
+			int JointLookAtTrack::GetWhere() const
+			{
+				return where;
+			}
+
+			// FUNCTION: ENGINE 0x100DD380
+			bool JointLookAtTrack::GetUseAutoTarget() const
+			{
+				return useAutoTarget;
+			}
+
+			// FUNCTION: ENGINE 0x100DD390
+			bool JointLookAtTrack::GetUseIntentionWhenNoTarget() const
+			{
+				return useIntentionWhenNoTarget;
+			}
+
+			// FUNCTION: ENGINE 0x100DD3A0
+			bool JointLookAtTrack::GetUseFreeAimWhenNoTarget() const
+			{
+				return useFreeAimWhenNoTarget;
+			}
+
+			// FUNCTION: ENGINE 0x100DD3B0
+			bool JointLookAtTrack::GetUseLocalAngelsInIntention() const
+			{
+				return useLocalAngelsInIntention;
+			}
+
+			// FUNCTION: ENGINE 0x100DD3C0
+			math::Vector JointLookAtTrack::GetTargetOffset() const
+			{
+				return targetOffset;
+			}
+
 			// ---- actions end
 			template class fight::PropertyNameList<JointLookAtCondition>;
 			template class fight::PropertyVector<JointLookAtCondition>;

@@ -47,6 +47,18 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetReactionTimeMin() const;
+				float GetReactionTimeMax() const;
+				float GetReactionDistanceMin() const;
+				float GetReactionDistanceMax() const;
+				float GetReactionHeightMin() const;
+				float GetReactionHeightMax() const;
+				math::Vector GetReactionDirection() const;
+				int GetAttackType() const;
+				const fight::Name& GetHitType() const;
+				int GetDamageType() const;
+
 					fight::Name collisionFlag;  // +0x10
 					fight::Name hitType;  // +0x18
 					math::Vector reactionDirection;  // +0x20
@@ -144,6 +156,22 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				float GetReactionTimeMin() const;
+				float GetReactionTimeMax() const;
+				float GetReactionDistanceMin() const;
+				float GetReactionDistanceMax() const;
+				float GetReactionHeightMin() const;
+				float GetReactionHeightMax() const;
+				math::Vector GetReactionDirection() const;
+				float GetExtraDamage() const;
+				bool GetUseOriginator() const;
+				bool GetSendAlert() const;
+				int GetAttackType() const;
+				const fight::Name& GetHitType() const;
+				int GetDamageType() const;
+				const fight::Name& GetCollisionFlag() const;
 
 					fight::BranchHolder branch;  // +0x10
 					unsigned char unknown34[0x4];

@@ -94,6 +94,11 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetLinearVelocityReference() const;
+				math::Vector GetAddedLinearVelocity() const;
+				math::Vector GetAddedAngularVelocity() const;
+
 					fight::Name grabSlot;  // +0x10
 					math::Vector addedAngularVelocity;  // +0x18
 					math::Vector addedLinearVelocity;  // +0x24
@@ -167,6 +172,9 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetIsGrabAttack() const;
 
 					float duration;  // +0x10
 					bool isGrabAttack;  // +0x14
@@ -247,6 +255,13 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name giverGrabSlot;  // +0x18
@@ -590,6 +605,10 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetObject() const;
+				bool GetReverseAttachment() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
 					fight::Name parentJoint;  // +0x20
@@ -712,6 +731,10 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetOnBegin() const;
+				int GetOnEnd() const;
 
 					float timeBegin;  // +0x10
 					float timeEnd;  // +0x14
@@ -864,6 +887,15 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				bool GetUpdateRotationOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name parentJoint;  // +0x18
 					math::Vector childPositionOffset;  // +0x20
@@ -916,6 +948,17 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetInterruptPriority() const;
 
 					fight::BranchHolder giverBranch;  // +0x10
 					fight::BranchHolder receiverBranch;  // +0x34
@@ -974,6 +1017,21 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetOverrideParentTranslationJoint() const;
+				const fight::Name& GetParentTranslationJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				bool GetOverrideChildTranslationJoint() const;
+				const fight::Name& GetChildTranslationJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				bool GetConsiderChildAlternateRotation() const;
+				math::Vector GetChildAlternateRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name childTranslationJoint;  // +0x18
@@ -1034,6 +1092,10 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetUseLocalSpace() const;
+				int GetGrabbingPlayer() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18

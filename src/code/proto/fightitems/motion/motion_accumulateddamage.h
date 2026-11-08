@@ -38,6 +38,10 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetCompare() const;
+				float GetValue() const;
+
 					float value;  // +0xC
 					int compare;  // +0x10
 			};

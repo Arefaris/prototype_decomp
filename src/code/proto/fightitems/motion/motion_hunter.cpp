@@ -1053,6 +1053,252 @@ namespace proto
 					engine::ReleaseDriverCopy3(driver);
 				}
 			}
+			// FUNCTION: ENGINE 0x100D67C0
+			float HunterOnWallCondition::GetAngleThreshold() const
+			{
+				return angleThreshold;
+			}
+
+			// FUNCTION: ENGINE 0x100D67E0
+			float HunterShortRangeLocoTrack::GetTurningVelocity() const
+			{
+				return turningVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100D67F0
+			float HunterShortRangeLocoTrack::GetCorneringTime() const
+			{
+				return corneringTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D6800
+			float HunterShortRangeLocoTrack::GetVelocityWalk() const
+			{
+				return velocityWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D6810
+			float HunterShortRangeLocoTrack::GetVelocityRun() const
+			{
+				return velocityRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D6820
+			float HunterShortRangeLocoTrack::GetPhase() const
+			{
+				return phase;
+			}
+
+			// FUNCTION: ENGINE 0x100D6830
+			const fight::Name& HunterShortRangeLocoTrack::GetLocomotion() const
+			{
+				return locomotion;
+			}
+
+			// FUNCTION: ENGINE 0x100D6840
+			const fight::Name& HunterShortRangeLocoTrack::GetAnimIdle() const
+			{
+				return animIdle;
+			}
+
+			// FUNCTION: ENGINE 0x100D6850
+			const fight::Name& HunterShortRangeLocoTrack::GetAnimWalk() const
+			{
+				return animWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D6860
+			const fight::Name& HunterShortRangeLocoTrack::GetAnimRun() const
+			{
+				return animRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D6870
+			float HunterShortRangeLocoTrack::GetSyncFrameIdle() const
+			{
+				return syncFrameIdle;
+			}
+
+			// FUNCTION: ENGINE 0x100D6880
+			float HunterShortRangeLocoTrack::GetSyncFrameWalk() const
+			{
+				return syncFrameWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D6890
+			float HunterShortRangeLocoTrack::GetSyncFrameRun() const
+			{
+				return syncFrameRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D68A0
+			const fight::Name& HunterShortRangeLocoTrack::GetPartition() const
+			{
+				return partition;
+			}
+
+			// FUNCTION: ENGINE 0x100D68B0
+			int HunterShortRangeLocoTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100D68C0
+			float HunterShortRangeLocoTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D68D0
+			float HunterShortRangeLocoTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D68F0
+			int HunterShortRangeLocoTrack::GetOnCornerPriority() const
+			{
+				return onCornerPriority;
+			}
+
+			// FUNCTION: ENGINE 0x100D6920
+			float HunterShortRangeHopCornerTrack::GetVelocityHorizontal() const
+			{
+				return velocityHorizontal;
+			}
+
+			// FUNCTION: ENGINE 0x100D6930
+			float HunterShortRangeHopCornerTrack::GetGravity() const
+			{
+				return gravity;
+			}
+
+			// FUNCTION: ENGINE 0x100D6940
+			float HunterShortRangeHopCornerTrack::GetOrientationBlendTime() const
+			{
+				return orientationBlendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D6950
+			float HunterShortRangeHopCornerTrack::GetMaxFallSpeed() const
+			{
+				return maxFallSpeed;
+			}
+
+			// FUNCTION: ENGINE 0x100D6960
+			const fight::Name& HunterShortRangeHopCornerTrack::GetNewSupportingLimb() const
+			{
+				return newSupportingLimb;
+			}
+
+			// FUNCTION: ENGINE 0x100D6970
+			int HunterShortRangeHopCornerTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100D6980
+			float HunterShortRangeHopCornerTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D6990
+			float HunterShortRangeHopCornerTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D69B0
+			float HunterShortRangeCorner2Track::GetCorneringTime() const
+			{
+				return corneringTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D69C0
+			float HunterShortRangeCorner2Track::GetVelocityWalk() const
+			{
+				return velocityWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D69D0
+			float HunterShortRangeCorner2Track::GetVelocityRun() const
+			{
+				return velocityRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D69E0
+			float HunterShortRangeCorner2Track::GetPhase() const
+			{
+				return phase;
+			}
+
+			// FUNCTION: ENGINE 0x100D69F0
+			const fight::Name& HunterShortRangeCorner2Track::GetLocomotion() const
+			{
+				return locomotion;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A00
+			const fight::Name& HunterShortRangeCorner2Track::GetAnimIdle() const
+			{
+				return animIdle;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A10
+			const fight::Name& HunterShortRangeCorner2Track::GetAnimWalk() const
+			{
+				return animWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A20
+			const fight::Name& HunterShortRangeCorner2Track::GetAnimRun() const
+			{
+				return animRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A30
+			float HunterShortRangeCorner2Track::GetSyncFrameIdle() const
+			{
+				return syncFrameIdle;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A40
+			float HunterShortRangeCorner2Track::GetSyncFrameWalk() const
+			{
+				return syncFrameWalk;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A50
+			float HunterShortRangeCorner2Track::GetSyncFrameRun() const
+			{
+				return syncFrameRun;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A60
+			const fight::Name& HunterShortRangeCorner2Track::GetPartition() const
+			{
+				return partition;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A70
+			int HunterShortRangeCorner2Track::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A80
+			float HunterShortRangeCorner2Track::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100D6A90
+			float HunterShortRangeCorner2Track::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<HunterOnWallCondition>;
 			template class fight::ConditionFactoryTemplate<HunterOnWallCondition>;

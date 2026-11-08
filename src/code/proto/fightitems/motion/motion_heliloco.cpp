@@ -308,6 +308,96 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x100D2890
+			float HeliLocoTrack::GetAcceleration() const
+			{
+				return acceleration;
+			}
+
+			// FUNCTION: ENGINE 0x100D28A0
+			float HeliLocoTrack::GetVelocity() const
+			{
+				return velocity;
+			}
+
+			// FUNCTION: ENGINE 0x100D28B0
+			float HeliLocoTrack::GetExtraFallingVelocity() const
+			{
+				return extraFallingVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100D28C0
+			float HeliLocoTrack::GetTurnAcceleration() const
+			{
+				return turnAcceleration;
+			}
+
+			// FUNCTION: ENGINE 0x100D28D0
+			float HeliLocoTrack::GetTurnVelocity() const
+			{
+				return turnVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100D28E0
+			math::Vector HeliLocoTrack::GetMinimum() const
+			{
+				return minimum;
+			}
+
+			// FUNCTION: ENGINE 0x100D2900
+			math::Vector HeliLocoTrack::GetMaximum() const
+			{
+				return maximum;
+			}
+
+			// FUNCTION: ENGINE 0x100D2920
+			float HeliLocoTrack::GetTiltMax() const
+			{
+				return tiltMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D2930
+			float HeliLocoTrack::GetTiltDampingConstant() const
+			{
+				return tiltDampingConstant;
+			}
+
+			// FUNCTION: ENGINE 0x100D2940
+			float HeliLocoTrack::GetTiltSpringConstant() const
+			{
+				return tiltSpringConstant;
+			}
+
+			// FUNCTION: ENGINE 0x100D2950
+			float HeliLocoTrack::GetVelocityToAngleFactor() const
+			{
+				return velocityToAngleFactor;
+			}
+
+			// FUNCTION: ENGINE 0x100D2960
+			float HeliLocoTrack::GetMaxWashEffectHeight() const
+			{
+				return maxWashEffectHeight;
+			}
+
+			// FUNCTION: ENGINE 0x100D2970
+			float HeliLocoTrack::GetWashEffectFrequency() const
+			{
+				return washEffectFrequency;
+			}
+
+			// FUNCTION: ENGINE 0x100D2980
+			int HeliLocoTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100D2990
+			float HeliLocoTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<HeliLocoTrack>;
 			template class fight::PropertyVector<HeliLocoTrack>;

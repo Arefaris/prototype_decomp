@@ -882,6 +882,18 @@ namespace proto
 				return false;
 			}
 
+			// FUNCTION: ENGINE 0x100D0F90
+			int AccumulatedDamageCondition::GetCompare() const
+			{
+				return compare;
+			}
+
+			// FUNCTION: ENGINE 0x100D0FA0
+			float AccumulatedDamageCondition::GetValue() const
+			{
+				return value;
+			}
+
 			// ---- actions end
 			// FUNCTION: ENGINE 0x100D1CF0
 			bool AccumulatedDamageCondition::Evaluate(int a, int b, int c, int d)

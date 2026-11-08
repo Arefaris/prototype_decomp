@@ -268,6 +268,24 @@ namespace proto
 				return new HideHUDAction(this);
 			}
 
+			// FUNCTION: ENGINE 0x100C0A70
+			int HasMarkerCondition::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100C0A80
+			bool HideHUDTrack::GetHideIndividualElements() const
+			{
+				return hideIndividualElements;
+			}
+
+			// FUNCTION: ENGINE 0x100C0A90
+			int HideHUDTrack::GetHideIndividualElementsHideElements() const
+			{
+				return hideIndividualElementsHideElements;
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<HasMarkerCondition>;
 			template class fight::ConditionFactoryTemplate<HasMarkerCondition>;

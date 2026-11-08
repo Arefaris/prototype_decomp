@@ -374,6 +374,180 @@ namespace proto
 					{ fight::Name("Game Object Space", 0) },
 					{ fight::Name("World Space", 0) }
 				};
+			// FUNCTION: ENGINE 0x100C0FA0
+			bool FXLight_PointTrack::GetAbortWhenInterrupted() const
+			{
+				return abortWhenInterrupted;
+			}
+
+			// FUNCTION: ENGINE 0x100C0FB0
+			const fight::Name& FXLight_PointTrack::GetParentObjectName() const
+			{
+				return parentObjectName;
+			}
+
+			// FUNCTION: ENGINE 0x100C0FC0
+			float FXLight_PointTrack::GetWait() const
+			{
+				return wait;
+			}
+
+			// FUNCTION: ENGINE 0x100C0FD0
+			float FXLight_PointTrack::GetFadeIn() const
+			{
+				return fadeIn;
+			}
+
+			// FUNCTION: ENGINE 0x100C0FE0
+			float FXLight_PointTrack::GetDuration() const
+			{
+				return duration;
+			}
+
+			// FUNCTION: ENGINE 0x100C0FF0
+			float FXLight_PointTrack::GetFadeOut() const
+			{
+				return fadeOut;
+			}
+
+			// FUNCTION: ENGINE 0x100C1000
+			float FXLight_PointTrack::GetWaitRand() const
+			{
+				return waitRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1010
+			float FXLight_PointTrack::GetFadeInRand() const
+			{
+				return fadeInRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1020
+			float FXLight_PointTrack::GetDurationRand() const
+			{
+				return durationRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1030
+			float FXLight_PointTrack::GetFadeOutRand() const
+			{
+				return fadeOutRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1040
+			float FXLight_PointTrack::GetIntensity() const
+			{
+				return intensity;
+			}
+
+			// FUNCTION: ENGINE 0x100C1050
+			float FXLight_PointTrack::GetRadius() const
+			{
+				return radius;
+			}
+
+			// FUNCTION: ENGINE 0x100C1060
+			float FXLight_PointTrack::GetIntensityRand() const
+			{
+				return intensityRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1070
+			float FXLight_PointTrack::GetRadiusRand() const
+			{
+				return radiusRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1080
+			float FXLight_PointTrack::GetFlickerIntensityFreq() const
+			{
+				return flickerIntensityFreq;
+			}
+
+			// FUNCTION: ENGINE 0x100C1090
+			float FXLight_PointTrack::GetFlickerIntensityFreqRand() const
+			{
+				return flickerIntensityFreqRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C10A0
+			float FXLight_PointTrack::GetFlickerIntensityMag() const
+			{
+				return flickerIntensityMag;
+			}
+
+			// FUNCTION: ENGINE 0x100C10B0
+			float FXLight_PointTrack::GetFlickerIntensityMagRand() const
+			{
+				return flickerIntensityMagRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C10C0
+			float FXLight_PointTrack::GetFlickerRadiusFreq() const
+			{
+				return flickerRadiusFreq;
+			}
+
+			// FUNCTION: ENGINE 0x100C10D0
+			float FXLight_PointTrack::GetFlickerRadiusFreqRand() const
+			{
+				return flickerRadiusFreqRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C10E0
+			float FXLight_PointTrack::GetFlickerRadiusMag() const
+			{
+				return flickerRadiusMag;
+			}
+
+			// FUNCTION: ENGINE 0x100C10F0
+			float FXLight_PointTrack::GetFlickerRadiusMagRand() const
+			{
+				return flickerRadiusMagRand;
+			}
+
+			// FUNCTION: ENGINE 0x100C1100
+			int FXLight_PointTrack::GetEmitSpace() const
+			{
+				return emitSpace;
+			}
+
+			// FUNCTION: ENGINE 0x100C1110
+			math::Vector FXLight_PointTrack::GetOffset() const
+			{
+				return offset;
+			}
+
+			// FUNCTION: ENGINE 0x100C1130
+			int FXLight_PointTrack::GetAttachSpace() const
+			{
+				return attachSpace;
+			}
+
+			// FUNCTION: ENGINE 0x100C1140
+			const fight::Name& FXLight_PointTrack::GetAttachJoint() const
+			{
+				return attachJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C1150
+			bool FXLight_PointTrack::GetFalloff() const
+			{
+				return falloff;
+			}
+
+			// FUNCTION: ENGINE 0x100C1210
+			math::Colour128 FXLight_PointTrack::GetStartColour() const
+			{
+				return startColour;
+			}
+
+			// FUNCTION: ENGINE 0x100C1240
+			math::Colour128 FXLight_PointTrack::GetEndColour() const
+			{
+				return endColour;
+			}
+
 		}
 	}
 }

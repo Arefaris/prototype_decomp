@@ -59,6 +59,9 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetTestType() const;
+
 					int testType;  // +0xC
 			};
 
@@ -191,6 +194,23 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetMidType() const;
+				const fight::Name& GetSmallType() const;
+				float GetLargeFrac() const;
+				float GetMidFrac() const;
+				float GetSmallFrac() const;
+				int GetMinShards() const;
+				int GetMaxShards() const;
+				float GetSpawnRadius() const;
+				float GetSpreadRadius() const;
+				float GetTimingRandomizerFrac() const;
+				float GetAscendTimeMin() const;
+				float GetAscendTimeMax() const;
+				float GetTwistMin() const;
+				float GetTwistMax() const;
+				float GetTimeEnd() const;
+
 					fight::Name largeType;  // +0x10
 					fight::Name midType;  // +0x18
 					fight::Name smallType;  // +0x20
@@ -296,6 +316,10 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetNumMax() const;
+				bool GetIsForSuperSpike() const;
 
 					fight::Name type;  // +0x10
 					float angleOffsetMax;  // +0x18

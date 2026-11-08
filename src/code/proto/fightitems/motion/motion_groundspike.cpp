@@ -973,6 +973,114 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x100CE7A0
+			int GroundSpikeTestStateCondition::GetTestType() const
+			{
+				return testType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE850
+			const fight::Name& GroundSpikeSpawnClusterTrack::GetMidType() const
+			{
+				return midType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE860
+			const fight::Name& GroundSpikeSpawnClusterTrack::GetSmallType() const
+			{
+				return smallType;
+			}
+
+			// FUNCTION: ENGINE 0x100CE870
+			float GroundSpikeSpawnClusterTrack::GetLargeFrac() const
+			{
+				return largeFrac;
+			}
+
+			// FUNCTION: ENGINE 0x100CE880
+			float GroundSpikeSpawnClusterTrack::GetMidFrac() const
+			{
+				return midFrac;
+			}
+
+			// FUNCTION: ENGINE 0x100CE890
+			float GroundSpikeSpawnClusterTrack::GetSmallFrac() const
+			{
+				return smallFrac;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8A0
+			int GroundSpikeSpawnClusterTrack::GetMinShards() const
+			{
+				return minShards;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8B0
+			int GroundSpikeSpawnClusterTrack::GetMaxShards() const
+			{
+				return maxShards;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8C0
+			float GroundSpikeSpawnClusterTrack::GetSpawnRadius() const
+			{
+				return spawnRadius;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8D0
+			float GroundSpikeSpawnClusterTrack::GetSpreadRadius() const
+			{
+				return spreadRadius;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8E0
+			float GroundSpikeSpawnClusterTrack::GetTimingRandomizerFrac() const
+			{
+				return timingRandomizerFrac;
+			}
+
+			// FUNCTION: ENGINE 0x100CE8F0
+			float GroundSpikeSpawnClusterTrack::GetAscendTimeMin() const
+			{
+				return ascendTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CE900
+			float GroundSpikeSpawnClusterTrack::GetAscendTimeMax() const
+			{
+				return ascendTimeMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CE910
+			float GroundSpikeSpawnClusterTrack::GetTwistMin() const
+			{
+				return twistMin;
+			}
+
+			// FUNCTION: ENGINE 0x100CE920
+			float GroundSpikeSpawnClusterTrack::GetTwistMax() const
+			{
+				return twistMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CE930
+			float GroundSpikeSpawnClusterTrack::GetTimeEnd() const
+			{
+				return timeEnd;
+			}
+
+			// FUNCTION: ENGINE 0x100CE9F0
+			int GroundSpikeSpawnOffshootTrack::GetNumMax() const
+			{
+				return numMax;
+			}
+
+			// FUNCTION: ENGINE 0x100CEA00
+			bool GroundSpikeSpawnOffshootTrack::GetIsForSuperSpike() const
+			{
+				return isForSuperSpike;
+			}
+
 			// ---- actions end
 			// FUNCTION: ENGINE 0x100CEDD0
 			void RegisterGroundSpikeTestStateFactories(fight::TrackRegistry* registry)
