@@ -89,6 +89,8 @@ namespace proto
 				int Request(const SlowMotionRequest* request);
 				// 0x102A69B0: ends the request of a slot
 				void End(int slot, bool abort);
+				// 0x102A69E0: adds the time to the request of a slot, false when the slot is not in use
+				bool Advance(int slot, float time);
 			};
 
 			// 0x1125A4A0

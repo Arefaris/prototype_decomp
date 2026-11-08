@@ -441,6 +441,20 @@ namespace proto
 		int unknown60;  // +0x60
 		int state;  // +0x64
 		unsigned char unknown68[0xE4 - 0x68];
+
+		// Accessors the engine keeps out of line (names guessed)
+		// 0x10433AF0 / 0x10433A50
+		int GetCloudState();
+		void SetCloudState(int newState);
+		// 0x104335E0
+		int GetState();
+		// 0x104335D0 / 0x104335C0
+		int GetAlertState();
+		void SetAlertState(int newState);
+		// 0x104333F0
+		bool GetLowMorale();
+		// 0x104335F0
+		int GetAnimationVersion();
 	};
 
 	class CharacterPedBehaviour : public engine::Behaviour
@@ -451,6 +465,9 @@ namespace proto
 		static content::MemberList* GetMembers();
 	
 		unsigned char unknownTail[0x18 - sizeof(engine::Behaviour)];
+
+		// 0x10433B30 (name guess)
+		bool GetFirstFrameUpgraded();
 	};
 
 	class InfectedPedBehaviour : public proto::PedBehaviour

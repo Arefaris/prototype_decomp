@@ -1,5 +1,7 @@
 // Fight items of the motion group: SlowMotionTrack (unit 0x101B3980 - 0x101B3FC0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_slowmotion.h"
+#include "code/engine/driving/carattributes.h"
+#include "code/engine/fight/fightcommon.h"
 
 namespace proto
 {
@@ -181,6 +183,39 @@ namespace proto
 				{
 					gSlowMotionManager->End(request, true);
 				}
+			}
+
+			// FUNCTION: ENGINE 0x101164F0
+			bool SlowMotionAction::Slot7(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (request < 0)
+				{
+					return false;
+				}
+				bool result = true;
+				if (link.object->Slot10() > 0.0f)
+				{
+					float scalar = object->behaviours.updateTimeScalar;
+					if (scalar > choreo::gZero)
+					{
+						value = (engine::driving::gOne / scalar) * value;
+					}
+					elapsed = elapsed + value;
+					if (elapsed >= fadeInTime)
+					{
+						result = gSlowMotionManager->Advance(request, value);
+					}
+				}
+				return result;
 			}
 
 			// FUNCTION: ENGINE 0x101165E0
