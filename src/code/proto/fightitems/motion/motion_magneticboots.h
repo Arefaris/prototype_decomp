@@ -595,12 +595,19 @@ namespace proto
 			class MagneticBootsParams : public engine::GameObjectParams
 			{
 			public:
+				// 0x100EC3D0
+				MagneticBootsParams(engine::GameObjectHandle owner, math::Vector newNormal, math::Vector newUnknown24, math::Vector newDirection, math::Vector newUnknown3C, int kind);
 				// 0x100EC4E0 (the deleting destructor 0x100EC4F0 is slot 2)
 				virtual ~MagneticBootsParams()
 				{
 				}
 				// vftable slot 3 (0x100EC4A0): the kind of event (name guess)
 				virtual int GetKind();
+
+				math::Vector normal;  // +0x18
+				math::Vector unknown24;  // +0x24
+				math::Vector direction;  // +0x30
+				math::Vector unknown3C;  // +0x3C
 			};
 
 
@@ -718,6 +725,9 @@ namespace proto
 				virtual void Slot6();
 				// vftable slot 7 (0x100F4F20)
 				virtual bool Slot7(int arg, float value);
+
+				// 0x100F0B90 (name guess): reports the surface the object is stuck against
+				void ReportSurface(const math::Vector& normal, const math::Vector& position, const math::Vector& direction);
 
 				core::Link<MagneticBootsTestJumpStuckTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28

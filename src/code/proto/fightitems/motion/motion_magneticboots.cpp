@@ -2456,6 +2456,95 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100EC3D0
+			MagneticBootsParams::MagneticBootsParams(engine::GameObjectHandle owner, math::Vector newNormal, math::Vector newUnknown24, math::Vector newDirection, math::Vector newUnknown3C, int kind) : engine::GameObjectParams(owner, 0, kind), normal(newNormal), unknown24(newUnknown24), direction(newDirection), unknown3C(newUnknown3C)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100EFEC0
+			void MagneticBootsTestWallAction::ReportSurface(const math::Vector& position, const math::Vector& direction, const math::Vector& normal)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, position, direction, normal, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0E30
+			void MagneticBootsTestDetachAction::ReportSurface(const math::Vector& normal, const math::Vector& position, const math::Vector& direction)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, normal, position, direction, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0B90
+			void MagneticBootsTestJumpStuckAction::ReportSurface(const math::Vector& normal, const math::Vector& position, const math::Vector& direction)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, normal, position, direction, math::kZeroVector, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100F0860
+			void MagneticBootsTestCornerAction::ReportCorner(const math::Vector& position, const math::Vector& direction, const math::Vector& normal, const math::Vector& edge)
+			{
+				if (link.Get()->branch.GetBranch() != 0)
+				{
+					MagneticBootsParams* params = new MagneticBootsParams(target, position, direction, normal, edge, 0x2100E);
+					params->AddRef();
+					int listener = (int)watch.track;
+					fight::ConditionList* conditions = &link.Get()->conditions;
+					if (conditions->Evaluate(listener, (int)effect, (int)params, 0))
+					{
+						fight::Branch* started = link.Get()->branch.GetBranch()->Slot10((fight::Sequencer*)effect, params, 0, false);
+						if (started != 0)
+						{
+							started->Slot11((fight::Sequencer*)effect, params, link.Get()->priority);
+						}
+					}
+					params->Release();
+				}
+			}
+
 			// FUNCTION: ENGINE 0x100EC4A0
 			int MagneticBootsParams::GetKind()
 			{
@@ -2781,3 +2870,7 @@ template proto::fightitems::motion::MagneticBootsTestDetachTrack* core::Link<pro
 // FUNCTION: ENGINE 0x10192BB0
 // FUNCTION: ENGINE 0x10192BE0
 // FUNCTION: ENGINE 0x10192C00
+// FUNCTION: ENGINE 0x100EC4E0
+// FUNCTION: ENGINE 0x100ECA80
+// FUNCTION: ENGINE 0x100ECAC0
+// FUNCTION: ENGINE 0x100ECAD0
