@@ -6,8 +6,17 @@
 #include <new>
 #include <string.h>
 
+#include "code/core/bitfield.h"
 #include "code/core/heap.h"
+#include "code/math/worldbounds.h"
+#include "code/pure3d/camera.h"
 #include "code/pure3d/visibility.h"
+
+namespace choreo
+{
+	// 0x10D94FF8
+	extern const float gMinusOne;
+}
 
 namespace pure3d
 {
@@ -303,6 +312,122 @@ namespace pure3d
 				target->words[word] = through->words[word];
 			}
 		}
+
+		// FUNCTION: ENGINE 0x10727020
+		// NONMATCHING: the loops and their tests are the engine's, but the compiler keeps the word, the bit and the offsets in
+		// other registers and stack slots than the engine does (about 45 % of the instructions)
+#ifdef NONMATCHING
+		int Server::TestPlanes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize, bool partial)
+		{
+			BitFieldStack* set = bits;
+			core::BitField<unsigned int> candidates;
+			unsigned int lastWord = ((userDataEnd - userData) - 1U) >> 5;
+			for (unsigned int word = 0; word <= lastWord; word++)
+			{
+				bits->results[2].words[word] = 0;
+				bits->results[3].words[word] = 0;
+				unsigned int value = set->results[1].words[word] & set->results[4].words[word];
+				if (value != 0)
+				{
+					candidates.SetWord(value);
+					unsigned int index = word * 32;
+					unsigned int boxOffset = word * 32 * sizeof(math::AABB);
+					for (unsigned int bit = 0; bit < 32; bit++, index++, boxOffset += sizeof(math::AABB))
+					{
+						if (candidates.Test(bit) && !(minimumSize > spheres[index].radius))
+						{
+							const math::AABB* box = (const math::AABB*)((const char*)boxes + boxOffset);
+							bool crosses = false;
+							unsigned int plane = 0;
+							if (planeCount != 0)
+							{
+								do
+								{
+									const math::Plane& p = planes[plane];
+									float x = p.normal.x >= 0.0f ? box->min.x : box->max.x;
+									float y = p.normal.y >= 0.0f ? box->min.y : box->max.y;
+									float z = p.normal.z >= 0.0f ? box->min.z : box->max.z;
+									if (math::WORLD_MIN - p.d < p.normal.x * x + p.normal.z * z + p.normal.y * y)
+									{
+										goto outside;
+									}
+									if (partial)
+									{
+										x = p.normal.x >= 0.0f ? box->max.x : box->min.x;
+										y = p.normal.y >= 0.0f ? box->max.y : box->min.y;
+										z = p.normal.z >= 0.0f ? box->max.z : box->min.z;
+										if (math::WORLD_MIN - p.d <= p.normal.x * x + p.normal.z * z + p.normal.y * y)
+										{
+											crosses = true;
+										}
+									}
+									plane++;
+								} while (plane < planeCount);
+							}
+							{
+								unsigned int mask = 1 << (index & 0x1F);
+								unsigned int offset = (index >> 5) * 4;
+								bits->results[2].words[offset / 4] |= mask;
+								if (crosses)
+								{
+									bits->results[3].words[offset / 4] |= mask;
+								}
+							}
+						}
+					outside:
+						;
+					}
+				}
+			}
+			return 0;
+		}
+#endif
+
+		// FUNCTION: ENGINE 0x10727490
+		int Server::TestBoxes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize, bool partial)
+		{
+			if (planeCount <= 4)
+			{
+				if (partial)
+				{
+					return TestAtMost4Partial(planes, planeCount, viewer, minimumSize);
+				}
+				return TestAtMost4(planes, planeCount, viewer, minimumSize);
+			}
+			if (planeCount <= 6)
+			{
+				if (partial)
+				{
+					return TestAtMost6Partial(planes, planeCount, viewer, minimumSize);
+				}
+				return TestAtMost6(planes, planeCount, viewer, minimumSize);
+			}
+			return TestPlanes(planes, planeCount, viewer, minimumSize, partial);
+		}
+
+		// FUNCTION: ENGINE 0x10726E50
+		// NONMATCHING: the engine loads the three components of the position before it stores them, ours stores each as
+		// soon as it is loaded (86.5 %)
+#ifdef NONMATCHING
+		int Server::TestCamera(Camera* camera, bool partial)
+		{
+			math::Plane planes[6];
+			camera->GetWorldPlane(0x10, &planes[0]);
+			camera->GetWorldPlane(0x20, &planes[1]);
+			camera->GetWorldPlane(8, &planes[2]);
+			camera->GetWorldPlane(4, &planes[3]);
+			camera->GetWorldPlane(1, &planes[4]);
+			camera->GetWorldPlane(2, &planes[5]);
+			math::Vector position = camera->GetPosition();
+			if (partial)
+			{
+				return TestAtMost6Partial(planes, 6, &position, choreo::gMinusOne);
+			}
+			return TestAtMost6(planes, 6, &position, choreo::gMinusOne);
+		}
+#endif
 
 		// FUNCTION: ENGINE 0x107272D0
 		void SlotList::Reserve(int count)

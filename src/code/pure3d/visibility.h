@@ -8,6 +8,7 @@
 #include "code/core/asynctask.h"
 #include "code/core/bitfield.h"
 #include "code/math/aabb.h"
+#include "code/math/plane.h"
 #include "code/math/sphere.h"
 #include "code/math/vector.h"
 
@@ -32,6 +33,8 @@ namespace pure3d
 
 	// 0x112817DC: the state a client is given when it leaves the server (name guess)
 	extern PartAnimationState gDefaultPartAnimationState;
+
+	class Camera;
 
 	namespace visibility
 	{
@@ -195,6 +198,28 @@ namespace pure3d
 			// 0x10727430 / 0x10727460: save the third result set on the stack, and take it back from there (names guessed)
 			void PushResults();
 			void PopResults();
+			// 0x10727020: tests the boxes of the clients that are active and in the fifth result set against the planes
+			// (a box is outside when the corner nearest a plane's inside is behind it, and skipped when its client's
+			// sphere is smaller than the minimum size) and sets the third result set's bit of those that are not
+			// outside, and the fourth's of those that cross a plane when `partial` is set; the third word is not used
+			// (name guess)
+			int TestPlanes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize, bool partial);
+			// 0x10779560 / 0x107795C0: TestPlanes with the flag cleared / set, for at most four planes; 0x10779590 /
+			// 0x107795F0 the same for at most six (names guessed)
+			int TestAtMost4(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost4Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost6(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost6Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			// 0x10727490: TestPlanes through the variant that fits the number of planes
+			int TestBoxes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize, bool partial);
+			// 0x10726E50: tests against the six planes of a camera's view volume, from the camera's position
+			int TestCamera(Camera* camera, bool partial);
 			// 0x10728190: makes the list at +0x10 again with room for that many entries (nothing when the count is the same;
 			// name guess)
 			void SetUnknown1F0(int count);

@@ -17,6 +17,8 @@ namespace core
 			mBits = other.mBits;
 		}
 		void ClearAll();
+		// 0x1071A770 (the unsigned int instance): takes all the flags of a word
+		void SetWord(T bits);
 		void Set(T bit);
 		void Clear(T bit);
 		bool Test(T bit) const;
