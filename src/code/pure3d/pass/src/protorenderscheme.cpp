@@ -152,19 +152,6 @@ namespace pure3d
 		return 0;
 	}
 
-	// FUNCTION: ENGINE 0x10719570
-	// Orders a name against the name of a node
-	static int ComparePassKey(const void* key, const container::TreeBase::Node* node)
-	{
-		const core::Name<core::CaseSensitiveKey>& name = *(const core::Name<core::CaseSensitiveKey>*)key;
-		const core::Name<core::CaseSensitiveKey>& nodeName = ((const RenderScheme::PassNode*)node)->name;
-		if (name < nodeName)
-		{
-			return -1;
-		}
-		return (nodeName < name) ? 1 : 0;
-	}
-
 	// FUNCTION: ENGINE 0x107195D0
 	Pass* ProtoRenderScheme::FindPass(const core::Name<core::CaseSensitiveKey>& name)
 	{
@@ -173,18 +160,18 @@ namespace pure3d
 		{
 			return lastFound;
 		}
-		PassNode* node = (PassNode*)passes.Find(ComparePassKey, &name);
+		PassNode* node = (PassNode*)passes.TreeBase::Find(PassMap::CompareKey, &name);
 		if (node != 0)
 		{
 			lastFoundHash[0] = hash[0];
 			lastFoundHash[1] = hash[1];
-			Pass* found = node->pass;
+			Pass* found = node->pair.value.pass;
 			lastFound = found;
 			return found;
 		}
 		for (node = (PassNode*)passes.First(); node != 0; node = (PassNode*)passes.Next(node))
 		{
-			Pass* found = node->pass->FindDescendant(name);
+			Pass* found = node->pair.value.pass->FindDescendant(name);
 			if (found != 0)
 			{
 				lastFoundHash[0] = hash[0];
@@ -299,3 +286,8 @@ namespace math
 		return this;
 	}
 }
+
+// ---- the instances of the tree of passes ----
+
+	// FUNCTION: ENGINE 0x10719570
+	template int container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::CompareKey(const void*, const container::TreeBase::Node*);

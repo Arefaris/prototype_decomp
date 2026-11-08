@@ -2,6 +2,18 @@
 // guesses.
 #include "code/pure3d/lighting.h"
 
+namespace engine
+{
+	// 0x111B8E44: the range shadows are drawn to (name guessed)
+	float gShadowRange = 200.0f;
+
+	// FUNCTION: ENGINE 0x1074ED00
+	void SetShadowRange(float range)
+	{
+		gShadowRange = range;
+	}
+}
+
 namespace pure3d
 {
 	// FUNCTION: ENGINE 0x1074ECE0

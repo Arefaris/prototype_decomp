@@ -8,6 +8,7 @@
 #include "code/core/asynctask.h"
 #include "code/core/bitfield.h"
 #include "code/math/aabb.h"
+#include "code/math/plane.h"
 #include "code/math/sphere.h"
 #include "code/math/vector.h"
 
@@ -104,7 +105,8 @@ namespace pure3d
 		struct BitFieldStack
 		{
 			BitSet results[5];
-			BitSet flags[1];
+			// The flag sets (at least eight: the pass tests copy the last two over results 2 and 3)
+			BitSet flags[8];
 		};
 
 		// RTTI pure3d::visibility::VisibilityTestTaskCallBack (base core::AsyncTaskCallback, one slot): the callback of a
@@ -139,6 +141,11 @@ namespace pure3d
 			// 0x10726930 / 0x10726950: the first client of a region in the bits, from the tables at +0xA0 / +0x94
 			int GetRegionBase(int region);
 			int GetRegionBase2(int region);
+			// 0x10728E30: takes a free task slot (-1 when there is none), fills its test from the arguments (the input
+			// bits, the output bits, the planes, the viewer, the server, the smallest box) and starts the task; the
+			// answer is the slot (name guess)
+			int StartTest(BitSet* input, BitSet* output, const math::Plane* planes, unsigned int planeCount,
+				const math::Vector* viewer, Server* server, float minimumSize, int unknownB0, int unknown1, int unknown2);
 			// 0x10728350: waits until the test of a task slot is done and marks the slot free (nothing for -1; name guess)
 			void FinishTest(int slot);
 
