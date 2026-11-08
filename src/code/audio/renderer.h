@@ -3,6 +3,8 @@
 #ifndef AUDIO_RENDERER_H
 #define AUDIO_RENDERER_H
 
+#include "code/om/string.h"
+
 namespace audio
 {
 	class RendererDriver;
@@ -12,6 +14,17 @@ namespace audio
 	public:
 		// 0x105D10E0 (name guessed): the driver the renderer uses, null when there is none
 		RendererDriver* GetDriver();
+		// 0x105D1420 / 0x105D1D70 / 0x105D1DE0 (names guessed): the driver the renderer uses, and the drivers it may use
+		void SetDriver(RendererDriver* driver);
+		void AddDriverKey(char* key);
+		void RemoveDriverKey(char* key);
+		// 0x105D1120 / 0x105D2340 (names guessed): reads the settings of the drivers from a file, and writes them
+		bool LoadSettings(const om::String& file);
+		void SaveSettings(const om::String& file);
+		// 0x105D1D10 / 0x105D1D30 / 0x105D1D60 (names guessed): the drivers in turn, and the driver of a name
+		RendererDriver* GetFirstDriver();
+		RendererDriver* GetNextDriver(RendererDriver* driver);
+		RendererDriver* FindDriver(const om::String& name);
 	};
 	// The instance (0x11276854)
 	extern Renderer* gRenderer;

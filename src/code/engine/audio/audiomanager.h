@@ -7,6 +7,7 @@
 
 #include "code/core/name.h"
 #include "code/math/vector.h"
+#include "code/om/allocation.h"
 #include "code/om/string.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 
@@ -54,14 +55,55 @@ namespace engine
 			const core::Name<core::CaseSensitiveKey>& sixth, const om::String& text);
 	};
 
+	// How the audio library is started (names guessed)
+	struct AudioConfig
+	{
+		unsigned int unknown0;
+		unsigned int unknown4;
+		unsigned int unknown8;
+		unsigned int unknownC;
+		unsigned int mode;  // 0x10: 0 for sound, 1 for the sound of a tool, anything else for none
+		unsigned int unknown14;
+		unsigned int unknown18;
+		unsigned int unknown1C;
+		unsigned int unknown20;
+		unsigned int unknown24;
+		unsigned int unknown28;
+		unsigned int unknown2C;
+	};
+
+	// What the audio library keeps of its start-up (0x14 bytes; names guessed)
+	struct AudioClockInfo
+	{
+		unsigned int lastTime;  // 0: when the clock was last updated
+		om::String language;  // 4
+		bool unknown10;  // 0x10: set when the configuration asks for no sound
+		bool unknown11;
+		OM_ALLOCATION(AudioClockInfo);
+	};
+
 	// The audio clock (another unit, singleton at 0x113275F0): advances by the milliseconds since its last update
 	class AudioClock
 	{
 	public:
+		// 0x10AA9FF0: starts the audio library with a configuration, which also becomes the one instance
+		explicit AudioClock(const AudioConfig* config);
+		// 0x10AAA420: stops the audio library
+		~AudioClock();
+		OM_ALLOCATION(AudioClock);
+		// 0x10AAA610 / 0x10AAA670: makes the instance, and deletes it
+		static void Create(const AudioConfig* config);
+		static void Destroy();
 		// 0x10AA9B40
 		static AudioClock* Get();
-		// 0x10AA9B50
+		// 0x10AA9B50: hands the milliseconds since the last update to the audio scheduler, frees the finished remote
+		// players and publishes the queued events
 		void Update();
+
+		AudioClockInfo* info;  // 0
+		bool unknown4;
+		bool unknown5;
+		static AudioClock* instance;  // 0x113275F0
 	};
 
 	struct MusicFade;

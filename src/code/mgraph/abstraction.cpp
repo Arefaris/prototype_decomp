@@ -107,6 +107,18 @@ namespace mgraph
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10AAAF20
+	const char* EmbeddedGraph::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAAF30
+	const char* LinkedGraph::AllocationTag()
+	{
+		return "";
+	}
+
 	// FUNCTION: ENGINE 0x10ACBFB0
 	LinkedGraph::~LinkedGraph()
 	{

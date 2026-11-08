@@ -26,6 +26,51 @@ namespace om
 	template<> void MetaSimpleType<String>::Slot6(void*);
 	template<> bool MetaSimpleType<Vector>::ReadBinary(BinaryStream*, void*);
 	template<> bool MetaSimpleType<__int64>::ReadText(TextValue const*, void*);
+	template<> void MetaSimpleType<__int64>::WriteText(TextValue*, void const*);
+	template<> bool MetaSimpleType<__int64>::ReadBinary(BinaryStream*, void*);
+	template<> bool MetaSimpleType<__int64>::WriteBinary(BinaryStream*, void const*);
+
+	// The text and binary forms of the 64-bit numbers go through the cached description of the type (the engine jumps into it)
+	// FUNCTION: ENGINE 0x10AA6E10
+	template<> bool MetaSimpleType<__int64>::ReadText(const TextValue* text, void* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<__int64>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(__int64));
+		}
+		return cache->ReadText(text, value);
+	}
+	// FUNCTION: ENGINE 0x10AA6E40
+	template<> void MetaSimpleType<__int64>::WriteText(TextValue* text, const void* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<__int64>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(__int64));
+		}
+		cache->WriteText(text, value);
+	}
+	// FUNCTION: ENGINE 0x10AA6E70
+	template<> bool MetaSimpleType<__int64>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<__int64>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(__int64));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+	// FUNCTION: ENGINE 0x10AA6EA0
+	template<> bool MetaSimpleType<__int64>::WriteBinary(BinaryStream* stream, const void* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<__int64>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(__int64));
+		}
+		return cache->WriteBinary(stream, value);
+	}
 
 	// FUNCTION: ENGINE 0x10AA2770
 	template void MetaSimpleType<unsigned char>::Create(ClassName const&);

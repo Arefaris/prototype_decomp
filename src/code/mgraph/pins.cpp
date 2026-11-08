@@ -76,6 +76,8 @@ namespace mgraph
 	// FUNCTION: ENGINE 0x10B0BE50
 	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<DynamicArray<float,unsigned short> > >::GetPacketTypeCached();
 	// FUNCTION: ENGINE 0x10B0C050
+	template mgraph::PinChannelData* mgraph::InputPin<mgraph::Packet<unsigned int> >::GetChannelData();
+	// FUNCTION: ENGINE 0x10AB2DB0
 	template mgraph::PinChannelData* mgraph::InputPin<mgraph::Packet<float> >::GetChannelData();
 	// FUNCTION: ENGINE 0x10B0C0A0
 	template void mgraph::InputPin<mgraph::Packet<float> >::operator delete(void*);
@@ -1310,8 +1312,12 @@ namespace mgraph
 	// FUNCTION: ENGINE 0x10B2EC50
 	template MetaTypeBase* mgraph::InputPin<mgraph::Packet<Vector> >::GetPacketTypeCached();
 	// FUNCTION: ENGINE 0x10B2EC70
-	template void mgraph::InputPin<mgraph::Packet<float> >::SetChannelOwner(void*);
+	template void mgraph::InputPin<mgraph::Packet<Vector> >::SetChannelOwner(void*);
 	// FUNCTION: ENGINE 0x10B2EC80
+	template bool mgraph::InputPin<mgraph::Packet<Vector> >::IsChannelOwner(void*);
+	// FUNCTION: ENGINE 0x10AB2FF0
+	template void mgraph::InputPin<mgraph::Packet<float> >::SetChannelOwner(void*);
+	// FUNCTION: ENGINE 0x10AB3000
 	template bool mgraph::InputPin<mgraph::Packet<float> >::IsChannelOwner(void*);
 	// FUNCTION: ENGINE 0x10B2ECC0
 	template void* mgraph::ConcreteToConcreteGraphConnection<mgraph::Packet<Vector> >::operator new(size_t);
