@@ -236,6 +236,30 @@ namespace proto
 				return new FreezeScaleAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C0580
+			const fight::Name& FreezeScaleTrack::GetPartition() const
+			{
+				return partition;
+			}
+
+			// FUNCTION: ENGINE 0x100C0590
+			int FreezeScaleTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100C05A0
+			float FreezeScaleTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C05B0
+			float FreezeScaleTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<FreezeScaleTrack>;
 			template class fight::PropertyName<FreezeScaleTrack>;

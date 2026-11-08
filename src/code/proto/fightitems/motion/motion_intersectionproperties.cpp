@@ -131,6 +131,24 @@ namespace proto
 					{ fight::Name("ColliderType", 0) },
 					{ fight::Name("CollideWithType", 0) }
 				};
+			// FUNCTION: ENGINE 0x100DB7C0
+			int IntersectionPropertiesCondition::GetType() const
+			{
+				return type;
+			}
+
+			// FUNCTION: ENGINE 0x100DB7D0
+			int IntersectionPropertiesCondition::GetColliderBits() const
+			{
+				return colliderBits;
+			}
+
+			// FUNCTION: ENGINE 0x100DB7E0
+			bool IntersectionPropertiesCondition::GetMatch() const
+			{
+				return match;
+			}
+
 		}
 	}
 }

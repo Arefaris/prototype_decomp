@@ -106,6 +106,18 @@ namespace proto
 				return fight::CompareNames(compare, attributeValue, &value);
 			}
 
+			// FUNCTION: ENGINE 0x100C1E00
+			int GenderCondition::GetCompare() const
+			{
+				return compare;
+			}
+
+			// FUNCTION: ENGINE 0x100C1E10
+			const fight::Name& GenderCondition::GetValue() const
+			{
+				return value;
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<GenderCondition>;
 			template class fight::PropertyName<GenderCondition>;

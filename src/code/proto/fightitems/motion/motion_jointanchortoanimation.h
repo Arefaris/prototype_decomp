@@ -43,6 +43,12 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetJoint() const;
+				const fight::Name& GetAnimation() const;
+				float GetFrame() const;
+				int GetPriority() const;
+
 					fight::Name animation;  // +0x10
 					fight::Name joint;  // +0x18
 					float frame;  // +0x20

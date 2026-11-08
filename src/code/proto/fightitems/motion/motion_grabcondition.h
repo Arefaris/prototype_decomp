@@ -109,6 +109,10 @@ namespace proto
 				static void ClearProperties();
 
 					unsigned char unknownC[0x4];
+				// Getters of the members (the engine keeps their copies)
+				bool GetHave() const;
+				bool GetUseStoredProperties() const;
+
 					fight::Name validGrabbableClass;  // +0x10
 					float range;  // +0x18
 					int collideWith;  // +0x1C

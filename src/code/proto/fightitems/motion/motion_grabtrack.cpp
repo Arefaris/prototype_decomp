@@ -3912,6 +3912,497 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100C42D0
+			int GrabSlotDetachThrowTrack::GetLinearVelocityReference() const
+			{
+				return linearVelocityReference;
+			}
+
+			// FUNCTION: ENGINE 0x100C42E0
+			math::Vector GrabSlotDetachThrowTrack::GetAddedLinearVelocity() const
+			{
+				return addedLinearVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100C4300
+			math::Vector GrabSlotDetachThrowTrack::GetAddedAngularVelocity() const
+			{
+				return addedAngularVelocity;
+			}
+
+			// FUNCTION: ENGINE 0x100C4340
+			bool GrabSetGrabbingTimerTrack::GetIsGrabAttack() const
+			{
+				return isGrabAttack;
+			}
+
+			// FUNCTION: ENGINE 0x100C43A0
+			math::Vector GrabSlotReverseAttachmentTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C43C0
+			math::Vector GrabSlotReverseAttachmentTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C43E0
+			const fight::Name& GrabSlotReverseAttachmentTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C43F0
+			math::Vector GrabSlotReverseAttachmentTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4410
+			math::Vector GrabSlotReverseAttachmentTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4550
+			int ReactionHitGrabTrack::GetObject() const
+			{
+				return object;
+			}
+
+			// FUNCTION: ENGINE 0x100C4560
+			bool ReactionHitGrabTrack::GetReverseAttachment() const
+			{
+				return reverseAttachment;
+			}
+
+			// FUNCTION: ENGINE 0x100C4690
+			int AllowGrabbingTrack::GetOnBegin() const
+			{
+				return onBegin;
+			}
+
+			// FUNCTION: ENGINE 0x100C46A0
+			int AllowGrabbingTrack::GetOnEnd() const
+			{
+				return onEnd;
+			}
+
+			// FUNCTION: ENGINE 0x100C4720
+			bool GrabbedUpdateAttachmentTrack::GetUpdateRotationOffset() const
+			{
+				return updateRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4730
+			math::Vector GrabbedUpdateAttachmentTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4750
+			const fight::Name& GrabbedUpdateAttachmentTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4760
+			math::Vector GrabbedUpdateAttachmentTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4780
+			math::Vector GrabbedUpdateAttachmentTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C47A0
+			float GrabbedUpdateAttachmentTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C47B0
+			int GrabbedUpdateAttachmentTrack::GetPhysicsMode() const
+			{
+				return physicsMode;
+			}
+
+			// FUNCTION: ENGINE 0x100C47C0
+			const fight::Name& GrabGrabTargetTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100C47D0
+			const fight::Name& GrabGrabTargetTrack::GetParentJoint() const
+			{
+				return parentJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C47E0
+			math::Vector GrabGrabTargetTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4810
+			math::Vector GrabGrabTargetTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4840
+			const fight::Name& GrabGrabTargetTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4850
+			math::Vector GrabGrabTargetTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4870
+			math::Vector GrabGrabTargetTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C48A0
+			float GrabGrabTargetTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C48D0
+			int GrabGrabTargetTrack::GetInterruptPriority() const
+			{
+				return interruptPriority;
+			}
+
+			// FUNCTION: ENGINE 0x100C4900
+			bool GrabSlotUpdateAttachmentTrack::GetOverrideParentTranslationJoint() const
+			{
+				return overrideParentTranslationJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4910
+			const fight::Name& GrabSlotUpdateAttachmentTrack::GetParentTranslationJoint() const
+			{
+				return parentTranslationJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4920
+			math::Vector GrabSlotUpdateAttachmentTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4940
+			math::Vector GrabSlotUpdateAttachmentTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4960
+			const fight::Name& GrabSlotUpdateAttachmentTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4970
+			bool GrabSlotUpdateAttachmentTrack::GetOverrideChildTranslationJoint() const
+			{
+				return overrideChildTranslationJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4980
+			const fight::Name& GrabSlotUpdateAttachmentTrack::GetChildTranslationJoint() const
+			{
+				return childTranslationJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4990
+			math::Vector GrabSlotUpdateAttachmentTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C49B0
+			math::Vector GrabSlotUpdateAttachmentTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C49D0
+			bool GrabSlotUpdateAttachmentTrack::GetConsiderChildAlternateRotation() const
+			{
+				return considerChildAlternateRotation;
+			}
+
+			// FUNCTION: ENGINE 0x100C49E0
+			math::Vector GrabSlotUpdateAttachmentTrack::GetChildAlternateRotationOffset() const
+			{
+				return childAlternateRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A00
+			float GrabSlotUpdateAttachmentTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A10
+			int GrabSlotUpdateAttachmentTrack::GetPhysicsMode() const
+			{
+				return physicsMode;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A20
+			bool GrabPlayerTrack::GetUseLocalSpace() const
+			{
+				return useLocalSpace;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A30
+			int GrabPlayerTrack::GetGrabbingPlayer() const
+			{
+				return grabbingPlayer;
+			}
+
+			// FUNCTION: ENGINE 0x100C41E0
+			const fight::Name& GrabSlotUpdateAttachmentWithRestoreTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100C41F0
+			const fight::Name& GrabSlotUpdateAttachmentWithRestoreTrack::GetParentJoint() const
+			{
+				return parentJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4200
+			math::Vector GrabSlotUpdateAttachmentWithRestoreTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4220
+			math::Vector GrabSlotUpdateAttachmentWithRestoreTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4240
+			const fight::Name& GrabSlotUpdateAttachmentWithRestoreTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4250
+			math::Vector GrabSlotUpdateAttachmentWithRestoreTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4270
+			math::Vector GrabSlotUpdateAttachmentWithRestoreTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4290
+			float GrabSlotUpdateAttachmentWithRestoreTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C42A0
+			int GrabSlotUpdateAttachmentWithRestoreTrack::GetPhysicsMode() const
+			{
+				return physicsMode;
+			}
+
+			// FUNCTION: ENGINE 0x100C4430
+			float GrabSlotReverseAttachmentTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C4440
+			int GrabSlotReverseAttachmentTrack::GetPhysicsMode() const
+			{
+				return physicsMode;
+			}
+
+			// FUNCTION: ENGINE 0x100C4570
+			const fight::Name& ReactionHitGrabTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100C4580
+			const fight::Name& ReactionHitGrabTrack::GetParentJoint() const
+			{
+				return parentJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4590
+			math::Vector ReactionHitGrabTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C45B0
+			math::Vector ReactionHitGrabTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C45D0
+			const fight::Name& ReactionHitGrabTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C45E0
+			math::Vector ReactionHitGrabTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4600
+			math::Vector ReactionHitGrabTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4620
+			float ReactionHitGrabTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100C4700
+			math::Vector GrabbedUpdateAttachmentTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C48E0
+			const fight::Name& GrabSlotUpdateAttachmentTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100C48F0
+			const fight::Name& GrabSlotUpdateAttachmentTrack::GetParentJoint() const
+			{
+				return parentJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A40
+			int GrabPlayerTrack::GetGrabbedPlayer() const
+			{
+				return grabbedPlayer;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A50
+			int GrabPlayerTrack::GetActionOnEnd() const
+			{
+				return actionOnEnd;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A60
+			const fight::Name& GrabPlayerTrack::GetGrabSlot() const
+			{
+				return grabSlot;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A70
+			const fight::Name& GrabPlayerTrack::GetParentJoint() const
+			{
+				return parentJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4A80
+			math::Vector GrabPlayerTrack::GetParentPositionOffset() const
+			{
+				return parentPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4AA0
+			math::Vector GrabPlayerTrack::GetParentRotationOffset() const
+			{
+				return parentRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4AC0
+			const fight::Name& GrabPlayerTrack::GetChildJoint() const
+			{
+				return childJoint;
+			}
+
+			// FUNCTION: ENGINE 0x100C4AD0
+			math::Vector GrabPlayerTrack::GetChildPositionOffset() const
+			{
+				return childPositionOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4AF0
+			math::Vector GrabPlayerTrack::GetChildRotationOffset() const
+			{
+				return childRotationOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100C4B10
+			float GrabPlayerTrack::GetBlendTime() const
+			{
+				return blendTime;
+			}
+
+			// FUNCTION: ENGINE 0x100CC1C0
+			fight::Action* GrabSlotUpdateAttachmentWithRestoreTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotUpdateAttachmentWithRestoreAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC260
+			fight::Action* GrabPlayerTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabPlayerAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC3A0
+			fight::Action* GrabSlotDetachThrowTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotDetachThrowAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC940
+			fight::Action* GrabbedExecuteUsingParentTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabbedExecuteUsingParentAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC990
+			fight::Action* GrabSlotExecuteUsingChildTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotExecuteUsingChildAction(this, handle);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<GrabSlotUpdateAttachmentWithRestoreTrack>;
 			template class fight::PropertyNameList<GrabSlotUpdateAttachmentWithRestoreTrack>;

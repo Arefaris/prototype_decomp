@@ -46,6 +46,17 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
 					fight::Name parentJoint;  // +0x20
@@ -93,6 +104,11 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetLinearVelocityReference() const;
+				math::Vector GetAddedLinearVelocity() const;
+				math::Vector GetAddedAngularVelocity() const;
 
 					fight::Name grabSlot;  // +0x10
 					math::Vector addedAngularVelocity;  // +0x18
@@ -167,6 +183,9 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetIsGrabAttack() const;
 
 					float duration;  // +0x10
 					bool isGrabAttack;  // +0x14
@@ -247,6 +266,15 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name giverGrabSlot;  // +0x18
@@ -590,6 +618,18 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetObject() const;
+				bool GetReverseAttachment() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
 					fight::Name parentJoint;  // +0x20
@@ -712,6 +752,10 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetOnBegin() const;
+				int GetOnEnd() const;
 
 					float timeBegin;  // +0x10
 					float timeEnd;  // +0x14
@@ -864,6 +908,16 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				bool GetUpdateRotationOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
+				math::Vector GetParentPositionOffset() const;
+
 					fight::Name childJoint;  // +0x10
 					fight::Name parentJoint;  // +0x18
 					math::Vector childPositionOffset;  // +0x20
@@ -916,6 +970,17 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
+				int GetInterruptPriority() const;
 
 					fight::BranchHolder giverBranch;  // +0x10
 					fight::BranchHolder receiverBranch;  // +0x34
@@ -974,6 +1039,23 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetOverrideParentTranslationJoint() const;
+				const fight::Name& GetParentTranslationJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				bool GetOverrideChildTranslationJoint() const;
+				const fight::Name& GetChildTranslationJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				bool GetConsiderChildAlternateRotation() const;
+				math::Vector GetChildAlternateRotationOffset() const;
+				float GetBlendTime() const;
+				int GetPhysicsMode() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name childTranslationJoint;  // +0x18
@@ -1034,6 +1116,20 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetUseLocalSpace() const;
+				int GetGrabbingPlayer() const;
+				int GetGrabbedPlayer() const;
+				int GetActionOnEnd() const;
+				const fight::Name& GetGrabSlot() const;
+				const fight::Name& GetParentJoint() const;
+				math::Vector GetParentPositionOffset() const;
+				math::Vector GetParentRotationOffset() const;
+				const fight::Name& GetChildJoint() const;
+				math::Vector GetChildPositionOffset() const;
+				math::Vector GetChildRotationOffset() const;
+				float GetBlendTime() const;
 
 					fight::Name childJoint;  // +0x10
 					fight::Name grabSlot;  // +0x18
@@ -1495,6 +1591,56 @@ namespace proto
 
 				core::Link<ReactionHitGrabTrack> link;  // +0x1C
 				core::IRefCount* owner;  // +0x28
+			};
+
+			// RTTI: proto::fightitems::motion::GrabSlotUpdateAttachmentWithRestoreAction (0xD0 bytes); its constructor stays the engine's
+			class GrabSlotUpdateAttachmentWithRestoreAction : public fight::Action
+			{
+			public:
+				// 0x100C7EF0
+				GrabSlotUpdateAttachmentWithRestoreAction(GrabSlotUpdateAttachmentWithRestoreTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0xB4];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabPlayerAction (0x30 bytes); its constructor stays the engine's
+			class GrabPlayerAction : public fight::Action
+			{
+			public:
+				// 0x100C8750
+				GrabPlayerAction(GrabPlayerTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabSlotDetachThrowAction (0x78 bytes); its constructor stays the engine's
+			class GrabSlotDetachThrowAction : public fight::Action
+			{
+			public:
+				// 0x100C95E0
+				GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabbedExecuteUsingParentAction (0x78 bytes); its constructor stays the engine's
+			class GrabbedExecuteUsingParentAction : public fight::Action
+			{
+			public:
+				// 0x100CAB90
+				GrabbedExecuteUsingParentAction(GrabbedExecuteUsingParentTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabSlotExecuteUsingChildAction (0x78 bytes); its constructor stays the engine's
+			class GrabSlotExecuteUsingChildAction : public fight::Action
+			{
+			public:
+				// 0x100CADB0
+				GrabSlotExecuteUsingChildAction(GrabSlotExecuteUsingChildTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
 			};
 
 			// ---- actions end

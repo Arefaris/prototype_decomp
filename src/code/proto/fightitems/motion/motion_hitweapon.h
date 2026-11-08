@@ -4,6 +4,8 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/fightitems/motion/motion_collision.h"
 
 namespace proto
 {
@@ -57,6 +59,21 @@ namespace proto
 			fight::TrackFactory* CreateHitWeaponTrackFactory(const char* name);
 			void RegisterHitWeaponTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+			// ---- actions begin
+			// RTTI: proto::fightitems::motion::HitWeaponAction (0xA8 bytes); its constructor stays the engine's
+			class HitWeaponAction : public CollisionAction
+			{
+			public:
+				// 0x100D5D40
+				HitWeaponAction(fight::Track* listener, HitWeaponTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				// vftable slot 24 (the base's pure slot; the other overrides are not recovered)
+				virtual void Slot24(engine::GameObject* object);
+
+				unsigned char unknown9C[0xC];
+			};
+
+			// ---- actions end
 		}
 	}
 }

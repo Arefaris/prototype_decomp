@@ -40,6 +40,12 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				math::Vector GetImpulse() const;
+				const fight::Name& GetJoint() const;
+				math::Vector GetOffset() const;
+				math::Vector GetOrientation() const;
+
 					fight::Name joint;  // +0x10
 					math::Vector impulse;  // +0x18
 					math::Vector offset;  // +0x24

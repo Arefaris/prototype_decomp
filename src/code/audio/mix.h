@@ -54,7 +54,9 @@ namespace audio
 		bool muted;  // 0x28
 		bool solo;
 		bool pause;
-		char unknown2B[0x15];
+		char unknown2B;
+		om::TreeNode node;  // 0x2C: the entry in the mixer's tree of strips by name
+		int unknown3C;
 	};
 
 	// An entity of the mixer: a set of strips (0x48 bytes)
@@ -75,6 +77,12 @@ namespace audio
 		OM_ENTITY_ALLOCATION(Mix);
 
 		// 0x105CC0D0 / 0x105CC0E0 and 0x105CC0F0 / 0x105CC100 (the times are milliseconds)
+		// 0x105CE040 / 0x105CEE60 / 0x105CF7B0: takes a strip out of the tree of strips by name, the strip of a name, and
+		// enters a strip (names guessed)
+		void RemoveStripFromTree(MixStrip* strip);
+		MixStrip* FindStrip(const om::ClassName* name);
+		bool InsertStrip(MixStrip* strip);
+
 		unsigned int GetFadeInTime() const;
 		void SetFadeInTime(unsigned int newFadeInTime);
 		unsigned int GetFadeOutTime() const;

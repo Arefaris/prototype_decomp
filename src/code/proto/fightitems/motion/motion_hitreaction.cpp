@@ -530,6 +530,170 @@ namespace proto
 			template class fight::PropertyConditionGroup<ReactionHitExecuteTrack>;
 			template class fight::TrackFactoryTemplate<ReactionHitExecuteTrack>;
 			template class fight::TrackFactoryCasterTemplate<ReactionHitExecuteTrack>;
+			// FUNCTION: ENGINE 0x100D3DC0
+			float HitReactionTrack::GetReactionTimeMin() const
+			{
+				return reactionTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3DD0
+			float HitReactionTrack::GetReactionTimeMax() const
+			{
+				return reactionTimeMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3DE0
+			float HitReactionTrack::GetReactionDistanceMin() const
+			{
+				return reactionDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3DF0
+			float HitReactionTrack::GetReactionDistanceMax() const
+			{
+				return reactionDistanceMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E00
+			float HitReactionTrack::GetReactionHeightMin() const
+			{
+				return reactionHeightMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E10
+			float HitReactionTrack::GetReactionHeightMax() const
+			{
+				return reactionHeightMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E20
+			math::Vector HitReactionTrack::GetReactionDirection() const
+			{
+				return reactionDirection;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E40
+			int HitReactionTrack::GetAttackType() const
+			{
+				return attackType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E50
+			const fight::Name& HitReactionTrack::GetHitType() const
+			{
+				return hitType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3E60
+			int HitReactionTrack::GetDamageType() const
+			{
+				return damageType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3EA0
+			float ReactionHitExecuteTrack::GetReactionTimeMin() const
+			{
+				return reactionTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3EB0
+			float ReactionHitExecuteTrack::GetReactionTimeMax() const
+			{
+				return reactionTimeMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3EC0
+			float ReactionHitExecuteTrack::GetReactionDistanceMin() const
+			{
+				return reactionDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3ED0
+			float ReactionHitExecuteTrack::GetReactionDistanceMax() const
+			{
+				return reactionDistanceMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3EE0
+			float ReactionHitExecuteTrack::GetReactionHeightMin() const
+			{
+				return reactionHeightMin;
+			}
+
+			// FUNCTION: ENGINE 0x100D3EF0
+			float ReactionHitExecuteTrack::GetReactionHeightMax() const
+			{
+				return reactionHeightMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F00
+			math::Vector ReactionHitExecuteTrack::GetReactionDirection() const
+			{
+				return reactionDirection;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F20
+			float ReactionHitExecuteTrack::GetExtraDamage() const
+			{
+				return extraDamage;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F30
+			bool ReactionHitExecuteTrack::GetUseOriginator() const
+			{
+				return useOriginator;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F40
+			bool ReactionHitExecuteTrack::GetSendAlert() const
+			{
+				return sendAlert;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F50
+			int ReactionHitExecuteTrack::GetAttackType() const
+			{
+				return attackType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F60
+			const fight::Name& ReactionHitExecuteTrack::GetHitType() const
+			{
+				return hitType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F70
+			int ReactionHitExecuteTrack::GetDamageType() const
+			{
+				return damageType;
+			}
+
+			// FUNCTION: ENGINE 0x100D3F80
+			const fight::Name& ReactionHitExecuteTrack::GetCollisionFlag() const
+			{
+				return collisionFlag;
+			}
+
+			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D5960
+			fight::Action* HitReactionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new HitReactionAction(this, owner, effect);
+			}
+
+			// FUNCTION: ENGINE 0x100D59A0
+			fight::Action* ReactionHitExecuteTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new ReactionHitExecuteAction(listener, this, owner, effect);
+			}
+
+			// FUNCTION: ENGINE 0x100D59F0
+			fight::Action* ReactionTimeExecuteTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new ReactionTimeExecuteAction(listener, this, effect, owner);
+			}
+
+			// ---- actions end
 		}
 	}
 }

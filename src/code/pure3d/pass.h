@@ -77,6 +77,14 @@ namespace pure3d
 
 	class LightingInputs;
 
+	// 0x111B8EC4: the handle of the visibility test a pass started, -1 when none is running (name guessed)
+	extern int gVisibilityTestHandle;
+	// 0x11282AA8 / 0x11282AAC: two words the visibility test is given (names guessed)
+	extern int gVisibilityTestWord0;
+	extern int gVisibilityTestWord1;
+	// 0x11282ABC: set while the visibility test of a pass runs
+	extern bool gVisibilityTestActive;
+
 	// 0x11282AB0 / 0x11282AB4: what GetLightingInputs and GetParts hand out (names guessed)
 	extern LightingInputs* gPassLightingInputs;
 	extern PartList* gPassParts;

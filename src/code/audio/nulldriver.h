@@ -40,6 +40,11 @@ namespace audio
 		virtual bool Slot5();
 		OM_ALLOCATION(NullRendererDriver);
 
+		// 0x11327664 (name guessed)
+		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
+
 		char unknown7C[0x10];
 		unsigned char buffer[0x5000];  // 0x8C
 		unsigned char* alignedBuffer;  // 0x508C

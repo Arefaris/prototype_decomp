@@ -33,6 +33,10 @@ namespace proto
 				static void ClearProperties();
 
 					unsigned char unknownC[0x4];
+				// Getters of the members (the engine keeps their copies)
+				int GetCompare() const;
+				const fight::Name& GetValue() const;
+
 					fight::Name value;  // +0x10
 					int compare;  // +0x18
 					unsigned char unknown1C[0x4];

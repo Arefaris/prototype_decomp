@@ -232,6 +232,66 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100DB9A0
+			const fight::Name& JointTrack::GetJoint() const
+			{
+				return joint;
+			}
+
+			// FUNCTION: ENGINE 0x100DB9B0
+			bool JointTrack::GetUseRestPose() const
+			{
+				return useRestPose;
+			}
+
+			// FUNCTION: ENGINE 0x100DB9C0
+			bool JointTrack::GetHasTranslation() const
+			{
+				return hasTranslation;
+			}
+
+			// FUNCTION: ENGINE 0x100DB9D0
+			math::Vector JointTrack::GetTranslation() const
+			{
+				return translation;
+			}
+
+			// FUNCTION: ENGINE 0x100DB9F0
+			bool JointTrack::GetHasRotation() const
+			{
+				return hasRotation;
+			}
+
+			// FUNCTION: ENGINE 0x100DBA00
+			math::Vector JointTrack::GetRotation() const
+			{
+				return rotation;
+			}
+
+			// FUNCTION: ENGINE 0x100DBA20
+			int JointTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100DBA30
+			bool JointTrack::GetAutomaticBlendTimes() const
+			{
+				return automaticBlendTimes;
+			}
+
+			// FUNCTION: ENGINE 0x100DBA40
+			float JointTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100DBA50
+			float JointTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JointTrack>;
 			template class fight::PropertyNameList<JointTrack>;

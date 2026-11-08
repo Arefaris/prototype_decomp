@@ -3,6 +3,7 @@
 // of the envelope data.
 #include "code/mgraph/envelope.h"
 #include "code/om/delegate.h"
+#include "code/om/dynamicobject.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/invoke.h"
 #include "code/om/metaclass.h"
@@ -43,6 +44,28 @@ namespace om
 	{
 		return text->children.FindFirst(CompareNodeName, &name);
 	}
+
+	// FUNCTION: ENGINE 0x10AB1540
+	template type_info const* Factory<DynamicPropertyBase,DynamicProperty<mgraph::EnvelopeData> >::GetType();
+	// Left to the engine: the default constructor of the envelope data is a call in the engine (25.0 %)
+	// FUNCTION: ENGINE 0x10AB5600
+	// NONMATCHING: the property's default constructor calls the envelope data's constructor, ours expands it
+#ifdef NONMATCHING
+	template DynamicPropertyBase* Factory<DynamicPropertyBase,DynamicProperty<mgraph::EnvelopeData> >::Create(void*);
+#endif
+	template<> DynamicPropertyBase* Factory<DynamicPropertyBase,DynamicProperty<mgraph::EnvelopeData> >::Create(void*);
+	// FUNCTION: ENGINE 0x10AB1520
+	template<> Factory<DynamicPropertyBase,DynamicProperty<mgraph::EnvelopeData> >::Factory(const ClassName& newKey) :
+		FactoryBase<DynamicPropertyBase>(newKey)
+	{
+	}
+	// FUNCTION: ENGINE 0x10AB35E0
+	template void PropertyFactories::Register<DynamicProperty<mgraph::EnvelopeData> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AB0B90
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<mgraph::EnvelopeData> >::AllocationTag();
+
+	// FUNCTION: ENGINE 0x10AB1E60
+	template void PropertyFactories::Unregister<DynamicProperty<mgraph::EnvelopeData> >();
 
 	// FUNCTION: ENGINE 0x10AB1750
 	bool ReadText(const TextValue* text, VectorT<float, 2>* vector)

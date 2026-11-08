@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -46,6 +47,18 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				float GetReactionTimeMin() const;
+				float GetReactionTimeMax() const;
+				float GetReactionDistanceMin() const;
+				float GetReactionDistanceMax() const;
+				float GetReactionHeightMin() const;
+				float GetReactionHeightMax() const;
+				math::Vector GetReactionDirection() const;
+				int GetAttackType() const;
+				const fight::Name& GetHitType() const;
+				int GetDamageType() const;
 
 					fight::Name collisionFlag;  // +0x10
 					fight::Name hitType;  // +0x18
@@ -145,6 +158,22 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetReactionTimeMin() const;
+				float GetReactionTimeMax() const;
+				float GetReactionDistanceMin() const;
+				float GetReactionDistanceMax() const;
+				float GetReactionHeightMin() const;
+				float GetReactionHeightMax() const;
+				math::Vector GetReactionDirection() const;
+				float GetExtraDamage() const;
+				bool GetUseOriginator() const;
+				bool GetSendAlert() const;
+				int GetAttackType() const;
+				const fight::Name& GetHitType() const;
+				int GetDamageType() const;
+				const fight::Name& GetCollisionFlag() const;
+
 					fight::BranchHolder branch;  // +0x10
 					unsigned char unknown34[0x4];
 					fight::Name collisionFlag;  // +0x38
@@ -171,6 +200,38 @@ namespace proto
 			fight::TrackFactory* CreateReactionHitExecuteTrackFactory(const char* name);
 			void RegisterReactionHitExecuteTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+			// ---- actions begin
+			// RTTI: proto::fightitems::motion::HitReactionAction (0x80 bytes); its constructor stays the engine's
+			class HitReactionAction : public fight::Action
+			{
+			public:
+				// 0x100D4600
+				HitReactionAction(HitReactionTrack* newTrack, core::IRefCount* owner, core::IRefCount* effect);
+
+				unsigned char unknown1C[0x64];
+			};
+
+			// RTTI: proto::fightitems::motion::ReactionHitExecuteAction (0x90 bytes); its constructor stays the engine's
+			class ReactionHitExecuteAction : public fight::Action
+			{
+			public:
+				// 0x100D4D20
+				ReactionHitExecuteAction(fight::Track* listener, ReactionHitExecuteTrack* newTrack, core::IRefCount* owner, core::IRefCount* effect);
+
+				unsigned char unknown1C[0x74];
+			};
+
+			// RTTI: proto::fightitems::motion::ReactionTimeExecuteAction (0x88 bytes); its constructor stays the engine's
+			class ReactionTimeExecuteAction : public fight::Action
+			{
+			public:
+				// 0x100D5800
+				ReactionTimeExecuteAction(fight::Track* listener, ReactionTimeExecuteTrack* newTrack, core::IRefCount* effect, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x6C];
+			};
+
+			// ---- actions end
 		}
 	}
 }

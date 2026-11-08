@@ -6453,6 +6453,24 @@ namespace mgraph
 	template Vector* mgraph::Packet<Vector>::GetData();
 	// FUNCTION: ENGINE 0x10AE1740
 	template Vector const* mgraph::Packet<Vector>::GetData() const;
+	// FUNCTION: ENGINE 0x10AB0E50
+	template void mgraph::Packet<float>::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB0740
+	template float* mgraph::Packet<float>::GetData();
+	// FUNCTION: ENGINE 0x10AB0750
+	template float const* mgraph::Packet<float>::GetData() const;
+	// FUNCTION: ENGINE 0x10AB2410
+	template void mgraph::Packet<mgraph::EnvelopeData>::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB0760
+	template mgraph::EnvelopeData* mgraph::Packet<mgraph::EnvelopeData>::GetData();
+	// FUNCTION: ENGINE 0x10AB0770
+	template mgraph::EnvelopeData const* mgraph::Packet<mgraph::EnvelopeData>::GetData() const;
+	// FUNCTION: ENGINE 0x10AB2470
+	template void mgraph::Packet<DynamicArray<float,unsigned short> >::Slot0(int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB0780
+	template DynamicArray<float,unsigned short>* mgraph::Packet<DynamicArray<float,unsigned short> >::GetData();
+	// FUNCTION: ENGINE 0x10AB0790
+	template DynamicArray<float,unsigned short> const* mgraph::Packet<DynamicArray<float,unsigned short> >::GetData() const;
 	// FUNCTION: ENGINE 0x10AE1770
 	template void* mgraph::InputPin<mgraph::Packet<mgraph::TriggerData>>::operator new(size_t);
 	// FUNCTION: ENGINE 0x10AE1790
@@ -6487,6 +6505,12 @@ namespace mgraph
 	template void* mgraph::InputPin<mgraph::Packet<String>>::operator new(size_t);
 	// FUNCTION: ENGINE 0x10AE71C0
 	template void* mgraph::InputPin<mgraph::Packet<Complex>>::operator new(size_t);
+	// FUNCTION: ENGINE 0x10AB1C50
+	template void mgraph::Packet<float>::Assign(mgraph::Packet<float> const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB26F0
+	template void mgraph::Packet<mgraph::EnvelopeData>::Assign(mgraph::Packet<mgraph::EnvelopeData> const&, int, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB27E0
+	template void mgraph::Packet<DynamicArray<float,unsigned short> >::Assign(mgraph::Packet<DynamicArray<float,unsigned short> > const&, int, om::Allocator*);
 	// FUNCTION: ENGINE 0x10AF3010
 	template void mgraph::Packet<mgraph::TriggerData>::Assign(mgraph::Packet<mgraph::TriggerData> const&, int, om::Allocator*);
 	// FUNCTION: ENGINE 0x10AF30D0
@@ -6707,6 +6731,18 @@ namespace om
 namespace mgraph
 {
 	using namespace om;
+	// FUNCTION: ENGINE 0x10AB0980
+	template const char* mgraph::PacketBlock<float>::AllocationTag();
+	// FUNCTION: ENGINE 0x10AB0990
+	template const char* mgraph::PacketBlock<mgraph::EnvelopeData>::AllocationTag();
+	// FUNCTION: ENGINE 0x10AB09A0
+	template const char* mgraph::PacketBlock<DynamicArray<float,unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10AB0FA0
+	template void* mgraph::PacketBlock<float>::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB0FC0
+	template void* mgraph::PacketBlock<mgraph::EnvelopeData>::operator new(size_t, om::Allocator*);
+	// FUNCTION: ENGINE 0x10AB0FE0
+	template void* mgraph::PacketBlock<DynamicArray<float,unsigned short> >::operator new(size_t, om::Allocator*);
 	// FUNCTION: ENGINE 0x10AE1CC0
 	template void* mgraph::PacketBlock<mgraph::TriggerData>::operator new(size_t, om::Allocator*);
 	// FUNCTION: ENGINE 0x10AE1CE0

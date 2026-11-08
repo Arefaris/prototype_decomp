@@ -13,6 +13,7 @@
 #include "code/om/metatype.h"
 #include "code/om/name.h"
 #include "code/om/textvalue.h"
+#include "code/om/tree.h"
 
 namespace om
 {
@@ -314,16 +315,17 @@ namespace om
 	template<class B> class FactoryBase
 	{
 	public:
-		FactoryBase()
-		{
-		}
+		// 0x10A9D3A0 (the engine's copy for the dynamic properties): keeps the key the factory is registered under
+		explicit FactoryBase(const ClassName& newKey);
 		virtual ~FactoryBase();
 		// Slot 1: makes the object (the argument is not read)
 		virtual B* Create(void* unknown) = 0;
 		// Slot 2: the type of what it makes
 		virtual const type_info* GetType() = 0;
 
-		unsigned __int64 unknown[5];  // 8
+		ClassName key;  // 8
+		TreeNode nameNode;  // 0x10: in the registry's tree by key
+		TreeNode typeNode;  // 0x20: in the registry's tree by type
 	};
 
 	template<class B> FactoryBase<B>::~FactoryBase()
@@ -333,6 +335,8 @@ namespace om
 	template<class B, class D> class Factory : public FactoryBase<B>
 	{
 	public:
+		// Out of line in the engine (one copy for each type)
+		explicit Factory(const ClassName& newKey);
 		virtual B* Create(void* unknown)
 		{
 			return new D();
