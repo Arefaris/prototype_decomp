@@ -319,6 +319,138 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100DF130
+			float JumpTrack::GetFlightTimeMin() const
+			{
+				return flightTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF140
+			float JumpTrack::GetFlightTimeMax() const
+			{
+				return flightTimeMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DF150
+			float JumpTrack::GetUpDistanceMin() const
+			{
+				return upDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF160
+			float JumpTrack::GetUpDistanceMax() const
+			{
+				return upDistanceMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DF170
+			float JumpTrack::GetForwardDistanceMin() const
+			{
+				return forwardDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF180
+			float JumpTrack::GetForwardDistanceMax() const
+			{
+				return forwardDistanceMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DF190
+			float JumpTrack::GetMaxFallSpeed() const
+			{
+				return maxFallSpeed;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1A0
+			float JumpTrack::GetTurningVelocityMin() const
+			{
+				return turningVelocityMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1B0
+			float JumpTrack::GetTurningVelocityMinForwardSpeedCap() const
+			{
+				return turningVelocityMinForwardSpeedCap;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1C0
+			float JumpTrack::GetTurningVelocityMax() const
+			{
+				return turningVelocityMax;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1D0
+			float JumpTrack::GetTurningVelocityMaxForwardSpeedCap() const
+			{
+				return turningVelocityMaxForwardSpeedCap;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1E0
+			bool JumpTrack::GetRedirect() const
+			{
+				return redirect;
+			}
+
+			// FUNCTION: ENGINE 0x100DF1F0
+			bool JumpTrack::GetForceRedirect() const
+			{
+				return forceRedirect;
+			}
+
+			// FUNCTION: ENGINE 0x100DF200
+			float JumpTrack::GetForceRedirectAngle() const
+			{
+				return forceRedirectAngle;
+			}
+
+			// FUNCTION: ENGINE 0x100DF210
+			int JumpTrack::GetUnlockableFirst() const
+			{
+				return unlockableFirst;
+			}
+
+			// FUNCTION: ENGINE 0x100DF220
+			int JumpTrack::GetUnlockableLast() const
+			{
+				return unlockableLast;
+			}
+
+			// FUNCTION: ENGINE 0x100DF230
+			float JumpTrack::GetUnlockableFlightTimeMin() const
+			{
+				return unlockableFlightTimeMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF240
+			float JumpTrack::GetUnlockableUpDistanceMin() const
+			{
+				return unlockableUpDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF250
+			float JumpTrack::GetUnlockableForwardDistanceMin() const
+			{
+				return unlockableForwardDistanceMin;
+			}
+
+			// FUNCTION: ENGINE 0x100DF260
+			int JumpTrack::GetPriority() const
+			{
+				return priority;
+			}
+
+			// FUNCTION: ENGINE 0x100DF270
+			float JumpTrack::GetBlendInTime() const
+			{
+				return blendInTime;
+			}
+
+			// FUNCTION: ENGINE 0x100DF280
+			float JumpTrack::GetBlendOutTime() const
+			{
+				return blendOutTime;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JumpTrack>;
 			template class fight::PropertyBool<JumpTrack>;

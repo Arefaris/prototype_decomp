@@ -38,6 +38,10 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetCompare() const;
+				float GetValue() const;
+
 					float value;  // +0xC
 					int compare;  // +0x10
 			};
@@ -195,6 +199,10 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetMultiplier() const;
+				bool GetRestoreOriginalOnEnd() const;
+
 					float multiplier;  // +0x10
 					float timeBegin;  // +0x14
 					float timeEnd;  // +0x18
@@ -263,6 +271,11 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				float GetRegenRate() const;
+				float GetRegenMaxHealthPercentage() const;
+				float GetExpiry() const;
 
 					float expiry;  // +0x10
 					float regenMaxHealthPercentage;  // +0x14

@@ -59,6 +59,9 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetTestType() const;
+
 					int testType;  // +0xC
 			};
 
@@ -94,6 +97,12 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetApplyToOffshoots() const;
+				float GetDescendDuration() const;
+				float GetDescendDelayMin() const;
+				float GetDescendDelayMax() const;
 
 					float descendDelayMax;  // +0x10
 					float descendDelayMin;  // +0x14
@@ -137,6 +146,13 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetType() const;
+				float GetStep() const;
+				float GetMaxDistance() const;
+				float GetOffsetAngleMin() const;
+				float GetOffsetAngleMax() const;
 
 					fight::Name type;  // +0x10
 					float maxDistance;  // +0x18
@@ -190,6 +206,24 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetMidType() const;
+				const fight::Name& GetSmallType() const;
+				float GetLargeFrac() const;
+				float GetMidFrac() const;
+				float GetSmallFrac() const;
+				int GetMinShards() const;
+				int GetMaxShards() const;
+				float GetSpawnRadius() const;
+				float GetSpreadRadius() const;
+				float GetTimingRandomizerFrac() const;
+				float GetAscendTimeMin() const;
+				float GetAscendTimeMax() const;
+				float GetTwistMin() const;
+				float GetTwistMax() const;
+				float GetTimeEnd() const;
+				const fight::Name& GetLargeType() const;
 
 					fight::Name largeType;  // +0x10
 					fight::Name midType;  // +0x18
@@ -248,6 +282,17 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetDelay() const;
+				int GetSpawnRadiusVelocityType() const;
+				float GetSpawnEndRadiusScalar() const;
+				int GetSpreadRadiusVelocityType() const;
+				float GetSpreadEndRadiusScalar() const;
+				int GetOffsetVelocityType() const;
+				float GetOffsetAtEnd() const;
+				float GetAnimationTimeMin() const;
+				float GetAnimationTimeMax() const;
+
 					float animationTimeMax;  // +0x10
 					float animationTimeMin;  // +0x14
 					float delay;  // +0x18
@@ -296,6 +341,15 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				int GetNumMax() const;
+				bool GetIsForSuperSpike() const;
+				const fight::Name& GetType() const;
+				int GetNumMin() const;
+				float GetMaxArc() const;
+				float GetAngleOffsetMin() const;
+				float GetAngleOffsetMax() const;
 
 					fight::Name type;  // +0x10
 					float angleOffsetMax;  // +0x18
@@ -383,6 +437,23 @@ namespace proto
 				float unknown34;  // +0x34
 				int unknown38;  // +0x38
 				unsigned char unknown3C[0x4];
+			};
+
+			// What the cluster action reads of the event it runs for (the owner of a reaction event: a kind in 0x21000 - 0x21005)
+			struct GroundSpikeEventOwner : TrackOwner
+			{
+				unsigned char unknown10[0xC];
+				engine::GameObjectHandle unknown1C;  // +0x1C
+			};
+
+			// RTTI: proto::fightitems::motion::GroundSpikeSpawnClusterAction (0x78 bytes); its constructor stays the engine's
+			class GroundSpikeSpawnClusterAction : public fight::Action
+			{
+			public:
+				// 0x100CFE50
+				GroundSpikeSpawnClusterAction(GroundSpikeSpawnClusterTrack* newTrack, engine::GameObjectHandle newTarget, engine::GameObjectHandle newEvent);
+
+				unsigned char unknown1C[0x5C];
 			};
 
 			// ---- actions end

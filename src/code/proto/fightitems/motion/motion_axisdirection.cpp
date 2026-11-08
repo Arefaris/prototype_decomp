@@ -105,6 +105,18 @@ namespace proto
 					{ fight::Name("Target", 0) },
 					{ fight::Name("Movement relative to velocity", 0) }
 				};
+			// FUNCTION: ENGINE 0x100DB520
+			float AxisDirectionCondition::GetDirection() const
+			{
+				return direction;
+			}
+
+			// FUNCTION: ENGINE 0x100DB530
+			float AxisDirectionCondition::GetArc() const
+			{
+				return arc;
+			}
+
 		}
 	}
 }

@@ -1,4 +1,5 @@
 #include "code/proto/behaviours/anchortogroundbehaviour.h"
+#include "code/engine/physics/physicsmessages.h"
 #include "code/ravenphysics/constraints/constraints.h"
 #include "code/ravenphysics/context.h"
 
@@ -24,6 +25,34 @@ namespace proto
 		Listen(0x2f, true);
 		Listen(2, true);
 		Listen(0x1a, true);
+	}
+
+	// FUNCTION: ENGINE 0x10060530
+	void AnchorToGroundBehaviour::WakeUp()
+	{
+		engine::PhysicsWakeUpMessage message(false);
+		owner->SendMessage(&message);
+	}
+
+	// FUNCTION: ENGINE 0x10060580
+	void AnchorToGroundBehaviour::ResetIntersection(bool keep)
+	{
+		if (!keep)
+		{
+			engine::SetIntersectionPropertiesMessage message(0, false, 1, false);
+			owner->SendMessage(&message);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10061110
+	void AnchorToGroundBehaviour::SetPhysicsEnabled(bool enabled)
+	{
+		engine::PhysicsSetEnabledMessage message(enabled);
+		owner->SendMessage(&message);
+		if (enabled)
+		{
+			WakeUp();
+		}
 	}
 
 	// FUNCTION: ENGINE 0x100605E0
@@ -183,3 +212,9 @@ namespace proto
 // FUNCTION: ENGINE 0x10060420
 // FUNCTION: ENGINE 0x100610F0
 // FUNCTION: ENGINE 0x100615A0
+
+// Kept copies (inline members and template instances of this unit):
+// FUNCTION: ENGINE 0x100602A0
+// FUNCTION: ENGINE 0x100602D0
+// FUNCTION: ENGINE 0x100602E0
+// FUNCTION: ENGINE 0x10060310

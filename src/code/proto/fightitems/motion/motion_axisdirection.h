@@ -33,6 +33,10 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetDirection() const;
+				float GetArc() const;
+
 					float arc;  // +0xC
 					float direction;  // +0x10
 					int axis;  // +0x14
