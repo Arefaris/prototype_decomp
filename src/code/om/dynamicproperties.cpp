@@ -42,6 +42,13 @@ namespace om
 	{
 	}
 
+	// FUNCTION: ENGINE 0x10AA3270
+	template bool ReadBinary<__int64>(BinaryStream*, __int64*);
+	// FUNCTION: ENGINE 0x10AA32A0
+	template bool WriteBinary<__int64>(BinaryStream*, const __int64&);
+	// FUNCTION: ENGINE 0x10AA3300
+	template void WriteText<__int64>(TextValue*, const __int64&);
+
 	// FUNCTION: ENGINE 0x10AA32D0
 	template<> __declspec(noinline) bool ReadText<__int64>(const TextValue* text, __int64* value)
 	{
