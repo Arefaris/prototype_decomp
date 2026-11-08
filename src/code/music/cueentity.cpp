@@ -27,4 +27,11 @@ namespace om
 	template void EntityType<music::Cue>::Register(const char*, int);
 	// FUNCTION: ENGINE 0x105DC6F0
 	template void* EntityType<music::Cue>::operator new(size_t);
+
+	// The entity type of the class, made under the name it is known by (name guessed)
+	// FUNCTION: ENGINE 0x105DF850
+	void RegisterCueEntityType()
+	{
+		new EntityType<music::Cue>("Cue", sizeof(music::Cue), __alignof(music::Cue), 2);
+	}
 }

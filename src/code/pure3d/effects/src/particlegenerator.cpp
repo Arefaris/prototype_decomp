@@ -2,6 +2,7 @@
 // guess). Names are guesses.
 #include <math.h>
 
+#include "code/core/heap.h"
 #include "code/core/refptr.h"
 #include "code/pure3d/effects/particlecontroller.h"
 #include "code/math/quaternion.h"
@@ -230,6 +231,91 @@ namespace pure3d
 	{
 		FreeParticle(pointer);
 	}
+
+	// FUNCTION: ENGINE 0x107462C0
+	ParticleIndexList::ParticleIndexList()
+	{
+		ParticleIndexStorage room;
+		storage = room;
+		begin = 0;
+		end = 0;
+		capacity = 0;
+	}
+
+	// FUNCTION: ENGINE 0x107462F0
+	ParticleIndexList::~ParticleIndexList()
+	{
+		end = begin;
+		if (begin != 0 && begin != storage.words)
+		{
+			core::FreeAligned(begin);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10742610
+	bool ParticleIndexList::Reserve(int count)
+	{
+		if (count != 0)
+		{
+			int size = count * 4;
+			unsigned int* room;
+			if (size <= 0x110)
+			{
+				room = storage.words;
+			}
+			else
+			{
+				room = (unsigned int*)core::HeapAllocAligned(core::GetCurrentHeap(), size, 0x10);
+			}
+			begin = room;
+			if (room != 0)
+			{
+				capacity = room + count;
+				end = room;
+				return true;
+			}
+		}
+		else
+		{
+			begin = 0;
+		}
+		end = 0;
+		capacity = 0;
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x107476F0
+	// NONMATCHING: the engine does not store the vftable before the three frees (47 bytes against 65 in ours, 43 %)
+#ifdef NONMATCHING
+	ParticleMeshGenerator::MeshData::~MeshData()
+	{
+		if (unknown20 != 0)
+		{
+			delete[] unknown20;
+		}
+		if (unknown14 != 0)
+		{
+			delete[] unknown14;
+		}
+		if (unknown8 != 0)
+		{
+			delete[] unknown8;
+		}
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x107477F0
+	// NONMATCHING: the engine pushes the arguments of the reference assignment between the stores of the new data (83 %)
+#ifdef NONMATCHING
+	ParticleMeshGenerator::MeshData* ParticleMeshGenerator::GetMeshData()
+	{
+		if (meshData == 0)
+		{
+			core::RefAssign(meshData, new MeshData());
+		}
+		return meshData;
+	}
+#endif
 
 	// FUNCTION: ENGINE 0x10742720
 	void ParticleGenerator::Unknown10742720()

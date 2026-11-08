@@ -10,6 +10,19 @@ extern "C"
 }
 #pragma comment(linker, "/alternatename:__imp__PathRelativePathToA@20=__imp__PathRelativePathToA")
 
+// The kernel32 import (see win32drive.cpp)
+extern "C"
+{
+	struct _FILETIME
+	{
+		unsigned long dwLowDateTime;
+		unsigned long dwHighDateTime;
+	};
+
+	__declspec(dllimport) void __stdcall GetSystemTimeAsFileTime(_FILETIME* time);
+}
+#pragma comment(linker, "/alternatename:__imp__GetSystemTimeAsFileTime@4=__imp__GetSystemTimeAsFileTime")
+
 namespace om
 {
 	// FUNCTION: ENGINE 0x105CAC30
@@ -157,6 +170,14 @@ namespace om
 				position--;
 			}
 		}
+	}
+
+	// FUNCTION: ENGINE 0x105CB020
+	unsigned __int64 GetCurrentFileTime()
+	{
+		_FILETIME time;
+		GetSystemTimeAsFileTime(&time);
+		return ((unsigned __int64)time.dwHighDateTime << 32) | time.dwLowDateTime;
 	}
 
 	// FUNCTION: ENGINE 0x105CB050

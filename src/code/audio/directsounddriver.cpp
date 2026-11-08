@@ -9,6 +9,12 @@ namespace audio
 	// 0x113276D4
 	char DirectSoundRendererDriverImpl::unknownStatic;
 
+	// FUNCTION: ENGINE 0x10ABCFD0
+	char* DirectSoundRendererDriverImpl::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
+
 	// FUNCTION: ENGINE 0x10ABCFB0
 	const char* DirectSoundRendererDriverImpl::Slot1()
 	{

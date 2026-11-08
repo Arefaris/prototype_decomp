@@ -2,6 +2,9 @@
 // layers.
 #include "code/music/cue.h"
 #include "code/core/hash.h"
+#include "code/om/invoke.h"
+#include "code/om/metaproperty.h"
+#include "code/om/reflection.h"
 
 namespace music
 {
@@ -329,7 +332,7 @@ namespace music
 	{
 		cue = owner;
 		index = newIndex;
-		unknown18 = 0;
+		followAction.type = FollowAction::TypeStop;
 		cue->parts.InsertByIndex(this);
 		if (newIndex >= cue->grid.partCount)
 		{
@@ -522,8 +525,8 @@ namespace music
 #ifdef NONMATCHING
 	void Cue::Clear()
 	{
-		unknown54.head = 0;
-		unknown54.tail = 0;
+		players.head = 0;
+		players.tail = 0;
 		for (unsigned int part = 0; part < grid.partCount; ++part)
 		{
 			for (unsigned int layer = 0; layer < grid.layerCount; ++layer)
@@ -629,6 +632,109 @@ namespace music
 	{
 		unsigned int index = grid.layerCount;
 		new Layer(this, &om::ClassName(core::Hash64(MakeUniqueLayerName(om::String("Layer", 0)).GetText(), 0)), index);
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x105DBFE0
+	float Cue::GetBPM() const
+	{
+		return bpm;
+	}
+
+	// FUNCTION: ENGINE 0x105DCBC0
+	CuePlayer* Cue::GetFirstPlayer()
+	{
+		if (players.head != 0)
+		{
+			return reinterpret_cast<CuePlayer*>(reinterpret_cast<char*>(players.head) - 0x44);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DCBD0
+	CuePlayer* Cue::GetNextPlayer(CuePlayer* player)
+	{
+		om::GarbageLink* link = player != 0 ? &player->link : 0;
+		om::GarbageLink* next = link->next;
+		if (next != 0)
+		{
+			return reinterpret_cast<CuePlayer*>(reinterpret_cast<char*>(next) - 0x44);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DCDF0
+	void Cue::SetBPM(float newBPM)
+	{
+		bpm = (newBPM >= 1.0f && newBPM <= 400.0f) ? newBPM : (newBPM > 400.0f ? 400.0f : 1.0f);
+		for (CuePlayer* player = GetFirstPlayer(); player != 0; player = GetNextPlayer(player))
+		{
+			player->bpm = newBPM;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105DCB60
+	void Cue::AddPlayer(CuePlayer* player)
+	{
+		players.Append(player != 0 ? &player->link : 0);
+	}
+
+	// FUNCTION: ENGINE 0x105DCB90
+	void Cue::RemovePlayer(CuePlayer* player)
+	{
+		players.Remove(player != 0 ? &player->link : 0);
+	}
+
+	// The name of a part or layer goes out as its 64-bit key followed by a zero byte
+	static __forceinline bool WriteName(om::BinaryStream* stream, const om::ClassName& name)
+	{
+		unsigned __int64 value = name.key;
+		if (stream->buffer->Write(&value, 8))
+		{
+			return om::WriteBinary(stream, false);
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x105DF4F0
+	// NONMATCHING: register choices and the order the name words are loaded in differ, the empty cell's text is read through the constructor's result (64.2 %)
+#ifdef NONMATCHING
+	bool Cue::Slot7(void* argument)
+	{
+		om::BinaryOutput* output = static_cast<om::BinaryOutput*>(argument);
+		om::BinaryOutput cellOutput = *output;
+		om::BinaryStream* stream = &output->stream;
+		bool ok = om::WriteBinary(stream, GetBPM()) && om::WriteBinary(stream, grid.partCount) && om::WriteBinary(stream, grid.layerCount);
+		for (unsigned int part = 0; part < grid.partCount; part++)
+		{
+			Part* entry = parts.FindByIndex<Part>(reinterpret_cast<const int*>(&part));
+			ok = ok && WriteName(stream, entry->name) && om::WriteBinary(stream, entry->GetFollowAction());
+		}
+		for (unsigned int layer = 0; layer < grid.layerCount; layer++)
+		{
+			Layer* entry = layers.FindByIndex<Layer>(reinterpret_cast<const int*>(&layer));
+			ok = ok && WriteName(stream, entry->name);
+		}
+		for (unsigned int part = 0; part < grid.partCount; part++)
+		{
+			for (unsigned int layer = 0; layer < grid.layerCount; layer++)
+			{
+				Cell* cell = grid.cells[grid.partCount * layer + part];
+				if (cell == 0)
+				{
+					ok = ok && WriteName(stream, om::MakeClassName(om::String("EmptyCell", 0)));
+				}
+				else if (ok)
+				{
+					ok = WriteName(stream, cell->GetMetaType()->GetName()) && cell->WriteBinary(&cellOutput.stream);
+				}
+				else
+				{
+					ok = false;
+				}
+			}
+		}
+		return ok;
 	}
 #endif
 

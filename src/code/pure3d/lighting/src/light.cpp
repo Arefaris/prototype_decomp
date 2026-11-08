@@ -994,4 +994,19 @@ namespace pure3d
 		*count = 0;
 		return 0;
 	}
+
+	// 0x11282ADC: set while the shadow code runs a frame (name guessed)
+	bool gShadowFrameActive = false;
+
+	// FUNCTION: ENGINE 0x1075CCF0
+	void Unknown1075CCF0()
+	{
+		gShadowFrameActive = true;
+	}
+
+	// FUNCTION: ENGINE 0x1075CD00
+	void Unknown1075CD00()
+	{
+		gShadowFrameActive = false;
+	}
 }

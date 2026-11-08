@@ -47,15 +47,38 @@ namespace pure3d
 	public:
 		explicit BlurPass(const PassDesc* desc);
 		virtual ~BlurPass();
+		// Slot 2 (0x1075DA00), 4 (0x1075EBD0) and 5 (0x1075D6B0)
+		virtual ParameterHandlerTypeless* GetParameterHandler();
 		virtual void Render(PassContext* context);
+		virtual void Begin();
+		// Slot 7 (0x1075D590): makes the shaders of the pass
+		virtual bool IsVisible();
+
+		// 0x1075D6D0
+		void SetUnknownE8(int value);
+		// 0x1075D660: holds the three textures the blur works with
+		void SetTextures(Texture* first, Texture* second, Texture* third);
+		// 0x1075D700: makes the weights of the blur from four sizes (name guess)
+		void SetBlurKernel(float a, float b, float c, float d);
+		// 0x1075E910: blurs the source (the size of the picture first) into the target and answers the texture the
+		// result is in (name guess)
+		dxTexture* Blur(int width, int height, dxTexture* source, dxTexture* target);
 
 		// 0x1075DB10 / 0x1075D6E0 (another unit): the two settings of the blur the bloom makes from its sizes
 		void SetBlurSize(float value);
 		void SetBlurRatio(float value);
-		// 0x1075D660 (another unit): the three textures the blur works with (names guessed)
-		void SetTextures(Texture* first, Texture* second, Texture* third);
 
-		char unknownE8[0x540 - 0xE8];
+		int unknownE8;
+		Texture* textureEC;
+		Texture* textureF0;
+		Texture* textureF4;
+		Shader* unlitShader;
+		char unknownFC[0x10C - 0xFC];
+		float blurRatio;
+		char unknown110[0x4F8 - 0x110];
+		ParameterHandler<BlurPass> parameters; // +0x4F8
+		// The engine's object is four bytes larger than the members known so far (the factory allocates 0x540 bytes)
+		unsigned char unknown53C[4];
 	};
 
 	class ProtoBloomPass;
@@ -407,11 +430,11 @@ namespace pure3d
 		ProtoThermalPass* GetThermalPass();
 		ProtoMotherPass* GetMotherPass();
 		BlurPass* GetBlurPass();
+		// 0x1075F1B0: holds the three textures the pass works with
+		void SetTextures(Texture* first, Texture* second, Texture* third);
 		// 0x1075F4A0 / 0x1075F4B0: the pass kept at +0xFC
 		void SetPassFC(Pass* pass);
 		Pass* GetPassFC();
-		// 0x1075F1B0 (another unit): the three textures of the vision passes (names guessed)
-		void SetTextures(Texture* first, Texture* second, Texture* third);
 
 		ProtoToneMapPass* toneMapPass;               // +0xE8
 		ProtoBloomPass* bloomPass;                   // +0xEC

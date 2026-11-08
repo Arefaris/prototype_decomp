@@ -7,6 +7,7 @@
 
 #include <string.h>
 #include <typeinfo.h>
+#include "code/om/allocation.h"
 #include "code/om/dynamicarray.h"
 #include "code/om/name.h"
 #include "code/om/string.h"
@@ -57,6 +58,9 @@ namespace audio
 		explicit EventQueue(unsigned int newCapacity);
 		// 0x105BA5F0
 		~EventQueue();
+		OM_ALLOCATION(EventQueue);
+		// 0x10AA9DE0: makes the queue the audio library uses
+		static void Create(unsigned int newCapacity);
 		// 0x105BA7B0: room for an event of that size; waits for the audio thread to free some when the ring is full
 		void* Allocate(unsigned int size);
 		// 0x105BA730: the audio thread gives an event's room back
@@ -242,6 +246,9 @@ namespace audio
 		void SetNames(const RemotePlayerHandle& player, const om::DynamicArray<om::String, unsigned short>& value);  // 0x104A7470
 		// 0x104A58D0: the names of the busses as 64-bit keys
 		void SetMixBuses(const RemotePlayerHandle& player, const om::DynamicArray<om::String, unsigned short>& names);
+
+		// 0x105BAF10: frees the entries whose players have finished (name guessed)
+		void ReleaseFinished();
 
 		RemotePlayerEntry* entries;  // 0
 		unsigned short count;  // 4

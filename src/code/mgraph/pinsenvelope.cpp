@@ -45,6 +45,23 @@ namespace mgraph
 	template void mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10AB48B0
 	template mgraph::ConcreteToConcreteGraphConnection<mgraph::Packet<mgraph::EnvelopeData> >::ConcreteToConcreteGraphConnection(mgraph::Pin*, mgraph::Pin*);
+	// FUNCTION: ENGINE 0x10AB3210
+	template mgraph::ContextConnection<mgraph::Packet<float> >* mgraph::ContextConnection<mgraph::Packet<float> >::Create(mgraph::ConnectionOwner*, void*, mgraph::ConcreteInputPinBase*);
+	// FUNCTION: ENGINE 0x10AB4C40
+	template mgraph::ContextConnection<mgraph::Packet<mgraph::EnvelopeData> >* mgraph::ContextConnection<mgraph::Packet<mgraph::EnvelopeData> >::Create(mgraph::ConnectionOwner*, void*, mgraph::ConcreteInputPinBase*);
+	// FUNCTION: ENGINE 0x10AB51D0
+	template mgraph::ContextConnection<mgraph::Packet<DynamicArray<float, unsigned short> > >* mgraph::ContextConnection<mgraph::Packet<DynamicArray<float, unsigned short> > >::Create(mgraph::ConnectionOwner*, void*, mgraph::ConcreteInputPinBase*);
+	// FUNCTION: ENGINE 0x10AB32B0
+	// NONMATCHING: the engine stores the second list of the pin base after the first call's arguments (96 %)
+#ifdef NONMATCHING
+	template<> OutputPin<Packet<float> >::OutputPin(void* newNode, const om::ClassName* newName, int newIndex, const Packet<float>& initial) :
+		ConcreteOutputPinBase(newName, newNode, newIndex),
+		value(initial)
+	{
+	}
+#endif
+	// FUNCTION: ENGINE 0x10AB52A0
+	template void mgraph::OutputPin<mgraph::Packet<float> >::Slot3(unsigned int, void*);
 	// FUNCTION: ENGINE 0x10AB4980
 	template char const* mgraph::ConcreteToConcreteGraphConnection<mgraph::Packet<mgraph::EnvelopeData> >::AllocationTag();
 	// FUNCTION: ENGINE 0x10AB4990

@@ -136,4 +136,11 @@ namespace om
 {
 	// FUNCTION: ENGINE 0x105C2000
 	template MetaClassBase* GetCachedClass<om::DynamicObjectEntity>();
+
+	// The entity type of the class, made under the name it is known by (name guessed)
+	// FUNCTION: ENGINE 0x105C2260
+	void RegisterDynamicObjectEntityType()
+	{
+		new EntityType<DynamicObjectEntity>("DynamicObjectEntity", sizeof(DynamicObjectEntity), __alignof(DynamicObjectEntity), 1);
+	}
 }
