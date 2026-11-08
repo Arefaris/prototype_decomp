@@ -152,4 +152,27 @@ namespace dsp
 		int upper = InlineMaskSelect(InlineGreaterMask(high, value), value, high);
 		return InlineMaskSelect(InlineGreaterMask(upper, low), upper, low);
 	}
+
+	// The IMA ADPCM tables of the engine (the step sizes and the index adjustment of each code)
+	extern const int gAdpcmStepSizes[89];
+	extern const int gAdpcmIndexAdjustments[16];
+
+	// FUNCTION: ENGINE 0x105EB110
+	int DecodeAdpcmNibble(unsigned int nibble, int* stepIndex, int* sample)
+	{
+		int step = gAdpcmStepSizes[*stepIndex];
+		int difference = (InlineMaskSelect(InlineGreaterMask(nibble & 1, 0), step >> 2, 0)
+			+ InlineMaskSelect(InlineGreaterMask(nibble & 2, 0), step >> 1, 0)
+			+ InlineMaskSelect(InlineGreaterMask(nibble & 4, 0), step, 0)) + (step >> 3);
+		int signMask = InlineGreaterMask(nibble & 8, 0);
+		difference = InlineMaskSelect(signMask, -difference, difference);
+		int value = difference + *sample;
+		value = InlineMaskSelect(InlineGreaterMask(0x7FFF, value), value, 0x7FFF);
+		value = InlineMaskSelect(InlineGreaterMask(value, -0x8000), value, -0x8000);
+		*sample = value;
+		int index = gAdpcmIndexAdjustments[nibble] + *stepIndex;
+		index = InlineMaskSelect(InlineGreaterMask(0x58, index), index, 0x58);
+		*stepIndex = InlineMaskSelect(InlineGreaterMask(index, 0), index, 0);
+		return *sample;
+	}
 }

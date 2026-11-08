@@ -109383,3 +109383,6 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?MaskSelect@dsp@@YAHHHH@Z = 0x105EB0A0 ; function size:0x13 | dsp::MaskSelect (name guess)
 ?GreaterMask@dsp@@YAHHH@Z = 0x105EB0C0 ; function size:0xC | dsp::GreaterMask (name guess)
 ?ClampMasked@dsp@@YAHHHH@Z = 0x105EB0D0 ; function size:0x31 | dsp::ClampMasked (name guess)
+?DecodeAdpcmNibble@dsp@@YAHIPAH0@Z = 0x105EB110 ; function size:0xC0 | dsp::DecodeAdpcmNibble (name guess)
+?gAdpcmStepSizes@dsp@@3QBHB = 0x10E314F8 ; data size:0x164 | dsp::gAdpcmStepSizes: the IMA ADPCM step sizes (name guess)
+?gAdpcmIndexAdjustments@dsp@@3QBHB = 0x10E314B8 ; data size:0x40 | dsp::gAdpcmIndexAdjustments: the IMA ADPCM index change of each code (name guess)
