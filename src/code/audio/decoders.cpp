@@ -15,6 +15,36 @@ namespace audio
 	extern WavFileDecoder* gWavDecoder;  // 0x11327620
 	extern P3dFileDecoder* gP3dDecoder;  // 0x11327634
 
+	// FUNCTION: ENGINE 0x10AAE8A0
+	const char* PageStreamer::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAE8C0
+	const char* RadicalAdpcmFile::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAE8D0
+	const char* RadicalAdpcmDecoder::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAF640
+	const char* WavData::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAF660
+	const char* WavDataDecoder::AllocationTag()
+	{
+		return "";
+	}
+
 	// FUNCTION: ENGINE 0x10AAE8B0
 	const char* RadicalAdpcmFileDecoder::AllocationTag()
 	{

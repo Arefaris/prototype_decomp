@@ -151,6 +151,65 @@ namespace mgraph
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x10AAAF10
+	const char* GraphController::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AABA30
+	// NONMATCHING: the engine keeps the zero in edi across the release and tests the pointer again (7.7 %)
+#ifdef NONMATCHING
+	// Lets go of one user of an entity (the engine keeps the second test of the pointer)
+	static __forceinline void ReleaseEntity(om::Entity* entity)
+	{
+		if (om::ThreadSafeRefCount::Release(&entity->count) == 0 && entity != 0)
+		{
+			delete entity;
+		}
+	}
+
+	GraphController::~GraphController()
+	{
+		unknown0[0] = 0;
+		unknown0[1] = 0;
+		unknown0[2] = 0;
+		unknown0[3] = 0;
+		Graph* held = graph;
+		if (held != 0)
+		{
+			graph = 0;
+			ReleaseEntity(held);
+		}
+	}
+
+#endif
+
+	inline DeleteControllerEvent::~DeleteControllerEvent()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AAB0F0
+	DeleteControllerEvent::DeleteControllerEvent(GraphController* newController) :
+		controller(newController)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AABFA0
+	void DeleteControllerEvent::Execute(Context* context)
+	{
+		if (controller != 0)
+		{
+			delete controller;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10AAAF40
+	const char* DeleteControllerEvent::AllocationTag()
+	{
+		return "";
+	}
+
 	// FUNCTION: ENGINE 0x10AC63A0
 	inline AddGraphToContextEvent::~AddGraphToContextEvent()
 	{

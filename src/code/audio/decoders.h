@@ -53,6 +53,40 @@ namespace audio
 		unsigned char unknown10[0x10];
 	};
 
+	// The classes of the decoded files and their readers, so far only as far as their allocations (RTTI: audio::PageStreamer,
+	// audio::RadicalAdpcmFile, audio::RadicalAdpcmDecoder, audio::WavData and audio::WavDataDecoder; the sizes are the
+	// engine's)
+	class PageStreamer
+	{
+	public:
+		OM_ALLOCATION(PageStreamer);
+		unsigned int unknown0[0x10];
+	};
+	class RadicalAdpcmFile
+	{
+	public:
+		OM_ALLOCATION(RadicalAdpcmFile);
+		unsigned int unknown0[0x1D];
+	};
+	class RadicalAdpcmDecoder
+	{
+	public:
+		OM_ALLOCATION(RadicalAdpcmDecoder);
+		unsigned int unknown0[0x10];
+	};
+	class WavData
+	{
+	public:
+		OM_ALLOCATION(WavData);
+		unsigned int unknown0[0x1D];
+	};
+	class WavDataDecoder
+	{
+	public:
+		OM_ALLOCATION(WavDataDecoder);
+		unsigned int unknown0[8];
+	};
+
 	// The decoder of the Radical ADPCM format
 	class RadicalAdpcmFileDecoder : public FileDecoder
 	{

@@ -218,6 +218,32 @@ namespace mgraph
 		unsigned int channel;  // 0xC
 		bool enabled;  // 0x10
 	};
+
+	// What follows a graph while an audio object plays it (no RTTI; 0x20 bytes, name guessed)
+	class GraphController
+	{
+	public:
+		// 0x10AABA30
+		~GraphController();
+		OM_ALLOCATION(GraphController);
+
+		unsigned int unknown0[4];
+		Graph* graph;  // 0x10
+		unsigned int numChannels;  // 0x14
+		unsigned int unknown18[2];
+	};
+
+	// Deletes a graph controller in the turn of the context
+	class DeleteControllerEvent : public ContextEvent
+	{
+	public:
+		explicit DeleteControllerEvent(GraphController* newController);
+		virtual ~DeleteControllerEvent();
+		virtual void Execute(Context* context);
+		OM_ALLOCATION(DeleteControllerEvent);
+
+		GraphController* controller;  // 8
+	};
 }
 
 #endif
