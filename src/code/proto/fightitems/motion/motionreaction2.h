@@ -36,7 +36,7 @@ namespace proto
 				unsigned char unknown24[0x4];
 				core::Name<core::CaseSensitiveKey> collisionFlag;  // +0x28
 				math::Vector collisionNormal;  // +0x30
-				unsigned char unknown3C[0xC];
+				math::Vector collisionPosition;  // +0x3C
 				engine::GameObjectHandle originator;  // +0x48
 				float damage;  // +0x4C
 				float damageRatio;  // +0x50
@@ -44,7 +44,7 @@ namespace proto
 				core::Name<core::CaseSensitiveKey> hitType;  // +0x58
 				int damageType;  // +0x60
 				unsigned char unknown64[0x4];
-				int unknown68;  // +0x68
+				float unknown68;  // +0x68
 				unsigned char unknown6C[0x4];
 				math::Vector impulse;  // +0x70
 				unsigned char unknown7C[0x8];
