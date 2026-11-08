@@ -35,7 +35,6 @@ namespace mgraph
 {
 	void ReleaseEnvelopeTypes();  // 0x10AB2300
 	void RegisterEnvelopeTypes();  // 0x10AB4570
-	void RegisterNodeTypes();  // 0x10AB7110
 }
 
 namespace audio
@@ -198,7 +197,7 @@ namespace engine
 			new audio::OutputMeter;
 		}
 		audio::StartMixer();
-		mgraph::RegisterNodeTypes();
+		audio::RegisterAudioFile();
 		mgraph::RegisterEnvelopeTypes();
 		audio::RegisterTriggerData(om::ClassName(core::Hash64(om::String::Wrap("mgraph::TriggerData").GetText(), 0)), 0);
 		audio::StartStreams();

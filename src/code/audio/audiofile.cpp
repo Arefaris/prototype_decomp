@@ -1,8 +1,42 @@
 // The audio file entity of the content (0x10AB64C0 - 0x10AB7000).
 #include "code/audio/drivers.h"
+#include "code/core/hash.h"
+#include "code/om/metaenum.h"
 
 namespace audio
 {
+	// 0x10AB6B10 (name guessed): the description of the formats of the audio files
+	void CreateAudioFileTypeType(const om::ClassName& name);
+
+	// FUNCTION: ENGINE 0x10AB7110
+	void RegisterAudioFile()
+	{
+		new om::EntityType<AudioFile>("AudioFile", 0x40, 8, 2);
+		om::FindEntityType(typeid(AudioFile))->registered = false;
+		{
+			om::String text("AudioFileType", false);
+			CreateAudioFileTypeType(om::ClassName(core::Hash64(text.GetText(), 0)));
+		}
+		{
+			om::String text("AudioFileType_Clip", true);
+			om::ClassName valueName(core::Hash64(text.GetText(), 0));
+			om::MetaEnumBase* type = static_cast<om::MetaEnumBase*>(om::FindMetaType(typeid(AudioFileType)));
+			type->AddValue(valueName, 0);
+		}
+		{
+			om::String text("AudioFileType_Stream", true);
+			om::ClassName valueName(core::Hash64(text.GetText(), 0));
+			om::MetaEnumBase* type = static_cast<om::MetaEnumBase*>(om::FindMetaType(typeid(AudioFileType)));
+			type->AddValue(valueName, 1);
+		}
+		{
+			om::String text("AudioFileType_ClipStream", true);
+			om::ClassName valueName(core::Hash64(text.GetText(), 0));
+			om::MetaEnumBase* type = static_cast<om::MetaEnumBase*>(om::FindMetaType(typeid(AudioFileType)));
+			type->AddValue(valueName, 2);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10AB67F0
 	AudioFile::AudioFile(const om::ClassName& newName) :
 		Entity(newName),

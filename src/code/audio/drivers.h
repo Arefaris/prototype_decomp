@@ -161,6 +161,9 @@ namespace audio
 		AudioFileTypeUnknown
 	};
 
+	// 0x10AB7110: makes the entity type of the audio files and the description of their formats
+	void RegisterAudioFile();
+
 	// A handle on what the content keeps of a file (a pointer that starts empty)
 	struct FileHandle
 	{
