@@ -10,6 +10,7 @@
 namespace om
 {
 	class MetaAttribBase;
+	class MetaMethodBase;
 	class MetaPropertyBase;
 
 	class MetaClassBase : public MetaTypeBase
@@ -30,6 +31,12 @@ namespace om
 		// 0x105B68A0 / 0x105B68C0: the same for the properties
 		MetaPropertyBase* GetFirstProperty();
 		MetaPropertyBase* GetNextProperty(MetaPropertyBase* property);
+
+		// 0x105C0CD0 / 0x105C0D00 / 0x105C0D30: the attribute, method or property of a name, looked up in the class and then
+		// in its parents (names guessed)
+		MetaAttribBase* FindAttribute(const ClassName* name);
+		MetaMethodBase* FindMethod(const ClassName* name);
+		MetaPropertyBase* FindProperty(const ClassName* name);
 
 		TreeHead attributes;  // 0x38
 		TreeHead methods;  // 0x4C
