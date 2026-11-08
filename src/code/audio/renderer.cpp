@@ -1,6 +1,7 @@
 // The audio renderer (0x105D0F40 - 0x105D2600): the reflection of audio::Renderer made of template instances of the
 // om library.
 #include "code/audio/renderer.h"
+#include "code/om/classtypecache.h"
 #include "code/om/metaclass.h"
 
 namespace om
@@ -24,4 +25,6 @@ namespace om
 	template void* MetaClass<audio::Renderer>::operator new(size_t);
 	// FUNCTION: ENGINE 0x105D2190
 	template void MetaClass<audio::Renderer>::Create(const ClassName&, MetaClassBase*);
+	// FUNCTION: ENGINE 0x105D1940
+	template MetaClassBase* GetRegisteredClass<audio::Renderer>();
 }

@@ -8782,3 +8782,24 @@ and 55 bytes between 0x108E3100 and 0x108F5E10), and the 3 - 4 byte accessors wi
 - `audio/decoders.cpp`: `FileDecoder` and the decoders of the Radical ADPCM, wave and P3D formats (constructors, registration and removal, allocation tags of these and of the decoded files and their readers). Open: the three `Create` slots (0x10AAEBC0 / 0x10AAFB80 / 0x10AB0200), the decoded file classes (`DecoderFile` base at 0x105C88C0, `RadicalAdpcmFile`, `WavData`), `DataDecoder` and its two readers (0x10AAEB20 - 0x10AAFF30), the ADPCM step (0x10AAE600).
 - `audio/audiofile.cpp`: the registration of the audio file entity type and its format enumeration (0x10AB7110). `mgraph/node.cpp`: the default slots of `Node` (0x10AB62D0 - 0x10AB6330, moved out of the class body). `mgraph/events.cpp`: `DeleteControllerEvent` and `GraphController` (the destructor 0x10AABA30 is NONMATCHING: the engine tests the pointer again after the release). `mgraph/envelope.cpp`: `PropertyFactories` instances for the envelope data (the `Create` slot of its factory is NONMATCHING: 25 %, the engine calls the default constructor of the envelope data). `mgraph/abstraction.cpp`: the allocation tags of `EmbeddedGraph` / `LinkedGraph`.
 - Not reconstructed (read): the node registration functions of the envelope (0x10AB4570, 0x10AB5660, 0x10AB5D30: shrink-wrap pushes in the middle), the graph controller unit (0x10AAB180 - 0x10AAC1D0), the atg content loader (`Load` 0x10AAC4C0), `SparksHeap`, `AudioFile` destructor and `Slot6` (they need the file manager's handle classes), the `InputPin<P>::Slot4` family (the signature in pins.h has to take the creator and the argument first).
+## 0x105C0000 - 0x105E0000, third pass (sn-fy)
+- `om/metaclass.cpp` (`om/treesearch.h` new): the registries' searches and insertions of the class descriptions (`TreeHead::InsertMetaClassByName` /
+  `ByType`, `FindMetaClassByType`, the free `FindMetaClassByType` / `GetNextMetaClass`, `CompareNameToClass`), the trees of attributes, methods and
+  properties by name (`TreeHead::FindByClassName<T>`, `MetaClassBase::FindAttribute` / `FindMethod` / `FindProperty`), `GetTotalPropertyCount`, `IsA`.
+  The engine's order of two values is a function that answers -1 / 0 / 1 and the tree code branches on it (inline compare of names and of type_infos);
+  written as such the 64-bit and `type_info::before` searches match. `SetUpAttributes` (0x105C0690) is NONMATCHING (96.7 %: lea against add on esi).
+- `audio/mix.cpp`: the tree of the mixer's strips by name (`MixStrip::node` at 0x2C; `FindByClassName<MixStrip>`, `InsertByClassName<MixStrip>`,
+  `CompareNameToStrip`, `Mix::RemoveStripFromTree` / `FindStrip` / `InsertStrip`).
+- The engine keeps a second cache word per reflected type next to `MetaTypeCache<T>::type` (the registration of a class, the release of its
+  description and the cached-class helpers of the unit use it): `om::ClassTypeCache<T>` (`om/classtypecache.h`, names guessed), with the lookup
+  instances `GetRegisteredClass<T>` (Time, TimeSignature, FollowAction, Fade, Mix, MixStrip, Renderer) and `GetCachedClass<MixStrip>`.
+- `music/cueclass.cpp`: `Cue::GetBPM` / `SetBPM` (kept between 1 and 400, the players get the unclamped value), the list of players (`CuePlayer`
+  linked at 0x44 into the list at 0x54 of the cue: `GetFirstPlayer`, `GetNextPlayer`, `AddPlayer`, `RemovePlayer`). `Cue::Slot7` (binary writer,
+  0x105DF4F0) is NONMATCHING (64.2 %: stack slots of the temporaries and register choices). `RegisterFadeMeta` (0x105DB290, time.cpp) is
+  NONMATCHING (96.2 %: shrink-wrap, the engine saves the callee-saved registers before the first name hash).
+- Small ones: `GarbageList::Append`, `PropertyList::Count`, `GarbageList::Hold<Time>` / `<FollowAction::Type>`, the entity type makers of
+  `DynamicObjectEntity` and `Cue`, `MetaEnum<T>::Create` / `ReleaseType` for `FollowAction::Type` and `CellPlayer::State`, `om::GetCurrentFileTime`.
+- Not done and why: the cue's player (`CuePlayer` constructor, its tree of per-layer players keyed by the layer index at 0x28, 0x105D2AD0 - 0x105D5D00)
+  and the cue controller (`CueControllerSink` / `CueControllerEventHandler`, the map of handlers by event name) need classes no RTTI or caller names; the
+  audio task queue (0x105C2400 - 0x105CB000) and the mixer's strip children (0x24 byte objects linked at 0x1C) likewise; the registration functions of
+  Time, TimeSignature, FollowAction and Mix (0x105DA230, 0x105DAA40, 0x105DADE0, 0x105CFD50) have the same shrink-wrap difference as Fade.

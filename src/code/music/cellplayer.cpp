@@ -212,6 +212,10 @@ namespace om
 
 	// FUNCTION: ENGINE 0x105D2D50
 	template MetaEnum<music::CellPlayer::State>::MetaEnum(const ClassName&);
+	// FUNCTION: ENGINE 0x105D3EC0
+	template void MetaEnum<music::CellPlayer::State>::Create(const ClassName&);
+	// FUNCTION: ENGINE 0x105D3F20
+	template void MetaEnum<music::CellPlayer::State>::ReleaseType();
 	// FUNCTION: ENGINE 0x105D2D90
 	template const type_info* MetaEnum<music::CellPlayer::State>::GetType();
 	// FUNCTION: ENGINE 0x105D2DA0

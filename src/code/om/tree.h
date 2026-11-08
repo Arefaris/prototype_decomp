@@ -82,6 +82,8 @@ namespace om
 		// 0x105C0AB0 / 0x105C0170: enters a class description under its name, and under its type_info (names guessed)
 		bool InsertMetaClassByName(MetaClassBase* metaClass);
 		bool InsertMetaClassByType(MetaClassBase* metaClass);
+		// 0x105C0440 (name guessed): the class description registered for a type_info
+		MetaClassBase* FindMetaClassByType(const type_info& type);
 		// 0x105E4210 / 0x105E4430: enters an object that has its tree node at 8 and its name at 0x18; false when
 		// an object of that name is there already
 		template<class T> bool InsertByName(T* object);
@@ -93,6 +95,12 @@ namespace om
 		// 0x105C0750 (attributes), 0x105C07B0 (properties), 0x105C0780 (methods): takes the objects that have their tree
 		// node at 8 out one by one and deletes them
 		template<class T> void DeleteAll();
+		// 0x105C07E0 (attributes), 0x105C0890 (methods), 0x105C0940 (properties): the first object of a name, for the objects
+		// that have their tree node at 8 (names guessed)
+		template<class T> T* FindByClassName(const ClassName* name);
+		// 0x105CE830 (the strips of a mixer): enters an object that has its tree node and its name; false when an object of
+		// that name is there already (name guessed)
+		template<class T> bool InsertByClassName(T* object);
 		// 0x105EB910 / 0x105EBA10 / 0x105EB9E0: for the entries of an enumeration (the value tree holds the first node of
 		// the entry, the name tree its second): the first entry of a value, the first entry of a name, and deleting all
 		TreeNode* FindFirstByValue(const int* value);
