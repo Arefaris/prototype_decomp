@@ -2053,7 +2053,6 @@ namespace proto
 			// FUNCTION: ENGINE 0x100F52C0
 			// NONMATCHING: the engine computes the components of the downward direction in the order y, z, x (94.6 %)
 #ifdef NONMATCHING
-			// NONMATCHING: the engine computes the components of the downward direction in the order y, z, x (94.6 %)
 			bool MagneticBootsTestDetachAction::Slot7(int arg, float value)
 			{
 				if (link.object == 0)
@@ -2305,7 +2304,6 @@ namespace proto
 			// FUNCTION: ENGINE 0x100F4AA0
 			// NONMATCHING: the engine hoists the loads and products of the velocity above its stores (78.6 %)
 #ifdef NONMATCHING
-			// NONMATCHING: the engine hoists the loads and products of the velocity above its stores (78.6 %)
 			bool MagneticBootsJumpAction::Slot7(int arg, float value)
 			{
 				if (link.object == 0)
