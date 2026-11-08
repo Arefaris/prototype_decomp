@@ -109293,3 +109293,7 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ??1ParticleIndexList@pure3d@@QAE@XZ = 0x107462F0 ; function size:0x18 | pure3d::ParticleIndexList destructor (name guess)
 ?Reserve@ParticleIndexList@pure3d@@QAE_NH@Z = 0x10742610 ; function size:0x61 | pure3d::ParticleIndexList::Reserve (name guess)
 ??0RenderScheme@pure3d@@QAE@ABUContextKey@1@_N@Z = 0x1074DC20 ; function size:0x39 | pure3d::RenderScheme constructor (name guess)
+?gVisibilityTestHandle@pure3d@@3HA = 0x111B8EC4 ; data size:0x4 | pure3d::gVisibilityTestHandle: the handle of the visibility test a pass started (name guess)
+?gVisibilityTestWord0@pure3d@@3HA = 0x11282AA8 ; data size:0x4 | pure3d::gVisibilityTestWord0 (name guess)
+?gVisibilityTestWord1@pure3d@@3HA = 0x11282AAC ; data size:0x4 | pure3d::gVisibilityTestWord1 (name guess)
+?StartTest@Server@visibility@pure3d@@QAEHPAUBitSet@23@0PBVPlane@math@@IPBVVector@6@PAV123@MHHH@Z = 0x10728E30 ; function size:0x33B | pure3d::visibility::Server::StartTest (name guess)

@@ -32,9 +32,6 @@ namespace pure3d
 	// 0x111BADD0: how many lights the shadow passes make room for
 	extern unsigned int gShadowLightCapacity;
 
-	// 0x11282ABC: set while the visibility test of a pass runs
-	extern bool gVisibilityTestActive;
-
 	// A pass that draws into a texture of its own (the decal buffer): the surface is at +0x10
 	class RenderTarget
 	{
