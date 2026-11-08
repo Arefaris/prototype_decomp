@@ -345,6 +345,32 @@ namespace proto
 		FollowInformation* information;  // +0xC
 	};
 
+	// RTTI: proto::SupportsAbsoluteMotionMovementMessage: the object answers whether its motion can follow an absolute position
+	struct SupportsAbsoluteMotionMovementMessage : public MovementMessage
+	{
+		SupportsAbsoluteMotionMovementMessage() : MovementMessage(0x22), supported(false)
+		{
+		}
+		virtual ~SupportsAbsoluteMotionMovementMessage()
+		{
+		}
+
+		bool supported;  // +0xC
+	};
+
+	// RTTI: proto::GetTypeOfMovementMovementMessage: the object answers the type of its movement
+	struct GetTypeOfMovementMovementMessage : public MovementMessage
+	{
+		GetTypeOfMovementMovementMessage() : MovementMessage(0x2f), type(0)
+		{
+		}
+		virtual ~GetTypeOfMovementMovementMessage()
+		{
+		}
+
+		int type;  // +0xC
+	};
+
 	// RTTI: proto::SetNPCLODStateAIMsg: the object takes a level of detail state
 	struct SetNPCLODStateAIMsg : public LODAIMessage
 	{

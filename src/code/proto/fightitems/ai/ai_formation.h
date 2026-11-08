@@ -236,13 +236,15 @@ namespace proto
 
 				core::Link<FollowFormationTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
-				unsigned char unknown2C[0xC];
+				math::Vector unknown2C;  // +0x2C
 				math::Vector unknown38;  // +0x38
 				math::Vector unknown44;  // +0x44
 				engine::HandleBase unknown50;  // +0x50
-				unsigned char unknown54[0x8];
+				float unknown54;  // +0x54
+				float unknown58;  // +0x58
 				int unknown5C;  // +0x5C
-				unsigned char unknown60[0x8];
+				float unknown60;  // +0x60
+				float unknown64;  // +0x64
 				int unknown68;  // +0x68
 				bool unknown6C;  // +0x6C
 				bool unknown6D;  // +0x6D

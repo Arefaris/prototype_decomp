@@ -1,5 +1,9 @@
 // Fight items of the ai group: PeriodicMessageTrack, MessageTrack, BlindTrack (unit 0x1023A830 - 0x1023BC30; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_message.h"
+#include "code/proto/fightitems/motion/motionmessages4.h"
+#include "code/proto/autotargetprioritylist.h"
+#include "code/proto/fightitems/motion/motion_grabcondition.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 
 namespace proto
 {
@@ -414,6 +418,64 @@ namespace proto
 			{
 			}
 
+			// 0x103BE720 (name guess)
+			engine::GameObject* Unknown103BE720(engine::GameObject* object);
+
+			engine::GameObjectHandle FindTaker(engine::GameObject* object, int taker, const fight::Name* grabSlot);
+
+			// FUNCTION: ENGINE 0x101FD420
+			// NONMATCHING: the engine keeps the end of the slot list and the name in registers it saves behind the first test of the list, 70.7 %
+#ifdef NONMATCHING
+			engine::GameObjectHandle FindTaker(engine::GameObject* object, int taker, const fight::Name* grabSlot)
+			{
+				if (object != 0)
+				{
+					switch (taker)
+					{
+					case 0:
+						return engine::GameObjectHandle();
+					case 1:
+						{
+							engine::GameObjectHandle current = GetCurrentTarget(object);
+							return current;
+						}
+					case 2:
+						return engine::GetHandle(Unknown103BE720(object));
+					case 3:
+						return engine::GetHandle(GetGrabbingObject(object));
+					case 4:
+						return engine::GetHandle(object);
+					case 5:
+						{
+							GetGrabSlotsMessage message;
+							object->SendMessage(&message);
+							engine::GameObjectHandle result;
+							if (message.slots != 0)
+							{
+								GrabSlot* slot = message.slots->begin;
+								GrabSlot* end = message.slots->end;
+								if (slot != end)
+								{
+									do
+									{
+										if (static_cast<engine::GameObjectHandle&>(slot->held).Exists() && slot->name == *grabSlot)
+										{
+											result = static_cast<engine::GameObjectHandle&>(slot->held);
+											break;
+										}
+										slot++;
+									}
+									while (slot != end);
+								}
+							}
+							return result;
+						}
+					}
+				}
+				return engine::GameObjectHandle();
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x101FD200
 			bool MessageAction::Slot5(int arg, float value)
 			{
@@ -475,6 +537,55 @@ namespace proto
 			BlindAction::~BlindAction()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x101FE040
+			// NONMATCHING: the engine expands the handle test with three checks of the master table entry (best 22 %)
+#ifdef NONMATCHING
+			bool BlindAction::Slot5(int arg, float value)
+			{
+				BlindTrack* track = link.object;
+				if (track == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::GameObjectHandle takerHandle = FindTaker(object, track->taker, &track->grabSlot);
+				if (takerHandle.Get() != 0)
+				{
+					object = takerHandle.Get();
+				}
+				SetBlindPerceptionMessage message(link.object->blind);
+				object->SendMessage(&message);
+				return true;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x101FE150
+			// NONMATCHING: the engine reads the master table in line, ours through a call (best 42 %)
+#ifdef NONMATCHING
+			void BlindAction::Slot6()
+			{
+				BlindTrack* track = link.object;
+				if (track != 0)
+				{
+					engine::GameObject* object = target.Get();
+					if (object != 0 && track->undoOnEnd)
+					{
+						engine::GameObjectHandle takerHandle = FindTaker(object, track->taker, &track->grabSlot);
+						if (takerHandle.Exists())
+						{
+							object = takerHandle.Get();
+						}
+						SetBlindPerceptionMessage message(!link.object->blind);
+						object->SendMessage(&message);
+					}
+				}
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x101FE350
 			fight::Action* BlindTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)

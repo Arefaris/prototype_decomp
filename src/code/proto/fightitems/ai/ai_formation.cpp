@@ -573,6 +573,48 @@ namespace proto
 				return result;
 			}
 
+			// FUNCTION: ENGINE 0x101F4020
+			// NONMATCHING: the engine places the end of the matrix pointer and the constant loads between other stores, 86.6 %
+#ifdef NONMATCHING
+			bool FollowFormationAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetFollowInformationMessage message;
+				object->SendMessage(&message);
+				bool found = message.information != 0;
+				if (found)
+				{
+					unknown44.x = message.information->position.x;
+					unknown44.y = message.information->position.y;
+					unknown44.z = message.information->position.z;
+					unknown50 = message.information->target;
+				}
+				math::Matrix& world = object->transform->value;
+				math::Vector position(world.m[3][0], world.m[3][1], world.m[3][2]);
+				unknown2C.x = position.x;
+				unknown2C.y = position.y;
+				unknown2C.z = position.z;
+				unknown68 = 0;
+				unknown60 = 0.0f;
+				unknown64 = 0.0f;
+				unknown5C = 0;
+				float one = engine::driving::gOne;
+				unknown54 = one;
+				unknown58 = one;
+				SupportsAbsoluteMotionMovementMessage absolute;
+				object->SendMessage(&absolute);
+				unknown6C = absolute.supported;
+				GetTypeOfMovementMovementMessage movement;
+				object->SendMessage(&movement);
+				unknown6D = movement.type == 3;
+				return found;
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x101F46C0
 			// NONMATCHING: the engine loads the track pointer and sets the result before the cosine, ours the other way round, 87.9 %
 #ifdef NONMATCHING

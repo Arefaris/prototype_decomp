@@ -109418,3 +109418,4 @@ _ceilf = 0x101E0080 ; function size:0x14 | kept template or inline copy of this 
 ?Unknown10394440@Heightmap@proto@@QBEMPAH0IMMHH_N@Z = 0x10394440 ; function size:0x193 | proto::Heightmap::Unknown10394440 (name guess)
 ?SearchWindow@Heightmap@proto@@QBEMPAH0IMH_N@Z = 0x101E0E00 ; function size:0x60 | proto::Heightmap::SearchWindow (name guess)
 ?SearchAround@Heightmap@proto@@QBEMPAH0MMH_N@Z = 0x101E1260 ; function size:0xA4 | proto::Heightmap::SearchAround (name guess)
+?FindTaker@ai@fightitems@proto@@YA?AVGameObjectHandle@engine@@PAVGameObject@5@HPBV?$Name@UCaseSensitiveKey@core@@@core@@@Z = 0x101FD420 ; function size:0x132 | proto::fightitems::ai::FindTaker

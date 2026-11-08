@@ -6,6 +6,7 @@
 #include "code/proto/fightitems/ai/aiaction.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/ai/aidata.h"
+#include "code/proto/messages/airequestmessages.h"
 
 namespace proto
 {
@@ -144,6 +145,19 @@ namespace proto
 			void RegisterBlindTrackFactory(fight::TrackRegistry* registry, const char* name);
 
 			// ---- actions begin
+			// RTTI: proto::SetBlindPerceptionMessage: the object goes blind or sees again
+			struct SetBlindPerceptionMessage : public PerceptionMessage
+			{
+				explicit SetBlindPerceptionMessage(bool newBlind) : PerceptionMessage(3), blind(newBlind)
+				{
+				}
+				virtual ~SetBlindPerceptionMessage()
+				{
+				}
+
+				bool blind;  // +0xC
+			};
+
 			// The event a message is sent for, as the actions of the message tracks keep it (kind 0x40000; the engine's class is not named)
 			struct MessageEvent : core::IRefCount
 			{
