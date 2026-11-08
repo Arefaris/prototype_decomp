@@ -374,10 +374,55 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x101FD980
+			MessageAction::MessageAction(MessageTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), position(1000000000000.0f, 1000000000000.0f, 1000000000000.0f)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x101FDA40
+			MessageAction::MessageAction(MessageTrack* newTrack, const math::Vector* newPosition, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+				position.x = newPosition->x;
+				position.y = newPosition->y;
+				position.z = newPosition->z;
+			}
+
+			// FUNCTION: ENGINE 0x101FD760
+			MessageAction::~MessageAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x101FDC80
+			PeriodicMessageAction::PeriodicMessageAction(PeriodicMessageTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), position(1000000000000.0f, 1000000000000.0f, 1000000000000.0f), unknown38(3.402823466e+38f)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x101FDD50
+			// NONMATCHING: the store of the last member is scheduled before the store of the vector's last component, 81.5 %
+#ifdef NONMATCHING
+			PeriodicMessageAction::PeriodicMessageAction(PeriodicMessageTrack* newTrack, const math::Vector* newPosition, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+				position.x = newPosition->x;
+				position.y = newPosition->y;
+				position.z = newPosition->z;
+				unknown38 = 3.402823466e+38f;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x101FD7B0
+			PeriodicMessageAction::~PeriodicMessageAction()
+			{
+			}
+
 			// FUNCTION: ENGINE 0x101FD200
 			bool MessageAction::Slot5(int arg, float value)
 			{
 				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101FD210
+			void MessageAction::Slot6()
+			{
 			}
 
 			// FUNCTION: ENGINE 0x101FD220
@@ -399,7 +444,7 @@ namespace proto
 				if (owner != 0 && ((MessageEvent*)owner)->kind == 0x40000)
 				{
 					MessageEvent* event = (MessageEvent*)owner;
-					return new MessageAction(this, event->data, event->value);
+					return new MessageAction(this, &event->position, event->handle);
 				}
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new MessageAction(this, handle);
@@ -414,7 +459,7 @@ namespace proto
 				if (owner != 0 && ((MessageEvent*)owner)->kind == 0x40000)
 				{
 					MessageEvent* event = (MessageEvent*)owner;
-					return new PeriodicMessageAction(this, event->data, event->value);
+					return new PeriodicMessageAction(this, &event->position, event->handle);
 				}
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new PeriodicMessageAction(this, handle);
@@ -550,3 +595,7 @@ namespace proto
 // FUNCTION: ENGINE 0x101FD310
 // FUNCTION: ENGINE 0x101FD740
 // FUNCTION: ENGINE 0x101FD880
+// FUNCTION: ENGINE 0x101FD2A0
+// FUNCTION: ENGINE 0x101FD370
+// FUNCTION: ENGINE 0x101FD790
+// FUNCTION: ENGINE 0x101FD830

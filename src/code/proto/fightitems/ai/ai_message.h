@@ -150,41 +150,56 @@ namespace proto
 				int unknown4;
 				unsigned int kind;  // +0x8
 				int unknownC;
-				int value;  // +0x10
+				engine::GameObjectHandle handle;  // +0x10
 				unsigned char unknown14[0x2C];
-				char data[1];  // +0x40
+				math::Vector position;  // +0x40
 			};
 
-			// RTTI: proto::fightitems::ai::MessageAction (9 vftable slots, 0x38 bytes; only what the track's CreateAction needs is declared)
+			// RTTI: proto::fightitems::ai::MessageAction (9 vftable slots, 0x38 bytes)
 			class MessageAction : public fight::Action
 			{
 			public:
 				// 0x101FD980
 				MessageAction(MessageTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x101FDA40
-				MessageAction(MessageTrack* newTrack, const char* newData, int newValue);
+				MessageAction(MessageTrack* newTrack, const math::Vector* newPosition, engine::GameObjectHandle newTarget);
+				// 0x101FD760
+				virtual ~MessageAction();
 
 				// vftable slot 5 (0x101FD200)
 				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x101FD210)
+				virtual void Slot6();
+				// vftable slot 7 (0x101FDAD0)
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x38 - 0x1C];
+				core::Link<MessageTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				math::Vector position;  // +0x2C
 			};
 
-			// RTTI: proto::fightitems::ai::PeriodicMessageAction (9 vftable slots, 0x3C bytes; only what the track's CreateAction needs is declared)
+			// RTTI: proto::fightitems::ai::PeriodicMessageAction (9 vftable slots, 0x3C bytes)
 			class PeriodicMessageAction : public fight::Action
 			{
 			public:
 				// 0x101FDC80
 				PeriodicMessageAction(PeriodicMessageTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x101FDD50
-				PeriodicMessageAction(PeriodicMessageTrack* newTrack, const char* newData, int newValue);
+				PeriodicMessageAction(PeriodicMessageTrack* newTrack, const math::Vector* newPosition, engine::GameObjectHandle newTarget);
+				// 0x101FD7B0
+				virtual ~PeriodicMessageAction();
 
 				// vftable slot 5 (0x101FD220)
 				virtual bool Slot5(int arg, float value);
 				// vftable slot 6 (0x101FD230)
 				virtual void Slot6();
+				// vftable slot 7 (0x101FDDF0)
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x3C - 0x1C];
+				core::Link<PeriodicMessageTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				math::Vector position;  // +0x2C
+				float unknown38;
 			};
 
 			// RTTI: proto::fightitems::ai::BlindAction (9 vftable slots, 0x2C bytes)

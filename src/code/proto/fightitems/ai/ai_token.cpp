@@ -5,6 +5,14 @@
 #include "code/proto/fightitems/ai/aimessages.h"
 #include "code/engine/controller/inputsystem.h"
 #include "code/proto/fightitems/motion/motioncommon.h"
+#include "code/proto/fightitems/motion/motionmessages.h"
+
+namespace engine
+{
+	// 0x11254F50 / 0x11254F00: the names "knockback" and "float" (another unit)
+	extern core::Name<core::CaseSensitiveKey> gKnockback;
+	extern core::Name<core::CaseSensitiveKey> gFloat;
+}
 
 namespace proto
 {
@@ -2478,6 +2486,36 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x101E6860
+			bool FloatShotAllowedCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool blocked = false;
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* target = Unknown103B8B80(object).Get();
+				if (target != 0)
+				{
+					GetMotionStateMsg message;
+					target->SendMessage(&message);
+					blocked = message.state == 6;
+					if (blocked)
+					{
+						if (message.name == engine::gKnockback || message.name == engine::gFloat)
+						{
+							blocked = true;
+						}
+						else
+						{
+							blocked = false;
+						}
+					}
+				}
+				return !blocked;
+			}
+
 			// FUNCTION: ENGINE 0x101E7980
 			RefreshStrafeRunTokenAction::RefreshStrafeRunTokenAction(RefreshStrafeRunTokenTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
 			{
