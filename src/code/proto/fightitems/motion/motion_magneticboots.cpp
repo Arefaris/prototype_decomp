@@ -2053,6 +2053,7 @@ namespace proto
 			// FUNCTION: ENGINE 0x100F52C0
 			// NONMATCHING: the engine computes the components of the downward direction in the order y, z, x (94.6 %)
 #ifdef NONMATCHING
+			// NONMATCHING: the engine computes the components of the downward direction in the order y, z, x (94.6 %)
 			bool MagneticBootsTestDetachAction::Slot7(int arg, float value)
 			{
 				if (link.object == 0)
@@ -2129,14 +2130,17 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x100EDF40
-			// NONMATCHING: the engine keeps the dot product in the slot the compared angle takes later and orders the clamp as comiss x, 0 / jae (72 %)
+			// NONMATCHING: the engine keeps the angle of the surface in a stack slot of its own and the wanted angle in the slot of the dead argument, ours the other way round (96 %)
 #ifdef NONMATCHING
 			bool OrientationNormalAngleCondition::Evaluate(int a, int b, int c, int d)
 			{
 				bool result = false;
+				float wanted;
 				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
 				if (object != 0)
 				{
+
+					float limited;
 					math::Matrix& transform = object->transform->value;
 					math::Vector up;
 					up.x = transform.m[1][0];
@@ -2152,12 +2156,13 @@ namespace proto
 					{
 						dot = choreo::gMinusOne;
 					}
-					if (0.0f <= dot - engine::driving::gOne)
+					limited = dot;
+					if (0.0f <= limited - engine::driving::gOne)
 					{
-						dot = engine::driving::gOne;
+						limited = engine::driving::gOne;
 					}
-					float wanted = angle;
-					float current = (float)acos(dot);
+					float current = (float)acos(limited);
+					wanted = angle;
 					result = fight::CompareFloats(compare, &current, &wanted);
 				}
 				return result;
@@ -2165,11 +2170,10 @@ namespace proto
 #endif
 
 			// FUNCTION: ENGINE 0x100ECC70
-			// NONMATCHING: the engine loads the owner into ecx after the prologue and sets al to false before the owner test, ours loads it into eax (same instructions otherwise)
-#ifdef NONMATCHING
 			bool MagneticBootsNextSurfaceNormalCondition::Evaluate(int a, int b, int c, int d)
 			{
-				NextSurfaceOwner* owner = (NextSurfaceOwner*)AsOwner(d);
+				bool result = false;
+				NextSurfaceOwner* owner = (NextSurfaceOwner*)AsOwner(c);
 				if (owner != 0 && owner->kind == 0x2100E)
 				{
 					math::Vector next;
@@ -2193,32 +2197,16 @@ namespace proto
 					}
 					dot = (float)acos(dot);
 					float half = arc * engine::driving::gHalf;
-					if (math::WORLD_MIN - half <= dot && dot <= half)
-					{
-						return true;
-					}
+					result = math::WORLD_MIN - half <= dot && dot <= half;
 				}
-				return false;
+				return result;
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100F46A0
-			// NONMATCHING: the engine schedules the address of the event slot and the pushes of the helper call behind the vector stores (85 %)
-#ifdef NONMATCHING
-			MagneticBootsJumpAction::MagneticBootsJumpAction(MagneticBootsJumpTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown30(0), driver(0)
+			MagneticBootsJumpAction::MagneticBootsJumpAction(MagneticBootsJumpTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown30(0), driver(0), unknown38(math::kZeroVector), unknown44(math::kZeroVector), unknown50(0.0f), unknown54(0.0f), unknown58(0.0f)
 			{
-				unknown38.x = math::kZeroVector.x;
-				unknown38.y = math::kZeroVector.y;
-				unknown38.z = math::kZeroVector.z;
-				unknown44.x = math::kZeroVector.x;
-				unknown44.y = math::kZeroVector.y;
-				unknown44.z = math::kZeroVector.z;
-				unknown50 = 0.0f;
-				unknown54 = 0.0f;
-				unknown58 = 0.0f;
 				engine::AssignRefCountedCopy4(&event, newEvent);
 			}
-#endif
 
 			// FUNCTION: ENGINE 0x100EDDD0
 			MagneticBootsJumpAction::~MagneticBootsJumpAction()
@@ -2322,6 +2310,7 @@ namespace proto
 			// FUNCTION: ENGINE 0x100F4AA0
 			// NONMATCHING: the engine hoists the loads and products of the velocity above its stores (78.6 %)
 #ifdef NONMATCHING
+			// NONMATCHING: the engine hoists the loads and products of the velocity above its stores (78.6 %)
 			bool MagneticBootsJumpAction::Slot7(int arg, float value)
 			{
 				if (link.object == 0)
