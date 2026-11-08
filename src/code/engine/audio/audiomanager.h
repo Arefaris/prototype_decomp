@@ -60,8 +60,12 @@ namespace engine
 	public:
 		// 0x10AA9B40
 		static AudioClock* Get();
-		// 0x10AA9B50
+		// 0x10AA9B50: hands the milliseconds since the last update to the audio scheduler, frees the finished remote
+		// players and publishes the queued events
 		void Update();
+
+		unsigned int* lastTime;  // 0: the time of the last update
+		static AudioClock* instance;  // 0x113275F0
 	};
 
 	struct MusicFade;

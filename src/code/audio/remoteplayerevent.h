@@ -231,6 +231,9 @@ namespace audio
 		// 0x104A58D0: the names of the busses as 64-bit keys
 		void SetMixBuses(const RemotePlayerHandle& player, const om::DynamicArray<om::String, unsigned short>& names);
 
+		// 0x105BAF10: frees the entries whose players have finished (name guessed)
+		void ReleaseFinished();
+
 		RemotePlayerEntry* entries;  // 0
 		unsigned short count;  // 4
 		unsigned short capacity;  // 6

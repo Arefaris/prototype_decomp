@@ -18,6 +18,42 @@ namespace mgraph
 		return cache;
 	}
 
+	// FUNCTION: ENGINE 0x10AB62D0
+	bool Node::Slot8(void* argument)
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10AB62E0
+	void Node::Slot9(void* argument)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB62F0
+	void Node::Slot10(void* argument)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB6300
+	void Node::SetChannelEnabled(unsigned int channel, bool enabled)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB6310
+	void Node::Slot13()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB6320
+	void Node::Slot14()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB6330
+	void Node::Slot15(unsigned int channel)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10AC88F0
 	bool Node::Slot3(void* argument)
 	{

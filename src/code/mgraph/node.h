@@ -71,30 +71,17 @@ namespace mgraph
 		virtual bool Slot6(void* argument);
 		// Slot 7: gives the node another name, when its graph has no node of that name
 		virtual void Rename(const om::ClassName& newName);
-		virtual bool Slot8(void* argument)
-		{
-			return true;
-		}
-		virtual void Slot9(void* argument)
-		{
-		}
-		virtual void Slot10(void* argument)
-		{
-		}
+		// Slots 8 to 10 (0x10AB62D0 / 0x10AB62E0 / 0x10AB62F0)
+		virtual bool Slot8(void* argument);
+		virtual void Slot9(void* argument);
+		virtual void Slot10(void* argument);
 		virtual void SetNumChannels(unsigned int newCount);
-		// Slot 12: the context enabled or disabled a channel
-		virtual void SetChannelEnabled(unsigned int channel, bool enabled)
-		{
-		}
-		virtual void Slot13()
-		{
-		}
-		virtual void Slot14()
-		{
-		}
-		virtual void Slot15(unsigned int channel)
-		{
-		}
+		// Slot 12 (0x10AB6300): the context enabled or disabled a channel
+		virtual void SetChannelEnabled(unsigned int channel, bool enabled);
+		// Slots 13 to 15 (0x10AB6310 / 0x10AB6320 / 0x10AB6330)
+		virtual void Slot13();
+		virtual void Slot14();
+		virtual void Slot15(unsigned int channel);
 		virtual void Slot16(EvaluationFrame* frame);
 		OM_ALLOCATION(Node);
 
