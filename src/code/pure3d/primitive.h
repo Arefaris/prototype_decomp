@@ -1162,11 +1162,23 @@ namespace pure3d
 	class ParticleGridGenerator;
 	class ParticleMeshGenerator;
 
+	// The room of a list of indices (68 of them, aligned for the vector unit)
+	struct __declspec(align(16)) ParticleIndexStorage
+	{
+		unsigned int words[68];
+	};
+
 	// A list of indices that keeps room for 68 of them inside itself (0x120 bytes: begin, end and capacity pointers, a
 	// word and the storage; the name is a guess)
 	class ParticleIndexList
 	{
 	public:
+		// 0x107462C0 (the room is copied from an uninitialised object), 0x107462F0 (forgets the indices and gives back
+		// room that is not the list's own), 0x10742610 (makes room for that many; false when there is none)
+		ParticleIndexList();
+		~ParticleIndexList();
+		bool Reserve(int count);
+
 		// Appends the index when there is room
 		void PushBack(const unsigned int& value)
 		{
@@ -1190,7 +1202,7 @@ namespace pure3d
 		unsigned int* end;
 		unsigned int* capacity;
 		int unknownC;
-		unsigned int storage[68];
+		ParticleIndexStorage storage;
 	};
 
 	class ParticleGenerator : public Entity

@@ -109289,3 +109289,6 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?GetRange0Part@ParticleAttributes@pure3d@@QAE_NHHPAM@Z = 0x10748DB0 ; function size:0x28 | pure3d::ParticleAttributes::GetRange0Part (name guess)
 ?GetRange2Part@ParticleAttributes@pure3d@@QAE_NHHPAM@Z = 0x10748F30 ; function size:0x28 | pure3d::ParticleAttributes::GetRange2Part (name guess)
 ?GetRange3Part@ParticleAttributes@pure3d@@QAE_NHHPAUParticleWord4@2@@Z = 0x10748FE0 ; function size:0xAA | pure3d::ParticleAttributes::GetRange3Part (name guess)
+??0ParticleIndexList@pure3d@@QAE@XZ = 0x107462C0 ; function size:0x2E | pure3d::ParticleIndexList constructor (name guess)
+??1ParticleIndexList@pure3d@@QAE@XZ = 0x107462F0 ; function size:0x18 | pure3d::ParticleIndexList destructor (name guess)
+?Reserve@ParticleIndexList@pure3d@@QAE_NH@Z = 0x10742610 ; function size:0x61 | pure3d::ParticleIndexList::Reserve (name guess)

@@ -2,6 +2,7 @@
 // guess). Names are guesses.
 #include <math.h>
 
+#include "code/core/heap.h"
 #include "code/core/refptr.h"
 #include "code/pure3d/effects/particlecontroller.h"
 #include "code/math/quaternion.h"
@@ -229,6 +230,58 @@ namespace pure3d
 	void ParticleGenerator::operator delete(void* pointer)
 	{
 		FreeParticle(pointer);
+	}
+
+	// FUNCTION: ENGINE 0x107462C0
+	ParticleIndexList::ParticleIndexList()
+	{
+		ParticleIndexStorage room;
+		storage = room;
+		begin = 0;
+		end = 0;
+		capacity = 0;
+	}
+
+	// FUNCTION: ENGINE 0x107462F0
+	ParticleIndexList::~ParticleIndexList()
+	{
+		end = begin;
+		if (begin != 0 && begin != storage.words)
+		{
+			core::FreeAligned(begin);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10742610
+	bool ParticleIndexList::Reserve(int count)
+	{
+		if (count != 0)
+		{
+			int size = count * 4;
+			unsigned int* room;
+			if (size <= 0x110)
+			{
+				room = storage.words;
+			}
+			else
+			{
+				room = (unsigned int*)core::HeapAllocAligned(core::GetCurrentHeap(), size, 0x10);
+			}
+			begin = room;
+			if (room != 0)
+			{
+				capacity = room + count;
+				end = room;
+				return true;
+			}
+		}
+		else
+		{
+			begin = 0;
+		}
+		end = 0;
+		capacity = 0;
+		return false;
 	}
 
 	// FUNCTION: ENGINE 0x10742720
