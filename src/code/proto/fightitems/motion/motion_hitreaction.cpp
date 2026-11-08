@@ -674,6 +674,26 @@ namespace proto
 				return collisionFlag;
 			}
 
+			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D5960
+			fight::Action* HitReactionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new HitReactionAction(this, owner, effect);
+			}
+
+			// FUNCTION: ENGINE 0x100D59A0
+			fight::Action* ReactionHitExecuteTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new ReactionHitExecuteAction(listener, this, owner, effect);
+			}
+
+			// FUNCTION: ENGINE 0x100D59F0
+			fight::Action* ReactionTimeExecuteTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new ReactionTimeExecuteAction(listener, this, effect, owner);
+			}
+
+			// ---- actions end
 		}
 	}
 }

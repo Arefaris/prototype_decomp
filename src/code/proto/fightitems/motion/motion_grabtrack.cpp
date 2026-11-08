@@ -4368,6 +4368,41 @@ namespace proto
 				return blendTime;
 			}
 
+			// FUNCTION: ENGINE 0x100CC1C0
+			fight::Action* GrabSlotUpdateAttachmentWithRestoreTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotUpdateAttachmentWithRestoreAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC260
+			fight::Action* GrabPlayerTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabPlayerAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC3A0
+			fight::Action* GrabSlotDetachThrowTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotDetachThrowAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC940
+			fight::Action* GrabbedExecuteUsingParentTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabbedExecuteUsingParentAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100CC990
+			fight::Action* GrabSlotExecuteUsingChildTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new GrabSlotExecuteUsingChildAction(this, handle);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<GrabSlotUpdateAttachmentWithRestoreTrack>;
 			template class fight::PropertyNameList<GrabSlotUpdateAttachmentWithRestoreTrack>;

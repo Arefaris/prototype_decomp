@@ -1593,6 +1593,56 @@ namespace proto
 				core::IRefCount* owner;  // +0x28
 			};
 
+			// RTTI: proto::fightitems::motion::GrabSlotUpdateAttachmentWithRestoreAction (0xD0 bytes); its constructor stays the engine's
+			class GrabSlotUpdateAttachmentWithRestoreAction : public fight::Action
+			{
+			public:
+				// 0x100C7EF0
+				GrabSlotUpdateAttachmentWithRestoreAction(GrabSlotUpdateAttachmentWithRestoreTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0xB4];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabPlayerAction (0x30 bytes); its constructor stays the engine's
+			class GrabPlayerAction : public fight::Action
+			{
+			public:
+				// 0x100C8750
+				GrabPlayerAction(GrabPlayerTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabSlotDetachThrowAction (0x78 bytes); its constructor stays the engine's
+			class GrabSlotDetachThrowAction : public fight::Action
+			{
+			public:
+				// 0x100C95E0
+				GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabbedExecuteUsingParentAction (0x78 bytes); its constructor stays the engine's
+			class GrabbedExecuteUsingParentAction : public fight::Action
+			{
+			public:
+				// 0x100CAB90
+				GrabbedExecuteUsingParentAction(GrabbedExecuteUsingParentTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
+			};
+
+			// RTTI: proto::fightitems::motion::GrabSlotExecuteUsingChildAction (0x78 bytes); its constructor stays the engine's
+			class GrabSlotExecuteUsingChildAction : public fight::Action
+			{
+			public:
+				// 0x100CADB0
+				GrabSlotExecuteUsingChildAction(GrabSlotExecuteUsingChildTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x5C];
+			};
+
 			// ---- actions end
 		}
 	}
