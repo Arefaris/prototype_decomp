@@ -3,6 +3,7 @@
 // of the envelope data.
 #include "code/mgraph/envelope.h"
 #include "code/om/delegate.h"
+#include "code/om/dynamicobject.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/invoke.h"
 #include "code/om/metaclass.h"
@@ -45,7 +46,7 @@ namespace om
 	}
 
 	// FUNCTION: ENGINE 0x10AB1E60
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<mgraph::EnvelopeData> >();
+	template void PropertyFactories::Unregister<DynamicProperty<mgraph::EnvelopeData> >();
 
 	// FUNCTION: ENGINE 0x10AB1750
 	bool ReadText(const TextValue* text, VectorT<float, 2>* vector)

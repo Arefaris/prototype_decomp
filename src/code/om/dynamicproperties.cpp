@@ -1,6 +1,7 @@
 // The dynamic properties of the om library (0x10A9E000 - 0x10AA9B40): the template instances of the property classes
 // for the number types and the arrays.
 #include "code/om/dynamicarray.h"
+#include "code/om/dynamicobject.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/vector.h"
 
@@ -43,65 +44,65 @@ namespace om
 	}
 
 	// FUNCTION: ENGINE 0x10AA3410
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned char> >();
+	template void PropertyFactories::Unregister<DynamicProperty<unsigned char> >();
 	// FUNCTION: ENGINE 0x10AA3460
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned short> >();
+	template void PropertyFactories::Unregister<DynamicProperty<unsigned short> >();
 	// FUNCTION: ENGINE 0x10AA34B0
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned int> >();
+	template void PropertyFactories::Unregister<DynamicProperty<unsigned int> >();
 	// FUNCTION: ENGINE 0x10AA3500
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned __int64> >();
+	template void PropertyFactories::Unregister<DynamicProperty<unsigned __int64> >();
 	// FUNCTION: ENGINE 0x10AA3550
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<char> >();
+	template void PropertyFactories::Unregister<DynamicProperty<char> >();
 	// FUNCTION: ENGINE 0x10AA35A0
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<short> >();
+	template void PropertyFactories::Unregister<DynamicProperty<short> >();
 	// FUNCTION: ENGINE 0x10AA35F0
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<int> >();
+	template void PropertyFactories::Unregister<DynamicProperty<int> >();
 	// FUNCTION: ENGINE 0x10AA3640
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<__int64> >();
+	template void PropertyFactories::Unregister<DynamicProperty<__int64> >();
 	// FUNCTION: ENGINE 0x10AA3690
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<float> >();
+	template void PropertyFactories::Unregister<DynamicProperty<float> >();
 	// FUNCTION: ENGINE 0x10AA36E0
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<bool> >();
+	template void PropertyFactories::Unregister<DynamicProperty<bool> >();
 	// FUNCTION: ENGINE 0x10AA3730
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<String> >();
+	template void PropertyFactories::Unregister<DynamicProperty<String> >();
 	// FUNCTION: ENGINE 0x10AA3780
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<Vector> >();
+	template void PropertyFactories::Unregister<DynamicProperty<Vector> >();
 	// FUNCTION: ENGINE 0x10AA37D0
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<float,unsigned short>> >();
+	template void PropertyFactories::Unregister<DynamicProperty<DynamicArray<float,unsigned short>> >();
 	// FUNCTION: ENGINE 0x10AA3820
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<String,unsigned short>> >();
+	template void PropertyFactories::Unregister<DynamicProperty<DynamicArray<String,unsigned short>> >();
 	// FUNCTION: ENGINE 0x10AA3870
-	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >();
+	template void PropertyFactories::Unregister<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >();
 	// FUNCTION: ENGINE 0x10AA8280
-	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned char> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<unsigned char> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA82D0
-	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned short> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<unsigned short> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8320
-	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned int> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<unsigned int> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8370
-	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned __int64> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<unsigned __int64> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA83C0
-	template void DynamicPropertyFactories::Register<DynamicProperty<char> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<char> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8410
-	template void DynamicPropertyFactories::Register<DynamicProperty<short> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<short> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8460
-	template void DynamicPropertyFactories::Register<DynamicProperty<int> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<int> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA84B0
-	template void DynamicPropertyFactories::Register<DynamicProperty<__int64> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<__int64> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8500
-	template void DynamicPropertyFactories::Register<DynamicProperty<float> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<float> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8550
-	template void DynamicPropertyFactories::Register<DynamicProperty<bool> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<bool> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA85A0
-	template void DynamicPropertyFactories::Register<DynamicProperty<String> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<String> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA85F0
-	template void DynamicPropertyFactories::Register<DynamicProperty<Vector> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<Vector> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8640
-	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<String,unsigned short>> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<DynamicArray<String,unsigned short>> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA8690
-	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<float,unsigned short>> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<DynamicArray<float,unsigned short>> >(const ClassName&);
 	// FUNCTION: ENGINE 0x10AA86E0
-	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >(const ClassName&);
+	template void PropertyFactories::Register<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >(const ClassName&);
 
 	// FUNCTION: ENGINE 0x10A9D2C0
 	template char const* Factory<DynamicPropertyBase,DynamicProperty<unsigned short> >::AllocationTag();

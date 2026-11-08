@@ -488,34 +488,6 @@ namespace om
 		}
 		return false;
 	}
-
-	// The registry of the factories of the dynamic properties (the object the audio library fills when it starts and
-	// empties when it stops; name guessed): the factories are found by the type of the property they make, and by their key
-	class DynamicPropertyFactories
-	{
-	public:
-		// Makes the factory of the properties of a class and enters it under the key
-		template<class D> void Register(const ClassName& key)
-		{
-			Factory<DynamicPropertyBase, D>* factory = new Factory<DynamicPropertyBase, D>(key);
-			byName.InsertDynamicPropertyFactoryByName(factory);
-			byType.InsertDynamicPropertyFactoryByType(factory);
-		}
-		// Takes the factory of the properties of a class out of both trees and deletes it
-		template<class D> void Unregister()
-		{
-			FactoryBase<DynamicPropertyBase>* factory = byType.FindDynamicPropertyFactory(typeid(D));
-			byType.Erase(factory != 0 ? &factory->typeNode : 0);
-			byName.Erase(factory != 0 ? &factory->nameNode : 0);
-			if (factory != 0)
-			{
-				delete factory;
-			}
-		}
-
-		TreeHead byName;  // 0
-		TreeHead byType;  // 0x14
-	};
 }
 
 #endif
