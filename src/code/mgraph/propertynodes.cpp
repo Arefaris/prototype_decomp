@@ -61,4 +61,10 @@ namespace mgraph
 #ifdef NONMATCHING
 	template mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short>> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
 #endif
+	// FUNCTION: ENGINE 0x10B136A0
+	template mgraph::PropertyNode<mgraph::Packet<unsigned int> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B145C0
+	template mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B16140
+	template mgraph::PropertyNode<mgraph::Packet<Complex> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
 }
