@@ -32,6 +32,11 @@ namespace om
 		}
 		// 0x105BA0A0: the factory registered under the name, null when there is none
 		FactoryBase<DynamicPropertyBase>* Find(const ClassName& name);
+		// Makes the factory of the properties of a class and enters it under the key (the engine has a copy for each class;
+		// the audio library registers the plain values and the arrays of float, unsigned int and strings)
+		template<class D> void Register(const ClassName& key);
+		// Takes the factory of the properties of a class out of both trees and deletes it
+		template<class D> void Unregister();
 		// 0x105C1660: makes the registry the engine uses; 0x105C1770 deletes it
 		static void Create();
 		static void Destroy();
@@ -49,6 +54,23 @@ namespace om
 		TreeHead byName;
 		TreeHead byType;
 	};
+
+	template<class D> void PropertyFactories::Register(const ClassName& key)
+	{
+		Factory<DynamicPropertyBase, D>* factory = new Factory<DynamicPropertyBase, D>(key);
+		byName.InsertDynamicPropertyFactoryByName(factory);
+		byType.InsertDynamicPropertyFactoryByType(factory);
+	}
+	template<class D> void PropertyFactories::Unregister()
+	{
+		FactoryBase<DynamicPropertyBase>* factory = byType.FindDynamicPropertyFactory(typeid(D));
+		byType.Erase(factory != 0 ? &factory->typeNode : 0);
+		byName.Erase(factory != 0 ? &factory->nameNode : 0);
+		if (factory != 0)
+		{
+			delete factory;
+		}
+	}
 
 	// 0x11276808 (name guessed)
 	extern PropertyFactories* gPropertyFactories;

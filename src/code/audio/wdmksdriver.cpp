@@ -7,6 +7,12 @@ namespace audio
 	// 0x113276B0
 	char WdmKsRendererDriver::unknownStatic;
 
+	// FUNCTION: ENGINE 0x10ABA690
+	char* WdmKsRendererDriver::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
+
 	// FUNCTION: ENGINE 0x10ABA730
 	const char* WdmKsRendererDriver::Slot1()
 	{

@@ -4,6 +4,14 @@
 
 namespace audio
 {
+	char NullRendererDriver::unknownStatic;
+
+	// FUNCTION: ENGINE 0x10AB7300
+	char* NullRendererDriver::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
+
 	// FUNCTION: ENGINE 0x10AB72B0
 	NullRendererDriverModel::NullRendererDriverModel() :
 		RendererDriverModel(om::String::Wrap("Null"))

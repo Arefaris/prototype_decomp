@@ -3,6 +3,8 @@
 #ifndef AUDIO_OUTPUTMETER_H
 #define AUDIO_OUTPUTMETER_H
 
+#include "code/om/allocation.h"
+
 namespace audio
 {
 	class OutputMeter
@@ -26,6 +28,7 @@ namespace audio
 		// 0x105E4980: takes in a block of frames: the peaks of the channels (when the meter measures) and the load, the
 		// time it took against the time the frames last at the sample rate
 		void Update(float sampleRate, unsigned int frames, float** channels);
+		OM_ALLOCATION(OutputMeter);
 
 		float peak[8];  // 0
 		float held[8];  // 0x20

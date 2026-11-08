@@ -1230,11 +1230,23 @@ namespace pure3d
 	class ParticleGridGenerator;
 	class ParticleMeshGenerator;
 
+	// The room of a list of indices (68 of them, aligned for the vector unit)
+	struct __declspec(align(16)) ParticleIndexStorage
+	{
+		unsigned int words[68];
+	};
+
 	// A list of indices that keeps room for 68 of them inside itself (0x120 bytes: begin, end and capacity pointers, a
 	// word and the storage; the name is a guess)
 	class ParticleIndexList
 	{
 	public:
+		// 0x107462C0 (the room is copied from an uninitialised object), 0x107462F0 (forgets the indices and gives back
+		// room that is not the list's own), 0x10742610 (makes room for that many; false when there is none)
+		ParticleIndexList();
+		~ParticleIndexList();
+		bool Reserve(int count);
+
 		// Appends the index when there is room
 		void PushBack(const unsigned int& value)
 		{
@@ -1258,7 +1270,7 @@ namespace pure3d
 		unsigned int* end;
 		unsigned int* capacity;
 		int unknownC;
-		unsigned int storage[68];
+		ParticleIndexStorage storage;
 	};
 
 	class ParticleGenerator : public Entity
@@ -1574,15 +1586,32 @@ namespace pure3d
 		class MeshData : public RefCounted
 		{
 		public:
-			void* unknown8;
+			// 0x107476C0 (its body is expanded where the generator makes the data)
+			MeshData()
+			{
+				unknown8 = 0;
+				unknownC = 0;
+				unknown14 = 0;
+				unknown18 = 0;
+				unknown20 = 0;
+				unknown24 = 0;
+			}
+			// 0x107476F0 (the deleting destructor is 0x10747850)
+			virtual ~MeshData();
+
+			char* unknown8;
 			void* unknownC;
 			unsigned char unknown10[4];
-			void* unknown14;
+			char* unknown14;
 			void* unknown18;
 			unsigned char unknown1C[4];
-			void* unknown20;
+			char* unknown20;
 			void* unknown24;
+			unsigned char unknown28[0x10];
 		};
+
+		// 0x107477F0: the data, made on first use
+		MeshData* GetMeshData();
 
 		// 0x107474F0 / 0x10747550 / 0x107475C0 / 0x10747640
 		ParticleMeshGenerator(unsigned int dataArgument, int maxParticles);

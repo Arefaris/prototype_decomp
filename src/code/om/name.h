@@ -9,6 +9,14 @@ namespace om
 	{
 	};
 
+	// The keys of the names that are compared without regard to case, and of the 32-bit names (RTTI only so far)
+	struct CaseInsensitive64BitKey
+	{
+	};
+	struct CaseSensitive32BitKey
+	{
+	};
+
 	template<class Key> class Name
 	{
 	public:
