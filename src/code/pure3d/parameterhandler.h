@@ -260,6 +260,8 @@ namespace pure3d
 		}
 		// Registers a parameter that is a pair of member functions on bool
 		void AddBool(const ParameterName* name, bool (T::*newSetter)(bool), bool (T::*newGetter)());
+		// The same for a setter that answers nothing (the switches of the render options)
+		void AddBool(const ParameterName* name, void (T::*newSetter)(bool), bool (T::*newGetter)());
 
 		// The same for a pair on an unsigned integer and on a colour word
 		void AddUnsigned(const ParameterName* name, void (T::*newSetter)(unsigned int), unsigned int (T::*newGetter)());
@@ -382,6 +384,14 @@ namespace pure3d
 		bool (T::*newGetter)())
 	{
 		Entry entry = {1, 1, {newSetter}, {newGetter}};
+		entries.At(*name) = entry;
+		parameters.At(name) = ParameterValue(SetBoolAdapter, GetBoolAdapter);
+	}
+
+	template<class T> void ParameterHandler<T>::AddBool(const ParameterName* name, void (T::*newSetter)(bool),
+		bool (T::*newGetter)())
+	{
+		Entry entry = {1, 1, {(bool (T::*)(bool))newSetter}, {newGetter}};
 		entries.At(*name) = entry;
 		parameters.At(name) = ParameterValue(SetBoolAdapter, GetBoolAdapter);
 	}
