@@ -2344,6 +2344,24 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x100F0FA0
+			// NONMATCHING: the engine loads the constant one once, early between the vector stores, and pushes the arguments of the helper after the stores to the member (81 %)
+#ifdef NONMATCHING
+			MagneticBootsTurnCornerAction::MagneticBootsTurnCornerAction(MagneticBootsTurnCornerTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), unknown34(math::kZeroVector), unknown40(math::kZeroVector), unknown4C(math::kZeroVector), unknown58(math::kZeroVector), unknown64(math::kZeroVector), unknown70(math::kZeroVector), unknown7C(0), unknown80(0), unknown84(math::kZeroVector), unknown90(math::kZeroVector), unknownBC(0.0f), unknownC0(0.0f), savedLength(0.0f), savedFollowsNormal(false), savedOrientation(0), driver(0)
+			{
+				unknown9C.z = 0.0f;
+				unknown9C.y = 0.0f;
+				unknown9C.x = 0.0f;
+				float one = engine::driving::gOne;
+				unknownA8 = one;
+				unknownAC.z = 0.0f;
+				unknownAC.y = 0.0f;
+				unknownAC.x = 0.0f;
+				unknownB8 = one;
+				engine::AssignRefCountedCopy4(&event, newEvent);
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x100ED940
 			MagneticBootsTurnCornerAction::~MagneticBootsTurnCornerAction()
 			{
@@ -2358,6 +2376,24 @@ namespace proto
 				core::IRefCount* surface = AsMagneticBootsEventOwner(owner);
 				return new MagneticBootsTurnCornerAction(this, handle, surface);
 			}
+
+			// FUNCTION: ENGINE 0x100F2370
+			// NONMATCHING: the engine loads the constant one once, early between the vector stores, and pushes the arguments of the helper after the stores to the member (80 %)
+#ifdef NONMATCHING
+			MagneticBootsStickToWallAction::MagneticBootsStickToWallAction(MagneticBootsStickToWallTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown38(math::kZeroVector), unknown44(math::kZeroVector), unknown50(math::kZeroVector), unknown5C(math::kZeroVector), unknown68(math::kZeroVector), unknown74(math::kZeroVector), unknown80(math::kZeroVector), unknownAC(0.0f), unknownB0(0.0f), savedFollowsNormal(false)
+			{
+				unknown8C.z = 0.0f;
+				unknown8C.y = 0.0f;
+				unknown8C.x = 0.0f;
+				float one = engine::driving::gOne;
+				unknown98 = one;
+				unknown9C.z = 0.0f;
+				unknown9C.y = 0.0f;
+				unknown9C.x = 0.0f;
+				unknownA8 = one;
+				engine::AssignRefCountedCopy4(&event, newEvent);
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x100EDAC0
 			MagneticBootsStickToWallAction::~MagneticBootsStickToWallAction()

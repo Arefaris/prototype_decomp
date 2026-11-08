@@ -1410,6 +1410,25 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100F6FF0
+			void RegisterObstacleDistanceFactories(fight::TrackRegistry* registry)
+			{
+				RegisterObstacleDistanceConditionFactory(registry, "obstacleDistance");
+				RegisterObstacleVelocityConditionFactory(registry, "obstacleVelocity");
+				RegisterObstacleTimeToObstacleConditionFactory(registry, "obstacleTimeToObstacle");
+				RegisterObstacleHeightConditionFactory(registry, "obstacleHeight");
+				RegisterObstacleLengthConditionFactory(registry, "obstacleLength");
+				RegisterObstacleWidthConditionFactory(registry, "obstacleWidth");
+				RegisterObstacleFaceHeightConditionFactory(registry, "obstacleFaceHeight");
+				RegisterObstacleSlopeConditionFactory(registry, "obstacleSlope");
+				RegisterObstacleFaceHeightSlopeConditionFactory(registry, "obstacleFaceHeightSlope");
+				RegisterObstacleColliderTypeConditionFactory(registry, "obstacleColliderType");
+				RegisterObstacleTestTrackFactory(registry, "obstacleTest");
+				RegisterObstacleAvoidTrackFactory(registry, "obstacleAvoid");
+				RegisterObstacleAvoidExitTrackFactory(registry, "obstacleAvoidExit");
+				RegisterPushFromObstacleTrackFactory(registry, "pushFromObstacle");
+			}
+
 			// FUNCTION: ENGINE 0x100FBAE0
 			ObstacleAvoidExitAction::ObstacleAvoidExitAction(ObstacleAvoidExitTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), event(0), driver(0), unknown34(0.0f, 0.0f, 0.0f)
 			{

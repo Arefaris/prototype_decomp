@@ -794,7 +794,7 @@ namespace proto
 			class MagneticBootsTurnCornerAction : public fight::Action
 			{
 			public:
-				// 0x100F0FA0 (not reconstructed)
+				// 0x100F0FA0
 				MagneticBootsTurnCornerAction(MagneticBootsTurnCornerTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
 				// 0x100ED940
 				virtual ~MagneticBootsTurnCornerAction();
@@ -809,7 +809,23 @@ namespace proto
 				core::Link<MagneticBootsTurnCornerTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				core::IRefCount* event;  // +0x2C
-				unsigned char unknown30[0xC4 - 0x30];
+				int unknown30;  // +0x30
+				math::Vector unknown34;  // +0x34
+				math::Vector unknown40;  // +0x40
+				math::Vector unknown4C;  // +0x4C
+				math::Vector unknown58;  // +0x58
+				math::Vector unknown64;  // +0x64
+				math::Vector unknown70;  // +0x70
+				int unknown7C;  // +0x7C
+				int unknown80;  // +0x80
+				math::Vector unknown84;  // +0x84
+				math::Vector unknown90;  // +0x90
+				math::Vector unknown9C;  // +0x9C
+				float unknownA8;  // +0xA8
+				math::Vector unknownAC;  // +0xAC
+				float unknownB8;  // +0xB8
+				float unknownBC;  // +0xBC
+				float unknownC0;  // +0xC0
 				float savedLength;  // +0xC4
 				bool savedFollowsNormal;  // +0xC8
 				int savedOrientation;  // +0xCC
@@ -820,7 +836,7 @@ namespace proto
 			class MagneticBootsStickToWallAction : public fight::Action
 			{
 			public:
-				// 0x100F2370 (not reconstructed)
+				// 0x100F2370
 				MagneticBootsStickToWallAction(MagneticBootsStickToWallTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
 				// 0x100EDAC0
 				virtual ~MagneticBootsStickToWallAction();
@@ -835,9 +851,22 @@ namespace proto
 				core::Link<MagneticBootsStickToWallTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				core::IRefCount* event;  // +0x2C
-				unsigned char unknown30[4];
+				int unknown30;  // +0x30
 				choreo::Driver* driver;  // +0x34
-				unsigned char unknown38[0xB5 - 0x38];
+				math::Vector unknown38;  // +0x38
+				math::Vector unknown44;  // +0x44
+				math::Vector unknown50;  // +0x50
+				math::Vector unknown5C;  // +0x5C
+				math::Vector unknown68;  // +0x68
+				math::Vector unknown74;  // +0x74
+				math::Vector unknown80;  // +0x80
+				math::Vector unknown8C;  // +0x8C
+				float unknown98;  // +0x98
+				math::Vector unknown9C;  // +0x9C
+				float unknownA8;  // +0xA8
+				float unknownAC;  // +0xAC
+				float unknownB0;  // +0xB0
+				unsigned char unknownB4;  // +0xB4
 				bool savedFollowsNormal;  // +0xB5
 				unsigned char unknownB6[0xB8 - 0xB6];
 			};
