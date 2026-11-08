@@ -53,6 +53,24 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetAcceleration() const;
+				float GetVelocity() const;
+				float GetExtraFallingVelocity() const;
+				float GetTurnAcceleration() const;
+				float GetTurnVelocity() const;
+				math::Vector GetMinimum() const;
+				math::Vector GetMaximum() const;
+				float GetTiltMax() const;
+				float GetTiltDampingConstant() const;
+				float GetTiltSpringConstant() const;
+				float GetVelocityToAngleFactor() const;
+				float GetMaxWashEffectHeight() const;
+				float GetWashEffectFrequency() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					math::Vector maximum;  // +0x10
 					math::Vector minimum;  // +0x1C
 					float acceleration;  // +0x28

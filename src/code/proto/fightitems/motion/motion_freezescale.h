@@ -43,6 +43,12 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetPartition() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					fight::Name partition;  // +0x10
 					float blendInTime;  // +0x18
 					float blendOutTime;  // +0x1C

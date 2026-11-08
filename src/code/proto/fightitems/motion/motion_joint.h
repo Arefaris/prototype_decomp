@@ -48,6 +48,18 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				const fight::Name& GetJoint() const;
+				bool GetUseRestPose() const;
+				bool GetHasTranslation() const;
+				math::Vector GetTranslation() const;
+				bool GetHasRotation() const;
+				math::Vector GetRotation() const;
+				int GetPriority() const;
+				bool GetAutomaticBlendTimes() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					fight::Name joint;  // +0x10
 					math::Vector rotation;  // +0x18
 					math::Vector translation;  // +0x24

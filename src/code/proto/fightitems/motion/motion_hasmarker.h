@@ -32,6 +32,9 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				int GetType() const;
+
 					int type;  // +0xC
 			};
 
@@ -69,6 +72,10 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				bool GetHideIndividualElements() const;
+				int GetHideIndividualElementsHideElements() const;
 
 					unsigned __int64 overrideMask;  // +0x10
 					float timeBegin;  // +0x18

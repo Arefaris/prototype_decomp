@@ -150,6 +150,15 @@ namespace proto
 			template class fight::PropertyBranch<HitWeaponTrack>;
 			template class fight::TrackFactoryTemplate<HitWeaponTrack>;
 			template class fight::TrackFactoryCasterTemplate<HitWeaponTrack>;
+			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D6090
+			fight::Action* HitWeaponTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new HitWeaponAction(listener, this, handle);
+			}
+
+			// ---- actions end
 		}
 	}
 }

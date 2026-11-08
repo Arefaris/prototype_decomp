@@ -45,6 +45,16 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetFacing() const;
+				float GetDeceleration() const;
+				float GetMinInitVelocity() const;
+				float GetMinVelocity() const;
+				float GetMaxVelocity() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					float blendInTime;  // +0x10
 					float blendOutTime;  // +0x14
 					float deceleration;  // +0x18

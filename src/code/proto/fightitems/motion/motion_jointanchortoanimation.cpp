@@ -177,6 +177,30 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x100DC440
+			const fight::Name& JointAnchorToAnimationTrack::GetJoint() const
+			{
+				return joint;
+			}
+
+			// FUNCTION: ENGINE 0x100DC450
+			const fight::Name& JointAnchorToAnimationTrack::GetAnimation() const
+			{
+				return animation;
+			}
+
+			// FUNCTION: ENGINE 0x100DC460
+			float JointAnchorToAnimationTrack::GetFrame() const
+			{
+				return frame;
+			}
+
+			// FUNCTION: ENGINE 0x100DC470
+			int JointAnchorToAnimationTrack::GetPriority() const
+			{
+				return priority;
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<JointAnchorToAnimationTrack>;
 			template class fight::PropertyNameList<JointAnchorToAnimationTrack>;

@@ -38,6 +38,9 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetAngleThreshold() const;
+
 					float angleThreshold;  // +0xC
 			};
 
@@ -116,6 +119,25 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetTurningVelocity() const;
+				float GetCorneringTime() const;
+				float GetVelocityWalk() const;
+				float GetVelocityRun() const;
+				float GetPhase() const;
+				const fight::Name& GetLocomotion() const;
+				const fight::Name& GetAnimIdle() const;
+				const fight::Name& GetAnimWalk() const;
+				const fight::Name& GetAnimRun() const;
+				float GetSyncFrameIdle() const;
+				float GetSyncFrameWalk() const;
+				float GetSyncFrameRun() const;
+				const fight::Name& GetPartition() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+				int GetOnCornerPriority() const;
+
 					fight::BranchHolder onCorner;  // +0x10
 					unsigned char unknown34[0x4];
 					fight::Name animIdle;  // +0x38
@@ -181,6 +203,16 @@ namespace proto
 				static void RegisterProperties();
 				static void ClearProperties();
 
+				// Getters of the members (the engine keeps their copies)
+				float GetVelocityHorizontal() const;
+				float GetGravity() const;
+				float GetOrientationBlendTime() const;
+				float GetMaxFallSpeed() const;
+				const fight::Name& GetNewSupportingLimb() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+
 					fight::Name newSupportingLimb;  // +0x10
 					float blendInTime;  // +0x18
 					float blendOutTime;  // +0x1C
@@ -239,6 +271,23 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				float GetCorneringTime() const;
+				float GetVelocityWalk() const;
+				float GetVelocityRun() const;
+				float GetPhase() const;
+				const fight::Name& GetLocomotion() const;
+				const fight::Name& GetAnimIdle() const;
+				const fight::Name& GetAnimWalk() const;
+				const fight::Name& GetAnimRun() const;
+				float GetSyncFrameIdle() const;
+				float GetSyncFrameWalk() const;
+				float GetSyncFrameRun() const;
+				const fight::Name& GetPartition() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
 
 					fight::Name animIdle;  // +0x10
 					fight::Name animRun;  // +0x18
@@ -378,6 +427,16 @@ namespace proto
 				float unknown80;  // +0x80
 				float unknown84;  // +0x84
 				math::Vector unknown88;  // +0x88
+			};
+
+			// RTTI: proto::fightitems::motion::HunterShortRangeLocoAction (0x84 bytes); its constructor stays the engine's
+			class HunterShortRangeLocoAction : public fight::Action
+			{
+			public:
+				// 0x100D8070
+				HunterShortRangeLocoAction(HunterShortRangeLocoTrack* newTrack, fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x68];
 			};
 
 			// ---- actions end

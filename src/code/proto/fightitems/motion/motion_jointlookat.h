@@ -38,6 +38,13 @@ namespace proto
 				static void ClearProperties();
 
 					unsigned char unknownC[0x4];
+				// Getters of the members (the engine keeps their copies)
+				math::Vector GetHeading() const;
+				math::Vector GetPrimaryRotationAxis() const;
+				float GetPrimaryAngleMin() const;
+				float GetPrimaryAngleMax() const;
+				const fight::Name& GetJoint() const;
+
 					fight::Name joint;  // +0x10
 					math::Vector heading;  // +0x18
 					math::Vector primaryRotationAxis;  // +0x24
@@ -92,6 +99,27 @@ namespace proto
 				// The property list, built once and freed again
 				static void RegisterProperties();
 				static void ClearProperties();
+
+				// Getters of the members (the engine keeps their copies)
+				math::Vector GetHeading() const;
+				math::Vector GetPrimaryRotationAxis() const;
+				float GetPrimaryTurnRate() const;
+				float GetPrimaryAngleMin() const;
+				float GetPrimaryAngleMax() const;
+				float GetSecondaryTurnRate() const;
+				float GetSecondaryAngleMin() const;
+				float GetSecondaryAngleMax() const;
+				int GetPriority() const;
+				float GetBlendInTime() const;
+				float GetBlendOutTime() const;
+				const fight::Name& GetUseGrabSlot() const;
+				int GetWhere() const;
+				bool GetUseAutoTarget() const;
+				bool GetUseIntentionWhenNoTarget() const;
+				bool GetUseFreeAimWhenNoTarget() const;
+				bool GetUseLocalAngelsInIntention() const;
+				math::Vector GetTargetOffset() const;
+				const fight::Name& GetJoint() const;
 
 					fight::Name joint;  // +0x10
 					fight::Name useGrabSlot;  // +0x18
