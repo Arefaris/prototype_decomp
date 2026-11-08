@@ -5,6 +5,7 @@
 #include "code/core/time.h"
 
 #include "code/audio/decoders.h"
+#include "code/core/hash.h"
 #include "code/audio/drivers.h"
 #include "code/audio/nulldriver.h"
 #include "code/audio/outputmeter.h"
@@ -33,6 +34,23 @@ namespace audio
 namespace mgraph
 {
 	void ReleaseEnvelopeTypes();  // 0x10AB2300
+	void RegisterEnvelopeTypes();  // 0x10AB4570
+	void RegisterNodeTypes();  // 0x10AB7110
+}
+
+namespace audio
+{
+	void SetUnknownMode(unsigned int value);  // 0x105C5360
+	void ApplyUnknownSetting(unsigned int* value);  // 0x105D2290
+	void StartMixer();  // 0x105BA520
+	void StartStreams();  // 0x105CFD50
+	void SetToolMode(bool value);  // 0x105C5640
+	void StartRemotePlayers(unsigned int unknown);  // 0x105BB3E0
+	void StartMixVoices(unsigned int unknown1, unsigned int unknown2);  // 0x105BD220
+	void StartEffects();  // 0x105BBAD0
+	void StartReverbs();  // 0x105BBA10
+	// 0x10AA9F30: makes the reflection of the trigger data
+	void RegisterTriggerData(const om::ClassName& name, om::MetaClassBase* parent);
 }
 
 namespace audio
@@ -116,6 +134,90 @@ namespace engine
 	{
 		return "";
 	}
+
+	// FUNCTION: ENGINE 0x10AA9FF0
+	// NONMATCHING: register allocation, the engine keeps this in edi and the configuration in esi (39.4 %)
+#ifdef NONMATCHING
+	AudioClock::AudioClock(const AudioConfig* config)
+	{
+		unknown4 = false;
+		unknown5 = false;
+		instance = this;
+		info = new AudioClockInfo;
+		info->unknown10 = config->mode == 1;
+		info->unknown11 = true;
+		audio::SetUnknownMode(config->unknownC);
+		info->language = om::String::Wrap("english");
+		info->lastTime = core::GetMilliseconds();
+		if (config->mode == 0)
+		{
+			unsigned int setting = config->unknown2C;
+			audio::ApplyUnknownSetting(&setting);
+			unknown4 = audio::gRenderer->LoadSettings(om::String::Wrap("audio.cfg"));
+			if (unknown4 == false || unknown5 == true)
+			{
+				audio::Renderer* renderer = audio::gRenderer;
+				renderer->AddDriverKey(audio::XAudio2RendererDriver::GetDriverKey());
+			}
+			if (unknown4 == true || unknown5 == true)
+			{
+				audio::Renderer* renderer = audio::gRenderer;
+				renderer->AddDriverKey(audio::DirectSoundRendererDriverImpl::GetDriverKey());
+				renderer = audio::gRenderer;
+				renderer->AddDriverKey(audio::WdmKsRendererDriver::GetDriverKey());
+				renderer = audio::gRenderer;
+				renderer->AddDriverKey(audio::AsioRendererDriver::GetDriverKey());
+				renderer = audio::gRenderer;
+				renderer->AddDriverKey(audio::MmeRendererDriver::GetDriverKey());
+			}
+			audio::Renderer* renderer = audio::gRenderer;
+			renderer->AddDriverKey(audio::NullRendererDriver::GetDriverKey());
+			if (unknown4 != false)
+			{
+				audio::gRenderer->SaveSettings(om::String::Wrap("audio.cfg"));
+			}
+			if (unknown4 == false && unknown5 == false)
+			{
+				for (audio::RendererDriver* driver = audio::gRenderer->GetFirstDriver(); driver != 0;
+					driver = audio::gRenderer->GetNextDriver(driver))
+				{
+					if (driver->name.Head(9) == om::String::Wrap("[XAudio2]"))
+					{
+						driver->SetSampleRate(48000);
+						audio::gRenderer->SetDriver(driver);
+						break;
+					}
+				}
+			}
+			audio::RendererDriver* current = audio::gRenderer->GetDriver();
+			om::String none = om::String::Wrap("No Driver Available");
+			if (current == 0 || !current->GetDescription(&none))
+			{
+				audio::gRenderer->SetDriver(audio::gRenderer->FindDriver(om::String::Wrap("No Driver")));
+			}
+			new audio::OutputMeter;
+		}
+		audio::StartMixer();
+		mgraph::RegisterNodeTypes();
+		mgraph::RegisterEnvelopeTypes();
+		audio::RegisterTriggerData(om::ClassName(core::Hash64(om::String::Wrap("mgraph::TriggerData").GetText(), 0)), 0);
+		audio::StartStreams();
+		new audio::Scheduler;
+		audio::gFileManager = new audio::FileManager(config->unknown14, config->unknown18, config->unknown1C, config->unknown20, config->unknown24);
+		audio::SetToolMode(config->mode == 1);
+		audio::P3dFileDecoder::Register();
+		audio::WavFileDecoder::Register();
+		audio::RadicalAdpcmFileDecoder::Register();
+		if (info->unknown10 == false)
+		{
+			audio::gEventQueue = new audio::EventQueue(config->unknown28);
+			audio::StartRemotePlayers(config->unknown0);
+			audio::StartMixVoices(config->unknown0, config->unknown4);
+			audio::StartEffects();
+			audio::StartReverbs();
+		}
+	}
+#endif
 
 	// FUNCTION: ENGINE 0x10AAA420
 	AudioClock::~AudioClock()

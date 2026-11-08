@@ -55,7 +55,22 @@ namespace engine
 			const core::Name<core::CaseSensitiveKey>& sixth, const om::String& text);
 	};
 
-	struct AudioConfig;
+	// How the audio library is started (names guessed)
+	struct AudioConfig
+	{
+		unsigned int unknown0;
+		unsigned int unknown4;
+		unsigned int unknown8;
+		unsigned int unknownC;
+		unsigned int mode;  // 0x10: 0 for sound, 1 for the sound of a tool, anything else for none
+		unsigned int unknown14;
+		unsigned int unknown18;
+		unsigned int unknown1C;
+		unsigned int unknown20;
+		unsigned int unknown24;
+		unsigned int unknown28;
+		unsigned int unknown2C;
+	};
 
 	// What the audio library keeps of its start-up (0x14 bytes; names guessed)
 	struct AudioClockInfo
