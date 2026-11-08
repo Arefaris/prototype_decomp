@@ -6,8 +6,16 @@
 #include "code/engine/driving/carattributes.h"
 #include <math.h>
 
+namespace choreo
+{
+	float HeadingXZ(float x, float z);
+}
+
 namespace proto
 {
+	// 0x10127C60 (name guess): the heights of a hit, the last of the three answers is the one compared
+	void GetHitHeights(engine::GameObject* object, const math::Vector* impulse, float mass, float* first, float* second, float* height);
+
 	bool IsPlayerObject(engine::GameObject* object);
 }
 
@@ -1986,6 +1994,125 @@ namespace proto
 				RegisterReactionHitOriginatorIsPlayerConditionFactory(registry, "reactionHitOriginatorIsPlayer");
 				RegisterReactionHitOriginatorDistanceConditionFactory(registry, "reactionHitOriginatorDistance");
 			}
+
+			// FUNCTION: ENGINE 0x10106D20
+			bool ReactionHitHeightCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ReactionHitEvent* hit = AsHitEvent(AsEvent(c));
+				if (hit == 0)
+				{
+					return false;
+				}
+				engine::GameObjectHandle receiver = hit->receiver;
+				engine::GameObject* object = receiver.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				float first;
+				float second;
+				float value;
+				proto::GetHitHeights(object, &hit->impulse, hit->unknown68, &first, &second, &value);
+				float limit = height;
+				int op = compare;
+				return fight::CompareFloats(op, &value, &limit);
+			}
+
+			// FUNCTION: ENGINE 0x10106F50
+			bool ReactionHitCollisionPositionCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ReactionHitEvent* hit = AsHitEvent(AsEvent(c));
+				if (hit == 0)
+				{
+					return false;
+				}
+				engine::GameObjectHandle receiver = hit->receiver;
+				engine::GameObject* object = receiver.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				math::Matrix matrix = object->transform->value;
+				math::Vector point = hit->collisionPosition;
+				math::Vector offset(point.x - matrix.m[3][0], point.y - matrix.m[3][1], point.z - matrix.m[3][2]);
+				matrix.RotateInverse(offset, offset);
+				float value = (&offset.x)[component];
+				float limit = position;
+				int op = compare;
+				return fight::CompareFloats(op, &value, &limit);
+			}
+
+			// FUNCTION: ENGINE 0x10107210
+			// NONMATCHING: the engine stores the third component of the copied normal before it loads the receiver's transform, ours after the call arguments are pushed (85.9 %)
+#ifdef NONMATCHING
+			bool ReactionHitSliceAngleCondition::Evaluate(int a, int b, int c, int d)
+			{
+				ReactionHitEvent* hit = AsHitEvent(AsEvent(c));
+				if (hit != 0)
+				{
+					engine::GameObjectHandle receiver = hit->receiver;
+					engine::GameObject* object = receiver.Get();
+					if (object != 0)
+					{
+						math::Vector slice;
+						slice.x = hit->collisionNormal.x;
+						slice.y = hit->collisionNormal.y;
+						slice.z = hit->collisionNormal.z;
+						object->transform->value.RotateInverse(slice, slice);
+						slice.z = 0.0f;
+						float length = slice.Normalize();
+						if (!((float)fabs(length) <= 0.01f))
+						{
+							float heading = choreo::HeadingXZ(slice.x, slice.y) + 3.1415927f;
+							if (heading >= 6.2831855f)
+							{
+								heading = heading - 6.2831855f;
+							}
+							float difference = (float)fabs(choreo::AngleDifference(heading, angle));
+							if (difference < arc * engine::driving::gHalf)
+							{
+								return true;
+							}
+						}
+					}
+				}
+				return false;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x10107720
+			// NONMATCHING: the engine keeps the receiver's matrix pointer in eax and forms the matrix address with lea, ours holds it in ecx (90.5 %)
+#ifdef NONMATCHING
+			bool ReactionHitOriginatorDistanceCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				ReactionHitEvent* hit = AsHitEvent(AsEvent(c));
+				if (hit != 0)
+				{
+					engine::GameObjectHandle receiver = hit->receiver;
+					engine::GameObject* object = receiver.Get();
+					if (object == 0)
+					{
+						return false;
+					}
+					engine::GameObject* originator = hit->originator.Get();
+					if (originator != 0)
+					{
+						math::Matrix& to = originator->transform->value;
+						math::Matrix& from = object->transform->value;
+						math::Vector end(to.m[3][0], to.m[3][1], to.m[3][2]);
+						math::Vector start(from.m[3][0], from.m[3][1], from.m[3][2]);
+						math::Vector difference(end.x - start.x, end.y - start.y, end.z - start.z);
+						from.RotateInverse(difference, difference);
+						int op = compare;
+						int selector = direction;
+						float amount = distance;
+						result = fight::CompareVectorMeasure(op, &difference, selector, amount);
+					}
+				}
+				return result;
+			}
+#endif
 
 			// ---- actions end
 			template class fight::PropertyEnumConstList<ReactionEventConditionGroupCondition>;

@@ -1,5 +1,39 @@
 // Fight items of the motion group: NPCAnimationVersionCondition, PedestrianFirstFrameUpgradedCondition, PedestrianStateCondition, PedestrianAngleToTargetCondition, CharacterCloudStateCondition, PedestrianRequestDowngradeCondition, PedestrianLowMoraleCondition, PedestrianAlertStateCondition, SetPedestrianReadyForDowngradeTrack, SpreadPedestrianAlertStateTrack, SetPedestrianAlertStateTrack, SetPedestrianStateTrack, CharacterCloudStateTrack (unit 0x1019C4A0 - 0x1019F890; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_pedestrian.h"
+#include "code/proto/reflectedstubs.h"
+
+namespace proto
+{
+	extern core::Name<core::CaseSensitiveKey> gPedBehaviour;
+}
+
+namespace engine
+{
+	extern core::Name<core::CaseSensitiveKey> gCharacterBehaviour;
+
+	// The writers of the pedestrian attributes (the unit keeps its own copies)
+	// FUNCTION: ENGINE 0x10102D50
+	template<> AttributeWriter<proto::PedBehaviour*> GameObject::GetAttributeWriter<proto::PedBehaviour*>(const content::ObjectName& name)
+	{
+		Attribute<proto::PedBehaviour*>* attribute = (Attribute<proto::PedBehaviour*>*)FindAttribute(name);
+		if (attribute != 0)
+		{
+			return AttributeWriter<proto::PedBehaviour*>(&attribute->value, name, this);
+		}
+		return AttributeWriter<proto::PedBehaviour*>();
+	}
+
+	// FUNCTION: ENGINE 0x10102DC0
+	template<> AttributeWriter<proto::CharacterPedBehaviour*> GameObject::GetAttributeWriter<proto::CharacterPedBehaviour*>(const content::ObjectName& name)
+	{
+		Attribute<proto::CharacterPedBehaviour*>* attribute = (Attribute<proto::CharacterPedBehaviour*>*)FindAttribute(name);
+		if (attribute != 0)
+		{
+			return AttributeWriter<proto::CharacterPedBehaviour*>(&attribute->value, name, this);
+		}
+		return AttributeWriter<proto::CharacterPedBehaviour*>();
+	}
+}
 
 namespace proto
 {
@@ -975,6 +1009,271 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x10102820
+			bool CharacterCloudStateCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::Attribute<PedBehaviour*>* attribute = (engine::Attribute<PedBehaviour*>*)object->FindAttribute(gPedBehaviour);
+				if (attribute == 0)
+				{
+					return false;
+				}
+				PedBehaviour** value = &attribute->value;
+				if (value == 0)
+				{
+					return false;
+				}
+				if (*value == 0)
+				{
+					return false;
+				}
+				bool wanted = match;
+				int wantedState = state;
+				bool same = (wantedState == (*value)->GetCloudState());
+				return same == wanted;
+			}
+
+			// FUNCTION: ENGINE 0x101028C0
+			bool PedestrianStateCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::Attribute<PedBehaviour*>* attribute = (engine::Attribute<PedBehaviour*>*)object->FindAttribute(gPedBehaviour);
+				if (attribute == 0)
+				{
+					return false;
+				}
+				PedBehaviour** value = &attribute->value;
+				if (value == 0)
+				{
+					return false;
+				}
+				if (*value == 0)
+				{
+					return false;
+				}
+				bool wanted = match;
+				int wantedState = state;
+				bool same = (wantedState == (*value)->GetState());
+				return same == wanted;
+			}
+
+			// FUNCTION: ENGINE 0x10102E30
+			bool PedestrianAlertStateCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				if (*writer.value == 0)
+				{
+					return false;
+				}
+				bool wanted = match;
+				int mask = state;
+				int alert = (*writer.value)->GetAlertState();
+				bool inAlert = 0 < (mask & (1 << alert));
+				return inAlert == wanted;
+			}
+
+			// FUNCTION: ENGINE 0x10103170
+			bool PedestrianLowMoraleCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				if (*writer.value == 0)
+				{
+					return false;
+				}
+				bool low = (*writer.value)->GetLowMorale();
+				return match == low;
+			}
+
+			// FUNCTION: ENGINE 0x10103230
+			bool PedestrianFirstFrameUpgradedCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<CharacterPedBehaviour*> writer = object->GetAttributeWriter<CharacterPedBehaviour*>(engine::gCharacterBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				if (*writer.value == 0)
+				{
+					return false;
+				}
+				bool upgraded = (*writer.value)->GetFirstFrameUpgraded();
+				return match == upgraded;
+			}
+
+			// FUNCTION: ENGINE 0x101032F0
+			bool PedestrianRequestDowngradeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<CharacterPedBehaviour*> writer = object->GetAttributeWriter<CharacterPedBehaviour*>(engine::gCharacterBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				if (*writer.value == 0)
+				{
+					return false;
+				}
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x10103390
+			bool NPCAnimationVersionCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				if (*writer.value == 0)
+				{
+					return false;
+				}
+				int wantedVersion = version;
+				bool same = (wantedVersion == (*writer.value)->GetAnimationVersion());
+				return match == same;
+			}
+
+			// FUNCTION: ENGINE 0x10103500
+			bool CharacterCloudStateAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				if (writer.value == 0)
+				{
+					return false;
+				}
+				PedBehaviour* ped = *writer.value;
+				if (ped == 0)
+				{
+					return false;
+				}
+				unknown2C = ped->GetCloudState();
+				ped->SetCloudState(link.object->state);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x10103950
+			// NONMATCHING: the engine tests the writer's value in memory after the call, ours reloads it into a register (78.3 %)
+#ifdef NONMATCHING
+			bool SetPedestrianAlertStateAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				PedBehaviour** slot = writer.value;
+				if (slot != 0)
+				{
+					PedBehaviour* ped = *slot;
+					if (ped != 0)
+					{
+						ped->SetAlertState(link.object->state);
+					}
+				}
+				return false;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x10103AA0
+			// NONMATCHING: the engine tests the writer's value in memory after the call, ours reloads it into a register (78.7 %)
+#ifdef NONMATCHING
+			bool SetPedestrianStateAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<PedBehaviour*> writer = object->GetAttributeWriter<PedBehaviour*>(gPedBehaviour);
+				PedBehaviour** slot = writer.value;
+				if (slot != 0)
+				{
+					PedBehaviour* ped = *slot;
+					if (ped != 0)
+					{
+						ped->SetState(link.object->state);
+					}
+				}
+				return false;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x10103BF0
+			// NONMATCHING: the engine loads the writer's value into a register for the test, ours compares it in memory (75.3 %)
+#ifdef NONMATCHING
+			bool SetPedestrianReadyForDowngradeAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::AttributeWriter<CharacterPedBehaviour*> writer = object->GetAttributeWriter<CharacterPedBehaviour*>(engine::gCharacterBehaviour);
+				if (writer.value != 0)
+				{
+				}
+				return false;
+			}
+#endif
+
 			// FUNCTION: ENGINE 0x10103B40
 			SetPedestrianReadyForDowngradeAction::SetPedestrianReadyForDowngradeAction(SetPedestrianReadyForDowngradeTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
 			{
