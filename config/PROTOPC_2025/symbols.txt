@@ -109384,3 +109384,7 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?CopyLightBits@Server@visibility@pure3d@@QAEXPBUBitSet@23@@Z = 0x10726D50 ; function size:0x7E | pure3d::visibility::Server::CopyLightBits (name guess)
 ?PushResults@Server@visibility@pure3d@@QAEXXZ = 0x10727430 ; function size:0x22 | pure3d::visibility::Server::PushResults (name guess)
 ?PopResults@Server@visibility@pure3d@@QAEXXZ = 0x10727460 ; function size:0x2E | pure3d::visibility::Server::PopResults (name guess)
+?InitSlots@Server@visibility@pure3d@@QAEXXZ = 0x10729330 ; function size:0x98 | pure3d::visibility::Server::InitSlots (name guess)
+?DestroySlots@Server@visibility@pure3d@@QAEXXZ = 0x107293F0 ; function size:0x8A | pure3d::visibility::Server::DestroySlots (name guess)
+?Reserve@SlotList@visibility@pure3d@@QAEXH@Z = 0x107272D0 ; function size:0x48 | pure3d::visibility::SlotList::Reserve (name guess)
+?SetUnknown1F0@Server@visibility@pure3d@@QAEXH@Z = 0x10728190 ; function size:0x8B | pure3d::visibility::Server::SetUnknown1F0 (name guess)

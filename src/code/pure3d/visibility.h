@@ -126,6 +126,31 @@ namespace pure3d
 			int unknown7C;
 		};
 
+		// A growing list of words the server keeps for a task slot (0x10 bytes; the last word is not used here)
+		struct SlotList
+		{
+			SlotList() : begin(0), end(0), capacity(0)
+			{
+			}
+			~SlotList()
+			{
+				end = begin;
+				if (begin != 0)
+				{
+					delete[] begin;
+				}
+			}
+
+			// 0x107272D0: room for that many entries of 12 bytes (none for 0; begin, end and capacity are cleared when
+			// the memory is not there)
+			void Reserve(int count);
+
+			unsigned int* begin;
+			unsigned int* end;
+			unsigned int* capacity;
+			int unknownC;
+		};
+
 		// The bounds and bits of the clients (layout partial; the rest of the class lives in the server's unit)
 		class Client;
 
@@ -170,10 +195,18 @@ namespace pure3d
 			// 0x10727430 / 0x10727460: save the third result set on the stack, and take it back from there (names guessed)
 			void PushResults();
 			void PopResults();
+			// 0x10728190: makes the list at +0x10 again with room for that many entries (nothing when the count is the same;
+			// name guess)
+			void SetUnknown1F0(int count);
+			// 0x10729330 / 0x107293F0: make and take away what the task slots need (name guesses)
+			void InitSlots();
+			void DestroySlots();
 			// 0x10728350: waits until the test of a task slot is done and marks the slot free (nothing for -1; name guess)
 			void FinishTest(int slot);
 
-			unsigned char unknown0[0x18];
+			unsigned char unknown0[0x10];
+			SlotList* unknown10;
+			SlotList* unknown14;
 			math::AABB* boxes;
 			unsigned char unknown1C[8];
 			math::Sphere* spheres;
@@ -199,8 +232,14 @@ namespace pure3d
 			// Whether the test of each task slot is running (+0x1F4), the lock that guards it (+0x1FC) and the events
 			// that tell the test of a slot is done (+0xC04, 0xC bytes each)
 			unsigned char slotBusy[8];
-			unsigned char lock[0xA08];
-			unsigned char events[1];
+			unsigned char lock[0x2A4];
+			// The tests the task slots run (0xE0 bytes each) and the lists of boxes found for each slot
+			Test tests[8];
+			int unknownBA0[8];
+			SlotList* visible[8];
+			SlotList* hidden[8];
+			unsigned char unknownC00[4];
+			unsigned char events[0xC * 8];
 		};
 
 		class Client

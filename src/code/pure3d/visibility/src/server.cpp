@@ -3,6 +3,8 @@
 #include "code/core/asynctask.h"
 #include "code/core/criticalsection.h"
 #include <math.h>
+#include <new>
+#include <string.h>
 
 #include "code/core/heap.h"
 #include "code/pure3d/visibility.h"
@@ -300,6 +302,69 @@ namespace pure3d
 			{
 				target->words[word] = through->words[word];
 			}
+		}
+
+		// FUNCTION: ENGINE 0x107272D0
+		void SlotList::Reserve(int count)
+		{
+			if (count != 0)
+			{
+				unsigned int* block = (unsigned int*)operator new[](count * 12);
+				begin = block;
+				if (block != 0)
+				{
+					capacity = block + count * 3;
+					end = block;
+					return;
+				}
+			}
+			begin = 0;
+			end = 0;
+			capacity = 0;
+		}
+
+		// FUNCTION: ENGINE 0x10728190
+		void Server::SetUnknown1F0(int count)
+		{
+			if (unknown1F0 != count)
+			{
+				unknown1F0 = count;
+				delete unknown10;
+				unknown10 = new SlotList;
+				unknown10->Reserve(unknown1F0);
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10729330
+		void Server::InitSlots()
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				core::EventInit(events + i * 0xC, 0);
+			}
+			memset(slotBusy, 0, 8);
+			for (int i = 0; i < 8; i++)
+			{
+				unknownBA0[i] = 0;
+				visible[i] = new SlotList;
+				hidden[i] = new SlotList;
+			}
+			core::CriticalSectionInit(lock);
+		}
+
+		// FUNCTION: ENGINE 0x107293F0
+		void Server::DestroySlots()
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				delete visible[i];
+				delete hidden[i];
+			}
+			for (int i = 0; i < 8; i++)
+			{
+				core::EventDestroy(events + i * 0xC);
+			}
+			core::CriticalSectionDelete(lock);
 		}
 
 		// FUNCTION: ENGINE 0x10727430
