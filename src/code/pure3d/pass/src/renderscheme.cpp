@@ -11,10 +11,10 @@ namespace pure3d
 	RenderScheme::RenderScheme(const ContextKey& newKey, bool newFlag) : key(newKey)
 	{
 		pass = 0;
-		unknown40 = 0;
+		lastFoundHash[0] = 0;
 		flag = newFlag;
-		unknown44 = 0;
-		unknown48 = 0;
+		lastFoundHash[1] = 0;
+		lastFound = 0;
 	}
 #endif
 

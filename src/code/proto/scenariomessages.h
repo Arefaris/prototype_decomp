@@ -176,6 +176,10 @@ namespace proto
 		DisguiseBlownScenarioMsg() : engine::ScenarioMessage(0x22)
 		{
 		}
+		explicit DisguiseBlownScenarioMsg(engine::GameObjectHandle player) : engine::ScenarioMessage(0x22)
+		{
+			handles[0] = player;
+		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
 		virtual void WriteFields(engine::LuaScriptManager* context);
 
@@ -191,6 +195,10 @@ namespace proto
 	{
 		DisguiseUnblownScenarioMsg() : engine::ScenarioMessage(0x23)
 		{
+		}
+		explicit DisguiseUnblownScenarioMsg(engine::GameObjectHandle player) : engine::ScenarioMessage(0x23)
+		{
+			handles[0] = player;
 		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
 		virtual void WriteFields(engine::LuaScriptManager* context);
@@ -867,6 +875,11 @@ namespace proto
 		UnlockableAcquiredScenarioMessage() : engine::ScenarioMessage(0x54)
 		{
 		}
+		// 0x10578EA0
+		explicit UnlockableAcquiredScenarioMessage(int newUnlockable) : engine::ScenarioMessage(0x54),
+			unlockable(newUnlockable)
+		{
+		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
 		virtual void WriteFields(engine::LuaScriptManager* context);
 
@@ -882,6 +895,11 @@ namespace proto
 	struct UnlockableIncrementedPurchaseTypeScenarioMessage : public engine::ScenarioMessage
 	{
 		UnlockableIncrementedPurchaseTypeScenarioMessage() : engine::ScenarioMessage(0x55)
+		{
+		}
+		// 0x10578ED0
+		explicit UnlockableIncrementedPurchaseTypeScenarioMessage(int newPurchaseType) : engine::ScenarioMessage(0x55),
+			purchaseType(newPurchaseType)
 		{
 		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
@@ -1100,6 +1118,12 @@ namespace proto
 	{
 		StateMachineStateChangedMessage() : engine::ScenarioMessage(0x30)
 		{
+		}
+		// 0x104952C0 (the state machine's unit): from the object that changed its state
+		explicit StateMachineStateChangedMessage(engine::GameObjectHandle source) : engine::ScenarioMessage(0x30)
+		{
+			handles[0] = source;
+			newState = 0;
 		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
 		virtual void WriteFields(engine::LuaScriptManager* context);

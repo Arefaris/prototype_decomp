@@ -143,11 +143,17 @@ namespace pure3d
 #endif
 
 	// FUNCTION: ENGINE 0x10748600
+	// NONMATCHING: the engine's register choice follows from BitField::CountSet's body, which stays declared only (93.5 %)
+#ifdef NONMATCHING
 	unsigned int ParticleArray::GetBlockSize(const ParticleMasks& masks)
 	{
-		int count = (masks.bits3.CountSet() + masks.bits1.CountSet()) * 4 + masks.bits2.CountSet() + masks.bits0.CountSet() * 3;
+		int count = masks.bits3.CountSet();
+		count += masks.bits1.CountSet();
+		count = masks.bits2.CountSet() + count * 4;
+		count += masks.bits0.CountSet() * 3;
 		return (count * 8 + 0xF) & 0xFFFFFFF0;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10748640
 	// NONMATCHING: the engine counts the bits of the first mask before the others (43 %)

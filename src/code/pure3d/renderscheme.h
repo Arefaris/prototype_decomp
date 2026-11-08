@@ -137,15 +137,19 @@ namespace pure3d
 		// 0x1074DC20 (the key names the scheme, the flag is kept at +0x38)
 		RenderScheme(const ContextKey& newKey, bool newFlag);
 
-		ContextKey key;
+		// A node of the tree of the scheme's passes: the pass behind its name
+		typedef PassMap::MapNode PassNode;
+
+		ContextKey key;                           // +0x08
+		// The passes of the tree by name (+0x18)
 		PassMap passes;
-		Pass* pass;
-		bool flag;
-		unsigned char unknown39[3];
-		int unknown3C;
-		int unknown40;
-		int unknown44;
-		int unknown48;
+		Pass* pass;                               // +0x34
+		bool flag;                                // +0x38
+		unsigned char unknown39[7];
+		// The pass the last lookup by name found (FindPass keeps the answer)
+		unsigned int lastFoundHash[2];            // +0x40
+		Pass* lastFound;                          // +0x48
+		unsigned char unknown4C[4];
 	};
 
 	// The schemes (RTTI names; the vftables are those of the base class with the destructor and a few slots replaced).
