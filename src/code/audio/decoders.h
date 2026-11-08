@@ -15,9 +15,21 @@ namespace audio
 	class FileManager
 	{
 	public:
+		// 0x105C7B30
+		FileManager(unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4,
+			unsigned int unknown5);
+		// 0x105C7CC0
+		~FileManager();
+		OM_ALLOCATION(FileManager);
+		// 0x10AA9D20 / 0x10AA9D70: makes the manager the audio library uses, and deletes it
+		static void Create(unsigned int unknown1, unsigned int unknown2, unsigned int unknown3, unsigned int unknown4,
+			unsigned int unknown5);
+		static void Destroy();
 		// 0x105C8360 / 0x105C7DB0: takes a decoder into the list the manager asks, and out of it again
 		void AddDecoder(FileDecoder* decoder);
 		void RemoveDecoder(FileDecoder* decoder);
+
+		unsigned int unknown0[0x28];
 	};
 	extern FileManager* gFileManager;
 

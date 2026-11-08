@@ -277,6 +277,8 @@ namespace audio
 
 		// 0x1132767C (name guessed)
 		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
 
 		float** mixBins;  // 0x7C
 		unsigned int deviceId;  // 0x80
@@ -307,6 +309,8 @@ namespace audio
 		static AsioRendererDriver* current;
 		// 0x11327694 (name guessed)
 		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
 
 		char unknown7C[0x10];
 		void* device;  // 0x8C
@@ -349,6 +353,8 @@ namespace audio
 
 		// 0x113276B0 (name guessed)
 		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
 
 		void* unknown7C;
 		char unknown80[8];
@@ -391,6 +397,8 @@ namespace audio
 
 		// 0x113276D4 (name guessed)
 		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
 
 		char unknown80[0xE8];
 		Thread thread;  // 0x168
@@ -469,6 +477,8 @@ namespace audio
 
 		// 0x113276EC (name guessed)
 		static char unknownStatic;
+		// The address of the static: how the renderer knows the driver (name guessed)
+		static char* GetDriverKey();
 
 		float** mixBins;  // 0x80
 		unsigned int deviceIndex;  // 0x84

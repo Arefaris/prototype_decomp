@@ -14,6 +14,12 @@ namespace audio
 	// 0x11327694
 	char AsioRendererDriver::unknownStatic;
 
+	// FUNCTION: ENGINE 0x10AB91D0
+	char* AsioRendererDriver::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
+
 	// FUNCTION: ENGINE 0x10AB91E0
 	const char* AsioRendererDriver::Slot1()
 	{

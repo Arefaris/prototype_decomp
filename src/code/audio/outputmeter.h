@@ -3,6 +3,8 @@
 #ifndef AUDIO_OUTPUTMETER_H
 #define AUDIO_OUTPUTMETER_H
 
+#include "code/om/allocation.h"
+
 namespace audio
 {
 	class OutputMeter
@@ -20,6 +22,7 @@ namespace audio
 		bool IsLocked() const;
 		// 0x105E4900: the time the measuring starts from
 		void Restart();
+		OM_ALLOCATION(OutputMeter);
 
 		float peak[8];  // 0
 		float held[8];  // 0x20

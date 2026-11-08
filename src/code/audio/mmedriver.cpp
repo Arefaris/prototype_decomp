@@ -173,6 +173,12 @@ namespace audio
 	// 0x1132767C
 	char MmeRendererDriver::unknownStatic;
 
+	// FUNCTION: ENGINE 0x10AB7710
+	char* MmeRendererDriver::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
+
 	// FUNCTION: ENGINE 0x10AB77D0
 	const char* MmeRendererDriver::Slot1()
 	{
