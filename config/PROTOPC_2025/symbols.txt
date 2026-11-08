@@ -109432,3 +109432,5 @@ _ceilf = 0x101E0080 ; function size:0x14 | kept template or inline copy of this 
 ?Create@?$ArrayDynamic@HUAllocatorNew@container@@@container@@QAE_NI@Z = 0x101E03D0 ; function size:0x4C | kept template or inline copy of this unit
 ?Clear@?$ArrayDynamic@HUAllocatorNew@container@@@container@@QAEXXZ = 0x101E0F40 ; function size:0x6 | kept template or inline copy of this unit
 ?GetHeightmap@AISystem@proto@@QAEPAVHeightmap@2@XZ = 0x10360BF0 ; function size:0x4 | proto::AISystem::GetHeightmap (name guess)
+?Unknown103BAD20@ai@fightitems@proto@@YAXPAVGameObject@engine@@PBUJumpDestination@3@@Z = 0x103BAD20 ; function size:0xAA | proto::fightitems::ai::Unknown103BAD20 (name guess)
+??1SetJumpLandedMovementMessage@proto@@UAE@XZ = 0x101F1070 ; function size:0x7 | kept template or inline copy of this unit

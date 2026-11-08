@@ -4,6 +4,8 @@
 #include "code/proto/fightitems/ai/aiactionmessages.h"
 #include "code/proto/fightitems/ai/aiactionhelpers.h"
 #include "code/proto/fightitems/ai/aiflyingmessages.h"
+#include "code/proto/fightitems/motion/motion_boundary.h"
+#include "code/proto/fightitems/motion/motionmessages5.h"
 #include "code/proto/scenariomessages.h"
 #include "code/proto/fightitems/motion/motioncommon.h"
 #include "code/core/strings.h"
@@ -682,6 +684,65 @@ namespace proto
 				}
 			}
 
+			// 0x103BAD20: sends the object to a jump destination (name guess)
+			void Unknown103BAD20(engine::GameObject* object, const JumpDestination* destination);
+
+			// FUNCTION: ENGINE 0x101F1E40
+			bool FixedDestinationJumpToAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetTaskAIMsg task;
+				object->SendMessage(&task);
+				unknown38 = task.task;
+				GetFixedDestinationMessage message;
+				object->SendMessage(&message);
+				if (message.destination != 0)
+				{
+					message.destination->source = this;
+					SetJumpLandedMovementMessage landed(false);
+					object->SendMessage(&landed);
+					unknown2C.x = message.destination->position.x;
+					unknown2C.y = message.destination->position.y;
+					unknown2C.z = message.destination->position.z;
+					JumpDestination destination;
+					destination.position.x = unknown2C.x;
+					destination.position.y = unknown2C.y;
+					destination.position.z = unknown2C.z;
+					Unknown103BAD20(object, &destination);
+					GetAimParametersMovementMessage aim(true);
+					object->SendMessage(&aim);
+					if (aim.parameters != 0)
+					{
+						aim.parameters->active = 1;
+						math::Vector* offset = &aim.parameters->offset;
+						offset->z = 0.0f;
+						offset->y = 0.0f;
+						offset->x = 0.0f;
+						aim.parameters->where = 7;
+						math::Matrix& world = object->transform->value;
+						math::Vector position(world.m[3][0], world.m[3][1], world.m[3][2]);
+						math::Vector difference(unknown2C.x - position.x, unknown2C.y - position.y, unknown2C.z - position.z);
+						math::Vector* aimed = &aim.parameters->unknown18;
+						aimed->x = difference.x;
+						aimed->y = difference.y;
+						aimed->z = difference.z;
+						aim.parameters->forceWorldAngles = false;
+					}
+					unknown40 = false;
+					return true;
+				}
+				Unknown103B82F0(object);
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x101F20E0
 			void FixedDestinationJumpToAction::Slot6()
 			{
@@ -1031,3 +1092,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101F1020
 // FUNCTION: ENGINE 0x101F1240
 // FUNCTION: ENGINE 0x101F0F50
+// FUNCTION: ENGINE 0x101F1070
