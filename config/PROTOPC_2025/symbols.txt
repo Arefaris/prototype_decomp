@@ -109371,7 +109371,6 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ??1ButtonHintParams@proto@@QAE@XZ = 0x10062080 ; function size:0x8 | public: __thiscall proto::ButtonHintParams::~ButtonHintParams(void) (kept copy)
 ?fabs@@YAMM@Z = 0x10063190 ; function size:0x7 | float __cdecl fabs(float) (kept copy)
 ?Dot@Vector@math@@QBEMABV12@@Z = 0x10064900 ; function size:0x1B | public: float __thiscall math::Vector::Dot(class math::Vector const &)const  (kept copy)
-?cos@@YAMM@Z = 0x10068FF0 ; function size:0x7 | float __cdecl cos(float) (kept copy)
 ??0SetAutoTargetMessage@proto@@QAE@VGameObjectHandle@engine@@@Z = 0x10069530 ; function size:0x25 | public: __thiscall proto::SetAutoTargetMessage::SetAutoTargetMessage(class engine::GameObjectHandle) (kept copy)
 ??0SetTargetMessage@proto@@QAE@VGameObjectHandle@engine@@@Z = 0x10069570 ; function size:0x25 | public: __thiscall proto::SetTargetMessage::SetTargetMessage(class engine::GameObjectHandle) (kept copy)
 ??0SpawnMessage@proto@@QAE@F@Z = 0x100696A0 ; function size:0x21 | public: __thiscall proto::SpawnMessage::SpawnMessage(short) (kept copy)
