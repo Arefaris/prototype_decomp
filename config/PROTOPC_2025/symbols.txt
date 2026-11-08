@@ -109421,3 +109421,6 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?Clear@?$ArrayDynamic@UFightVariableName@proto@@UAllocatorNew@container@@@container@@QAEXXZ = 0x10068510 ; function size:0x6 | public: void __thiscall container::ArrayDynamic<struct proto::FightVariableName,struct container::AllocatorNew>::Clear(void) (kept copy)
 ?Free@?$ArrayDynamic@UFightVariableName@proto@@UAllocatorNew@container@@@container@@QAEXXZ = 0x100681D0 ; function size:0x28 | public: void __thiscall container::ArrayDynamic<struct proto::FightVariableName,struct container::AllocatorNew>::Free(void) (kept copy)
 ?Clear@?$ArrayDynamic@UFightTimer@proto@@UAllocatorNew@container@@@container@@QAEXXZ = 0x10068520 ; function size:0x6 | public: void __thiscall container::ArrayDynamic<struct proto::FightTimer,struct container::AllocatorNew>::Clear(void) (kept copy)
+?WakeUp@AnchorToGroundBehaviour@proto@@QAEXXZ = 0x10060530 ; function size:0x35 | proto::AnchorToGroundBehaviour::WakeUp (name guess)
+?ResetIntersection@AnchorToGroundBehaviour@proto@@QAEX_N@Z = 0x10060580 ; function size:0x4D | proto::AnchorToGroundBehaviour::ResetIntersection (name guess)
+?SetPhysicsEnabled@AnchorToGroundBehaviour@proto@@QAEX_N@Z = 0x10061110 ; function size:0x4D | proto::AnchorToGroundBehaviour::SetPhysicsEnabled (name guess)
