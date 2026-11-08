@@ -1,6 +1,12 @@
 // The vector helpers of the audio DSP code (the unit around 0x105E4C40 - 0x105EAC70; names guessed): four-wide
 // operations on SSE registers that the engine keeps out of line, and the loops that apply them to blocks of floats.
+#include <math.h>
 #include <xmmintrin.h>
+
+namespace audio
+{
+	extern const float gZero;
+}
 
 namespace dsp
 {
@@ -90,5 +96,60 @@ namespace dsp
 		{
 			_mm_store_ps(destination + i, _mm_add_ps(_mm_load_ps(destination + i), value));
 		}
+	}
+
+	// FUNCTION: ENGINE 0x105EA680
+	float Absolute(float value)
+	{
+		return fabsf(value);
+	}
+
+	// FUNCTION: ENGINE 0x105EA690
+	float SelectIfNotLess(float first, float second, float whenNotLess, float whenLess)
+	{
+		return (second - first >= audio::gZero) ? whenNotLess : whenLess;
+	}
+
+	// FUNCTION: ENGINE 0x105EA6D0
+	float SelectIfLess(float first, float second, float whenLess, float whenNotLess)
+	{
+		return (second - first >= audio::gZero) ? whenNotLess : whenLess;
+	}
+
+	// FUNCTION: ENGINE 0x105EB080
+	unsigned short SwapBytes(unsigned short value)
+	{
+		unsigned int low = (unsigned char)value << 8;
+		unsigned int high = value >> 8;
+		return (unsigned short)(low | high);
+	}
+
+	// FUNCTION: ENGINE 0x105EB0A0
+	int MaskSelect(int mask, int first, int second)
+	{
+		return (mask & first) | (~mask & second);
+	}
+
+	// FUNCTION: ENGINE 0x105EB0C0
+	int GreaterMask(int first, int second)
+	{
+		return (second - first) >> 31;
+	}
+
+	static __forceinline int InlineMaskSelect(int mask, int first, int second)
+	{
+		return (mask & first) | (~mask & second);
+	}
+
+	static __forceinline int InlineGreaterMask(int first, int second)
+	{
+		return (second - first) >> 31;
+	}
+
+	// FUNCTION: ENGINE 0x105EB0D0
+	int ClampMasked(int value, int low, int high)
+	{
+		int upper = InlineMaskSelect(InlineGreaterMask(high, value), value, high);
+		return InlineMaskSelect(InlineGreaterMask(upper, low), upper, low);
 	}
 }
