@@ -44,6 +44,9 @@ namespace om
 		return text->children.FindFirst(CompareNodeName, &name);
 	}
 
+	// FUNCTION: ENGINE 0x10AB1E60
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<mgraph::EnvelopeData> >();
+
 	// FUNCTION: ENGINE 0x10AB1750
 	bool ReadText(const TextValue* text, VectorT<float, 2>* vector)
 	{

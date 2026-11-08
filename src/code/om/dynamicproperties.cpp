@@ -42,6 +42,94 @@ namespace om
 	{
 	}
 
+	// FUNCTION: ENGINE 0x10AA3410
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned char> >();
+	// FUNCTION: ENGINE 0x10AA3460
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned short> >();
+	// FUNCTION: ENGINE 0x10AA34B0
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned int> >();
+	// FUNCTION: ENGINE 0x10AA3500
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<unsigned __int64> >();
+	// FUNCTION: ENGINE 0x10AA3550
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<char> >();
+	// FUNCTION: ENGINE 0x10AA35A0
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<short> >();
+	// FUNCTION: ENGINE 0x10AA35F0
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<int> >();
+	// FUNCTION: ENGINE 0x10AA3640
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<__int64> >();
+	// FUNCTION: ENGINE 0x10AA3690
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<float> >();
+	// FUNCTION: ENGINE 0x10AA36E0
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<bool> >();
+	// FUNCTION: ENGINE 0x10AA3730
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<String> >();
+	// FUNCTION: ENGINE 0x10AA3780
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<Vector> >();
+	// FUNCTION: ENGINE 0x10AA37D0
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<float,unsigned short>> >();
+	// FUNCTION: ENGINE 0x10AA3820
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<String,unsigned short>> >();
+	// FUNCTION: ENGINE 0x10AA3870
+	template void DynamicPropertyFactories::Unregister<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >();
+	// FUNCTION: ENGINE 0x10AA8280
+	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned char> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA82D0
+	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned short> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8320
+	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned int> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8370
+	template void DynamicPropertyFactories::Register<DynamicProperty<unsigned __int64> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA83C0
+	template void DynamicPropertyFactories::Register<DynamicProperty<char> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8410
+	template void DynamicPropertyFactories::Register<DynamicProperty<short> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8460
+	template void DynamicPropertyFactories::Register<DynamicProperty<int> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA84B0
+	template void DynamicPropertyFactories::Register<DynamicProperty<__int64> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8500
+	template void DynamicPropertyFactories::Register<DynamicProperty<float> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8550
+	template void DynamicPropertyFactories::Register<DynamicProperty<bool> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA85A0
+	template void DynamicPropertyFactories::Register<DynamicProperty<String> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA85F0
+	template void DynamicPropertyFactories::Register<DynamicProperty<Vector> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8640
+	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<String,unsigned short>> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA8690
+	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<float,unsigned short>> >(const ClassName&);
+	// FUNCTION: ENGINE 0x10AA86E0
+	template void DynamicPropertyFactories::Register<DynamicProperty<DynamicArray<unsigned int,unsigned short>> >(const ClassName&);
+
+	// FUNCTION: ENGINE 0x10A9D2C0
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<unsigned short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D2D0
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<unsigned int> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D2E0
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<unsigned __int64> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D2F0
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<char> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D300
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<short> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D310
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<int> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D330
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<float> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D340
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<bool> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D350
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<String> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D360
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<Vector> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D370
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<String,unsigned short>> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D380
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<float,unsigned short>> >::AllocationTag();
+	// FUNCTION: ENGINE 0x10A9D390
+	template char const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<unsigned int,unsigned short>> >::AllocationTag();
+
 	// FUNCTION: ENGINE 0x10AA3270
 	template bool ReadBinary<__int64>(BinaryStream*, __int64*);
 	// FUNCTION: ENGINE 0x10AA32A0
@@ -110,7 +198,7 @@ namespace om
 	template void Factory<DynamicPropertyBase,DynamicProperty<unsigned char> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10A9E3D0
 	template char const* DynamicProperty<unsigned char>::AllocationTag();
-	// FUNCTION: ENGINE 0x10A9E450
+	// FUNCTION: ENGINE 0x10A9D2B0
 	template char const* Factory<DynamicPropertyBase,DynamicProperty<unsigned char> >::AllocationTag();
 	// FUNCTION: ENGINE 0x10A9E4A0
 	template char const* DynamicProperty<unsigned short>::AllocationTag();
@@ -150,7 +238,7 @@ namespace om
 	template void Factory<DynamicPropertyBase,DynamicProperty<__int64> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10A9E7D0
 	template char const* DynamicProperty<__int64>::AllocationTag();
-	// FUNCTION: ENGINE 0x10A9E820
+	// FUNCTION: ENGINE 0x10A9D320
 	template char const* Factory<DynamicPropertyBase,DynamicProperty<__int64> >::AllocationTag();
 	// FUNCTION: ENGINE 0x10A9EA10
 	template char const* DynamicProperty<DynamicArray<String,unsigned short> >::AllocationTag();
