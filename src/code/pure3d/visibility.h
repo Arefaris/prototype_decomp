@@ -23,6 +23,8 @@ namespace pure3d
 		PartAnimationState() : unknown18(0.0f, 0.0f, 0.0f)
 		{
 		}
+		// 0x1071A780 (the initialiser of the default state calls it): the box, the sphere and the flags
+		PartAnimationState(const math::AABB& box, const math::Sphere& sphere, unsigned int flags);
 
 		// The box and sphere the server tests (the sphere's centre and radius), then the part's flags
 		math::AABB bounds;
@@ -90,6 +92,10 @@ namespace pure3d
 			// 0x1060F6F0 / 0x1060F780: both sets' bits together / either's
 			void SetAnd(const BitSet* first, const BitSet* second);
 			void SetOr(const BitSet* first, const BitSet* second);
+			// 0x1071A620 / 0x1071A650 / 0x1071A680: whether a bit is set, sets or clears it, sets it
+			int Test(unsigned int bit);
+			void Set(unsigned int bit, bool value);
+			void SetBit(unsigned int bit);
 
 			unsigned int bitCount;
 			bool ownsBlock;
@@ -270,12 +276,19 @@ namespace pure3d
 		class Client
 		{
 		public:
-			// Not registered: no slot and no server
+			// Not registered with a server
 			Client() : index(-1), server(0)
 			{
 			}
-			// 0x1071A6D0 (the body only sets the vftable)
 			virtual ~Client();
+			// 0x1071A7F0: a client in a region of the server at a place of it
+			Client(Server* newServer, int region, int slot);
+			// 0x1071A6E0 / 0x1071A730 / 0x1071A6F0 / 0x1071A710 (names guessed): the server, the index from a region and a
+			// place, and the unregistered state
+			void SetServer(Server* newServer);
+			Server* GetServer();
+			void SetIndex(int region, unsigned int slot);
+			void Clear();
 
 			// 0x1071A720 / 0x1071A740: the region of the client's index (its top four bits) and its place in the region
 			unsigned int GetRegion() const;
@@ -312,10 +325,6 @@ namespace pure3d
 			// 0x1071AA20 / 0x1071AA60: the bounds the server tests
 			void SetBox(const math::AABB& box);
 			void SetSphere(math::Sphere sphere);
-
-			// 0x1071A6E0 / 0x1071A6F0: point the client at a server, and at a slot of a region (names guessed)
-			void SetServer(Server* newServer);
-			void SetIndex(unsigned int region, unsigned int slot);
 
 			bool IsRegistered() const
 			{

@@ -330,7 +330,7 @@ namespace pure3d
 				unsigned int value = set->results[1].words[word] & set->results[4].words[word];
 				if (value != 0)
 				{
-					candidates.SetWord(value);
+					candidates.SetBits(value);
 					unsigned int index = word * 32;
 					unsigned int boxOffset = word * 32 * sizeof(math::AABB);
 					for (unsigned int bit = 0; bit < 32; bit++, index++, boxOffset += sizeof(math::AABB))

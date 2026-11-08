@@ -64,7 +64,7 @@ namespace pure3d
 		math::Vector4 colour;
 		Float2 float2Value;
 		math::Vector vectorValue;
-		float matrix[16];
+		math::Matrix matrix;
 		bool boolValue;
 		AnimationGroup* group = mAnimation->GetGroup(0);
 		for (int i = 0; i < (int)group->mChannelCount; i++)
@@ -114,8 +114,8 @@ namespace pure3d
 				mShader->shader->SetFloat(name, (float)intValue);
 				break;
 			case 0x544F52:
-				((RotationChannel*)channel)->mKeys.GetMatrix(mFrame, matrix);
-				mShader->shader->SetMatrix(name, matrix);
+				((RotationChannel*)channel)->mKeys.Evaluate(mFrame, &matrix);
+				mShader->shader->SetMatrix(name, (const float*)&matrix);
 				break;
 			case 0x31544C46:
 				((Float1Channel*)channel)->GetValue(mFrame, &floatValue);
