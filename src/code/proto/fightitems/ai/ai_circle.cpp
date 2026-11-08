@@ -1,5 +1,6 @@
 // Fight items of the ai group: CirclePatrolTrack, IntersectionCirclePatrolTrack, CircleStrafeTrack (unit 0x1021CD90 - 0x1021E550; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_circle.h"
+#include "code/proto/fightitems/ai/aiflyingmessages.h"
 #include "code/math/random.h"
 #include "code/proto/heightmap.h"
 
@@ -577,6 +578,18 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x101E2250
+			void CirclePatrolAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					FlyingConstraintsRequest request;
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
+			}
+
 			// FUNCTION: ENGINE 0x101E2140
 			fight::Action* IntersectionCirclePatrolTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
@@ -685,3 +698,21 @@ namespace proto
 // FUNCTION: ENGINE 0x101E0FC0
 // FUNCTION: ENGINE 0x101E0440
 // FUNCTION: ENGINE 0x101E0510
+// FUNCTION: ENGINE 0x101E0230
+// FUNCTION: ENGINE 0x101E0300
+// FUNCTION: ENGINE 0x101E03B0
+// FUNCTION: ENGINE 0x101E03C0
+// FUNCTION: ENGINE 0x101E0570
+// FUNCTION: ENGINE 0x101E0580
+// FUNCTION: ENGINE 0x101E0850
+// FUNCTION: ENGINE 0x101E08A0
+// FUNCTION: ENGINE 0x101E1130
+// FUNCTION: ENGINE 0x101E1140
+// FUNCTION: ENGINE 0x101E1520
+// FUNCTION: ENGINE 0x101E1570
+// FUNCTION: ENGINE 0x101E15F0
+// FUNCTION: ENGINE 0x101E1650
+// FUNCTION: ENGINE 0x101E1660
+// FUNCTION: ENGINE 0x101E1670
+// FUNCTION: ENGINE 0x101E2090
+// FUNCTION: ENGINE 0x101E21C0

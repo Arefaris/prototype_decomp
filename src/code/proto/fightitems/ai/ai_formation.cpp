@@ -2,6 +2,7 @@
 #include "code/proto/fightitems/ai/ai_formation.h"
 #include "code/proto/fightitems/ai/aimessages.h"
 #include "code/proto/fightitems/ai/aiactionmessages.h"
+#include "code/proto/fightitems/ai/aiflyingmessages.h"
 #include <math.h>
 
 namespace proto
@@ -611,6 +612,46 @@ namespace proto
 				}
 				Unknown103C0690(followed, &unknown2C);
 				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101F5C50
+			// NONMATCHING: the stores of the constraints' two flags come after the array ends in the engine, 95.7 %
+#ifdef NONMATCHING
+			bool ReformAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetFollowInformationMessage message;
+				object->SendMessage(&message);
+				bool found = message.information != 0;
+				if (found)
+				{
+					unknown2C.x = message.information->position.x;
+					unknown2C.y = message.information->position.y;
+					unknown2C.z = message.information->position.z;
+					unknown38 = message.information->target;
+				}
+				FlyingConstraintsRequest request;
+				SetFlyingContraintsMessage flying(request);
+				object->SendMessage(&flying);
+				unknown3C = false;
+				return found;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x101F5E30
+			void ReformAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					FlyingConstraintsRequest request;
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
 			}
 
 // ---- actions end

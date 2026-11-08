@@ -3,6 +3,7 @@
 #include "code/proto/fightitems/ai/aimessages.h"
 #include "code/proto/fightitems/ai/aiactionmessages.h"
 #include "code/proto/fightitems/ai/aiactionhelpers.h"
+#include "code/proto/fightitems/ai/aiflyingmessages.h"
 #include "code/proto/scenariomessages.h"
 #include "code/proto/fightitems/motion/motioncommon.h"
 #include "code/core/strings.h"
@@ -742,6 +743,108 @@ namespace proto
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new FixedDestinationFlytoAction(this, handle);
 			}
+			// FUNCTION: ENGINE 0x101F2B60
+			void FixedDestinationFlytoAction::MoveToDestination(engine::GameObject* object)
+			{
+				MoveParams params;
+				params.tolerance = link.object->tolerance;
+				params.braking = link.object->braking;
+				params.ignoreRestrictions = link.object->ignoreRestrictions;
+				FlyingConstraintsRequest request;
+				request.unknown0 = link.object->minHeight;
+				request.unknown4 = link.object->maxSpeed;
+				request.constraints.unknown0 = link.object->freeArea;
+				SetFlyingContraintsMessage flying(request);
+				object->SendMessage(&flying);
+								SetVehicleSpeedsMessage speeds(math::Vector(link.object->speedFactor.x, link.object->speedFactor.y, link.object->speedFactor.z));
+				object->SendMessage(&speeds);
+				Unknown103B8330(object, &unknown2C, &params);
+			}
+
+			// FUNCTION: ENGINE 0x101F2D70
+			bool FixedDestinationFlytoAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					GetFixedDestinationMessage message;
+					object->SendMessage(&message);
+					if (message.destination != 0)
+					{
+						message.destination->source = this;
+						unknown2C.x = message.destination->position.x;
+						unknown2C.y = message.destination->position.y;
+						unknown2C.z = message.destination->position.z;
+						MoveToDestination(object);
+						return true;
+					}
+					Unknown103B82F0(object);
+				}
+				return false;
+			}
+
+			// FUNCTION: ENGINE 0x101F1C30
+			void FixedDestinationFlytoAction::Slot6()
+			{
+				if (link.object->clearDestination)
+				{
+					engine::GameObject* object = target.Get();
+					if (object != 0)
+					{
+						GetFixedDestinationMessage message;
+						object->SendMessage(&message);
+						if (message.destination != 0 && math::DistanceSquared(message.destination->position, unknown2C) < engine::driving::gOne)
+						{
+							ClearFixedDestinationMessage clear(this);
+							object->SendMessage(&clear);
+						}
+					}
+				}
+			}
+
+			// FUNCTION: ENGINE 0x101F2E60
+			bool FixedDestinationFlytoAction::Slot7(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					GetFixedDestinationMessage message;
+					object->SendMessage(&message);
+					if (message.destination != 0)
+					{
+						message.destination->source = this;
+						math::Vector position(message.destination->position.x, message.destination->position.y, message.destination->position.z);
+						if (math::DistanceSquared(position, unknown2C) > engine::driving::gOne)
+						{
+							unknown2C.x = position.x;
+							unknown2C.y = position.y;
+							unknown2C.z = position.z;
+							MoveToDestination(object);
+							unknown38 = false;
+						}
+						if (!unknown38 && Unknown103B8440(object))
+						{
+							DestinationReachedMessage reached(target, "goto");
+							engine::SendMessage(&reached, &engine::gScenario38);
+							unknown38 = true;
+						}
+						return true;
+					}
+					unknown2C.z = 0.0f;
+					unknown2C.y = 0.0f;
+					unknown2C.x = 0.0f;
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x101F1D70
 			FixedDestinationJumpToAction::FixedDestinationJumpToAction(FixedDestinationJumpToTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), unknown2C(math::kZeroVector), unknown40(false)
 			{
@@ -927,3 +1030,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101F0F90
 // FUNCTION: ENGINE 0x101F1020
 // FUNCTION: ENGINE 0x101F1240
+// FUNCTION: ENGINE 0x101F0F50

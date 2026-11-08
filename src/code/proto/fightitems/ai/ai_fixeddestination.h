@@ -273,6 +273,9 @@ namespace proto
 				// vftable slot 7 (0x101F2E60)
 				virtual bool Slot7(int arg, float value);
 
+				// 0x101F2B60: sends the object to the destination with the flight's constraints and speeds (name guess)
+				void MoveToDestination(engine::GameObject* object);
+
 				core::Link<FixedDestinationFlytoTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				math::Vector unknown2C;  // +0x2C
