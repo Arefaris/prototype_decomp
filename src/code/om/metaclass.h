@@ -37,6 +37,13 @@ namespace om
 		MetaAttribBase* FindAttribute(const ClassName* name);
 		MetaMethodBase* FindMethod(const ClassName* name);
 		MetaPropertyBase* FindProperty(const ClassName* name);
+		// 0x105C0000: the number of properties of the class and its parents (name guessed)
+		unsigned int GetTotalPropertyCount();
+		// 0x105C0030: whether the class is the other one or has it as a parent (name guessed)
+		bool IsA(MetaClassBase* other);
+		// 0x105C0690: lets the attributes of the parents and then those of the class set up the object (not reconstructed;
+		// name guessed)
+		void SetUpAttributes(void* object);
 
 		TreeHead attributes;  // 0x38
 		TreeHead methods;  // 0x4C
@@ -48,6 +55,9 @@ namespace om
 
 	// 0x105C0D60 (name guessed): the description of the class registered under a name, null when there is none
 	MetaClassBase* FindMetaClassByName(const ClassName& name);
+	// 0x105C06F0 / 0x105C0720 (names guessed): the description of the class of a type_info, and the one registered after another
+	MetaClassBase* FindMetaClassByType(const type_info& type);
+	MetaClassBase* GetNextMetaClass(MetaClassBase* current);
 
 	template<class T> class MetaClass : public MetaClassBase
 	{
