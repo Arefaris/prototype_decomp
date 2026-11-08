@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/ai/aiaction.h"
+#include "code/container/arraydynamicallocatornew.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 
@@ -190,6 +191,9 @@ namespace proto
 				// vftable slot 7 (0x101E3700)
 				virtual bool Slot7(int arg, float value);
 
+				// 0x101E2390: keeps the object circling around the target (name guess)
+				void Patrol(engine::GameObject* object, engine::GameObject* targetObject);
+
 				core::Link<CirclePatrolTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				int unknown2C;  // +0x2C
@@ -223,14 +227,31 @@ namespace proto
 				unsigned char unknown3C[0x8];
 			};
 
-			// RTTI: proto::fightitems::ai::IntersectionCirclePatrolAction (9 vftable slots, 0x58 bytes; only what the track's CreateAction needs is declared)
+			// RTTI: proto::fightitems::ai::IntersectionCirclePatrolAction (9 vftable slots, 0x58 bytes)
 			class IntersectionCirclePatrolAction : public fight::Action
 			{
 			public:
 				// 0x101E1F90
 				IntersectionCirclePatrolAction(IntersectionCirclePatrolTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x101E2040
+				virtual ~IntersectionCirclePatrolAction();
 
-				unsigned char unknown1C[0x58 - 0x1C];
+				// vftable slot 5 (0x101E37D0)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x101E2DB0)
+				virtual void Slot6();
+				// vftable slot 7 (0x101E3880)
+				virtual bool Slot7(int arg, float value);
+
+				// 0x101E2EF0: picks the next point of the circle among the candidates and sends the object there; answers whether it did (name guess)
+				bool Patrol(engine::GameObject* object, engine::GameObject* targetObject, bool first);
+
+				core::Link<IntersectionCirclePatrolTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				container::ArrayDynamic<int, container::AllocatorNew> candidates;  // +0x2C
+				unsigned char unknown38[0x4];
+				int unknown3C;
+				unsigned char unknown40[0x58 - 0x40];
 			};
 			// ---- actions end
 		}

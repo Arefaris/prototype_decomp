@@ -587,6 +587,48 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x101E3650
+			bool CirclePatrolAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (gAISystem->GetHeightmap() == 0)
+				{
+					return false;
+				}
+				Patrol(object, targetObject);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101E3700
+			bool CirclePatrolAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject != 0)
+				{
+					if (unknown34)
+					{
+						if (Unknown103B84B0(object))
+						{
+							return false;
+						}
+						unknown34 = false;
+					}
+					if (Unknown103B8440(object))
+					{
+						Patrol(object, targetObject);
+					}
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x101E2250
 			void CirclePatrolAction::Slot6()
 			{
@@ -597,6 +639,63 @@ namespace proto
 					SetFlyingContraintsMessage message(request);
 					object->SendMessage(&message);
 				}
+			}
+
+			// FUNCTION: ENGINE 0x101E1F90
+			IntersectionCirclePatrolAction::IntersectionCirclePatrolAction(IntersectionCirclePatrolTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), unknown3C(0)
+			{
+				candidates.Create(0x80);
+			}
+
+			// FUNCTION: ENGINE 0x101E2040
+			IntersectionCirclePatrolAction::~IntersectionCirclePatrolAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x101E2DB0
+			void IntersectionCirclePatrolAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					FlyingConstraintsRequest request;
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
+			}
+
+			// FUNCTION: ENGINE 0x101E37D0
+			bool IntersectionCirclePatrolAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (gAISystem->GetHeightmap() == 0)
+				{
+					return false;
+				}
+				return Patrol(object, targetObject, true);
+			}
+
+			// FUNCTION: ENGINE 0x101E3880
+			bool IntersectionCirclePatrolAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (Unknown103B8440(object))
+				{
+					return Patrol(object, targetObject, false);
+				}
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x101E2140
@@ -841,3 +940,6 @@ namespace proto
 // FUNCTION: ENGINE 0x101E2090
 // FUNCTION: ENGINE 0x101E21C0
 // FUNCTION: ENGINE 0x101E0080
+// FUNCTION: ENGINE 0x101E03D0
+// FUNCTION: ENGINE 0x101E0600
+// FUNCTION: ENGINE 0x101E0F40
