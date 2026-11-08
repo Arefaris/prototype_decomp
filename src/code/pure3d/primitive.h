@@ -1518,15 +1518,32 @@ namespace pure3d
 		class MeshData : public RefCounted
 		{
 		public:
-			void* unknown8;
+			// 0x107476C0 (its body is expanded where the generator makes the data)
+			MeshData()
+			{
+				unknown8 = 0;
+				unknownC = 0;
+				unknown14 = 0;
+				unknown18 = 0;
+				unknown20 = 0;
+				unknown24 = 0;
+			}
+			// 0x107476F0 (the deleting destructor is 0x10747850)
+			virtual ~MeshData();
+
+			char* unknown8;
 			void* unknownC;
 			unsigned char unknown10[4];
-			void* unknown14;
+			char* unknown14;
 			void* unknown18;
 			unsigned char unknown1C[4];
-			void* unknown20;
+			char* unknown20;
 			void* unknown24;
+			unsigned char unknown28[0x10];
 		};
+
+		// 0x107477F0: the data, made on first use
+		MeshData* GetMeshData();
 
 		// 0x107474F0 / 0x10747550 / 0x107475C0 / 0x10747640
 		ParticleMeshGenerator(unsigned int dataArgument, int maxParticles);

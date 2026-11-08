@@ -109370,3 +109370,6 @@ _sOutputMeter = 0x112768E0 ; data size:0x4 | audio outputmeter.cpp: the one mete
 ?Clear@?$Map@V?$Name@UCaseSensitiveKey@core@@@core@@UPassSlot@pure3d@@UPassMapAllocator@4@@container@@QAEXXZ = 0x1074DBD0 ; function size:0xC | pure3d::RenderScheme tree of passes instance (template instance; name guess)
 ??1?$Map@V?$Name@UCaseSensitiveKey@core@@@core@@UPassSlot@pure3d@@UPassMapAllocator@4@@container@@QAE@XZ = 0x1074DC10 ; function size:0xC | pure3d::RenderScheme tree of passes instance (template instance; name guess)
 ?CompareKey@?$Map@V?$Name@UCaseSensitiveKey@core@@@core@@UPassSlot@pure3d@@UPassMapAllocator@4@@container@@SAHPBXPBUNode@TreeBase@2@@Z = 0x10719570 ; function size:0x30 | pure3d::RenderScheme tree of passes instance (the copy of the protorenderscheme unit; template instance; name guess)
+?gShadowFrameActive@pure3d@@3_NA = 0x11282ADC ; data size:0x1 | pure3d::gShadowFrameActive (name guess)
+??1MeshData@ParticleMeshGenerator@pure3d@@UAE@XZ = 0x107476F0 ; function size:0x3B | pure3d::ParticleMeshGenerator::MeshData destructor (name guess)
+?GetMeshData@ParticleMeshGenerator@pure3d@@QAEPAVMeshData@12@XZ = 0x107477F0 ; function size:0x5D | pure3d::ParticleMeshGenerator::GetMeshData (name guess)

@@ -284,6 +284,39 @@ namespace pure3d
 		return false;
 	}
 
+	// FUNCTION: ENGINE 0x107476F0
+	// NONMATCHING: the engine does not store the vftable before the three frees (47 bytes against 65 in ours, 43 %)
+#ifdef NONMATCHING
+	ParticleMeshGenerator::MeshData::~MeshData()
+	{
+		if (unknown20 != 0)
+		{
+			delete[] unknown20;
+		}
+		if (unknown14 != 0)
+		{
+			delete[] unknown14;
+		}
+		if (unknown8 != 0)
+		{
+			delete[] unknown8;
+		}
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x107477F0
+	// NONMATCHING: the engine pushes the arguments of the reference assignment between the stores of the new data (83 %)
+#ifdef NONMATCHING
+	ParticleMeshGenerator::MeshData* ParticleMeshGenerator::GetMeshData()
+	{
+		if (meshData == 0)
+		{
+			core::RefAssign(meshData, new MeshData());
+		}
+		return meshData;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x10742720
 	void ParticleGenerator::Unknown10742720()
 	{
