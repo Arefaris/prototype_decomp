@@ -8461,3 +8461,25 @@ Written into the existing units (`ai_destination`, `ai_periodicopportunity`, `ai
   a member vector the constructor zeroes is `position(0.0f, 0.0f, 0.0f)` in the initialiser list (it changes where the engine's integer stores go). Kept copies of `core::Link<T>` (constructor, `Get`, destructor) lie in clusters that do not follow the units' order; the unassigned ones (178 in this range: 93 `Get`, 44 constructors, 41 destructors) are left, as the other units left theirs.
 - New shared declarations: `math::Vector::DistanceSquaredTo` (vector.h, 0x100ECF10), `patrolpathfollowing.h` (`PatrolPathFollowing` with its constructor, destructor, `SetPath`, `Update`; `Notifier`, `NotifyScenarioDestinationReached`, the `CharacterFollower` constructor), `aiactionmessages.h` (`BroadcastPatrolPointAIMsg`, `GetPatrolSpeedAIMsg`, `GotoPathMovementMessage`, `PatrolPathPoint`, the methods of `PatrolPath`),
   `aiactionhelpers.h` (`Unknown103B8510`), `ai_strafe.h` (`StrafeRunParams`, `AsStrafeRunParams`, the actions), `ai_destination.h` (the three destination actions, `TargetGoToAction` helpers), `ai_periodicopportunity.h`, `ai_patrol.h`.
+
+## 0x105C0000 - 0x105E0000, third pass (sn-fy)
+- `om/metaclass.cpp` (`om/treesearch.h` new): the registries' searches and insertions of the class descriptions (`TreeHead::InsertMetaClassByName` /
+  `ByType`, `FindMetaClassByType`, the free `FindMetaClassByType` / `GetNextMetaClass`, `CompareNameToClass`), the trees of attributes, methods and
+  properties by name (`TreeHead::FindByClassName<T>`, `MetaClassBase::FindAttribute` / `FindMethod` / `FindProperty`), `GetTotalPropertyCount`, `IsA`.
+  The engine's order of two values is a function that answers -1 / 0 / 1 and the tree code branches on it (inline compare of names and of type_infos);
+  written as such the 64-bit and `type_info::before` searches match. `SetUpAttributes` (0x105C0690) is NONMATCHING (96.7 %: lea against add on esi).
+- `audio/mix.cpp`: the tree of the mixer's strips by name (`MixStrip::node` at 0x2C; `FindByClassName<MixStrip>`, `InsertByClassName<MixStrip>`,
+  `CompareNameToStrip`, `Mix::RemoveStripFromTree` / `FindStrip` / `InsertStrip`).
+- The engine keeps a second cache word per reflected type next to `MetaTypeCache<T>::type` (the registration of a class, the release of its
+  description and the cached-class helpers of the unit use it): `om::ClassTypeCache<T>` (`om/classtypecache.h`, names guessed), with the lookup
+  instances `GetRegisteredClass<T>` (Time, TimeSignature, FollowAction, Fade, Mix, MixStrip, Renderer) and `GetCachedClass<MixStrip>`.
+- `music/cueclass.cpp`: `Cue::GetBPM` / `SetBPM` (kept between 1 and 400, the players get the unclamped value), the list of players (`CuePlayer`
+  linked at 0x44 into the list at 0x54 of the cue: `GetFirstPlayer`, `GetNextPlayer`, `AddPlayer`, `RemovePlayer`). `Cue::Slot7` (binary writer,
+  0x105DF4F0) is NONMATCHING (64.2 %: stack slots of the temporaries and register choices). `RegisterFadeMeta` (0x105DB290, time.cpp) is
+  NONMATCHING (96.2 %: shrink-wrap, the engine saves the callee-saved registers before the first name hash).
+- Small ones: `GarbageList::Append`, `PropertyList::Count`, `GarbageList::Hold<Time>` / `<FollowAction::Type>`, the entity type makers of
+  `DynamicObjectEntity` and `Cue`, `MetaEnum<T>::Create` / `ReleaseType` for `FollowAction::Type` and `CellPlayer::State`, `om::GetCurrentFileTime`.
+- Not done and why: the cue's player (`CuePlayer` constructor, its tree of per-layer players keyed by the layer index at 0x28, 0x105D2AD0 - 0x105D5D00)
+  and the cue controller (`CueControllerSink` / `CueControllerEventHandler`, the map of handlers by event name) need classes no RTTI or caller names; the
+  audio task queue (0x105C2400 - 0x105CB000) and the mixer's strip children (0x24 byte objects linked at 0x1C) likewise; the registration functions of
+  Time, TimeSignature, FollowAction and Mix (0x105DA230, 0x105DAA40, 0x105DADE0, 0x105CFD50) have the same shrink-wrap difference as Fade.
