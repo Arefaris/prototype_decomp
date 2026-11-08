@@ -579,9 +579,6 @@ namespace leaf
 	// FUNCTION: ENGINE 0x1060B810
 	template struct LeafByte<0x1060B810, 19>;
 
-	// FUNCTION: ENGINE 0x1060BB40
-	template struct LeafWord<0x1060BB40, 644>;
-
 	// FUNCTION: ENGINE 0x1060BC10
 	template void LeafNothing<0x1060BC10>();
 
