@@ -356,4 +356,6 @@ namespace om
 	// FUNCTION: ENGINE 0x10B09990
 	template DynamicArray<mgraph::TriggerData,unsigned short>& DynamicArray<mgraph::TriggerData,unsigned short>::operator=(DynamicArray<mgraph::TriggerData,unsigned short> const&);
 	// END ARRBLOCKOM
+	// FUNCTION: ENGINE 0x10B09D60
+	template char const* DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::AllocationTag();
 }

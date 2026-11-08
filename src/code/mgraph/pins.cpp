@@ -1,6 +1,7 @@
 // The connections between the pins of the mgraph library (0x10B0B820 - 0x10B2B000): the template instances of the
 // connection classes for the packet types, in the order the compiler emitted them (a guess: one translation unit).
 #include "code/mgraph/pins.h"
+#include "code/mgraph/packetimpl.h"
 
 #pragma warning(disable: 4661)
 
@@ -1604,6 +1605,34 @@ namespace mgraph
 	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10B10660
 	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B0DD10
+	template mgraph::InputPin<mgraph::Packet<String> >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0E830
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<String,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0B610
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<bool,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B0BA30
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<bool,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0C6E0
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<unsigned int,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B0CB00
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0D530
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B0D950
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0EB40
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<Vector,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B0EF60
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B0F2B0
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B0F6D0
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10B10130
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<Complex,unsigned short> >);
+	// FUNCTION: ENGINE 0x10B10550
+	template mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::~InputPin();
 }
 
 namespace om
