@@ -4,7 +4,7 @@
 
 namespace audio
 {
-	char NullRendererDriver::unknownStatic;
+	// 0x11327664: the static NullRendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10AB7300
 	char* NullRendererDriver::GetDriverKey()

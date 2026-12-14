@@ -170,8 +170,7 @@ namespace audio
 	{
 	}
 
-	// 0x1132767C
-	char MmeRendererDriver::unknownStatic;
+	// 0x1132767C: the static MmeRendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10AB7710
 	char* MmeRendererDriver::GetDriverKey()

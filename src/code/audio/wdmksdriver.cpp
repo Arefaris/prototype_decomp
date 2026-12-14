@@ -4,8 +4,7 @@
 
 namespace audio
 {
-	// 0x113276B0
-	char WdmKsRendererDriver::unknownStatic;
+	// 0x113276B0: the static WdmKsRendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10ABA690
 	char* WdmKsRendererDriver::GetDriverKey()

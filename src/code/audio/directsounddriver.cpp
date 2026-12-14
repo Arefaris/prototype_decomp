@@ -6,8 +6,7 @@
 
 namespace audio
 {
-	// 0x113276D4
-	char DirectSoundRendererDriverImpl::unknownStatic;
+	// 0x113276D4: the static DirectSoundRendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10ABCFD0
 	char* DirectSoundRendererDriverImpl::GetDriverKey()

@@ -117,8 +117,7 @@ namespace audio
 		return cache;
 	}
 
-	// 0x113276EC
-	char XAudio2RendererDriver::unknownStatic;
+	// 0x113276EC: the static XAudio2RendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10AC2270
 	const char* XAudio2RendererDriver::Slot1()

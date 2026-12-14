@@ -11,8 +11,7 @@ namespace audio
 	// 0x11327690
 	AsioRendererDriver* AsioRendererDriver::current;
 
-	// 0x11327694
-	char AsioRendererDriver::unknownStatic;
+	// 0x11327694: the static AsioRendererDriverModel singleton, left to the engine
 
 	// FUNCTION: ENGINE 0x10AB91D0
 	char* AsioRendererDriver::GetDriverKey()
