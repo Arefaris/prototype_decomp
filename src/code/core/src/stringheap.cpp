@@ -11,9 +11,10 @@ namespace core
 	// GLOBAL: ENGINE 0x11278FC0
 	static int sStringHeap;
 	// GLOBAL: ENGINE 0x11278FC4
-	int sStringHeapCounter2;
 	// GLOBAL: ENGINE 0x11278FC8
-	int sStringHeapCounter1;
+	// .CRT$XCU-constructed Name objects (8 bytes each), left to the engine
+	extern int sStringHeapCounter2;
+	extern int sStringHeapCounter1;
 
 	// FUNCTION: ENGINE 0x1063B730
 	const char* GetDefaultString()

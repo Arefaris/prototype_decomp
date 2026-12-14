@@ -18,11 +18,15 @@ address our code stores (a property's setter) that symbols.txt does not map. Exi
 """
 
 import argparse
+import bisect
 import pathlib
 import re
+import struct
 import sys
 
 import pefile
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_ECX
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -182,6 +186,132 @@ def unmappedFunctionPointers(objectPaths, version):
 	return sorted(result)
 
 
+def textRelocations(pe, image, base):
+	"""{target_va: [reloc_va, ...]} for all 32-bit base relocations inside .text."""
+	if not hasattr(pe, "DIRECTORY_ENTRY_BASERELOC"):
+		pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_BASERELOC"]])
+	text = next(s for s in pe.sections if s.Name.rstrip(b"\0") == b".text")
+	textStart = base + text.VirtualAddress
+	textEnd = textStart + text.Misc_VirtualSize
+	refs = {}
+	for block in getattr(pe, "DIRECTORY_ENTRY_BASERELOC", ()):
+		for entry in block.entries:
+			if entry.type != 3:  # IMAGE_REL_BASED_HIGHLOW
+				continue
+			rva = entry.rva
+			va = base + rva
+			if textStart <= va < textEnd:
+				target = struct.unpack_from("<I", image, rva)[0]
+				refs.setdefault(target, []).append(va)
+	return refs, textStart, textEnd
+
+
+def calleeMinSize(va, image, base, textStart, textEnd, funcs, funcStarts, md, cache):
+	"""Minimum byte size accessed via `this` (ecx) in the entry block of `va` (following a jump thunk)."""
+	if textStart <= va < textEnd and image[va - base] == 0xE9:
+		va = va + 5 + struct.unpack_from("<i", image, va + 1 - base)[0]
+	if va in cache:
+		return cache[va]
+	k = bisect.bisect_right(funcStarts, va) - 1
+	if k < 0 or funcStarts[k] != va:
+		cache[va] = 0
+		return 0
+	fsize = min(funcs[k][1], 512)
+	raw = bytes(image[va - base:va - base + fsize])
+	thisRegs = {X86_REG_ECX}
+	maxEnd = 0
+	for ins in md.disasm(raw, va):
+		for op in ins.operands:
+			if op.type == X86_OP_MEM and op.mem.base in thisRegs and op.mem.index == 0 and op.mem.disp >= 0:
+				if ins.mnemonic != "lea":
+					maxEnd = max(maxEnd, op.mem.disp + op.size)
+		if ins.mnemonic == "mov" and len(ins.operands) == 2 and ins.operands[0].type == X86_OP_REG:
+			dst = ins.operands[0].reg
+			if ins.operands[1].type == X86_OP_REG and ins.operands[1].reg in thisRegs:
+				thisRegs.add(dst)
+			else:
+				thisRegs.discard(dst)
+		elif ins.mnemonic == "call":
+			thisRegs.discard(X86_REG_ECX)
+		elif ins.mnemonic in ("jmp", "ret"):
+			break
+		elif ins.mnemonic in ("pop", "xor", "lea", "add", "sub", "inc", "dec") and ins.operands and ins.operands[0].type == X86_OP_REG:
+			thisRegs.discard(ins.operands[0].reg)
+	cache[va] = maxEnd
+	return maxEnd
+
+
+def checkObjectAccesses(address, extent, relocsByTarget, image, base, textStart, textEnd, funcs, funcStarts, md, calleeCache, callerCache):
+	"""Return a problem description if engine .text accesses `address` wider than `extent`, else None."""
+	for relVa in relocsByTarget.get(address, ()):
+		k = bisect.bisect_right(funcStarts, relVa) - 1
+		if k < 0:
+			continue
+		fstart, fsize = funcs[k]
+		if relVa >= fstart + fsize:
+			continue
+		insns = callerCache.get(fstart)
+		if insns is None:
+			raw = bytes(image[fstart - base:fstart + fsize - base])
+			insns = list(md.disasm(raw, fstart))
+			callerCache[fstart] = insns
+		for idx, ins in enumerate(insns):
+			if not (ins.address <= relVa and ins.address + ins.size >= relVa + 4):
+				continue
+			for op in ins.operands:
+				if op.type == X86_OP_MEM and op.mem.base == 0 and op.mem.index == 0 and (op.mem.disp & 0xFFFFFFFF) == address:
+					if ins.mnemonic != "lea" and op.size > extent:
+						return f"0x{ins.address:08X}: {ins.mnemonic} {ins.op_str} accesses 0x{op.size:X} bytes, ours is 0x{extent:X}"
+			if (ins.mnemonic == "mov" and len(ins.operands) == 2 and ins.operands[0].type == X86_OP_REG
+					and ins.operands[0].reg == X86_REG_ECX and ins.operands[1].type == X86_OP_IMM
+					and (ins.operands[1].imm & 0xFFFFFFFF) == address):
+				for nxt in insns[idx + 1:idx + 4]:
+					if nxt.mnemonic in ("call", "jmp") and len(nxt.operands) == 1 and nxt.operands[0].type == X86_OP_IMM:
+						callee = nxt.operands[0].imm & 0xFFFFFFFF
+						need = calleeMinSize(callee, image, base, textStart, textEnd, funcs, funcStarts, md, calleeCache)
+						if need > extent or extent < 4:
+							return (f"0x{ins.address:08X}: passes 0x{address:08X} as `this` to 0x{callee:08X} "
+								f"(needs >= 0x{max(need, 4):X} bytes, ours is 0x{extent:X})")
+						break
+			break
+	return None
+
+
+def undersizedGlobals(objectPaths, data, pe, image, base, version):
+	"""[(where, problem)] for mapped globals our objects define whose extent is smaller than engine code accesses."""
+	funcs = []
+	for line in (ROOT / "config" / version / "functions.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+		parts = line.split("\t")
+		if parts and parts[0].startswith("0x"):
+			funcs.append((int(parts[0], 16), int(parts[1], 0)))
+	funcs.sort()
+	funcStarts = [f[0] for f in funcs]
+	relocsByTarget, textStart, textEnd = textRelocations(pe, image, base)
+	md = Cs(CS_ARCH_X86, CS_MODE_32)
+	md.detail = True
+	calleeCache, callerCache = {}, {}
+	result = []
+	for path in objectPaths:
+		coff = objcmp.Coff(path)
+		for name, value, section, storage in coff.symbols:
+			if section <= 0 or storage != 2 or name not in data:
+				continue
+			if name.startswith(("??_7", "??_R", "??_C")):
+				continue
+			sec = coff.sections[section - 1]
+			if sec["name"].startswith(".text"):
+				continue
+			address, size = data[name]
+			following = [v for n, v, s, st in coff.symbols if s == section and v > value]
+			extent = (min(following) if following else sec["size"]) - value
+			effective = min(extent, size) if size else extent
+			problem = checkObjectAccesses(address, effective, relocsByTarget, image, base, textStart, textEnd,
+				funcs, funcStarts, md, calleeCache, callerCache)
+			if problem:
+				result.append((f"{name} (0x{address:08X}, {path.name})", problem))
+	return result
+
+
 def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument("objects", nargs="*")
@@ -193,7 +323,8 @@ def main():
 	base = pe.OPTIONAL_HEADER.ImageBase
 	problems = 0
 	checked = 0
-	for path in [pathlib.Path(o) for o in args.objects] or objects(args.version):
+	objectPaths = [pathlib.Path(o) for o in args.objects] or objects(args.version)
+	for path in objectPaths:
 		coff = objcmp.Coff(path)
 		for name, value, section, storage in coff.symbols:
 			if section <= 0 or name not in data or storage != 2:
@@ -230,15 +361,14 @@ def main():
 					k = differing[0]
 					print(f"  initial value: {where}: ours {ours[k:k + 8].hex()} vs the original's {theirs[k:k + 8].hex()}"
 						f" at +0x{k:X} ({len(differing)} bytes differ)")
-	for name, problem in unmappedTypeDescriptors([pathlib.Path(o) for o in args.objects] or objects(args.version), data,
-			image, base):
+	for name, problem in unmappedTypeDescriptors(objectPaths, data, image, base):
 		problems += 1
 		print(f"  type descriptor: {name}: {problem}")
-	for name, where in unmappedGlobals([pathlib.Path(o) for o in args.objects] or objects(args.version), args.version):
+	for name, where in unmappedGlobals(objectPaths, args.version):
 		problems += 1
 		print(f"  unmapped global: {name} ({where}): our object defines it but symbols.txt does not map it, so the"
 			" engine's code keeps its own copy; map it to the engine's address")
-	for name, where in unmappedFunctionPointers([pathlib.Path(o) for o in args.objects] or objects(args.version), args.version):
+	for name, where in unmappedFunctionPointers(objectPaths, args.version):
 		problems += 1
 		print(f"  unmapped function pointer: {name} ({where}): our code stores this function's address but symbols.txt"
 			" does not map it to the engine's; annotate it or map it (after comparing it with the engine's)")
@@ -248,6 +378,9 @@ def main():
 		print(f"  split static: {where}: `{decl}` is file-local, so ours is a private copy, while engine code we do not"
 			f" replace uses the engine's ({', '.join('0x%08X' % u for u in users[:4])}); drop `static` and map its"
 			" decorated name in symbols.txt")
+	for where, problem in undersizedGlobals(objectPaths, data, pe, image, base, args.version):
+		problems += 1
+		print(f"  undersized global: {where}: {problem}")
 	print(f"{checked} data objects checked, {problems} problems")
 	sys.exit(1 if problems else 0)
 

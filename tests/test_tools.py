@@ -13,7 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tools" / "delink"))
 
+from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+
 import coff  # noqa: E402
+import datacheck  # noqa: E402
 import objcmp  # noqa: E402
 import relink  # noqa: E402
 
@@ -76,6 +79,61 @@ class ImportNamingTest(unittest.TestCase):
 		symbol, line = relink.importSymbol("XINPUT1_3.dll", self.Imp(None, 2))
 		self.assertEqual(symbol, "__imp__XINPUT1_3_ord2")
 		self.assertTrue(line.endswith("@2 NONAME"))
+
+
+class DatacheckUndersizedTest(unittest.TestCase):
+	def setUp(self):
+		self.base = 0x10000000
+		self.textStart = 0x10001000
+		self.textEnd = 0x10001100
+		self.md = Cs(CS_ARCH_X86, CS_MODE_32)
+		self.md.detail = True
+
+	def check(self, image, funcs, relocs, address, extent):
+		funcStarts = [f[0] for f in funcs]
+		return datacheck.checkObjectAccesses(address, extent, relocs, image, self.base,
+			self.textStart, self.textEnd, funcs, funcStarts, self.md, {}, {})
+
+	def testThisPointerCatchesUndersizedSingleton(self):
+		image = bytearray(0x1100)
+		# 0x10001000: mov ecx, 0x11327664; call 0x10001014; ret
+		caller = bytes.fromhex("B9 64 76 32 11 E8 0A 00 00 00 C3")
+		# 0x10001014: mov [ecx], eax; mov [ecx+0x10], eax; ret
+		ctor = bytes.fromhex("89 01 89 41 10 C3")
+		image[0x1000:0x1000 + len(caller)] = caller
+		image[0x1014:0x1014 + len(ctor)] = ctor
+		funcs = [(0x10001000, len(caller)), (0x10001014, len(ctor))]
+		relocs = {0x11327664: [0x10001001]}
+		self.assertIsNotNone(self.check(image, funcs, relocs, 0x11327664, 1))
+		self.assertIsNotNone(self.check(image, funcs, relocs, 0x11327664, 4))
+		self.assertIsNone(self.check(image, funcs, relocs, 0x11327664, 0x14))
+
+	def testThisPointerFollowsThunk(self):
+		image = bytearray(0x1100)
+		# 0x10001000: mov ecx, 0x11327664; call 0x10001010; ret
+		caller = bytes.fromhex("B9 64 76 32 11 E8 06 00 00 00 C3")
+		# 0x10001010: jmp 0x10001020
+		thunk = bytes.fromhex("E9 0B 00 00 00")
+		# 0x10001020: mov [ecx], eax; mov [ecx+0x10], eax; ret
+		ctor = bytes.fromhex("89 01 89 41 10 C3")
+		image[0x1000:0x1000 + len(caller)] = caller
+		image[0x1010:0x1010 + len(thunk)] = thunk
+		image[0x1020:0x1020 + len(ctor)] = ctor
+		funcs = [(0x10001000, len(caller)), (0x10001020, len(ctor))]
+		relocs = {0x11327664: [0x10001001]}
+		self.assertIsNotNone(self.check(image, funcs, relocs, 0x11327664, 1))
+		self.assertIsNone(self.check(image, funcs, relocs, 0x11327664, 0x14))
+
+	def testWiderDirectMemoryAccess(self):
+		image = bytearray(0x1100)
+		# 0x10001000: mov eax, dword ptr [0x11200000]; lea edx, [0x11200004]; ret
+		code = bytes.fromhex("A1 00 00 20 11 8D 15 04 00 20 11 C3")
+		image[0x1000:0x1000 + len(code)] = code
+		funcs = [(0x10001000, len(code))]
+		relocs = {0x11200000: [0x10001001], 0x11200004: [0x10001007]}
+		self.assertIsNotNone(self.check(image, funcs, relocs, 0x11200000, 1))
+		self.assertIsNone(self.check(image, funcs, relocs, 0x11200000, 4))
+		self.assertIsNone(self.check(image, funcs, relocs, 0x11200004, 1))
 
 
 if __name__ == "__main__":
