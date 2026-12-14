@@ -21,6 +21,7 @@ import objcmp  # noqa: E402
 import relink  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "re"))
+import abtest  # noqa: E402
 import memdiff  # noqa: E402
 
 
@@ -190,6 +191,37 @@ class MemdiffTest(unittest.TestCase):
 		self.assertEqual(total, 1)
 		self.assertEqual(len(ranges), 1)
 		self.assertEqual(ranges[0][0], 0x11000008)
+
+	def testOverlayReplacedData(self):
+		buf = bytearray(32)
+		buf[16:20] = b"\x05\x00\x00\x00"  # unreplaced global kept as-is
+		syms = [(0x11000004, "?gTable@engine@@3PAHA", 8), (0x11000010, "?gOther@engine@@3HA", 4)]
+		mapAddrs = {"?gTable@engine@@3PAHA": 0x11900000}
+		live = {0x11900000: b"\x11\x22\x33\x44\x55\x66\x77\x88"}
+		count = memdiff.overlayReplacedData(buf, 0x11000000, syms, mapAddrs, lambda va, sz: live[va][:sz])
+		self.assertEqual(count, 1)
+		self.assertEqual(bytes(buf[4:12]), b"\x11\x22\x33\x44\x55\x66\x77\x88")
+		self.assertEqual(bytes(buf[16:20]), b"\x05\x00\x00\x00")
+
+
+class AbtestSummaryTest(unittest.TestCase):
+	def testBehavioralSummaryDetectsRegression(self):
+		orig = {"label": "orig1", "driftM": 0.01, "walkM": 4.2, "maxJumpY": 3.5,
+			"posFinal": (300.0, 30.0, -395.8), "yawFinal": 0.0, "elapsed": 40.0}
+		good = {"label": "ours", "driftM": 0.02, "walkM": 4.1, "maxJumpY": 3.4,
+			"posFinal": (300.0, 30.0, -395.9), "yawFinal": 0.0, "elapsed": 41.0}
+		lines, ok = abtest.formatBehavioralSummary([orig, good])
+		self.assertTrue(ok)
+		self.assertIn("BEHAVIORAL CHECK: PASS", lines[-1])
+
+		bad = {"label": "ours", "driftM": 5.4, "walkM": 1.0, "maxJumpY": 0.2,
+			"posFinal": (300.0, 30.0, -390.0), "yawFinal": 0.0, "elapsed": 42.0}
+		lines, ok = abtest.formatBehavioralSummary([orig, bad])
+		self.assertFalse(ok)
+		joined = "\n".join(lines)
+		self.assertIn("DRIFT:", joined)
+		self.assertIn("WALK:", joined)
+		self.assertIn("JUMP:", joined)
 
 
 if __name__ == "__main__":

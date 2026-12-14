@@ -91,6 +91,34 @@ def diffMemory(origBytes, oursBytes, dataStart, symbolsByAddr, replacedAddrs=Non
 	return len(diffOffsets), masked, ranges
 
 
+def loadMapAddresses(mapPath):
+	"""Parse `prototypeenginef.map` and return {symbolName: liveVa} for data symbols defined outside image.obj."""
+	result = {}
+	for line in pathlib.Path(mapPath).read_text(encoding="latin-1").splitlines():
+		parts = line.split()
+		if len(parts) < 4 or ":" not in parts[0] or parts[-1] == "image.obj" or " f " in line:
+			continue
+		if re.fullmatch(r"[0-9a-fA-F]{8}", parts[2]):
+			result[parts[1]] = int(parts[2], 16)
+	return result
+
+
+def overlayReplacedData(buf, dataStart, symbolsByAddr, mapAddrs, readFn):
+	"""Overlay live values of replaced globals from their new addresses onto their original .data offsets."""
+	dataEnd = dataStart + len(buf)
+	count = 0
+	for origAddr, name, size in symbolsByAddr:
+		if name not in mapAddrs or not (dataStart <= origAddr < dataEnd):
+			continue
+		sz = min(size or 4, dataEnd - origAddr)
+		chunk = readFn(mapAddrs[name], sz)
+		if chunk is not None and len(chunk) == sz:
+			off = origAddr - dataStart
+			buf[off:off + sz] = chunk
+			count += 1
+	return count
+
+
 def dataSectionLayout(version):
 	"""Return (imageBase, dataRva, dataVirtualSize) of orig/<version>/prototypeenginef.dll."""
 	pe = pefile.PE(str(ROOT / "orig" / version / "prototypeenginef.dll"), fast_load=True)
@@ -137,8 +165,16 @@ def snapshot(args):
 
 	base, dataRva, dataSize = dataSectionLayout(args.version)
 	handle = probe.openProcess(write=False)
+	overlaid = 0
 	try:
 		raw = readChunks(handle, probe, base + dataRva, dataSize)
+		if args.relink_map and pathlib.Path(args.relink_map).exists():
+			buf = bytearray(raw)
+			mapAddrs = loadMapAddresses(args.relink_map)
+			symbolsByAddr = loadSymbolsByAddr(args.version)
+			overlaid = overlayReplacedData(buf, base + dataRva, symbolsByAddr, mapAddrs,
+				lambda va, sz: probe.read(handle, va, sz))
+			raw = bytes(buf)
 	finally:
 		probe.kernel32.CloseHandle(handle)
 
@@ -152,10 +188,11 @@ def snapshot(args):
 		"version": args.version,
 		"copy": str(probe.GAME_DIR),
 		"timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+		"overlaidSymbols": overlaid,
 		"telemetry": telemetry,
 	}
 	outPrefix.with_suffix(".json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-	print(f"snapshot: {outPrefix.with_suffix('.bin')} ({len(raw)} bytes), telemetry={telemetry}")
+	print(f"snapshot: {outPrefix.with_suffix('.bin')} ({len(raw)} bytes, overlaid={overlaid}), telemetry={telemetry}")
 
 
 def formatSlice(raw):
@@ -167,32 +204,39 @@ def formatSlice(raw):
 	return hexStr
 
 
-def diffCommand(args):
-	origPrefix = pathlib.Path(args.orig_prefix)
-	oursPrefix = pathlib.Path(args.ours_prefix)
+def formatDiffReport(origPrefix, oursPrefix, baseline=None, version="PROTOPC_2025", relink=None, top=50):
+	"""Compare saved snapshots and return formatted diff lines."""
+	origPrefix = pathlib.Path(origPrefix)
+	oursPrefix = pathlib.Path(oursPrefix)
 	origBytes = origPrefix.with_suffix(".bin").read_bytes()
 	oursBytes = oursPrefix.with_suffix(".bin").read_bytes()
 	origMeta = json.loads(origPrefix.with_suffix(".json").read_text(encoding="utf-8"))
 	oursMeta = json.loads(oursPrefix.with_suffix(".json").read_text(encoding="utf-8"))
-	baselineBytes = pathlib.Path(args.baseline).with_suffix(".bin").read_bytes() if args.baseline else None
+	baselineBytes = pathlib.Path(baseline).with_suffix(".bin").read_bytes() if baseline else None
 
 	dataStart = origMeta["base"] + origMeta["dataRva"]
-	symbolsByAddr = loadSymbolsByAddr(args.version)
+	symbolsByAddr = loadSymbolsByAddr(version)
 	replacedAddrs = set()
-	relinkPath = pathlib.Path(args.relink) if args.relink else ROOT / "build" / args.version / "relink" / "relink.json"
+	relinkPath = pathlib.Path(relink) if relink else ROOT / "build" / version / "relink" / "relink.json"
 	if relinkPath.exists():
 		report = json.loads(relinkPath.read_text(encoding="utf-8"))
 		replacedAddrs = set(report.get("replaced", {}).values())
 
 	totalDiff, masked, ranges = diffMemory(origBytes, oursBytes, dataStart, symbolsByAddr, replacedAddrs, baselineBytes)
-	print(f"diff: {totalDiff} differing bytes across {len(ranges)} ranges (masked {masked} baseline-noise bytes)")
+	lines = [f"diff: {totalDiff} differing bytes across {len(ranges)} ranges (masked {masked} baseline-noise bytes)"]
 	if origMeta.get("telemetry") != oursMeta.get("telemetry"):
-		print(f"  telemetry orig: {origMeta.get('telemetry')}")
-		print(f"  telemetry ours: {oursMeta.get('telemetry')}")
-	for va, length, oSlice, uSlice, symName, symAddr, symOff, isOurs in ranges[:args.top]:
+		lines.append(f"  telemetry orig: {origMeta.get('telemetry')}")
+		lines.append(f"  telemetry ours: {oursMeta.get('telemetry')}")
+	for va, length, oSlice, uSlice, symName, symAddr, symOff, isOurs in ranges[:top]:
 		tag = "[ours]" if isOurs else "[engine]"
-		print(f"  0x{va:08X} (+0x{length:X}) {tag:8s} {symName}+0x{symOff:X}: "
+		lines.append(f"  0x{va:08X} (+0x{length:X}) {tag:8s} {symName}+0x{symOff:X}: "
 			f"orig={formatSlice(oSlice)} vs ours={formatSlice(uSlice)}")
+	return lines
+
+
+def diffCommand(args):
+	for line in formatDiffReport(args.orig_prefix, args.ours_prefix, args.baseline, args.version, args.relink, args.top):
+		print(line)
 
 
 def main(argv=None):
@@ -206,6 +250,7 @@ def main(argv=None):
 	pSnap.add_argument("--quiet", action="store_true")
 	pSnap.add_argument("--hour", type=float)
 	pSnap.add_argument("--keys")
+	pSnap.add_argument("--relink-map", help="Optional prototypeenginef.map to overlay replaced globals")
 
 	pDiff = sub.add_parser("diff", help="Compare two snapshots with optional baseline noise masking")
 	pDiff.add_argument("orig_prefix")
