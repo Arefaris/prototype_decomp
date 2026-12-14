@@ -3,9 +3,20 @@
 #include "code/core/asynctask.h"
 #include "code/core/criticalsection.h"
 #include <math.h>
+#include <new>
+#include <string.h>
 
+#include "code/core/bitfield.h"
 #include "code/core/heap.h"
+#include "code/math/worldbounds.h"
+#include "code/pure3d/camera.h"
 #include "code/pure3d/visibility.h"
+
+namespace choreo
+{
+	// 0x10D94FF8
+	extern const float gMinusOne;
+}
 
 namespace pure3d
 {
@@ -159,6 +170,345 @@ namespace pure3d
 			} while (word <= lastWord);
 		}
 #endif
+
+		// Whether the search for a free client has failed once (the engine reports it only the first time)
+		static bool sNoUnusedClient;
+		static bool sNoUnseenClient;
+
+		// FUNCTION: ENGINE 0x107269D0
+		Client Server::FindUnusedClient(int region)
+		{
+			unsigned int first = offsets[region];
+			BitSet* set = &bits->results[0];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			unsigned int word = first >> 5;
+			Client result;
+			for (; word <= last; word++)
+			{
+				unsigned int value = set->words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							result.SetServer(this);
+							result.SetIndex(region, word * 32 + bit);
+							return result;
+						}
+					}
+				}
+			}
+			if (!sNoUnusedClient)
+			{
+				sNoUnusedClient = true;
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726AC0
+		Client Server::FindUnseenClient(int region)
+		{
+			unsigned int first = offsets[region];
+			BitSet* set = &bits->results[1];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			unsigned int word = first >> 5;
+			Client result;
+			for (; word <= last; word++)
+			{
+				unsigned int value = set->words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							result.SetServer(this);
+							result.SetIndex(region, word * 32 + bit);
+							return result;
+						}
+					}
+				}
+			}
+			if (!sNoUnseenClient)
+			{
+				sNoUnseenClient = true;
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726BB0
+		void Server::FindUnusedClients(ClientRange* range, int region)
+		{
+			Client* at = range->begin;
+			Client* end = range->end;
+			BitFieldStack* set = bits;
+			unsigned int first = offsets[region];
+			unsigned int last = (counts[14 + region] + first - 1) >> 5;
+			for (unsigned int word = first >> 5; word <= last; word++)
+			{
+				if (at >= end)
+				{
+					return;
+				}
+				unsigned int value = set->results[0].words[word];
+				if (value != 0xFFFFFFFF)
+				{
+					for (unsigned int bit = 0; bit < 32 && at < end; bit++)
+					{
+						if (((value >> bit) & 1) == 0)
+						{
+							at->SetServer(this);
+							at->SetIndex(region, word * 32 + bit);
+							at++;
+						}
+					}
+				}
+			}
+			for (; at < end; at++)
+			{
+				*at = Client();
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10726CB0
+		Client Server::FindClient(int region, void* data)
+		{
+			Client result;
+			unsigned int end = counts[14 + region];
+			unsigned int first = offsets[region];
+			end += first;
+			for (unsigned int slot = first; slot < end; slot++)
+			{
+				if (userData[slot] == data)
+				{
+					unsigned int* word = &bits->results[0].words[slot >> 5];
+					unsigned int mask = 1 << (slot & 0x1F);
+					if ((*word & mask) != 0)
+					{
+						result.SetServer(this);
+						result.SetIndex(region, slot);
+						break;
+					}
+				}
+			}
+			return result;
+		}
+
+		// FUNCTION: ENGINE 0x10726D50
+		void Server::CopyLightBits(const BitSet* source)
+		{
+			BitSet* target = &bits->results[4];
+			unsigned int last = (unsigned int)(offsets[11] + counts[25] - 1) >> 5;
+			for (unsigned int word = (unsigned int)offsets[0] >> 5; word <= last; word++)
+			{
+				target->words[word] = source->words[word];
+			}
+			unsigned int second = (unsigned int)offsets[12];
+			unsigned int secondLast = (unsigned int)(counts[26] + offsets[12] - 1) >> 5;
+			BitSet* through = &bits->results[1];
+			for (unsigned int word = second >> 5; word <= secondLast; word++)
+			{
+				target->words[word] = through->words[word];
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10727020
+		// NONMATCHING: the loops and their tests are the engine's, but the compiler keeps the word, the bit and the offsets in
+		// other registers and stack slots than the engine does (about 45 % of the instructions)
+#ifdef NONMATCHING
+		int Server::TestPlanes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize, bool partial)
+		{
+			BitFieldStack* set = bits;
+			core::BitField<unsigned int> candidates;
+			unsigned int lastWord = ((userDataEnd - userData) - 1U) >> 5;
+			for (unsigned int word = 0; word <= lastWord; word++)
+			{
+				bits->results[2].words[word] = 0;
+				bits->results[3].words[word] = 0;
+				unsigned int value = set->results[1].words[word] & set->results[4].words[word];
+				if (value != 0)
+				{
+					candidates.SetBits(value);
+					unsigned int index = word * 32;
+					unsigned int boxOffset = word * 32 * sizeof(math::AABB);
+					for (unsigned int bit = 0; bit < 32; bit++, index++, boxOffset += sizeof(math::AABB))
+					{
+						if (candidates.Test(bit) && !(minimumSize > spheres[index].radius))
+						{
+							const math::AABB* box = (const math::AABB*)((const char*)boxes + boxOffset);
+							bool crosses = false;
+							unsigned int plane = 0;
+							if (planeCount != 0)
+							{
+								do
+								{
+									const math::Plane& p = planes[plane];
+									float x = p.normal.x >= 0.0f ? box->min.x : box->max.x;
+									float y = p.normal.y >= 0.0f ? box->min.y : box->max.y;
+									float z = p.normal.z >= 0.0f ? box->min.z : box->max.z;
+									if (math::WORLD_MIN - p.d < p.normal.x * x + p.normal.z * z + p.normal.y * y)
+									{
+										goto outside;
+									}
+									if (partial)
+									{
+										x = p.normal.x >= 0.0f ? box->max.x : box->min.x;
+										y = p.normal.y >= 0.0f ? box->max.y : box->min.y;
+										z = p.normal.z >= 0.0f ? box->max.z : box->min.z;
+										if (math::WORLD_MIN - p.d <= p.normal.x * x + p.normal.z * z + p.normal.y * y)
+										{
+											crosses = true;
+										}
+									}
+									plane++;
+								} while (plane < planeCount);
+							}
+							{
+								unsigned int mask = 1 << (index & 0x1F);
+								unsigned int offset = (index >> 5) * 4;
+								bits->results[2].words[offset / 4] |= mask;
+								if (crosses)
+								{
+									bits->results[3].words[offset / 4] |= mask;
+								}
+							}
+						}
+					outside:
+						;
+					}
+				}
+			}
+			return 0;
+		}
+#endif
+
+		// FUNCTION: ENGINE 0x10727490
+		int Server::TestBoxes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize, bool partial)
+		{
+			if (planeCount <= 4)
+			{
+				if (partial)
+				{
+					return TestAtMost4Partial(planes, planeCount, viewer, minimumSize);
+				}
+				return TestAtMost4(planes, planeCount, viewer, minimumSize);
+			}
+			if (planeCount <= 6)
+			{
+				if (partial)
+				{
+					return TestAtMost6Partial(planes, planeCount, viewer, minimumSize);
+				}
+				return TestAtMost6(planes, planeCount, viewer, minimumSize);
+			}
+			return TestPlanes(planes, planeCount, viewer, minimumSize, partial);
+		}
+
+		// FUNCTION: ENGINE 0x10726E50
+		// NONMATCHING: the engine loads the three components of the position before it stores them, ours stores each as
+		// soon as it is loaded (86.5 %)
+#ifdef NONMATCHING
+		int Server::TestCamera(Camera* camera, bool partial)
+		{
+			math::Plane planes[6];
+			camera->GetWorldPlane(0x10, &planes[0]);
+			camera->GetWorldPlane(0x20, &planes[1]);
+			camera->GetWorldPlane(8, &planes[2]);
+			camera->GetWorldPlane(4, &planes[3]);
+			camera->GetWorldPlane(1, &planes[4]);
+			camera->GetWorldPlane(2, &planes[5]);
+			math::Vector position = camera->GetPosition();
+			if (partial)
+			{
+				return TestAtMost6Partial(planes, 6, &position, choreo::gMinusOne);
+			}
+			return TestAtMost6(planes, 6, &position, choreo::gMinusOne);
+		}
+#endif
+
+		// FUNCTION: ENGINE 0x107272D0
+		void SlotList::Reserve(int count)
+		{
+			if (count != 0)
+			{
+				unsigned int* block = (unsigned int*)operator new[](count * 12);
+				begin = block;
+				if (block != 0)
+				{
+					capacity = block + count * 3;
+					end = block;
+					return;
+				}
+			}
+			else
+			{
+				begin = 0;
+			}
+			end = 0;
+			capacity = 0;
+		}
+
+		// FUNCTION: ENGINE 0x10728190
+		void Server::SetUnknown1F0(int count)
+		{
+			if (unknown1F0 != count)
+			{
+				unknown1F0 = count;
+				delete unknown10;
+				unknown10 = new SlotList;
+				unknown10->Reserve(unknown1F0);
+			}
+		}
+
+		// FUNCTION: ENGINE 0x10729330
+		void Server::InitSlots()
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				core::EventInit(events + i * 0xC, 0);
+			}
+			memset(slotBusy, 0, 8);
+			for (int i = 0; i < 8; i++)
+			{
+				unknownBA0[i] = 0;
+				visible[i] = new SlotList;
+				hidden[i] = new SlotList;
+			}
+			core::CriticalSectionInit(lock);
+		}
+
+		// FUNCTION: ENGINE 0x107293F0
+		void Server::DestroySlots()
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				delete visible[i];
+				delete hidden[i];
+			}
+			for (int i = 0; i < 8; i++)
+			{
+				core::EventDestroy(events + i * 0xC);
+			}
+			core::CriticalSectionDelete(lock);
+		}
+
+		// FUNCTION: ENGINE 0x10727430
+		void Server::PushResults()
+		{
+			ResultStack* saved = stack;
+			saved->sets[saved->count].CopyFrom(&bits->results[2]);
+			saved->count++;
+		}
+
+		// FUNCTION: ENGINE 0x10727460
+		void Server::PopResults()
+		{
+			bits->results[2].CopyFrom(&stack->sets[stack->count - 1]);
+			stack->count--;
+		}
 
 		// FUNCTION: ENGINE 0x10726590
 		unsigned int Server::GetFlagSetCount()

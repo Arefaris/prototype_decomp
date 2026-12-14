@@ -229,17 +229,23 @@ namespace pure3d
 		// A colour offset: the signed amounts added to the four bytes of a vertex colour (low byte first)
 		struct ColourOffset
 		{
-			ColourOffset()
-			{
-				x = 0;
-				y = 0;
-				z = 0;
-				w = 0;
-			}
+			// 0x1073ED80
+			ColourOffset();
 			// 0x1073EDA0: does nothing (it makes the arrays of these carry a count in front)
 			~ColourOffset()
 			{
 			}
+
+			// 0x1073EDB0: the four amounts copied
+			ColourOffset& operator=(const ColourOffset& other);
+			// 0x1073EDE0 / 0x1073EE30: the sum and the difference of two offsets
+			ColourOffset operator+(const ColourOffset& other) const;
+			ColourOffset operator-(const ColourOffset& other) const;
+			// 0x1073EE80 / 0x1073EEB0
+			ColourOffset& operator+=(const ColourOffset& other);
+			ColourOffset& operator-=(const ColourOffset& other);
+			// 0x1073EEE0: sets all four amounts to zero
+			void Clear();
 
 			short x;
 			short y;

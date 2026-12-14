@@ -88,6 +88,8 @@ namespace core
 		}
 		// 0x1054D960 (another unit)
 		bool operator==(const Name& other) const;
+		// 0x1007EEA0 (another unit's copy)
+		bool operator!=(const Name& other) const;
 		// 0x102E8910 (another unit's copy)
 		Name& operator=(const Name& other);
 		// 0x105FCED0 (another unit): the 32-bit hash of text, ignoring case

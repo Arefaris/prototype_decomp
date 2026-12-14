@@ -36,6 +36,8 @@ namespace pure3d
 	// 0x112817DC: the state a client is given when it leaves the server (name guess)
 	extern PartAnimationState gDefaultPartAnimationState;
 
+	class Camera;
+
 	namespace visibility
 	{
 		class Server;
@@ -122,7 +124,53 @@ namespace pure3d
 			unsigned char event[8];
 		};
 
+		// RTTI pure3d::visibility::Server::BitFieldStack (vftable 0x10E5C190): a stack of bit sets, saved and restored
+		// around a test (layout partial; the name is a guess because the other struct here carries the RTTI name)
+		struct ResultStack
+		{
+			virtual ~ResultStack();
+
+			BitSet* sets;
+			unsigned char unknown8[0x70];
+			int count;
+			int unknown7C;
+		};
+
+		// A growing list of words the server keeps for a task slot (0x10 bytes; the last word is not used here)
+		struct SlotList
+		{
+			SlotList() : begin(0), end(0), capacity(0)
+			{
+			}
+			~SlotList()
+			{
+				end = begin;
+				if (begin != 0)
+				{
+					delete[] begin;
+				}
+			}
+
+			// 0x107272D0: room for that many entries of 12 bytes (none for 0; begin, end and capacity are cleared when
+			// the memory is not there)
+			void Reserve(int count);
+
+			unsigned int* begin;
+			unsigned int* end;
+			unsigned int* capacity;
+			int unknownC;
+		};
+
 		// The bounds and bits of the clients (layout partial; the rest of the class lives in the server's unit)
+		class Client;
+
+		// A run of clients (the begin and the end of an array of them)
+		struct ClientRange
+		{
+			Client* begin;
+			Client* end;
+		};
+
 		class Server
 		{
 		public:
@@ -141,6 +189,50 @@ namespace pure3d
 			// 0x10726930 / 0x10726950: the first client of a region in the bits, from the tables at +0xA0 / +0x94
 			int GetRegionBase(int region);
 			int GetRegionBase2(int region);
+			// 0x107269D0 / 0x10726AC0: the first client of the region whose bit is not set in the first / the second result
+			// set (an unregistered client when there is none; names guessed)
+			Client FindUnusedClient(int region);
+			Client FindUnseenClient(int region);
+			// 0x10726BB0: fills the clients of a range with those of the region whose bit is not set in the first result
+			// set, and clears the rest (name guess)
+			void FindUnusedClients(ClientRange* range, int region);
+			// 0x10726CB0: the client of that region whose user data is the given word and that is active (an unregistered
+			// client when there is none; name guess)
+			Client FindClient(int region, void* data);
+			// 0x10726D50: copies the first and the second result set's words of the lights' regions into the third's
+			// (name guess)
+			void CopyLightBits(const BitSet* source);
+			// 0x10727430 / 0x10727460: save the third result set on the stack, and take it back from there (names guessed)
+			void PushResults();
+			void PopResults();
+			// 0x10727020: tests the boxes of the clients that are active and in the fifth result set against the planes
+			// (a box is outside when the corner nearest a plane's inside is behind it, and skipped when its client's
+			// sphere is smaller than the minimum size) and sets the third result set's bit of those that are not
+			// outside, and the fourth's of those that cross a plane when `partial` is set; the third word is not used
+			// (name guess)
+			int TestPlanes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize, bool partial);
+			// 0x10779560 / 0x107795C0: TestPlanes with the flag cleared / set, for at most four planes; 0x10779590 /
+			// 0x107795F0 the same for at most six (names guessed)
+			int TestAtMost4(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost4Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost6(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			int TestAtMost6Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize);
+			// 0x10727490: TestPlanes through the variant that fits the number of planes
+			int TestBoxes(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+				float minimumSize, bool partial);
+			// 0x10726E50: tests against the six planes of a camera's view volume, from the camera's position
+			int TestCamera(Camera* camera, bool partial);
+			// 0x10728190: makes the list at +0x10 again with room for that many entries (nothing when the count is the same;
+			// name guess)
+			void SetUnknown1F0(int count);
+			// 0x10729330 / 0x107293F0: make and take away what the task slots need (name guesses)
+			void InitSlots();
+			void DestroySlots();
 			// 0x10728E30: takes a free task slot (-1 when there is none), fills its test from the arguments (the input
 			// bits, the output bits, the planes, the viewer, the server, the smallest box) and starts the task; the
 			// answer is the slot (name guess)
@@ -149,7 +241,9 @@ namespace pure3d
 			// 0x10728350: waits until the test of a task slot is done and marks the slot free (nothing for -1; name guess)
 			void FinishTest(int slot);
 
-			unsigned char unknown0[0x18];
+			unsigned char unknown0[0x10];
+			SlotList* unknown10;
+			SlotList* unknown14;
 			math::AABB* boxes;
 			unsigned char unknown1C[8];
 			math::Sphere* spheres;
@@ -162,7 +256,10 @@ namespace pure3d
 			int* regionTable94;
 			unsigned char unknown98[8];
 			int* regionTableA0;
-			unsigned char unknownA4[0x9C];
+			unsigned char unknownA4[0x8C];
+			// The stack the test results are saved on
+			ResultStack* stack;
+			unsigned char unknown134[0xC];
 			// How many clients each region holds, and where each region starts in the slots
 			int counts[28];
 			int offsets[14];
@@ -172,8 +269,14 @@ namespace pure3d
 			// Whether the test of each task slot is running (+0x1F4), the lock that guards it (+0x1FC) and the events
 			// that tell the test of a slot is done (+0xC04, 0xC bytes each)
 			unsigned char slotBusy[8];
-			unsigned char lock[0xA08];
-			unsigned char events[1];
+			unsigned char lock[0x2A4];
+			// The tests the task slots run (0xE0 bytes each) and the lists of boxes found for each slot
+			Test tests[8];
+			int unknownBA0[8];
+			SlotList* visible[8];
+			SlotList* hidden[8];
+			unsigned char unknownC00[4];
+			unsigned char events[0xC * 8];
 		};
 
 		class Client

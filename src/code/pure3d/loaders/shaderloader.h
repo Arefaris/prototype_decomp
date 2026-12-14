@@ -41,6 +41,8 @@ namespace pure3d
 			const char** At(const unsigned int* code);
 		};
 
+		// 0x107068F0: the name of a code (the entry is made when there is none; name guess)
+		const char* GetInputName(unsigned int code);
 		// 0x107065C0: whether the code has a name (the type of the shader is not looked at)
 		bool HasName(unsigned int code, const char* type);
 

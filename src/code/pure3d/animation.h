@@ -31,6 +31,8 @@ namespace pure3d
 		unsigned __int64 GetNameHash();
 		// 0x106E7910: the channel of the group by its type and the type of its values
 		void* FindChannel(unsigned int type, unsigned int format);
+		// 0x106E7900: the channel at an index
+		Channel* GetChannel(int index);
 
 		unsigned char unknown4[4];
 		core::Name<core::CaseSensitiveKey> mName;
