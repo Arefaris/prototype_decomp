@@ -223,6 +223,26 @@ class AbtestSummaryTest(unittest.TestCase):
 		self.assertIn("WALK:", joined)
 		self.assertIn("JUMP:", joined)
 
+	def testProxyIniGuardCreateAndRestore(self):
+		with tempfile.TemporaryDirectory() as directory:
+			copyDir = pathlib.Path(directory)
+			iniPath = copyDir / "opprobe_d3d9.ini"
+
+			# Case 1: absent before run -> created with background=1 and removed on exit
+			with abtest.ProxyIniGuard(copyDir, enabled=True):
+				content = iniPath.read_text(encoding="utf-8")
+				self.assertIn("background=1", content)
+				self.assertIn("windowed=1", content)
+				self.assertIn("keepActive=1", content)
+			self.assertFalse(iniPath.exists())
+
+			# Case 2: already present -> overwritten temporarily and original bytes restored on exit
+			original = b"[proxy]\nwindowed=0\nbackground=0\n"
+			iniPath.write_bytes(original)
+			with abtest.ProxyIniGuard(copyDir, enabled=True):
+				self.assertIn("background=1", iniPath.read_text(encoding="utf-8"))
+			self.assertEqual(iniPath.read_bytes(), original)
+
 
 if __name__ == "__main__":
 	unittest.main()

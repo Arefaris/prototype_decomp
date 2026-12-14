@@ -162,7 +162,13 @@ def start():
 	"""Starts the game and waits until the control channel answers (the title screen)."""
 	requireExplicitCopy()
 	writeOptions()
-	subprocess.Popen([str(GAME_DIR / "prototypef.exe")], cwd=str(GAME_DIR), creationflags=0x00000008 | 0x00000200)
+	kwargs = {}
+	if os.environ.get("OP_BACKGROUND") == "1":
+		startupinfo = subprocess.STARTUPINFO()
+		startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+		startupinfo.wShowWindow = 4  # SW_SHOWNOACTIVATE
+		kwargs["startupinfo"] = startupinfo
+	subprocess.Popen([str(GAME_DIR / "prototypef.exe")], cwd=str(GAME_DIR), creationflags=0x00000008 | 0x00000200, **kwargs)
 	deadline = time.time() + 90.0
 	while time.time() < deadline:
 		if running() is not None and window():

@@ -30,7 +30,7 @@ HWND_BOTTOM = wt.HWND(1)
 SWP_NOSIZE = 0x0001
 SWP_NOACTIVATE = 0x0010
 SWP_NOOWNERZORDER = 0x0200
-OFFSCREEN_XY = -3200
+OFFSCREEN_XY = -30000
 
 
 def hideGameWindow(hwnd):
@@ -75,7 +75,48 @@ class WindowHider:
 						hideGameWindow(hwnd)
 			except Exception:
 				pass
-			self._stop.wait(0.25)
+			self._stop.wait(0.02)
+
+
+class ProxyIniGuard:
+	"""Temporarily sets [proxy] windowed=1, keepActive=1, background=1 in opprobe_d3d9.ini and restores afterwards."""
+
+	def __init__(self, copyDir, enabled=True):
+		self.iniPath = pathlib.Path(copyDir) / "opprobe_d3d9.ini"
+		self.enabled = enabled
+		self._previous = None
+
+	def __enter__(self):
+		if self.enabled:
+			self._previous = self.iniPath.read_bytes() if self.iniPath.exists() else None
+			self.iniPath.write_text("[proxy]\nwindowed=1\nkeepActive=1\nbackground=1\n", encoding="utf-8")
+		return self
+
+	def __exit__(self, *_):
+		if self.enabled:
+			if self._previous is not None:
+				self.iniPath.write_bytes(self._previous)
+			else:
+				self.iniPath.unlink(missing_ok=True)
+
+
+def captureFailureShot(copyDir, outPath, timeout=2.5):
+	"""Requests a diagnostic screenshot via opprobe_shot.request if the game is running."""
+	import gamectl
+	if gamectl.running() is None:
+		return False
+	outPath = pathlib.Path(outPath)
+	outPath.parent.mkdir(parents=True, exist_ok=True)
+	outPath.unlink(missing_ok=True)
+	reqPath = pathlib.Path(copyDir) / "opprobe_shot.request"
+	reqPath.write_text(str(outPath) + "\n", encoding="utf-8")
+	deadline = time.time() + timeout
+	while time.time() < deadline:
+		if outPath.exists() and not reqPath.exists():
+			return True
+		time.sleep(0.05)
+	reqPath.unlink(missing_ok=True)
+	return outPath.exists()
 
 
 def swapDll(copyDir, dllPath, isOriginal):
@@ -86,12 +127,13 @@ def swapDll(copyDir, dllPath, isOriginal):
 
 def runOnce(label, dllPath, isOriginal, args, outDir):
 	os.environ["OP_ORIGINAL_DIR"] = str(args.copy)
+	os.environ["OP_BACKGROUND"] = "0" if args.visible else "1"
 	import gamectl
 
 	began = time.time()
 	gamectl.stop()
 	swapDll(args.copy, dllPath, isOriginal)
-	with WindowHider(enabled=not args.visible):
+	with ProxyIniGuard(args.copy, enabled=not args.visible), WindowHider(enabled=not args.visible):
 		try:
 			gamectl.launch(args.save)
 			gamectl.quiet()
@@ -129,6 +171,13 @@ def runOnce(label, dllPath, isOriginal, args, outDir):
 			if not isOriginal and mapPath.exists():
 				snapArgs += ["--relink-map", str(mapPath)]
 			memdiff.main(snapArgs)
+		except KeyboardInterrupt:
+			raise
+		except BaseException:
+			failShot = outDir / f"fail_{label}.bmp"
+			if captureFailureShot(args.copy, failShot):
+				print(f"[{label}] failure screenshot saved: {failShot}")
+			raise
 		finally:
 			gamectl.stop()
 

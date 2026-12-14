@@ -17,6 +17,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+LOCAL_PROXY_DLL = ROOT / "build" / "d3d9proxy" / "Release" / "d3d9.dll"
 EXTRAS = ("d3d9.dll", "args.txt", "steam_appid.txt")
 
 
@@ -41,9 +42,11 @@ def main():
 			os.link(item, target)
 	if args.proxy:
 		for name in EXTRAS:
-			source = pathlib.Path(args.proxy) / name
+			source = LOCAL_PROXY_DLL if name == "d3d9.dll" and LOCAL_PROXY_DLL.exists() else pathlib.Path(args.proxy) / name
 			if source.exists():
 				shutil.copy2(source, copy / name)
+	elif LOCAL_PROXY_DLL.exists():
+		shutil.copy2(LOCAL_PROXY_DLL, copy / "d3d9.dll")
 	dll = ROOT / "orig" / "PROTOPC_2025" / "prototypeenginef.dll" if args.original else pathlib.Path(args.dll)
 	if not dll.exists():
 		sys.exit(f"{dll} does not exist")

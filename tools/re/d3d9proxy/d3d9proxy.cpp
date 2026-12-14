@@ -166,6 +166,8 @@ namespace
 	}
 
 	bool keepActiveOption = true;
+	bool backgroundOption = false;
+	constexpr int BACKGROUND_XY = -30000;
 
 	// Deactivation messages are turned into activation, so the game keeps simulating and rendering in the background.
 	// The procedure also serves the control requests, on the game's main thread.
@@ -173,6 +175,30 @@ namespace
 	{
 		if (gamecontrol::onMessage(window, message))
 			return 0;
+		if (backgroundOption)
+		{
+			switch (message)
+			{
+				case WM_MOUSEACTIVATE:
+					return MA_NOACTIVATEANDEAT;
+				case WM_SETCURSOR:
+					return IsWindowUnicode(window) ? DefWindowProcW(window, message, wParam, lParam)
+												   : DefWindowProcA(window, message, wParam, lParam);
+				case WM_WINDOWPOSCHANGING:
+					if (lParam != 0)
+					{
+						auto* pos = reinterpret_cast<WINDOWPOS*>(lParam);
+						pos->hwndInsertAfter = HWND_BOTTOM;
+						pos->x = BACKGROUND_XY;
+						pos->y = BACKGROUND_XY;
+						pos->flags = (pos->flags & ~(SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOZORDER)) | SWP_NOACTIVATE
+							| SWP_NOOWNERZORDER;
+					}
+					break;
+				default:
+					break;
+			}
+		}
 		switch (keepActiveOption ? message : 0u)
 		{
 			case WM_ACTIVATEAPP:
@@ -198,8 +224,10 @@ namespace
 		if (window == nullptr || realWindowProc != nullptr)
 			return;
 		keepActiveOption = option(L"keepActive", 1);
+		backgroundOption = option(L"background", 0);
 		realWindowProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(window, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&windowProc)));
-		log("keepActive %d: window procedure %p replaced", int(keepActiveOption), reinterpret_cast<void*>(realWindowProc));
+		log("keepActive %d background %d: window procedure %p replaced", int(keepActiveOption), int(backgroundOption),
+			reinterpret_cast<void*>(realWindowProc));
 		gamecontrol::attach(window);
 	}
 
@@ -209,13 +237,24 @@ namespace
 			return;
 		log("present parameters: %ux%u format %u windowed %d refresh %u", parameters->BackBufferWidth, parameters->BackBufferHeight,
 			parameters->BackBufferFormat, parameters->Windowed, parameters->FullScreen_RefreshRateInHz);
+		const bool background = option(L"background", 0);
+		backgroundOption = background;
+		gamecontrol::setBackground(background);
 		// [proxy] windowed=0 leaves the game's own display mode and window alone (handhelds, where the game owns the screen)
-		if (!option(L"windowed", 1))
+		if (!background && !option(L"windowed", 1))
 			return;
 		parameters->Windowed = TRUE;
 		parameters->FullScreen_RefreshRateInHz = 0;
 		if (window == nullptr || parameters->BackBufferWidth == 0)
 			return;
+		if (background)
+		{
+			SetWindowLongW(window, GWL_STYLE, WS_POPUP | WS_VISIBLE);
+			SetWindowLongW(window, GWL_EXSTYLE, WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE);
+			SetWindowPos(window, HWND_BOTTOM, BACKGROUND_XY, BACKGROUND_XY, LONG(parameters->BackBufferWidth),
+				LONG(parameters->BackBufferHeight), SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_NOOWNERZORDER);
+			return;
+		}
 		// A window with a caption, so it can be moved to another monitor
 		const LONG style = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX;
 		SetWindowLongW(window, GWL_STYLE, style | WS_VISIBLE);
@@ -782,6 +821,10 @@ extern "C" IDirect3D9* WINAPI Direct3DCreate9(UINT version)
 		log("system d3d9: %p, Direct3DCreate9: %p", static_cast<void*>(system), reinterpret_cast<void*>(realCreate));
 		if (realCreate == nullptr)
 			return nullptr;
+		backgroundOption = option(L"background", 0);
+		gamecontrol::setBackground(backgroundOption);
+		if (backgroundOption)
+			gamecontrol::hookInput();
 	}
 	IDirect3D9* direct3d = realCreate(version);
 	if (direct3d != nullptr && realCreateDevice == nullptr)

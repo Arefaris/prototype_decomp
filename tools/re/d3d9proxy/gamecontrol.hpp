@@ -18,4 +18,6 @@ namespace gamecontrol
 	bool onMessage(HWND window, UINT message);
 	// Patches the DirectInput device vtables (keyboard and mouse, ANSI and wide) so injected input reaches the game
 	void hookInput();
+	// Forces non-exclusive background cooperative level and suppresses physical input when enabled
+	void setBackground(bool enabled);
 }

@@ -330,6 +330,7 @@ namespace
 	std::atomic<unsigned> mousePolls {0};
 	std::atomic<unsigned> bufferedPolls {0};
 	std::atomic<DWORD> inputThread {0};
+	std::atomic<bool> backgroundMode {false};
 
 	const std::map<std::string, unsigned>& keyNames()
 	{
@@ -419,16 +420,20 @@ namespace
 	}
 
 	using AcquireFunction = HRESULT(STDMETHODCALLTYPE*)(void*);
+	using UnacquireFunction = HRESULT(STDMETHODCALLTYPE*)(void*);
 	using GetDeviceStateFunction = HRESULT(STDMETHODCALLTYPE*)(void*, DWORD, LPVOID);
 	using GetDeviceDataFunction = HRESULT(STDMETHODCALLTYPE*)(void*, DWORD, LPDIDEVICEOBJECTDATA, LPDWORD, DWORD);
+	using SetCooperativeLevelFunction = HRESULT(STDMETHODCALLTYPE*)(void*, HWND, DWORD);
 
 	// The original methods per device vtable (ANSI and wide differ); filled before the vtable is patched
 	struct HookedTable
 	{
 		void* vtable = nullptr;
 		AcquireFunction acquire = nullptr;
+		UnacquireFunction unacquire = nullptr;
 		GetDeviceStateFunction getDeviceState = nullptr;
 		GetDeviceDataFunction getDeviceData = nullptr;
+		SetCooperativeLevelFunction setCooperativeLevel = nullptr;
 	};
 	HookedTable hookedTables[4] {};
 	std::atomic<unsigned> hookedCount {0};
@@ -447,12 +452,28 @@ namespace
 		return result == DIERR_NOTACQUIRED || result == DIERR_INPUTLOST;
 	}
 
+	HRESULT STDMETHODCALLTYPE setCooperativeLevel(void* device, HWND window, DWORD flags)
+	{
+		const HookedTable* table = tableOf(device);
+		if (table == nullptr || table->setCooperativeLevel == nullptr)
+			return DIERR_GENERIC;
+		if (backgroundMode.load())
+			flags = (flags & ~(DISCL_EXCLUSIVE | DISCL_FOREGROUND)) | DISCL_NONEXCLUSIVE | DISCL_BACKGROUND;
+		return table->setCooperativeLevel(device, window, flags);
+	}
+
 	// The game acquires its devices in the foreground cooperative level, which fails while its window is behind another;
 	// it then stops reading them. Acquire reports success, so the game keeps polling (and gets nothing but the injected
 	// input while the window is behind, see getDeviceState).
 	HRESULT STDMETHODCALLTYPE acquire(void* device)
 	{
 		const HookedTable* table = tableOf(device);
+		if (backgroundMode.load())
+		{
+			if (table != nullptr && table->unacquire != nullptr)
+				table->unacquire(device);
+			return DI_OK;
+		}
 		const HRESULT result = table != nullptr ? table->acquire(device) : DIERR_GENERIC;
 		return FAILED(result) && result != DIERR_INVALIDPARAM ? DI_OK : result;
 	}
@@ -472,6 +493,7 @@ namespace
 		int buttons[8] {-1, -1, -1, -1, -1, -1, -1, -1};
 		int buttonCount = 0;
 		int index = 0;   // while enumerating
+		bool unacquired = false;
 	};
 	DeviceLayout layouts[16] {};
 	unsigned layoutCount = 0;
@@ -492,7 +514,7 @@ namespace
 	}
 
 	// Polls run on the game's main thread only (checked: the input thread is the window's thread)
-	const DeviceLayout& layoutOf(void* device)
+	DeviceLayout& layoutOf(void* device)
 	{
 		for (unsigned i = 0; i < layoutCount; ++i)
 			if (layouts[i].device == device)
@@ -554,20 +576,37 @@ namespace
 		const HookedTable* table = tableOf(device);
 		if (table == nullptr)
 			return DIERR_GENERIC;
-		HRESULT result = table->getDeviceState(device, size, data);
-		// Not really acquired (see acquire): try again, it works once the window is in front
-		if (lost(result) && SUCCEEDED(table->acquire(device)))
-			result = table->getDeviceState(device, size, data);
-		inputThread = GetCurrentThreadId();
-		if (data == nullptr)
-			return result;
-		// In the background the game gets a device at rest, plus what is injected
-		if (lost(result) || result == DIERR_OTHERAPPHASPRIO)
+		HRESULT result = DI_OK;
+		const bool background = backgroundMode.load();
+		if (background)
 		{
+			inputThread = GetCurrentThreadId();
+			if (data == nullptr)
+				return DI_OK;
 			memset(data, 0, size);
-			result = DI_OK;
 		}
-		const DeviceLayout& layout = layoutOf(device);
+		else
+		{
+			result = table->getDeviceState(device, size, data);
+			// Not really acquired (see acquire): try again, it works once the window is in front
+			if (lost(result) && SUCCEEDED(table->acquire(device)))
+				result = table->getDeviceState(device, size, data);
+			inputThread = GetCurrentThreadId();
+			if (data == nullptr)
+				return result;
+			// In the background the game gets a device at rest, plus what is injected
+			if (lost(result) || result == DIERR_OTHERAPPHASPRIO)
+			{
+				memset(data, 0, size);
+				result = DI_OK;
+			}
+		}
+		DeviceLayout& layout = layoutOf(device);
+		if (background && !layout.unacquired && table->unacquire != nullptr)
+		{
+			table->unacquire(device);
+			layout.unacquired = true;
+		}
 		std::vector<unsigned> keys;
 		currentKeys(keys);
 		if (layout.kind == DI8DEVTYPE_KEYBOARD)
@@ -589,6 +628,12 @@ namespace
 		const HookedTable* table = tableOf(device);
 		if (table == nullptr)
 			return DIERR_GENERIC;
+		if (backgroundMode.load())
+		{
+			if (count != nullptr)
+				*count = 0;
+			return DI_OK;
+		}
 		const HRESULT result = table->getDeviceData(device, size, data, count, flags);
 		if ((lost(result) || result == DIERR_OTHERAPPHASPRIO) && count != nullptr)
 		{
@@ -617,12 +662,15 @@ namespace
 		HookedTable& entry = hookedTables[hookedCount];
 		entry.vtable = table;
 		entry.acquire = reinterpret_cast<AcquireFunction>(table->Acquire);
+		entry.unacquire = reinterpret_cast<UnacquireFunction>(table->Unacquire);
 		entry.getDeviceState = reinterpret_cast<GetDeviceStateFunction>(table->GetDeviceState);
 		entry.getDeviceData = reinterpret_cast<GetDeviceDataFunction>(table->GetDeviceData);
+		entry.setCooperativeLevel = reinterpret_cast<SetCooperativeLevelFunction>(table->SetCooperativeLevel);
 		++hookedCount;
 		patchSlot(reinterpret_cast<AcquireFunction*>(&table->Acquire), &acquire);
 		patchSlot(reinterpret_cast<GetDeviceStateFunction*>(&table->GetDeviceState), &getDeviceState);
 		patchSlot(reinterpret_cast<GetDeviceDataFunction*>(&table->GetDeviceData), &getDeviceData);
+		patchSlot(reinterpret_cast<SetCooperativeLevelFunction*>(&table->SetCooperativeLevel), &setCooperativeLevel);
 	}
 
 	// Writes the answer next to the request, atomically for the reader
@@ -839,5 +887,11 @@ namespace gamecontrol
 			input->lpVtbl->Release(input);
 		}
 		proxyLog("input: %u device vtables hooked", unsigned(hookedCount));
+	}
+
+	void setBackground(bool enabled)
+	{
+		backgroundMode = enabled;
+		proxyLog("input: background isolation %d", int(enabled));
 	}
 }
