@@ -277,16 +277,84 @@ def checkObjectAccesses(address, extent, relocsByTarget, image, base, textStart,
 	return None
 
 
-def undersizedGlobals(objectPaths, data, pe, image, base, version):
-	"""[(where, problem)] for mapped globals our objects define whose extent is smaller than engine code accesses."""
+def loadFunctions(version):
+	"""Sorted [(start, size)] from functions.tsv."""
 	funcs = []
 	for line in (ROOT / "config" / version / "functions.tsv").read_text(encoding="utf-8").splitlines()[1:]:
 		parts = line.split("\t")
 		if parts and parts[0].startswith("0x"):
 			funcs.append((int(parts[0], 16), int(parts[1], 0)))
 	funcs.sort()
+	return funcs
+
+
+def functionOf(va, funcs, funcStarts):
+	"""Start address of the function containing `va`, or None."""
+	k = bisect.bisect_right(funcStarts, va) - 1
+	if k >= 0 and va < funcs[k][0] + funcs[k][1]:
+		return funcs[k][0]
+	return None
+
+
+def findSplitInterior(address, size, extent, nextMapped, relocsByTarget, mappedSet, funcs, funcStarts):
+	"""Return (interiorAddrs, maxSpan) when an engine function referencing `address` also references unmapped
+	addresses inside [address + size, min(address + extent, nextMapped)), else None."""
+	if size is None or extent <= size:
+		return None
+	limit = min(address + extent, nextMapped) if nextMapped is not None else address + extent
+	if limit <= address + size:
+		return None
+	baseFuncs = {f for f in (functionOf(r, funcs, funcStarts) for r in relocsByTarget.get(address, ())) if f is not None}
+	if not baseFuncs:
+		return None
+	matching = []
+	for addr in range(address + size, limit):
+		if addr in mappedSet or addr not in relocsByTarget:
+			continue
+		if any(functionOf(r, funcs, funcStarts) in baseFuncs for r in relocsByTarget[addr]):
+			matching.append(addr)
+	if not matching:
+		return None
+	return matching, limit - address
+
+
+def splitInteriorGlobals(objectPaths, data, relocsByTarget, funcs, funcStarts):
+	"""[(where, problem)] for .data/.bss globals whose symbols.txt size stops before interior relocs from the same
+	engine function inside our object's extent."""
+	sortedMapped = sorted({a for a, _ in data.values()})
+	mappedSet = set(sortedMapped)
+	result = []
+	for path in objectPaths:
+		coff = objcmp.Coff(path)
+		for name, value, section, storage in coff.symbols:
+			if section <= 0 or storage != 2 or name not in data:
+				continue
+			if name.startswith(("??_7", "??_R", "??_C")):
+				continue
+			sec = coff.sections[section - 1]
+			if not sec["name"].startswith((".data", ".bss")):
+				continue
+			address, size = data[name]
+			following = [v for n, v, s, st in coff.symbols if s == section and v > value]
+			extent = (min(following) if following else sec["size"]) - value
+			idx = bisect.bisect_right(sortedMapped, address)
+			nextMapped = sortedMapped[idx] if idx < len(sortedMapped) else None
+			found = findSplitInterior(address, size, extent, nextMapped, relocsByTarget, mappedSet, funcs, funcStarts)
+			if found:
+				matching, maxSpan = found
+				first, last = matching[0] - address, matching[-1] - address
+				result.append((f"{name} (0x{address:08X}, {path.name})",
+					f"symbols.txt says size:0x{size:X} but the same engine function references +0x{first:X}..+0x{last:X} "
+					f"({len(matching)} interior relocs inside our 0x{maxSpan:X}-byte object)"))
+	return result
+
+
+def undersizedGlobals(objectPaths, data, pe, image, base, version, relocsData=None, funcs=None):
+	"""[(where, problem)] for mapped globals our objects define whose extent is smaller than engine code accesses."""
+	if funcs is None:
+		funcs = loadFunctions(version)
 	funcStarts = [f[0] for f in funcs]
-	relocsByTarget, textStart, textEnd = textRelocations(pe, image, base)
+	relocsByTarget, textStart, textEnd = relocsData or textRelocations(pe, image, base)
 	md = Cs(CS_ARCH_X86, CS_MODE_32)
 	md.detail = True
 	calleeCache, callerCache = {}, {}
@@ -378,9 +446,15 @@ def main():
 		print(f"  split static: {where}: `{decl}` is file-local, so ours is a private copy, while engine code we do not"
 			f" replace uses the engine's ({', '.join('0x%08X' % u for u in users[:4])}); drop `static` and map its"
 			" decorated name in symbols.txt")
-	for where, problem in undersizedGlobals(objectPaths, data, pe, image, base, args.version):
+	funcs = loadFunctions(args.version)
+	funcStarts = [f[0] for f in funcs]
+	relocsData = textRelocations(pe, image, base)
+	for where, problem in undersizedGlobals(objectPaths, data, pe, image, base, args.version, relocsData, funcs):
 		problems += 1
 		print(f"  undersized global: {where}: {problem}")
+	for where, problem in splitInteriorGlobals(objectPaths, data, relocsData[0], funcs, funcStarts):
+		problems += 1
+		print(f"  split interior: {where}: {problem}")
 	print(f"{checked} data objects checked, {problems} problems")
 	sys.exit(1 if problems else 0)
 

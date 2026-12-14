@@ -20,6 +20,9 @@ import datacheck  # noqa: E402
 import objcmp  # noqa: E402
 import relink  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tools" / "re"))
+import memdiff  # noqa: E402
+
 
 class CoffWriterTest(unittest.TestCase):
 	def writeAndRead(self, writer):
@@ -134,6 +137,59 @@ class DatacheckUndersizedTest(unittest.TestCase):
 		self.assertIsNotNone(self.check(image, funcs, relocs, 0x11200000, 1))
 		self.assertIsNone(self.check(image, funcs, relocs, 0x11200000, 4))
 		self.assertIsNone(self.check(image, funcs, relocs, 0x11200004, 1))
+
+	def testSplitInteriorTableCaught(self):
+		funcs = [(0x10D40000, 0x80), (0x10D40100, 0x40)]
+		funcStarts = [0x10D40000, 0x10D40100]
+		# Same function 0x10D40000 references 0x1131DAA0 and 0x1131DAA8 (interior)
+		relocs = {0x1131DAA0: [0x10D40010], 0x1131DAA8: [0x10D40030],
+			# Different function 0x10D40100 references 0x11275B94 (not the caller of 0x11275B90)
+			0x11275B90: [0x10D40050], 0x11275B94: [0x10D40110]}
+		mappedSet = {0x1131DAA0, 0x11275B90}
+		found = datacheck.findSplitInterior(0x1131DAA0, 8, 0x20, None, relocs, mappedSet, funcs, funcStarts)
+		self.assertIsNotNone(found)
+		self.assertEqual(found[0], [0x1131DAA8])
+		self.assertIsNone(datacheck.findSplitInterior(0x1131DAA0, 0x20, 0x20, None, relocs, mappedSet, funcs, funcStarts))
+		self.assertIsNone(datacheck.findSplitInterior(0x11275B90, 4, 8, None, relocs, mappedSet, funcs, funcStarts))
+
+
+class MemdiffTest(unittest.TestCase):
+	def testDiffGroupsAndMapsSymbols(self):
+		orig = bytearray(64)
+		ours = bytearray(64)
+		orig[0x10:0x18] = b"\x01\x02\x03\x04\x05\x06\x07\x08"
+		orig[0x24:0x28] = b"\xAA\xBB\xCC\xDD"
+		syms = [(0x11000010, "?gTable@engine@@3PAUEnumEntry@fight@@A", 8),
+			(0x11000020, "?gFlags@engine@@3PAHA", 16)]
+		total, masked, ranges = memdiff.diffMemory(bytes(orig), bytes(ours), 0x11000000, syms, {0x11000010})
+		self.assertEqual(total, 12)
+		self.assertEqual(masked, 0)
+		self.assertEqual(len(ranges), 2)
+		self.assertEqual(ranges[0][:2], (0x11000010, 8))
+		self.assertTrue(ranges[0][7])
+		self.assertEqual(ranges[0][4], "?gTable@engine@@3PAUEnumEntry@fight@@A")
+		self.assertEqual(ranges[1][:2], (0x11000024, 4))
+		self.assertEqual(ranges[1][6], 4)
+		self.assertFalse(ranges[1][7])
+
+	def testBaselineNoiseMasking(self):
+		orig = bytearray(16)
+		base = bytearray(16)
+		ours = bytearray(16)
+		# Timer byte at +0 differs between orig and baseline -> masked noise
+		orig[0] = 10
+		base[0] = 11
+		ours[0] = 99
+		# Real bug at +8: orig == base != ours -> reported
+		orig[8:12] = b"\x01\x00\x00\x00"
+		base[8:12] = b"\x01\x00\x00\x00"
+		ours[8:12] = b"\x00\x00\x00\x00"
+		syms = [(0x11000000, "?gTimer@engine@@3IA", 4), (0x11000008, "?gBug@engine@@3IA", 4)]
+		total, masked, ranges = memdiff.diffMemory(bytes(orig), bytes(ours), 0x11000000, syms, set(), bytes(base))
+		self.assertEqual(masked, 1)
+		self.assertEqual(total, 1)
+		self.assertEqual(len(ranges), 1)
+		self.assertEqual(ranges[0][0], 0x11000008)
 
 
 if __name__ == "__main__":
