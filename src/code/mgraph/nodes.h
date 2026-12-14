@@ -130,6 +130,10 @@ namespace mgraph
 		virtual ~Packet()
 		{
 		}
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(Packet), __alignof(Packet));
+		}
 		// Gives up what the packet holds and takes over what the other holds
 		void Assign(const Packet& other, int count, om::Allocator* allocator);
 		// The values of the channels (null while the packet holds one value)

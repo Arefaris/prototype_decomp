@@ -1168,6 +1168,12 @@ namespace om
 	template DynamicArray<Complex,unsigned short> DynamicProperty<DynamicArray<Complex,unsigned short> >::GetValue() const;
 	// FUNCTION: ENGINE 0x10B3F830
 	template DelegateProperty<DynamicArray<float,unsigned short> >::~DelegateProperty();
+	// FUNCTION: ENGINE 0x10B13BE0
+	template void DynamicArray<mgraph::PropertyChannel<unsigned int >,unsigned short>::CopyElements(mgraph::PropertyChannel<unsigned int >*, mgraph::PropertyChannel<unsigned int > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B14B50
+	template void DynamicArray<mgraph::PropertyChannel<unsigned __int64 >,unsigned short>::CopyElements(mgraph::PropertyChannel<unsigned __int64 >*, mgraph::PropertyChannel<unsigned __int64 > const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B16730
+	template void DynamicArray<mgraph::PropertyChannel<Complex >,unsigned short>::CopyElements(mgraph::PropertyChannel<Complex >*, mgraph::PropertyChannel<Complex > const*, unsigned short);
 }
 
 

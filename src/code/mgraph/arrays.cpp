@@ -13,6 +13,8 @@ namespace mgraph
 
 	// FUNCTION: ENGINE 0x10B33E60
 	template mgraph::Packet<unsigned int>::Packet(mgraph::Packet<unsigned int> const&);
+	// FUNCTION: ENGINE 0x10B04A20
+	template mgraph::Packet<unsigned int>::Packet(unsigned int const&);
 }
 
 namespace om
@@ -119,4 +121,36 @@ namespace om
 	template mgraph::PropertyChannel<String> const& DynamicArray<mgraph::PropertyChannel<String>,unsigned short>::operator[](unsigned short) const;
 	// FUNCTION: ENGINE 0x10B3DC50
 	template mgraph::PropertyChannel<Vector> const& DynamicArray<mgraph::PropertyChannel<Vector>,unsigned short>::operator[](unsigned short) const;
+	// FUNCTION: ENGINE 0x10B0C530
+	template unsigned short DynamicArray<mgraph::Packet<unsigned int >,unsigned short>::GetSize() const;
+	// FUNCTION: ENGINE 0x10B0C540
+	template mgraph::Packet<unsigned int >* DynamicArray<mgraph::Packet<unsigned int >,unsigned short>::GetData() const;
+	// FUNCTION: ENGINE 0x10B0C550
+	template mgraph::Packet<unsigned int >& DynamicArray<mgraph::Packet<unsigned int >,unsigned short>::operator[](unsigned short);
+	// FUNCTION: ENGINE 0x10B0C5B0
+	template mgraph::Packet<unsigned int > const& DynamicArray<mgraph::Packet<unsigned int >,unsigned short>::operator[](unsigned short) const;
+	// FUNCTION: ENGINE 0x10B024A0
+	template unsigned short DynamicArray<mgraph::Packet<mgraph::TriggerData >,unsigned short>::GetSize() const;
+	// FUNCTION: ENGINE 0x10B024B0
+	template mgraph::Packet<mgraph::TriggerData >* DynamicArray<mgraph::Packet<mgraph::TriggerData >,unsigned short>::GetData() const;
+	// FUNCTION: ENGINE 0x10B024C0
+	template mgraph::Packet<mgraph::TriggerData >& DynamicArray<mgraph::Packet<mgraph::TriggerData >,unsigned short>::operator[](unsigned short);
+	// FUNCTION: ENGINE 0x10B02520
+	template mgraph::Packet<mgraph::TriggerData > const& DynamicArray<mgraph::Packet<mgraph::TriggerData >,unsigned short>::operator[](unsigned short) const;
+	// FUNCTION: ENGINE 0x10B0D360
+	template unsigned short DynamicArray<mgraph::Packet<unsigned __int64 >,unsigned short>::GetSize() const;
+	// FUNCTION: ENGINE 0x10B0D370
+	template mgraph::Packet<unsigned __int64 >* DynamicArray<mgraph::Packet<unsigned __int64 >,unsigned short>::GetData() const;
+	// FUNCTION: ENGINE 0x10B0D380
+	template mgraph::Packet<unsigned __int64 >& DynamicArray<mgraph::Packet<unsigned __int64 >,unsigned short>::operator[](unsigned short);
+	// FUNCTION: ENGINE 0x10B0D3E0
+	template mgraph::Packet<unsigned __int64 > const& DynamicArray<mgraph::Packet<unsigned __int64 >,unsigned short>::operator[](unsigned short) const;
+	// FUNCTION: ENGINE 0x10B0F7F0
+	template unsigned short DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::GetSize() const;
+	// FUNCTION: ENGINE 0x10B0F800
+	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >* DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::GetData() const;
+	// FUNCTION: ENGINE 0x10B0F810
+	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >& DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::operator[](unsigned short);
+	// FUNCTION: ENGINE 0x10B0F870
+	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const& DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::operator[](unsigned short) const;
 }

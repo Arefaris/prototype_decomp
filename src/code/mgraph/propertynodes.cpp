@@ -21,6 +21,10 @@ namespace mgraph
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<String> >::CreateDelegate(unsigned int);
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::CreateDelegate(unsigned int);
 	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<Vector> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<unsigned int> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::CreateDelegate(unsigned int);
+	template<> om::DelegatePropertyBase* mgraph::PropertyNode<mgraph::Packet<Complex> >::CreateDelegate(unsigned int);
+	template<> void mgraph::PropertyNode<mgraph::Packet<Complex> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
 	template<> void mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::SetNumChannels(unsigned int);
 	template<> void mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
 
@@ -69,4 +73,16 @@ namespace mgraph
 #ifdef NONMATCHING
 	template mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short>> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
 #endif
+	// FUNCTION: ENGINE 0x10B136A0
+	template mgraph::PropertyNode<mgraph::Packet<unsigned int> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B145C0
+	template mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B16140
+	template mgraph::PropertyNode<mgraph::Packet<Complex> >::PropertyNode(mgraph::Graph*, Name<CaseSensitive64BitKey> const&, mgraph::NodeTypeBase*);
+	// FUNCTION: ENGINE 0x10B13860
+	template void mgraph::PropertyNode<mgraph::Packet<unsigned int> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B14770
+	template void mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B16320
+	template void mgraph::PropertyNode<mgraph::Packet<Complex> >::operator delete(void*);
 }
