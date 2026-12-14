@@ -146,4 +146,12 @@ namespace math
 			sPrintHex = false;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x100ECF10
+	float Vector::DistanceSquaredTo(const Vector* other) const
+	{
+		Vector d;
+		d.Sub(*this, *other);
+		return d.Dot(d);
+	}
 }

@@ -513,6 +513,17 @@ namespace pure3d
 		core::SafeRelease(texture11C);
 		core::SafeRelease(texture118);
 	}
+
+	// FUNCTION: ENGINE 0x107B0AA0
+	void ShadowPass::SetViewport(const void* viewState)
+	{
+		const float* v = static_cast<const float*>(viewState);
+		float top = v[0x6c / 4];
+		float bottom = v[0x74 / 4];
+		float left = v[0x68 / 4];
+		float right = v[0x70 / 4];
+		pddi->SetViewUnknown14(left, top, right + left, bottom + top);
+	}
 }
 	// FUNCTION: ENGINE 0x107AD390
 	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::ProtoMotherPass>::Entry, pure3d::ParameterHandler<pure3d::ProtoMotherPass>::EntryAllocator>::Pair::Pair(const core::Name<core::CaseSensitiveKey>&, const pure3d::ParameterHandler<pure3d::ProtoMotherPass>::Entry&);

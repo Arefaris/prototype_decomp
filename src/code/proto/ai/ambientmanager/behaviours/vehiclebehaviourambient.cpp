@@ -1784,6 +1784,54 @@ namespace proto
 	{
 		VehicleBehaviour::Slot1();
 	}
+
+	// FUNCTION: ENGINE 0x10445A90
+	bool VehicleBehaviourAmbient::Unknown10445A90(float dt)
+	{
+		if (unknownA8 > 0.0f)
+		{
+			unknownA8 -= dt;
+			if (unknown198 < 2.0f)
+			{
+				unknown9D = true;
+			}
+		}
+		if (unknownA8 <= 0.0f)
+		{
+			if (unknown198 < 3.0f)
+			{
+				unknownA8 = Unknown104435B0(2);
+			}
+			if (unknown74->IsCrossing())
+			{
+				if (unknownA8 == 0.0f)
+				{
+					if (Unknown104435B0(0) == 0.0f)
+					{
+						if (Unknown104435B0(1) == 0.0f)
+						{
+							goto done;
+						}
+					}
+				}
+				unknown9D = true;
+			}
+		}
+	done:
+		if (unknownA8 > 0.0f)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104455C0
+	bool VehicleBehaviourAmbient::IsBlocking()
+	{
+		if (unknownA4 != 2)
+			return false;
+		return mode;
+	}
 }
 
 namespace proto

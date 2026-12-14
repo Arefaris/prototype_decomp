@@ -120,4 +120,55 @@ namespace engine
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x10887FB0
+	void OLSGame::Slot10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10887FC0
+	void OLSGame::OnMessage(OLSMessage* message)
+	{
+		if (message->type == 4 && message->id == 0 && unknown14 > 0)
+		{
+			if (message->unknownC == 0)
+			{
+				unknown14--;
+				if (unknown14 == 0)
+				{
+					if (flags & 2)
+					{
+						flags |= 4;
+					}
+					OLSGameMessage msg(3);
+					msg.unknownC = 0;
+					OLS::Get()->SendMessage(&msg);
+				}
+			}
+			else
+			{
+				unknown14 = 0;
+				if (flags & 2)
+				{
+					flags |= 4;
+				}
+				OLSGameMessage msg(3);
+				msg.unknownC = -1;
+				OLS::Get()->SendMessage(&msg);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108880C0
+	void OLSGame::OnFinished(int state, bool aborted)
+	{
+		if (!aborted)
+		{
+			flags = 0;
+			OLS::Get()->userTable->unknown38 = 1;
+			OLSGameMessage message(1);
+			message.unknownC = 0;
+			OLS::Get()->SendMessage(&message);
+		}
+	}
 }

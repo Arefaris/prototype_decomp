@@ -99,6 +99,14 @@ namespace engine
 	void OLSProfile::Slot19(int a)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10888CD0
+	void OLSProfile::SetSlot(int index, const OLSProfileSlot* slot)
+	{
+		slots[index] = *slot;
+		((OLSKeyTable*)((char*)this + 0x124))->Set(index, slot->unknownC, slot->unknown8);
+		unknown20[0] = 1;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

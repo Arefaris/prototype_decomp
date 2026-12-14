@@ -35,6 +35,11 @@ namespace engine
 		unknown18 = false;
 		unknown19 = false;
 	}
+
+	// FUNCTION: ENGINE 0x1051F1D0
+	void StreamClient::Slot3()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

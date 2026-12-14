@@ -223,4 +223,12 @@ namespace pure3d
 		}
 		core::CriticalSectionLeave(lock);
 	}
+
+	// FUNCTION: ENGINE 0x1073BBD0
+	void ParticleTaskManager::AddEntry(ParticleEntry* entry)
+	{
+		ParticleManager* manager = GetParticleManager();
+		int index = manager->FindEntry(entry->name);
+		tasks[index].Setup(this, entry, index);
+	}
 }

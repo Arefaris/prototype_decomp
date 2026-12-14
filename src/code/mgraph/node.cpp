@@ -274,6 +274,12 @@ namespace mgraph
 	{
 		return true;
 	}
+
+	// FUNCTION: ENGINE 0x10AC88E0
+	float Node::GetSampleRate()
+	{
+		return context->owner->GetSampleRate();
+	}
 }
 
 namespace om

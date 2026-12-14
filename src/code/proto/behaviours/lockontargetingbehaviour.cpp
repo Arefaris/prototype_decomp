@@ -684,6 +684,21 @@ namespace proto
 			StopName(targetSustained);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x102A8880
+	void AutoTargetingBehaviour::OnMessage7(engine::Message* message)
+	{
+		TargetClassPriority result;
+		GetTargetClassPriority(
+			*(engine::GameObject**)((char*)message + 0xc),
+			*(int*)((char*)message + 0x10),
+			*(unsigned int*)((char*)message + 0x14),
+			&result);
+		*(float*)((char*)message + 0x20) = result.maxTargetableDistance;
+		*(unsigned int*)((char*)message + 0x18) = result.targetCategory;
+		*(unsigned int*)((char*)message + 0x1c) = result.targetPriority;
+		*(float*)((char*)message + 0x24) = result.maxLockOnTargetableDistance;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

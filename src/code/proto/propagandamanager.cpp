@@ -127,6 +127,13 @@ namespace proto
 		ReleaseScript();
 		gPropagandaManager = 0;
 	}
+
+	// FUNCTION: ENGINE 0x1056EED0
+	void PropagandaManager::ReleaseScript()
+	{
+		engine::LuaScriptManager* manager = engine::GetScriptManager();
+		manager->Unregister(this);
+	}
 }
 
 // The render thread event of the texture upload and the function that queues it (explicit instances)

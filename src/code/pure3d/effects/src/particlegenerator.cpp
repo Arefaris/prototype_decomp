@@ -799,4 +799,41 @@ namespace pure3d
 	void ParticleGridGenerator::Update(ParticleUpdateData* data)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107A0580
+	void ParticleSphereGenerator::Update(ParticleUpdateData* data)
+	{
+		if (animation != 0)
+		{
+			animation->rad->GetValue(data->time, &rad);
+			animation->rdva->GetValue(data->time, &rdva);
+		}
+		ParticleGenerator::Update(data);
+	}
+
+	// FUNCTION: ENGINE 0x107A0460
+	void ParticlePointGenerator::Update(ParticleUpdateData* data)
+	{
+		if (animation != 0)
+		{
+			animation->hosp->GetValue(data->time, &hosp);
+			animation->vesp->GetValue(data->time, &vesp);
+			animation->rdva->GetValue(data->time, &rdva);
+		}
+		ParticleGenerator::Update(data);
+	}
+
+	// FUNCTION: ENGINE 0x107A04D0
+	void ParticlePlaneGenerator::Update(ParticleUpdateData* data)
+	{
+		if (animation != 0)
+		{
+			animation->wdt->GetValue(data->time, &wdt);
+			animation->hgt->GetValue(data->time, &hgt);
+			animation->hosp->GetValue(data->time, &hosp);
+			animation->vesp->GetValue(data->time, &vesp);
+			animation->rdva->GetValue(data->time, &rdva);
+		}
+		ParticleGenerator::Update(data);
+	}
 }

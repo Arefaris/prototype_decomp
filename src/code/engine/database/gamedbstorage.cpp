@@ -75,4 +75,31 @@ namespace engine
 		state = 6;
 		return true;
 	}
+
+	// FUNCTION: ENGINE 0x108A5A10
+	void GameDBStorage::Slot10(int a, bool b)
+	{
+		if (unknown14 != 0)
+		{
+			operator delete[](unknown14);
+			unknown14 = 0;
+		}
+		player = -1;
+		state = 0;
+		if (callback != 0)
+		{
+			callback->OnSlot2((int&)b);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108A5AD0
+	void GameDBStorage::Slot12(int a, bool b)
+	{
+		player = -1;
+		state = 0;
+		if (callback != 0)
+		{
+			callback->OnSlot4((int&)b);
+		}
+	}
 }

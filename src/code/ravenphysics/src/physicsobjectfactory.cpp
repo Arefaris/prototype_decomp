@@ -807,6 +807,57 @@ namespace ravenphysics
 		sList.count = 4;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1066F100
+	PhysicsObjectFactory::ObjectDescription* PhysicsObjectFactory::AddObject()
+	{
+		objects.PushBack(ObjectDescription());
+		return objects.end - 1;
+	}
+
+	// FUNCTION: ENGINE 0x1066DFB0
+	void PhysicsObjectFactory::ObjectDescription::ReserveVolumes(int count)
+	{
+		if (count != 0)
+		{
+			VolumeDescription* storage = (VolumeDescription*)operator new[](count * sizeof(VolumeDescription));
+			volumes.begin = storage;
+			if (storage != 0)
+			{
+				volumes.capacity = storage + count;
+				volumes.end = storage;
+				return;
+			}
+		}
+		else
+		{
+			volumes.begin = 0;
+		}
+		volumes.end = 0;
+		volumes.capacity = 0;
+	}
+
+	// FUNCTION: ENGINE 0x1066E230
+	void PhysicsObjectFactory::ReserveObjects(int count)
+	{
+		if (count != 0)
+		{
+			ObjectDescription* storage = (ObjectDescription*)operator new[](count * sizeof(ObjectDescription));
+			objects.begin = storage;
+			if (storage != 0)
+			{
+				objects.capacity = storage + count;
+				objects.end = storage;
+				return;
+			}
+		}
+		else
+		{
+			objects.begin = 0;
+		}
+		objects.end = 0;
+		objects.capacity = 0;
+	}
 }
 
 namespace container

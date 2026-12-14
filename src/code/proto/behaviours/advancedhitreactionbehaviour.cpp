@@ -197,6 +197,31 @@ namespace proto
 		sList.count = 69;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102B85C0
+		bool AdvancedHitReactionBehaviour::IsInterruptible(const void* hit)
+		{
+			if (uninterruptible > 0)
+			{
+				return true;
+			}
+			if (unknownA0 > 0)
+			{
+				if (*(const float*)((const char*)hit + 0x1c) >= 1.0f)
+				{
+					return interruptible[*(const int*)((const char*)hit + 0x48)] == false;
+				}
+				return true;
+			}
+			return false;
+		}
+
+	// FUNCTION: ENGINE 0x102B85A0
+	float AdvancedHitReactionBehaviour::GetImpulseScale(const void* hit)
+	{
+		int index = *(int*)((const char*)hit + 0x48);
+		return impulseScale[index] * engine::HitReactionBehaviour::impulseScale;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

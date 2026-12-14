@@ -66,4 +66,10 @@ namespace engine
 		index = newIndex;
 		serial = gMasterTable->GetSerial(newIndex);
 	}
+
+	// FUNCTION: ENGINE 0x1006B210
+	bool GameObjectHandle::Exists() const
+	{
+		return Get() != 0;
+	}
 }

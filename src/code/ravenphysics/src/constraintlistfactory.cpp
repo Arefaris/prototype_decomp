@@ -59,4 +59,14 @@ namespace ravenphysics
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x106A56F0
+	content::ClassInfo* ConstraintListFactory::GetClassInfo()
+	{
+		static content::ClassInfo sClassInfo;
+		sClassInfo.name = "ConstraintListFactory";
+		sClassInfo.version = 1;
+		sClassInfo.code = "";
+		return &sClassInfo;
+	}
 }

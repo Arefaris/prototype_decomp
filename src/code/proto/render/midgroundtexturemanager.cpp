@@ -108,6 +108,13 @@ namespace proto
 		ReleaseScript();
 		gMidgroundTextureManager = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10567670
+	void MidgroundTextureManager::ReleaseScript()
+	{
+		engine::LuaScriptManager* manager = engine::GetScriptManager();
+		manager->Unregister(this);
+	}
 }
 
 // FUNCTION: ENGINE 0x10567920

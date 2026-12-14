@@ -534,4 +534,8 @@ namespace engine
 		}
 	}
 
+	// FUNCTION: ENGINE 0x104DCCF0
+	void OLSUserList::Slot4()
+	{
+	}
 }

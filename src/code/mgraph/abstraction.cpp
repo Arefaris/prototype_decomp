@@ -189,4 +189,9 @@ namespace mgraph
 		SetAbstractedName(&abstractedName);
 		return true;
 	}
+
+	// FUNCTION: ENGINE 0x10ACCDA0
+	void Abstraction::Refresh()
+	{
+	}
 }

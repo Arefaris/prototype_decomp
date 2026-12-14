@@ -21,4 +21,32 @@ namespace content
 	{
 		return unknown8;
 	}
+
+	// FUNCTION: ENGINE 0x10602DF0
+	void LoadInventory::Clear()
+	{
+		core::CriticalSectionEnter(gInventoryLock);
+		reinterpret_cast<LoadInventory*>(table)->LoadInventory::Release();
+		unsigned char* sentinel = unknown10 + 8;
+		*reinterpret_cast<int*>(unknown10 + 4) = 0;
+		if (sentinel != *reinterpret_cast<unsigned char**>(sentinel + 8))
+		{
+			*reinterpret_cast<unsigned char**>(sentinel + 8) = sentinel;
+		}
+		core::CriticalSectionLeave(gInventoryLock);
+	}
+
+	// FUNCTION: ENGINE 0x106031D0
+	void LoadInventory::SetUnknown8(bool value)
+	{
+		core::CriticalSectionEnter(gInventoryLock);
+		Table* t = table;
+		unknown8 = value;
+		t->unknownC = value;
+		if (value && static_cast<unsigned int>(t->unknown8) > static_cast<unsigned int>(t->unknown10))
+		{
+			reinterpret_cast<LoadInventory*>(t)->LoadInventory::Slot6();
+		}
+		core::CriticalSectionLeave(gInventoryLock);
+	}
 }

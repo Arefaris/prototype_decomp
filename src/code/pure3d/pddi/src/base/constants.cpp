@@ -94,4 +94,20 @@ namespace pure3d
 	{
 		return ((SamplerEntry*)&values[slot.index])->bits.unknown;
 	}
+
+	// FUNCTION: ENGINE 0x102D5390
+	void pddiBaseContext::Constants::SetSamplerFilters(ConstantSlot* slot, int minFilter, int magFilter, int mipFilter, unsigned int anisotropy)
+	{
+		unsigned int* entry = (unsigned int*)values + slot->index;
+		unsigned int old = entry[1];
+		unsigned int packed = (((mipFilter & 0xf) << 4 | (magFilter & 0xf)) << 4 | (minFilter & 0xf)) << 10;
+		unsigned int value = packed | (old & 0xffc003ff);
+		entry[1] = value;
+		if (minFilter == 3)
+		{
+			entry[1] = ((anisotropy << 22) ^ value) & 0x7c00000 ^ value;
+			return;
+		}
+		entry[1] = (value & 0xf87fffff) | 0x400000;
+	}
 }

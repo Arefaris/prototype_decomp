@@ -367,4 +367,16 @@ namespace pure3d
 	{
 		core::RefAssign(shaderController, controller);
 	}
+
+	// FUNCTION: ENGINE 0x10B87050
+	void GpuSkinState::Unknown10B87050(float value)
+	{
+		*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24) = value;
+	}
+
+	// FUNCTION: ENGINE 0x10B87040
+	FrameController* GpuSkinState::GetController()
+	{
+		return reinterpret_cast<FrameController*>(buffer);
+	}
 }

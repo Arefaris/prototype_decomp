@@ -102,5 +102,27 @@ namespace engine
 			readIndex = (readIndex + 1) % capacity;
 			return true;
 		}
+
+		// FUNCTION: ENGINE 0x108601C0
+				RenderQueueWaiter* RenderQueue::GetWaiter()
+				{
+					int thread = core::GetThreadData();
+					for (unsigned int i = 0; i < waiterCount; i++)
+					{
+						if (thread == waiters[i].thread)
+						{
+							return &waiters[i];
+						}
+					}
+					for (unsigned int i = 0; i < waiterCount; i++)
+					{
+						if (waiters[i].thread == 0)
+						{
+							waiters[i].thread = thread;
+							return &waiters[i];
+						}
+					}
+					return 0;
+				}
 	}
 }

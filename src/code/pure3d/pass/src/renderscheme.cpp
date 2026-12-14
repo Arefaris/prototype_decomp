@@ -84,6 +84,12 @@ namespace pure3d
 	{
 		return gRootPass;
 	}
+
+	// FUNCTION: ENGINE 0x1074D920
+	void RenderScheme::Unknown6()
+	{
+		core::GetStringHeapCounter1();
+	}
 }
 
 // ---- the instances of the tree of passes ----

@@ -910,6 +910,18 @@ namespace ravenphysics
 			operator delete(this);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1065F880
+	void PhysicsObject::Print()
+	{
+		math::Vector* bounds = &this->bounds.boundsMin;
+		bounds->Print();
+		bounds[1].Print();
+		for (unsigned int i = 0; i < objectCount; i++)
+		{
+			objects[i]->Print();
+		}
+	}
 }
 
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the

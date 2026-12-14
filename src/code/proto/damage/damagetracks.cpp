@@ -373,6 +373,30 @@ namespace proto
 			return true;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x104FB180
+	fight::Action* CauseDamageTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+	{
+		engine::HandleBase originator;
+		if (owner != 0)
+		{
+			int type = *reinterpret_cast<int*>(reinterpret_cast<char*>(owner) + 8);
+			if (type == 0x21001)
+			{
+				originator = *reinterpret_cast<engine::HandleBase*>(reinterpret_cast<char*>(owner) + 0x48);
+			}
+			else if (type == 0x21003)
+			{
+				originator = *reinterpret_cast<engine::HandleBase*>(reinterpret_cast<char*>(owner) + 0x18);
+			}
+			if (static_cast<unsigned int>(type - 0x10000) <= 0x1FFFF)
+			{
+				engine::HandleBase target = *reinterpret_cast<engine::HandleBase*>(reinterpret_cast<char*>(owner) + 0xC);
+				return new CauseDamageAction(this, target, originator);
+			}
+		}
+		return 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
