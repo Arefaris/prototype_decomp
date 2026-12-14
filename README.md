@@ -15,29 +15,29 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       █████████░░░░░░░░░░░░░░░░░░░░░  31.059 %
-Functions  ████████████████░░░░░░░░░░░░░░  53.482 %  (75061 / 140347)
-  audio       899 functions matched, 34,620 bytes
+Code       █████████░░░░░░░░░░░░░░░░░░░░░  31.541 %
+Functions  ████████████████░░░░░░░░░░░░░░  54.183 %  (76044 / 140347)
+  audio       951 functions matched, 37,311 bytes
   choreo      613 functions matched, 34,094 bytes
   compress     42 functions matched, 1,411 bytes
   container    54 functions matched, 4,080 bytes
-  content     517 functions matched, 26,018 bytes
-  core       1623 functions matched, 80,609 bytes
+  content     520 functions matched, 26,281 bytes
+  core       1622 functions matched, 80,602 bytes
   crypto       69 functions matched, 21,107 bytes
-  engine    16905 functions matched, 699,609 bytes
+  engine    16917 functions matched, 700,379 bytes
   gfx         109 functions matched, 2,534 bytes
   lua         591 functions matched, 59,211 bytes
   math        206 functions matched, 25,612 bytes
-  mgraph     7981 functions matched, 309,691 bytes
-  music      1278 functions matched, 43,599 bytes
-  om         1147 functions matched, 45,356 bytes
-  proto     35945 functions matched, 1,332,738 bytes
-  pure3d     4617 functions matched, 211,520 bytes
+  mgraph     8198 functions matched, 318,880 bytes
+  music      1294 functions matched, 44,304 bytes
+  om         1217 functions matched, 53,687 bytes
+  proto     36435 functions matched, 1,350,900 bytes
+  pure3d     4741 functions matched, 218,434 bytes
   ravenphysics  2414 functions matched, 94,287 bytes
   scaleformp3d    67 functions matched, 2,567 bytes
 ```
 
-Updated 2026-11-08 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
+Updated 2026-12-14 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
 <!-- progress:end -->
 
 Phase 0: foundation. The hybrid DLL works: the original image relinked with our first matching functions runs the
