@@ -301,6 +301,16 @@ namespace fight
 		}
 		core::CriticalSectionLeave(lockB);
 	}
+
+	// FUNCTION: ENGINE 0x105A51C0
+	void TrackRegistry::Prepare()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105A51D0
+	void TrackRegistry::Complete()
+	{
+	}
 }
 
 namespace engine
@@ -504,5 +514,11 @@ namespace engine
 			}
 		}
 		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x100915F0
+	fight::TrackRegistry* LoadListeners::FindContextByName(const char* name)
+	{
+		return FindContext(core::Name<core::CaseSensitiveKey>(name, 1));
 	}
 }

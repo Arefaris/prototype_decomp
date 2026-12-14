@@ -299,6 +299,12 @@ namespace proto
 			patches[i]->AddBinding(drawable);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x102E5780
+	bool ShaderPalette::Slot5()
+	{
+		return true;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -2427,4 +2427,11 @@ namespace pure3d
 		Primitive::Unknown4(shader);
 		SetFlagsFromShader();
 	}
+
+	// FUNCTION: ENGINE 0x10720C60
+	PrimitiveState* SkinState::Unknown3()
+	{
+		SkinState* state = new SkinState(*this);
+		return state;
+	}
 }

@@ -15,4 +15,14 @@ namespace engine
 			drawableAttribute = owner->FindAttribute(proto::gDrawableAttributeName);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1083BBA0
+	content::ClassInfo* animation::AttachableBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sClassInfo;
+		sClassInfo.version = 1;
+		sClassInfo.name = "AttachableBehaviour";
+		sClassInfo.code = "";
+		return &sClassInfo;
+	}
 }

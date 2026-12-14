@@ -1680,6 +1680,12 @@ namespace pure3d
 			break;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x106E7900
+	Channel* AnimationGroup::GetChannel(int index)
+	{
+		return mChannels[index];
+	}
 }
 
 // FUNCTION: ENGINE 0x106E30C0

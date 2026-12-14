@@ -831,6 +831,19 @@ namespace choreo
 			puppet->ReleaseRemoved();
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10958A80
+	void PoseBlendNode::SetJoints(unsigned int first, unsigned int last, void* mask)
+	{
+		mFirstJoint = first;
+		mLastJoint = last;
+		if (mask != 0)
+		{
+			mMask.Assign((const pure3d::JointMask*)mask);
+			return;
+		}
+		mMask.jointCount = 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

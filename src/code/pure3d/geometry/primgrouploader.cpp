@@ -1415,4 +1415,10 @@ namespace pure3d
 		unknown24 = 0;
 		unknown28 = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10B8BD80
+	void PrimGroupLoader::SetIndex(int index)
+	{
+		unknown18 = index;
+	}
 }

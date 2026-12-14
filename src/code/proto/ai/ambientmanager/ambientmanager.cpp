@@ -252,6 +252,32 @@ namespace proto
 	{
 		unknown603 = ignore;
 	}
+
+	// FUNCTION: ENGINE 0x104099A0
+	void AmbientManager::VehicleSpawnerReady(AmbientSpawner* spawner)
+	{
+		return;
+	}
+
+	// FUNCTION: ENGINE 0x104099C0
+	void AmbientManager::PedestrianSpawnerReady(AmbientSpawner* spawner)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10411FF0
+	void AmbientManager::AddVehicle(VehicleBehaviourAmbient* vehicle)
+	{
+		int index = *(int*)((char*)vehicle + 0xb0);
+		VehicleBehaviourAmbient** array = *(VehicleBehaviourAmbient***)(index + 4);
+		if (array < *(VehicleBehaviourAmbient***)(index + 8))
+		{
+			*(VehicleBehaviourAmbient***)(index + 4) = array + 1;
+			if (array != 0)
+			{
+				*array = vehicle;
+			}
+		}
+	}
 }
 
 // The containers of the manager's members: the engine keeps its out-of-line copies of their members

@@ -330,6 +330,16 @@ namespace proto
 	// FUNCTION: ENGINE 0x10D829D0
 	// FUNCTION: ENGINE 0x10D829C0
 	// FUNCTION: ENGINE 0x10D829B0
+
+	// FUNCTION: ENGINE 0x100610E0
+	void DeformShaderBehaviour::Slot0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D3DD0
+	void DeformShaderBehaviour::Slot1()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

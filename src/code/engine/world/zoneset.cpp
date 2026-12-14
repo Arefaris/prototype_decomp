@@ -37,4 +37,10 @@ namespace engine
 			entry++;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x108948D0
+	void ZoneSet::Unknown108948D0(bool focused)
+	{
+		*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x80) = focused;
+	}
 }

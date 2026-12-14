@@ -40,6 +40,18 @@ namespace proto
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102BEB20
+	float HitReactionBehaviour::GetImpulseScale(const void* hit)
+	{
+		return impulseScale;
+	}
+
+	// FUNCTION: ENGINE 0x102BEB30
+	bool HitReactionBehaviour::IsInterruptible(const void* hit)
+	{
+		return uninterruptible > 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

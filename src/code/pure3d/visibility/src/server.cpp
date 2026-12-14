@@ -567,6 +567,27 @@ namespace pure3d
 			core::UnregisterAsyncTaskFunction(gTestTaskId);
 			core::UnregisterAsyncTaskFunction(gOcclusionTestTaskId);
 		}
+
+		// FUNCTION: ENGINE 0x10779590
+		int Server::TestAtMost6(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize)
+		{
+			return TestPlanes(planes, planeCount, viewer, minimumSize, false);
+		}
+
+		// FUNCTION: ENGINE 0x107795C0
+				int Server::TestAtMost4Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+					float minimumSize)
+				{
+					return TestPlanes(planes, planeCount, viewer, minimumSize, true);
+				}
+
+		// FUNCTION: ENGINE 0x107795F0
+		int Server::TestAtMost6Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
+			float minimumSize)
+		{
+			return TestPlanes(planes, planeCount, viewer, minimumSize, true);
+		}
 	}
 
 
@@ -579,4 +600,11 @@ namespace pure3d
 	void Unknown107265F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10779560
+			int visibility::Server::TestAtMost4(const math::Plane* planes, unsigned int planeCount,
+				const math::Vector* viewer, float minimumSize)
+			{
+				return TestPlanes(planes, planeCount, viewer, minimumSize, false);
+			}
 }

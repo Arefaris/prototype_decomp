@@ -855,4 +855,16 @@ namespace pure3d
 			mEntries[mCount].SetAnimation(0);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10777590
+		float BlendEntry::GetFrame()
+		{
+			return frame;
+		}
+
+	// FUNCTION: ENGINE 0x10777AE0
+	bool BlendFrameController::GetUnknown108()
+	{
+		return unknown108;
+	}
 }

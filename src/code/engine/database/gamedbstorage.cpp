@@ -57,4 +57,22 @@ namespace engine
 	{
 		return state != 0;
 	}
+
+	// FUNCTION: ENGINE 0x108A5830
+	namespace StorageManager
+	{
+		void Request4(int a, int b);
+	}
+
+	bool GameDBStorage::Slot7(int a, int b)
+	{
+		if (state != 0)
+		{
+			return false;
+		}
+		player = a;
+		StorageManager::Request4(a, b);
+		state = 6;
+		return true;
+	}
 }

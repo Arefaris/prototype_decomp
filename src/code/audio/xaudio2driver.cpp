@@ -436,4 +436,10 @@ namespace audio
 		CoUninitialize();
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10AC2130
+	char* XAudio2RendererDriver::GetDriverKey()
+	{
+		return &unknownStatic;
+	}
 }

@@ -323,4 +323,49 @@ namespace ravenphysics
 	ScratchAllocator::~ScratchAllocator()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1065F500
+	PhysicsObject* ObjectHandle::GetObjectSecond() const
+	{
+		return (PhysicsObject*)gCollisionObjectTable->entries.begin[index].object;
+	}
+
+	// FUNCTION: ENGINE 0x1065F510
+	void ObjectHandle::DestroyObject()
+	{
+		GetObjectSecond()->Release();
+	}
+
+	// FUNCTION: ENGINE 0x10686DB0
+	void PlacementTracker::SetPosition(const math::Vector& position)
+	{
+		this->position.x = position.x;
+		this->position.y = position.y;
+		this->position.z = position.z;
+	}
+
+	// FUNCTION: ENGINE 0x106848C0
+	void BroadPhaseDetector::RemoveAll()
+	{
+		unsigned short* head = reinterpret_cast<unsigned short*>(this);
+		while (head[0] != 0 || head[1] != 0)
+		{
+			PhysicsObject** records = *reinterpret_cast<PhysicsObject***>(reinterpret_cast<unsigned char*>(this) + 0xc);
+			Remove(*records);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10688470
+	extern "C" void* __cdecl memset(void*, int, unsigned int);
+
+	void PlacementTracker::ResetTables()
+	{
+		unsigned int* table = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x14);
+		unsigned int* entries = reinterpret_cast<unsigned int*>(*table);
+		entries[1] = 0;
+		entries[4] = 0;
+		memset(reinterpret_cast<void*>(entries[6]), 0xff, entries[7] * 2);
+		unsigned int* other = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x0c);
+		reinterpret_cast<unsigned int*>(*other)[1] = 0;
+	}
 }

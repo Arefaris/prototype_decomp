@@ -620,4 +620,9 @@ namespace pure3d
 		}
 		return texture;
 	}
+
+	// FUNCTION: ENGINE 0x1073A710
+	void RenderTargetManager::Unknown1073A710()
+	{
+	}
 }

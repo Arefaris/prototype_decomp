@@ -285,6 +285,17 @@ namespace math
 		*(unsigned int*)this = ((alpha << 8 | red) << 8 | green) << 8 | blue;
 		return this;
 	}
+
+	// FUNCTION: ENGINE 0x104C2630
+	pddiColour* pddiColour::CopyChannels(const pddiColour& other)
+	{
+		unsigned int alpha = other.a;
+		unsigned int red = other.r;
+		unsigned int green = other.g;
+		unsigned int blue = other.b;
+		*(unsigned int*)this = ((alpha << 8 | red) << 8 | green) << 8 | blue;
+		return this;
+	}
 }
 
 // ---- the instances of the tree of passes ----

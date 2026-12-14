@@ -308,6 +308,12 @@ namespace proto
 			template class fight::PropertyColour<FogTrack>;
 			template class fight::TrackFactoryTemplate<FogTrack>;
 			template class fight::TrackFactoryCasterTemplate<FogTrack>;
+
+			// FUNCTION: ENGINE 0x10261270
+			fight::Action* FogTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return 0;
+			}
 		}
 	}
 }

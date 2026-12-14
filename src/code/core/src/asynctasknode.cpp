@@ -313,4 +313,17 @@ namespace core
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x10B7F4E0
+	void AsyncTaskNode::ClearChildren()
+	{
+		while (firstChild != 0)
+		{
+			AsyncTaskNode* child = firstChild;
+			firstChild = child->next;
+			child->next = 0;
+		}
+		lastChild = 0;
+		childCount = 0;
+	}
 }

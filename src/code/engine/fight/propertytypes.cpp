@@ -851,6 +851,24 @@ namespace fight
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x1013E5C0
+	int PropertyTypeBitfield::GetType() const
+	{
+		return 0xe;
+	}
+
+	// FUNCTION: ENGINE 0x1014AF00
+	int PropertyTypeBranch::GetType() const
+	{
+		return 9;
+	}
+
+	// FUNCTION: ENGINE 0x101504B0
+		int PropertyTypeConditionGroup::GetType() const
+		{
+			return 10;
+		}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

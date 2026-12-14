@@ -246,6 +246,24 @@ namespace proto
 		int state;
 	};
 
+	// RTTI proto::GetIntersectionStateMessage (ambient id 0): the state of the light for one direction
+	struct GetIntersectionStateMessage : public AmbientMessage
+	{
+		explicit GetIntersectionStateMessage(int newDirection) :
+			AmbientMessage(0), state(-1), direction(newDirection), lightState(0), timeLeft(0.0f), phaseDuration(0.0f)
+		{
+		}
+		virtual ~GetIntersectionStateMessage()
+		{
+		}
+
+		int state;
+		int direction;
+		int lightState;
+		float timeLeft;
+		float phaseDuration;
+	};
+
 	// The query for the motion state of a character (RTTI: proto::GetMotionStateMsg, a character motion message of
 	// type 0x21, id 0xB; its constructor is another unit's, 0x10119AB0). The answer comes back at +0xC.
 	struct GetMotionStateMsg : public engine::IntrusiveMessage

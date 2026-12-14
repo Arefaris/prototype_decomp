@@ -45,6 +45,8 @@ namespace proto
 
 		// 0x10567FE0: whether the area's state at +0x20 lets cars through (not 0, 4, 5, 6 or 7)
 		bool Unknown10567FE0();
+		// 0x10568040: an intersection or a crosswalk
+		bool IsCrossing() const;
 
 		unsigned char unknown0[0x10];
 		// The plane the area lies in (0x1044B480)
@@ -1730,6 +1732,57 @@ namespace proto
 		}
 		unknown198 = -1.0f;
 		return true;
+	}
+
+	// FUNCTION: ENGINE 0x104454E0
+	void VehicleBehaviourAmbient::OnActiveChanged(bool active)
+	{
+		VehicleBehaviour::OnActiveChanged(active);
+		Listen2(0x10, active);
+		if (!active)
+		{
+			sequencer.Reset();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10442200
+	bool VehicleBehaviourAmbient::Unknown10442200()
+	{
+		return unknown74->IsCrossing();
+	}
+
+	// FUNCTION: ENGINE 0x104455B0
+	bool VehicleBehaviourAmbient::Slot8()
+	{
+		return unknown9C;
+	}
+
+	// FUNCTION: ENGINE 0x10445790
+	void VehicleBehaviourAmbient::Unknown10445790()
+	{
+		if (mode == 3)
+		{
+			mode = 0;
+			unknownD9 = false;
+			return;
+		}
+		unknownD9 = false;
+	}
+
+	// FUNCTION: ENGINE 0x10446A30
+	float VehicleBehaviourAmbient::Unknown10446A30(float angle)
+	{
+		if (fabs(speed) < 0.1f)
+		{
+			return 0.0f;
+		}
+		return (unknownD0 / speed) * angle;
+	}
+
+	// FUNCTION: ENGINE 0x10445340
+	void VehicleBehaviourAmbient::Slot1()
+	{
+		VehicleBehaviour::Slot1();
 	}
 }
 

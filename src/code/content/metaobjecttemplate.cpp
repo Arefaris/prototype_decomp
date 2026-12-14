@@ -85,6 +85,23 @@ namespace content
 		object(0)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10606A10
+	MemberList* MetaObjectTemplate::GetMembers()
+	{
+		static MemberList sMembers;
+		return &sMembers;
+	}
+
+	// FUNCTION: ENGINE 0x106069D0
+	ClassInfo* MetaObjectTemplate::GetClassInfo()
+	{
+		static ClassInfo sInfo;
+		sInfo.name = "content::MetaObjectTemplate";
+		sInfo.version = 1;
+		sInfo.code = "";
+		return &sInfo;
+	}
 }
 
 // Kept copies (compiler-generated functions of this unit):

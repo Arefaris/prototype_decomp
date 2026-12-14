@@ -576,6 +576,11 @@ namespace ravenphysics
 		}
 		return result;
 	}
+
+	// FUNCTION: ENGINE 0x106805C0
+	void CollisionVolume6::DumpHull()
+	{
+	}
 }
 
 namespace math

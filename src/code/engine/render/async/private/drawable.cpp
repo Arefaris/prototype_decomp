@@ -2459,6 +2459,17 @@ namespace pure3d
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F320 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("generatorRadius", 0)));
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F210 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("generatorVertSpread", 0)));
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F204 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("meshGeneratorScale", 0)));
+
+	// FUNCTION: ENGINE 0x102CC0A0
+	void PrimitiveState::Unknown5()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102CBFE0
+	void PrimitiveState::Unknown8(void* source)
+	{
+		// The function does nothing and returns immediately.
+	}
 }
 
 namespace engine

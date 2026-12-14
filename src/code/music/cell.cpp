@@ -638,6 +638,10 @@ namespace music
 			om::MetaProperty<const om::ClassName&>::Create((om::MetaClassBase*)propertyOwner, propertyName, setter, getter, 3);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x105E0280
+
+	// FUNCTION: ENGINE 0x105E0290
 }
 
 namespace om

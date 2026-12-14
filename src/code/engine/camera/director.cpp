@@ -658,5 +658,10 @@ namespace engine
 			}
 			return 0;
 		}
+
+		// FUNCTION: ENGINE 0x107DDB80
+		void Director::Unknown107DDB80(UpdateContext context)
+		{
+		}
 	}
 }

@@ -794,4 +794,9 @@ namespace pure3d
 	{
 		return new ParticleMeshGenerator(*this, maxParticles);
 	}
+
+	// FUNCTION: ENGINE 0x1079CE70
+	void ParticleGridGenerator::Update(ParticleUpdateData* data)
+	{
+	}
 }

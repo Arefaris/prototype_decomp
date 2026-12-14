@@ -1216,6 +1216,12 @@ namespace pure3d
 		depthBiasSlope = 0.0f;
 		depthBias = 0.0f;
 	}
+
+	// FUNCTION: ENGINE 0x1061B650
+	dxVertexBuffer* dxDevice::NewUnsupportedVertexBuffer(const VertexBufferDescription* description)
+	{
+		return 0;
+	}
 }
 
 namespace container
