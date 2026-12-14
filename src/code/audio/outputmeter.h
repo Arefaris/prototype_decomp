@@ -22,6 +22,12 @@ namespace audio
 		bool IsLocked() const;
 		// 0x105E4900: the time the measuring starts from
 		void Restart();
+		// 0x105E4BD0: the average load of the ring; the highest load goes to peakLoad (when there is one, else the
+		// answer is zero)
+		float GetLoad(float* peakLoad);
+		// 0x105E4980: takes in a block of frames: the peaks of the channels (when the meter measures) and the load, the
+		// time it took against the time the frames last at the sample rate
+		void Update(float sampleRate, unsigned int frames, float** channels);
 		OM_ALLOCATION(OutputMeter);
 
 		float peak[8];  // 0

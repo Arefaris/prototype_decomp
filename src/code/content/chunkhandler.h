@@ -188,6 +188,10 @@ namespace content
 		void ReadData(void* destination, unsigned int count, unsigned int size);
 		void ReadVector(math::Vector* vector);
 		float ReadFloat();
+		// 0x1060BB40: the stream the chunks come from (out of line; the loader that wraps the stream calls it)
+		ChunkStream* GetStream();
+		// 0x1060BB50: told that the loader is done with the stream it wrapped (an empty function; name guessed)
+		void ReleaseStream(ChunkStream* wrapped);
 		// Reads from the stream the chunks come from
 		__forceinline void Read(void* destination, unsigned int count, unsigned int size, unsigned int unknown)
 		{

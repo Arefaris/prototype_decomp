@@ -66,6 +66,9 @@ namespace content
 	// 0x105FFD20: adds the factory to the library's map under the hash of its name
 	void RegisterObjectFactory(MetaObjectFactoryBase* factory);
 
+	// 0x105FFC40: the factory registered under the hash of a name and a flag, null when there is none
+	MetaObjectFactoryBase* FindObjectFactory(const char* name, unsigned short flag);
+
 	// The registration of T's factory: made once, on the first call
 	template<class T> inline void RegisterMetaObjectFactory()
 	{
