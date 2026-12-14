@@ -214,6 +214,26 @@ namespace proto
 		// is zero, or the invalid height when invalidOutside is set
 		float GetHeight(int x, int z, bool invalidOutside) const;
 
+		// 0x101E0250 (the ai fight items' unit): the cell of a point of the world (the height is not used)
+		void GetCell(int* cell, float x, float y, float z) const;
+		// 0x101E02C0: whether the cell lies in the grid
+		bool IsInside(int x, int z) const;
+		// 0x101E05D0: the height stored for a cell, as it is
+		float GetRawHeight(int x, int z) const;
+		// 0x101E0B30: the corner of a cell in the world
+		math::Vector* GetCellCorner(math::Vector* out, int x, int z, bool invalidOutside) const;
+		// 0x101E0C70: the highest height of the square of cells around a cell (size cells wide)
+		float GetWindowMax(int x, int z, unsigned int size, bool invalidOutside) const;
+		// 0x101E11A0: the same for the square that covers a distance in the world
+		float GetMaxAround(int x, int z, float distance, bool invalidOutside) const;
+
+		// 0x10394440 (the unit's search over the cells around a cell; the arguments are guessed from the callers)
+		float Unknown10394440(int* x, int* z, unsigned int size, float limit, float highest, int one, int arg, bool flag) const;
+		// 0x101E0E00: the highest height of the window around the cell; when it reaches the limit the search goes on (name guess)
+		float SearchWindow(int* x, int* z, unsigned int size, float limit, int arg, bool flag) const;
+		// 0x101E1260: the same for the window that covers a distance in the world (name guess)
+		float SearchAround(int* x, int* z, float distance, float limit, int arg, bool flag) const;
+
 		// 0x10DFA880 / 0x10DFA774: the largest stored height that counts and the one that marks a cell without a height
 		static const unsigned short sMaxRawHeight;
 		static const unsigned short sInvalidHeight;

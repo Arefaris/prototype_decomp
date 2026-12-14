@@ -225,17 +225,10 @@ namespace proto
 		return message.unknown1C;
 	}
 
-	// 0x103BAD20: the object jumps to a place of an object (name guess)
-	struct JumpParams
-	{
-		engine::GameObjectHandle target;
-		math::Vector position;
-	};
-
 	// FUNCTION: ENGINE 0x103BAD20
-	void Unknown103BAD20(engine::GameObject* object, const JumpParams* params)
+	void Unknown103BAD20(engine::GameObject* object, const JumpDestination* destination)
 	{
-		JumpToMovementMessage message(params->target, params->position);
+		JumpToMovementMessage message(destination->target, destination->position);
 		object->SendMessage(&message);
 		engine::CharacterQueryIntentionMessage query;
 		object->SendMessage(&query);

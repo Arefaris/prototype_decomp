@@ -1,7 +1,17 @@
 // Fight items of the ai group: CirclePatrolTrack, IntersectionCirclePatrolTrack, CircleStrafeTrack (unit 0x1021CD90 - 0x1021E550; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_circle.h"
+#include "code/proto/fightitems/ai/aiflyingmessages.h"
 #include "code/math/random.h"
+#include <math.h>
 #include "code/proto/heightmap.h"
+
+namespace engine
+{
+	namespace driving
+	{
+		extern const float gHalf;
+	}
+}
 
 namespace proto
 {
@@ -577,6 +587,117 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x101E3650
+			bool CirclePatrolAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (gAISystem->GetHeightmap() == 0)
+				{
+					return false;
+				}
+				Patrol(object, targetObject);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101E3700
+			bool CirclePatrolAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject != 0)
+				{
+					if (unknown34)
+					{
+						if (Unknown103B84B0(object))
+						{
+							return false;
+						}
+						unknown34 = false;
+					}
+					if (Unknown103B8440(object))
+					{
+						Patrol(object, targetObject);
+					}
+				}
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101E2250
+			void CirclePatrolAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					FlyingConstraintsRequest request;
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
+			}
+
+			// FUNCTION: ENGINE 0x101E1F90
+			IntersectionCirclePatrolAction::IntersectionCirclePatrolAction(IntersectionCirclePatrolTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), unknown3C(0)
+			{
+				candidates.Create(0x80);
+			}
+
+			// FUNCTION: ENGINE 0x101E2040
+			IntersectionCirclePatrolAction::~IntersectionCirclePatrolAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x101E2DB0
+			void IntersectionCirclePatrolAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					FlyingConstraintsRequest request;
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
+			}
+
+			// FUNCTION: ENGINE 0x101E37D0
+			bool IntersectionCirclePatrolAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (gAISystem->GetHeightmap() == 0)
+				{
+					return false;
+				}
+				return Patrol(object, targetObject, true);
+			}
+
+			// FUNCTION: ENGINE 0x101E3880
+			bool IntersectionCirclePatrolAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				engine::GameObjectHandle targetHandle = Unknown103B8B80(object);
+				engine::GameObject* targetObject = targetHandle.Get();
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				if (Unknown103B8440(object))
+				{
+					return Patrol(object, targetObject, false);
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x101E2140
 			fight::Action* IntersectionCirclePatrolTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
@@ -612,6 +733,121 @@ template core::Link<proto::fightitems::ai::CircleStrafeTrack>::Link(proto::fight
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x101E0250
+	// NONMATCHING: the engine loads the inverse grid size once for both products (best 40 % by bytes)
+#ifdef NONMATCHING
+	void Heightmap::GetCell(int* cell, float x, float y, float z) const
+	{
+		float half = gridSize * engine::driving::gHalf;
+		float cellX = (x - minVec.x) + half;
+		float cellZ = (z - minVec.z) + half;
+		cell[0] = (int)(inverseGridSize * cellX);
+		cell[1] = (int)(inverseGridSize * cellZ);
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x101E02C0
+	bool Heightmap::IsInside(int x, int z) const
+	{
+		if (x >= 0 && x < sizeX && z >= 0 && z < sizeY)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x101E05D0
+	float Heightmap::GetRawHeight(int x, int z) const
+	{
+		return (float)data.begin[sizeY * x + z];
+	}
+
+	// FUNCTION: ENGINE 0x101E0C70
+	float Heightmap::GetWindowMax(int x, int z, unsigned int size, bool invalidOutside) const
+	{
+		if (size == 0)
+		{
+			return GetHeight(x, z, invalidOutside);
+		}
+		float highest = GetHeight(x, z, invalidOutside);
+		if ((size & 1) == 0)
+		{
+			unsigned int half = size >> 1;
+			int row = z - half;
+			int lastZ = (half - 1) + z;
+			for (; row <= lastZ; row++)
+			{
+				for (int column = x - half + 1; column <= (int)(half + x); column++)
+				{
+					float height = GetHeight(column, row, invalidOutside);
+					if (highest < height)
+					{
+						highest = height;
+					}
+				}
+			}
+		}
+		else
+		{
+			unsigned int half = (size - 1) >> 1;
+			int row = z - half;
+			int lastZ = half + z;
+			for (; row <= lastZ; row++)
+			{
+				for (int column = x - half; column <= (int)(x + half); column++)
+				{
+					float height = GetHeight(column, row, invalidOutside);
+					if (highest < height)
+					{
+						highest = height;
+					}
+				}
+			}
+		}
+		return highest;
+	}
+
+	// FUNCTION: ENGINE 0x101E0E00
+	float Heightmap::SearchWindow(int* x, int* z, unsigned int size, float limit, int arg, bool flag) const
+	{
+		float highest = GetWindowMax(*x, *z, size, flag);
+		if (highest < limit)
+		{
+			return highest;
+		}
+		return Unknown10394440(x, z, size, limit, highest, 1, arg, flag);
+	}
+
+	// FUNCTION: ENGINE 0x101E1260
+	float Heightmap::SearchAround(int* x, int* z, float distance, float limit, int arg, bool flag) const
+	{
+		if (distance < gridSize)
+		{
+			return GetHeight(*x, *z, flag);
+		}
+		unsigned int size = (unsigned int)ceil(distance / gridSize);
+		if ((size & 1) == 0)
+		{
+			size = size + 1;
+		}
+		return SearchWindow(x, z, size, limit, arg, flag);
+	}
+
+	// FUNCTION: ENGINE 0x101E11A0
+	float Heightmap::GetMaxAround(int x, int z, float distance, bool invalidOutside) const
+	{
+		if (distance < gridSize)
+		{
+			return GetHeight(x, z, invalidOutside);
+		}
+		unsigned int size = (unsigned int)ceil(distance / gridSize);
+		if ((size & 1) == 0)
+		{
+			size = size + 1;
+		}
+		return GetWindowMax(x, z, size, invalidOutside);
+	}
+
 	// FUNCTION: ENGINE 0x101E0A80
 	float Heightmap::GetHeight(int x, int z, bool invalidOutside) const
 	{
@@ -685,3 +921,25 @@ namespace proto
 // FUNCTION: ENGINE 0x101E0FC0
 // FUNCTION: ENGINE 0x101E0440
 // FUNCTION: ENGINE 0x101E0510
+// FUNCTION: ENGINE 0x101E0230
+// FUNCTION: ENGINE 0x101E0300
+// FUNCTION: ENGINE 0x101E03B0
+// FUNCTION: ENGINE 0x101E03C0
+// FUNCTION: ENGINE 0x101E0570
+// FUNCTION: ENGINE 0x101E0580
+// FUNCTION: ENGINE 0x101E0850
+// FUNCTION: ENGINE 0x101E08A0
+// FUNCTION: ENGINE 0x101E1130
+// FUNCTION: ENGINE 0x101E1140
+// FUNCTION: ENGINE 0x101E1520
+// FUNCTION: ENGINE 0x101E1570
+// FUNCTION: ENGINE 0x101E15F0
+// FUNCTION: ENGINE 0x101E1650
+// FUNCTION: ENGINE 0x101E1660
+// FUNCTION: ENGINE 0x101E1670
+// FUNCTION: ENGINE 0x101E2090
+// FUNCTION: ENGINE 0x101E21C0
+// FUNCTION: ENGINE 0x101E0080
+// FUNCTION: ENGINE 0x101E03D0
+// FUNCTION: ENGINE 0x101E0600
+// FUNCTION: ENGINE 0x101E0F40

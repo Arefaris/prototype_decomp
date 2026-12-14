@@ -1,6 +1,7 @@
 // Fight items of the ai group: FlyingIdleTrack, IdleTrack (unit 0x10234D10 - 0x102356A0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_idle.h"
 #include "code/proto/fightitems/ai/aimessages.h"
+#include "code/proto/fightitems/ai/aiflyingmessages.h"
 
 namespace proto
 {
@@ -298,6 +299,39 @@ namespace proto
 					Unknown103B82F0(object);
 				}
 				return true;
+			}
+
+			// FUNCTION: ENGINE 0x101F8980
+			// NONMATCHING: the order of the constant loads and of the flag store (best 84.5 %)
+#ifdef NONMATCHING
+			bool FlyingIdleAction::Slot5(int arg, float value)
+			{
+				FlyingIdleTrack* track = link.object;
+				if (track == 0)
+				{
+					return false;
+				}
+				FlyingConstraintsRequest request;
+				unknown2C = false;
+				request.unknown0 = (track->minHeight > 4.0f) ? track->minHeight : 4.0f;
+				request.constraints.unknown0 = track->freeRadius;
+				engine::GameObject* object = target.Get();
+				SetFlyingContraintsMessage message(request);
+				object->SendMessage(&message);
+				return true;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x101F8B00
+			void FlyingIdleAction::Slot6()
+			{
+				FlyingConstraintsRequest request;
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					SetFlyingContraintsMessage message(request);
+					object->SendMessage(&message);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x101F87F0

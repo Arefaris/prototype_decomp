@@ -5,6 +5,16 @@
 #include "code/proto/fightitems/ai/aimessages.h"
 #include "code/engine/controller/inputsystem.h"
 #include "code/proto/fightitems/motion/motioncommon.h"
+#include "code/proto/fightitems/motion/motionmessages.h"
+#include "code/math/worldbounds.h"
+#include <math.h>
+
+namespace engine
+{
+	// 0x11254F50 / 0x11254F00: the names "knockback" and "float" (another unit)
+	extern core::Name<core::CaseSensitiveKey> gKnockback;
+	extern core::Name<core::CaseSensitiveKey> gFloat;
+}
 
 namespace proto
 {
@@ -2478,6 +2488,105 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x101E5E70
+			// NONMATCHING: the engine stores the clamped cosine once behind the first test and merges the two sign tests (best 24 % by bytes, same instructions up to the clamp)
+#ifdef NONMATCHING
+			bool FacingAngleTargetCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObjectHandle objectHandle = engine::GetObjectHandle(AsOwner(c));
+				engine::GameObject* object = objectHandle.Get();
+				engine::GameObject* target = 0;
+				if (object != 0)
+				{
+					target = Unknown103B8B80(object).Get();
+				}
+				bool result = false;
+				if (target != 0)
+				{
+					math::Vector row(object->transform->GetPointer()->m[2][0], object->transform->GetPointer()->m[2][1], object->transform->GetPointer()->m[2][2]);
+					math::Vector facing(math::WORLD_MIN - row.x, math::WORLD_MIN - row.y, math::WORLD_MIN - row.z);
+					math::Vector position(object->transform->GetPointer()->m[3][0], object->transform->GetPointer()->m[3][1], object->transform->GetPointer()->m[3][2]);
+					math::Matrix* targetWorld = target->transform->GetPointer();
+					math::Vector targetPosition(targetWorld->m[3][0], targetWorld->m[3][1], targetWorld->m[3][2]);
+					math::Vector offset(targetPosition.x - position.x, targetPosition.y - position.y, targetPosition.z - position.z);
+					if (type == 0)
+					{
+						facing.y = 0.0f;
+						offset.y = 0.0f;
+						facing.Normalize();
+					}
+					else
+					{
+						facing.Normalize();
+						offset.Normalize();
+						offset.x = facing.x;
+						offset.z = facing.z;
+					}
+					offset.Normalize();
+					float angleValue = offset.z * facing.z + offset.x * facing.x + offset.y * facing.y;
+					if (!(angleValue - choreo::gMinusOne >= 0.0f))
+					{
+						angleValue = choreo::gMinusOne;
+					}
+					if (angleValue - engine::driving::gOne >= 0.0f)
+					{
+						angleValue = engine::driving::gOne;
+					}
+					angleValue = (float)acos(angleValue);
+					if (signedValue)
+					{
+						bool negative;
+						if (type == 1)
+						{
+							negative = facing.y > offset.y;
+						}
+						else
+						{
+							float cross = facing.z * offset.x - offset.z * facing.x;
+							negative = 0.0f > cross;
+						}
+						if (negative)
+						{
+							angleValue = math::WORLD_MIN - angleValue;
+						}
+					}
+					float limit = angle;
+					result = fight::CompareFloats(compareTime, &angleValue, &limit);
+				}
+				return result;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x101E6860
+			bool FloatShotAllowedCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool blocked = false;
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* target = Unknown103B8B80(object).Get();
+				if (target != 0)
+				{
+					GetMotionStateMsg message;
+					target->SendMessage(&message);
+					blocked = message.state == 6;
+					if (blocked)
+					{
+						if (message.name == engine::gKnockback || message.name == engine::gFloat)
+						{
+							blocked = true;
+						}
+						else
+						{
+							blocked = false;
+						}
+					}
+				}
+				return !blocked;
+			}
+
 			// FUNCTION: ENGINE 0x101E7980
 			RefreshStrafeRunTokenAction::RefreshStrafeRunTokenAction(RefreshStrafeRunTokenTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
 			{
