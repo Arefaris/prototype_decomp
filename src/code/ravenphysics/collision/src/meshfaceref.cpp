@@ -582,6 +582,24 @@ namespace ravenphysics
 	{
 	}
 
+	// FUNCTION: ENGINE 0x106853F0
+	void ConvexMesh::Reserve(int count)
+	{
+		if (count != 0)
+		{
+			geometry.begin = (MeshElement*)new unsigned char[count * 8];
+			if (geometry.begin != 0)
+			{
+				geometry.end = geometry.begin;
+				geometry.capacity = geometry.begin + count;
+				return;
+			}
+		}
+		geometry.begin = 0;
+		geometry.end = 0;
+		geometry.capacity = 0;
+	}
+
 	// FUNCTION: ENGINE 0x106855B0
 	void ConvexMesh::AddVolume(CollisionVolume* volume)
 	{

@@ -335,6 +335,12 @@ namespace pure3d
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10765DD0
+	void ProtoOpaquePass::Unknown10765DD0(const math::pddiColour* colour)
+	{
+		clearColour = (colour->a << 24) | (colour->r << 16) | (colour->g << 8) | colour->b;
+	}
+
 	// FUNCTION: ENGINE 0x107678C0
 	PartList* ProtoShadowPass::GetShadowParts(Scene* scene, int view)
 	{

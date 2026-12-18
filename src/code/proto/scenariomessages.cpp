@@ -820,6 +820,11 @@ namespace proto
 		return new (memory) FreeRoamEventScenarioMessage(*this);
 	}
 
+	// FUNCTION: ENGINE 0x100754B0
+	void FreeRoamEventScenarioMessage::WriteFields(engine::LuaScriptManager* context)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1048D7B0
 	bool FreeRoamEventScenarioMessage::WriteEvent()
 	{

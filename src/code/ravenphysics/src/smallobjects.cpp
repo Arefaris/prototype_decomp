@@ -139,7 +139,60 @@ namespace ravenphysics
 		return detectorIndex;
 	}
 
-	// FUNCTION: ENGINE 0x106561F0
+	// FUNCTION: ENGINE 0x1065F540
+	void BroadPhaseObject::SetState(unsigned char mask, bool set)
+	{
+		unsigned char value = asleep | (unknown3E1 << 1) | (unknown3E2 << 2);
+		if (set)
+		{
+			value |= mask;
+		}
+		else
+		{
+			value &= ~mask;
+		}
+		asleep = value & 1;
+		unknown3E1 = (value >> 1) & 1;
+		unknown3E2 = (value >> 2) & 1;
+	}
+
+		// FUNCTION: ENGINE 0x10687C10
+	void PlacementTracker::Track(ObjectList* objects)
+	{
+		for (void** i = objects->begin; i != objects->end; i++)
+		{
+			PhysicsObject* object = (PhysicsObject*)*i;
+			if (!object->IsSkipped() && object->objectCount != 0)
+			{
+				for (unsigned int j = 0; j < object->objectCount; j++)
+				{
+					CollisionObject* collision = object->objects[j];
+					if (!collision->IsFlag2() && (collision->state & 0x80000000))
+					{
+						collision->shape->AddScaledVelocity(position);
+					}
+				}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10687CA0
+	void PlacementTracker::Untrack(ObjectList* objects)
+	{
+		for (void** i = objects->begin; i != objects->end; i++)
+		{
+			PhysicsObject* object = (PhysicsObject*)*i;
+			if (!object->IsSkipped() && object->objectCount != 0)
+			{
+				for (unsigned int j = 0; j < object->objectCount; j++)
+				{
+					object->objects[j]->shape->ClearAccumulated();
+				}
+			}
+		}
+	}
+
+// FUNCTION: ENGINE 0x106561F0
 	ProfileTimer::ProfileTimer()
 	{
 		start = 0;
