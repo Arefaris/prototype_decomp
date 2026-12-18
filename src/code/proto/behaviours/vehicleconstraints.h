@@ -25,6 +25,8 @@ namespace proto
 		VehicleWheelSuspensionProperties(); //@0x10308D60
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// Slot 5 (0x10308DF0): always true
+		virtual bool Slot5();
 
 		float maxSuspensionStretch;  // +8
 		float maxSuspensionCompression;  // +0xC
@@ -46,6 +48,8 @@ namespace proto
 		VehicleDoorProperties(); //@0x103090B0
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// Slot 5 (0x10309120): always true
+		virtual bool Slot5();
 
 		// The angle is kept in radians and reflected in degrees
 		float GetDoorOpenAngle() const;

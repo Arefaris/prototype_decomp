@@ -186,6 +186,18 @@ namespace proto
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x10308DF0
+	bool VehicleWheelSuspensionProperties::Slot5()
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10309120
+	bool VehicleDoorProperties::Slot5()
+	{
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x10309140
 	VehicleMassProperties::VehicleMassProperties()
 	{

@@ -206,4 +206,30 @@ namespace ravenphysics
 	{
 		allocator->Release(mark);
 	}
+
+	// FUNCTION: ENGINE 0x10686170
+	// NONMATCHING: the engine keeps the block in another register and branches the high water mark without cmov (13 %)
+#ifdef NONMATCHING
+	void* StackAllocator::Alloc(unsigned int size, unsigned int align)
+	{
+		unsigned int block = (align - 1 + (unsigned int)current) & ~(align - 1);
+		unsigned int newCurrent = block + size;
+		if (newCurrent >= (unsigned int)end)
+		{
+			return 0;
+		}
+		current = (char*)newCurrent;
+		unsigned int used = newCurrent - (unsigned int)begin;
+		if (highWater >= used)
+		{
+			used = highWater;
+		}
+		highWater = used;
+		if (fill)
+		{
+			memset((void*)block, 0xdc, size);
+		}
+		return (void*)block;
+	}
+#endif
 }

@@ -1,5 +1,6 @@
 // Fight items of the scenario group: TransformationDescriptionNameCondition, AlertStatusCondition, InMissionCondition, IsPlayerCharacterCondition, TriggerVolumeEventCondition, MissionCondition (unit 0x101DBA70 - 0x101DD720; no assert path, the file name is a guess).
 #include "code/proto/fightitems/scenario/scenario_conditions.h"
+#include "code/proto/scenario/scenariomanager.h"
 #include <new>
 
 namespace proto
@@ -175,6 +176,16 @@ namespace proto
 			// FUNCTION: ENGINE 0x101DBC40
 			InMissionCondition::~InMissionCondition()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x101D8EE0
+			bool InMissionCondition::Evaluate(int a, int b, int c, int d)
+			{
+				unsigned int first = 0xffffffff;
+				unsigned int second = 0xffffffff;
+				proto::scenario::gScenarioManager->GetMission(&first, &second);
+				bool found = second > 0;
+				return found;
 			}
 
 			// FUNCTION: ENGINE 0x101DBB90
@@ -535,6 +546,22 @@ namespace proto
 			// FUNCTION: ENGINE 0x101DC190
 			MissionCondition::~MissionCondition()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x101D8E70
+			bool MissionCondition::Evaluate(int a, int b, int c, int d)
+			{
+				int wantedEpisode = episode;
+				int wantedMission = mission;
+				int first = -1;
+				int second = -1;
+				proto::scenario::gScenarioManager->GetMission((unsigned int*)&first, (unsigned int*)&second);
+				bool result = true;
+				if ((wantedEpisode < 0 || (result = first == wantedEpisode, result)) && wantedMission >= 0)
+				{
+					result = second == wantedMission;
+				}
+				return result;
 			}
 
 			// FUNCTION: ENGINE 0x101DD090
