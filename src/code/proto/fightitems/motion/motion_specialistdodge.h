@@ -79,6 +79,16 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::SpecialistDodgeAction (fight::Action; size 0xB0)
+			class SpecialistDodgeAction : public fight::Action
+			{
+			public:
+				// 0x10118E80
+				SpecialistDodgeAction(SpecialistDodgeTrack* newTrack, engine::GameObjectHandle newTarget, fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x94];
+			};
+
 			// ---- actions end
 		}
 	}

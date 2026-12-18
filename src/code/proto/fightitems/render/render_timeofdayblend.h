@@ -83,6 +83,16 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: none (the action of TimeOfDayBlendTrack; the name is a guess)
+			class TimeOfDayBlendAction : public fight::Action
+			{
+			public:
+				// 0x102615E0
+				TimeOfDayBlendAction(TimeOfDayBlendTrack* newTrack);
+
+				unsigned char unknown1C[0x1C];
+			};
+
 			// ---- actions end
 		}
 	}

@@ -138,6 +138,16 @@ namespace proto
 			unsigned char unknownC2[0x6];
 		};
 
+		// RTTI: none (the action of FXLight_PointTrack; the name is a guess)
+		class FXLight_PointAction : public fight::Action
+		{
+		public:
+			// 0x105012D0
+			FXLight_PointAction(FXLight_PointTrack* newTrack, core::IRefCount* newOwner);
+
+			unsigned char unknown1C[0x1C];
+		};
+
 		extern fight::Property** gFXLight_PointTrackProperties;
 		fight::TrackFactory* CreateFXLight_PointTrackFactory(const char* name);
 		void RegisterFXLight_PointTrackFactory(fight::TrackRegistry* registry, const char* name);

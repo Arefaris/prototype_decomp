@@ -185,6 +185,13 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10119380
+			fight::Action* SpecialistDodgeTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new SpecialistDodgeAction(this, handle, listener, effect, owner);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<SpecialistDodgeTrack>;
 			template class fight::PropertyIntConstRange<SpecialistDodgeTrack>;

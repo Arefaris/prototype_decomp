@@ -97,6 +97,25 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: none (the actions of the two collision tracks; the names are guesses)
+			class WaitOnCollisionAction : public fight::Action
+			{
+			public:
+				// 0x1025E660
+				WaitOnCollisionAction(WaitOnCollisionTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				unsigned char unknown1C[0x30];
+			};
+
+			class OnCollisionAction : public fight::Action
+			{
+			public:
+				// 0x1025E830
+				OnCollisionAction(fight::Track* listener, OnCollisionTrack* newTrack, core::IRefCount* effect, core::IRefCount* owner, engine::GameObjectHandle target);
+
+				unsigned char unknown1C[0x44];
+			};
+
 			// ---- actions end
 		}
 	}
