@@ -16,6 +16,11 @@
 #include "code/proto/arrayhelper.h"
 #include "code/ravenphysics/massproperties.h"
 
+namespace engine
+{
+	class BaseAttribute;
+}
+
 namespace proto
 {
 	// The limits and damping of a wheel's suspension (0x1C bytes)
@@ -197,9 +202,13 @@ namespace proto
 		virtual void OnMessage(engine::Message* message);
 		virtual ~VehicleConstraintsBehaviour();
 
+		// 0x1030DBA0 (name unknown): called by Slot1 with the object as this
+		void Unknown1030DBA0();
+
 		VehicleConstraintProperties* sharedProperties;  // +0xC
 		int unknown10;
-		int unknown14;
+		// The owner's drawable attribute (found by Slot1)
+		engine::BaseAttribute* drawableAttribute;  // +0x14
 		bool unknown18;
 		unsigned char unknown19[3];
 	};

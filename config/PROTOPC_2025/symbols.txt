@@ -103629,6 +103629,7 @@ _inflateEnd = 0x1072D070 ; function | zlib inflateEnd (library code)
 ??_7VehicleConstraintsBehaviour@proto@@6B@ = 0x10DEED10 ; data size:0x20 | proto::VehicleConstraintsBehaviour vftable
 ?Slot1@VehicleConstraintsBehaviour@proto@@UAEXXZ = 0x1030DEA0 ; function size:0x1A | proto::VehicleConstraintsBehaviour::Slot1 vftable slot (another unit)
 ?OnMessage@VehicleConstraintsBehaviour@proto@@UAEXPAUMessage@engine@@@Z = 0x1030DEC0 ; function size:0x41 | proto::VehicleConstraintsBehaviour::OnMessage vftable slot (another unit)
+?Unknown1030DBA0@VehicleConstraintsBehaviour@proto@@QAEXXZ = 0x1030DBA0 ; function size:0x4D | proto::VehicleConstraintsBehaviour::Unknown1030DBA0 (name unknown)
 ??_GVehicleConstraintsBehaviour@proto@@UAEPAXI@Z = 0x1030DE70 ; function size:0x1E | proto::VehicleConstraintsBehaviour::scalar deleting destructor vftable slot 7
 ??1VehicleConstraintsBehaviour@proto@@UAE@XZ = 0x1030D9E0 ; function size:0x27 | proto::VehicleConstraintsBehaviour::~VehicleConstraintsBehaviour (name guess)
 ?OnMessage@HelicopterRotorAnimationBehaviour@proto@@UAEXPAUMessage@engine@@@Z = 0x10310000 ; function size:0x2A | proto::HelicopterRotorAnimationBehaviour::OnMessage (name guess)
