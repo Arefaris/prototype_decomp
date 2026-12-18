@@ -92,4 +92,27 @@ namespace ravenphysics
 		keys[slot] = key;
 		return slot;
 	}
+
+	// FUNCTION: ENGINE 0x10686790
+	// NONMATCHING: the key is reloaded from the stack for each call and the slot is compared in another register (62.5 %)
+#ifdef NONMATCHING
+	void ObjectRegistry::Unknown10686790(unsigned int key, unsigned short slot)
+	{
+		PointerHashTable* hashes = &table;
+		unsigned short index = hashes->Find(key);
+		if (index == 0xffff)
+		{
+			index = hashes->Insert(key);
+		}
+		unsigned int bucket = slot;
+		if (buckets[bucket] == 0xffff)
+		{
+			unknown44++;
+		}
+		slotBuckets[index] = slot;
+		unsigned short head = buckets[bucket];
+		buckets[bucket] = index;
+		next[index] = head;
+	}
+#endif
 }

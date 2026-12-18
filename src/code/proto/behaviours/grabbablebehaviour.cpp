@@ -120,6 +120,39 @@ namespace proto
 		GrabbableBehaviour::Slot1();
 	}
 
+	// FUNCTION: ENGINE 0x102C6650
+	// NONMATCHING: the message tests and the base calls come out in another order (43 %)
+#ifdef NONMATCHING
+	void GrabbableStaticBehaviour::OnMessage(engine::Message* message)
+	{
+		if (message->type == 0x3c)
+		{
+			if (message->id != 0)
+			{
+				if (message->id != 6)
+				{
+					GrabbableBehaviour::OnMessage(message);
+					GrabbableBehaviour::OnMessage(message);
+					return;
+				}
+				Unknown102C5E00(message);
+				GrabbableBehaviour::OnMessage(message);
+				return;
+			}
+			Slot9(message);
+		}
+		else if (message->type == 0xf)
+		{
+			if (message->id != 0)
+			{
+				GrabbableBehaviour::OnMessage(message);
+			}
+			return;
+		}
+		GrabbableBehaviour::OnMessage(message);
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x102C5540
 	GrabbableStaticBehaviour::~GrabbableStaticBehaviour()
 	{

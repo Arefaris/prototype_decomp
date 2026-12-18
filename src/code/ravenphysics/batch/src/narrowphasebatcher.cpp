@@ -29,6 +29,17 @@ namespace ravenphysics
 		this->unknown30 = unknown30;
 	}
 
+	// FUNCTION: ENGINE 0x106909A0
+	// NONMATCHING: the counter is loaded after the saved registers, the engine loads it first (89.6 %)
+#ifdef NONMATCHING
+	void NarrowPhaseJob::Complete()
+	{
+		long* counter = batchCounter;
+		long remaining = _InterlockedAnd(counter, -1);
+		core::EventSignal(event, 0x8000 - remaining);
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x10690A50
 	void NarrowPhaseJob::Submit(Batch* batch)
 	{
@@ -115,6 +126,28 @@ namespace ravenphysics
 		_InterlockedExchangeAdd(typeCounts + type, delta.all);
 		_InterlockedIncrement(queuedCounter);
 		core::SubmitAsyncTasks(&task, 1, 2);
+	}
+
+	// FUNCTION: ENGINE 0x10690CC0
+	unsigned int NarrowPhaseJob::FlushAll()
+	{
+		long* spin = lock;
+		while (_InterlockedCompareExchange(spin, 1, 0) != 0)
+		{
+		}
+		for (unsigned int i = 0; i < 6; i++)
+		{
+			Batch* batch = batches[i];
+			if ((unsigned int)batch->count > 0)
+			{
+				Submit(batch);
+			}
+			batch->storage = 0;
+			batch->count = 0;
+			batch->capacity = 0;
+			batch->type = 6;
+		}
+		return _InterlockedExchange(lock, 0);
 	}
 
 	// FUNCTION: ENGINE 0x10690F70

@@ -24,6 +24,8 @@ namespace proto
 		virtual void OnActiveChanged(bool active);
 		virtual void Update(float dt, unsigned short mask);
 		virtual void OnMessage(engine::Message* message);
+		// 0x10444D70: the message with id 0x3A (the engine tail-jumps to it)
+		void Unknown10444D70(engine::Message* message);
 
 		unsigned char unknownA8[0xB8 - 0xA8];
 		AICharacterLODVehicle lod;  // +0xB8

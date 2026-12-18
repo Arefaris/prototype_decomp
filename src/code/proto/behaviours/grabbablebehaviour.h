@@ -30,6 +30,8 @@ namespace proto
 		virtual void Slot1();
 		virtual void OnMessage(engine::Message* message);
 		virtual void Slot8();
+		// 0x102C5E00: the messages of the grab (id 6 of type 0x3C; the name is a guess)
+		void Unknown102C5E00(engine::Message* message);
 		// 0x102C4F30
 		static content::ClassInfo* GetClassInfo();
 		// 0x102C5700
@@ -54,7 +56,7 @@ namespace proto
 		// vftable slots 1 (0x102C5090: the base's), 6 (0x102C6650) and 9 (0x102C66E0)
 		virtual void Slot1();
 		virtual void OnMessage(engine::Message* message);
-		virtual void Slot9();
+		virtual void Slot9(engine::Message* message);
 		// 0x102C4F70
 		static content::ClassInfo* GetClassInfo();
 		// 0x102C5BA0
