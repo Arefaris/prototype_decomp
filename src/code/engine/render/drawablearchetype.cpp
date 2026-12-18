@@ -75,3 +75,13 @@ namespace engine
 		}
 	}
 }
+
+// FUNCTION: ENGINE 0x108258E0
+// NONMATCHING: the virtual call at slot 0x17 of the frame controller has no declared slot in FrameController
+#ifdef NONMATCHING
+void* engine::render::DrawableArchetype::GetParameters()
+{
+	// frame controller of drawable->GetUnknown78(), its slot 0x17 with no arguments; 0 when either is missing
+	return 0;
+}
+#endif

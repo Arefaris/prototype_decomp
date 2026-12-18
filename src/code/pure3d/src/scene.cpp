@@ -221,3 +221,12 @@ namespace pure3d
 		}
 	}
 }
+
+// FUNCTION: ENGINE 0x10714560
+// NONMATCHING: tail jump through the object at +0xD8 to the unnamed helper at 0x10713CA0
+#ifdef NONMATCHING
+void pure3d::Scene::SelectParts(PartList* list, PassEntries* entries)
+{
+	// the part table at +0xD8 receives list and entries (helper 0x10713CA0, not reconstructed)
+}
+#endif

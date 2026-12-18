@@ -37,7 +37,7 @@ Functions  ████████████████░░░░░░░
   scaleformp3d    67 functions matched, 2,567 bytes
 ```
 
-Updated 2026-12-14 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
+Updated 2026-12-18 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
 <!-- progress:end -->
 
 Phase 0: foundation. The hybrid DLL works: the original image relinked with our first matching functions runs the

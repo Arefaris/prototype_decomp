@@ -137,3 +137,13 @@ namespace proto
 // FUNCTION: ENGINE 0x1047B500
 // FUNCTION: ENGINE 0x1047B560
 // FUNCTION: ENGINE 0x1047B5C0
+
+// FUNCTION: ENGINE 0x1047B090
+// NONMATCHING: calls the unnamed helper at 0x104124E0 on gAmbientManager (0x11267760)
+#ifdef NONMATCHING
+bool proto::NPCType::IsReady()
+{
+	// helper 0x104124E0 on proto::gAmbientManager (not reconstructed), then true
+	return true;
+}
+#endif
