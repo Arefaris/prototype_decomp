@@ -372,6 +372,13 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10104DD0
+			fight::Action* RadialBlurTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new RadialBlurAction(this, handle, owner);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<RadialBlurTrack>;
 			template class fight::PropertyVector<RadialBlurTrack>;

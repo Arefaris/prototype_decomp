@@ -410,6 +410,13 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10260830
+			fight::Action* BulletTracerTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new proto::BulletTracerAction(this, listener, handle);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<BulletTracerTrack>;
 			template class fight::PropertyGroup<BulletTracerTrack>;

@@ -588,6 +588,13 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x1012FD60
+			fight::Action* WallJumpUpTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new WallJumpUpAction(this, handle);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<WallJumpTrack>;
 			template class fight::PropertyBool<WallJumpTrack>;

@@ -188,6 +188,30 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::EdgeSynchronizeAction (0x3C bytes; base fight::Action)
+			class EdgeSynchronizeAction : public fight::Action
+			{
+			public:
+				// 0x100B9DD0
+				EdgeSynchronizeAction(EdgeSynchronizeTrack* newTrack, core::IRefCount* newOwner);
+
+				core::Link<EdgeSynchronizeTrack> link;  // +0x1C
+				unsigned char unknown28[0x14];  // +0x28
+			};
+
+			// RTTI: proto::fightitems::motion::EdgeDetectAction (0x3C bytes; base fight::Action)
+			class EdgeDetectAction : public fight::Action
+			{
+			public:
+				// 0x100B9830
+				EdgeDetectAction(EdgeDetectTrack* newTrack, fight::Track* newListener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget);
+
+				core::Link<EdgeDetectTrack> link;  // +0x1C
+				core::Link<fight::Track> listener;  // +0x28
+				core::IRefCount* effect;  // +0x34
+				engine::GameObjectHandle target;  // +0x38
+			};
+
 			// ---- actions end
 		}
 	}

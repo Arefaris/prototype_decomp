@@ -2582,6 +2582,54 @@ namespace proto
 				return true;
 			}
 
+			// FUNCTION: ENGINE 0x1026D030
+			bool ScenarioMessageAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				if (link.object->onBegin)
+				{
+					SendEventMessage();
+				}
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x1026D060
+			void ScenarioMessageAction::Slot6()
+			{
+				if (link.object != 0 && link.object->onEnd)
+				{
+					SendEventMessage();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x1026B6F0
+			bool ValidMilitaryDisguiseCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(ai::AsOwner(c)).Get();
+				if (object != 0)
+				{
+					result = IsMilitaryDisguiseNotBlown(object) == valid;
+				}
+				return result;
+			}
+
+			// FUNCTION: ENGINE 0x1026B760
+			bool MilitaryDisguiseCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(ai::AsOwner(c)).Get();
+				if (object != 0)
+				{
+					Faction faction = GetObjectFaction(object);
+					result = faction.IsMilitary();
+				}
+				return result;
+			}
+
 			// FUNCTION: ENGINE 0x1026CFE0
 			fight::Action* ScenarioMessageTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

@@ -349,6 +349,20 @@ namespace proto
 				return new OnlineFlagPlayerDeathAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x10266390
+			fight::Action* OnlineSetRespawnStateTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new OnlineSetRespawnStateAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x102662F0
+			fight::Action* OnlineSyncLocalWorldCellStreamingTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new OnlineSyncLocalWorldCellStreamingAction(handle);
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<OnlineFlagPlayerDeathTrack>;
 			template class fight::TrackFactoryTemplate<OnlineFlagPlayerDeathTrack>;

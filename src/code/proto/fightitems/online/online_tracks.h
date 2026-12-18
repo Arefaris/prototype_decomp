@@ -165,6 +165,31 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 			};
 
+			// RTTI: proto::fightitems::online::OnlineSetRespawnStateAction (0x2C bytes; base fight::Action)
+			class OnlineSetRespawnStateAction : public fight::Action
+			{
+			public:
+				// 0x10265FA0
+				OnlineSetRespawnStateAction(OnlineSetRespawnStateTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				core::Link<OnlineSetRespawnStateTrack> link;  // +0x1C
+				unsigned char unknown28[0x4];
+			};
+
+			// RTTI: proto::fightitems::online::OnlineSyncLocalWorldCellStreamingAction (0x2C bytes; base fight::Action)
+			class OnlineSyncLocalWorldCellStreamingAction : public fight::Action
+			{
+			public:
+				// 0x10265BC0
+				explicit OnlineSyncLocalWorldCellStreamingAction(engine::GameObjectHandle newTarget);
+
+				engine::GameObjectHandle target;  // +0x1C
+				unsigned int unknown20;  // +0x20
+				unsigned int unknown24;  // +0x24
+				bool unknown28;  // +0x28
+				unsigned char unknown29[0x3];
+			};
+
 			// ---- actions end
 		}
 	}

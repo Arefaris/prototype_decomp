@@ -190,6 +190,17 @@ namespace proto
 				float unknown38;  // +0x38
 			};
 
+			// RTTI: proto::fightitems::motion::WallJumpUpAction (0x70C0 bytes; base fight::Action)
+			class WallJumpUpAction : public fight::Action
+			{
+			public:
+				// 0x1012FB20
+				WallJumpUpAction(WallJumpUpTrack* newTrack, engine::GameObjectHandle newTarget);
+
+				core::Link<WallJumpUpTrack> link;  // +0x1C
+				unsigned char unknown28[0x7098];  // +0x28
+			};
+
 			// ---- actions end
 		}
 	}
