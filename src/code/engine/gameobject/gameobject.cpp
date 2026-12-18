@@ -499,4 +499,12 @@ namespace engine
 	// EQUIVALENT: the engine puts the empty / failed allocation path after the free and stores the capacity before
 	// loading the old heap; probably a copy constructed into a temporary array and swapped in, which our build does
 	// not inline
+
+	// FUNCTION: ENGINE 0x10963B90
+	bool GameObject::SetUnknown9C(bool value)
+	{
+		bool old = *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x9c);
+		*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x9c) = value;
+		return old;
+	}
 }

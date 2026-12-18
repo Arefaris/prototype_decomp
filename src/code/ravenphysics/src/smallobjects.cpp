@@ -368,4 +368,10 @@ namespace ravenphysics
 		unsigned int* other = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x0c);
 		reinterpret_cast<unsigned int*>(*other)[1] = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10686DA0
+	PlacementTracker* PlacementTracker::Reset()
+	{
+		return this;
+	}
 }

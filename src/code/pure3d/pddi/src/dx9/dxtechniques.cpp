@@ -1,5 +1,6 @@
 // pure3d::dxTechniques and pure3d::pddiBaseShaderTemplate: the accessors in the shader unit around 0x10618550.
 #include "code/pure3d/pddi/dx9/dxcontext.h"
+#include "code/pure3d/shaderconstants.h"
 
 namespace pure3d
 {
@@ -19,5 +20,13 @@ namespace pure3d
 	void pddiBaseShaderTemplate::AddPass(const char* name, const char* vertexProgram, const char* pixelProgram,
 		const PrimStreamParameters* state, int unknown)
 	{
+	}
+
+	// FUNCTION: ENGINE 0x10628400
+	dxProgram* dxTechniques::Unknown10628400()
+	{
+		int idx = Find(&gShaderZFill);
+		void* ptr = entries[idx];
+		return *reinterpret_cast<dxProgram**>(reinterpret_cast<char*>(ptr) + 0x14);
 	}
 }

@@ -387,6 +387,14 @@ namespace proto
 				object->SendMessage(&message);
 				return message.dead;
 			}
+
+			// FUNCTION: ENGINE 0x10264FF0
+			bool OnlinePlayerTypeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				int playerType = player;
+				engine::GameObjectHandle handle = FindPlayerHandle(engine::GetObjectHandle(ai::AsOwner(c)), playerType);
+				return handle == engine::GetObjectHandle(ai::AsOwner(c));
+			}
 		}
 	}
 }

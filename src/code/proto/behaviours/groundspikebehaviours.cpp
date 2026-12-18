@@ -96,6 +96,17 @@ namespace proto
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10069F20
+	void GroundSpikeBehaviour::GetQueriedVector(engine::Message* message)
+	{
+		*(math::Vector*)((char*)message + 0xC) = *(math::Vector*)&((GroundSpikeShardBehaviour*)this)->maxEmergeOffset;
+	}
+
+	// FUNCTION: ENGINE 0x10069FB0
+	void GroundSpikeShardBehaviour::GetQueriedVector(engine::Message* message)
+	{
+		*(math::Vector*)((char*)message + 0xC) = *reinterpret_cast<math::Vector*>((char*)this + 0x9c);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

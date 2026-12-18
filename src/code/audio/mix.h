@@ -71,6 +71,8 @@ namespace audio
 		virtual bool Slot3(void* argument);
 		virtual void Slot4(void* argument);
 		virtual bool Slot5(void* argument);
+		// 0x105CF7C0: walks the tree at +0x30 (meaning unknown)
+		void Unknown105CF7C0();
 		virtual bool Slot6(void* argument);
 		virtual bool Slot7(void* argument);
 		virtual om::EntityTypeBase* GetEntityType();

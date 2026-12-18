@@ -127,5 +127,15 @@ namespace engine
 			audioObject = new AudioObject(0, characterClass, owner);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x108589A0
+	AudioObjectPart* AudioObject::GetPart()
+	{
+		om::TreeHead* head = reinterpret_cast<om::TreeHead*>(reinterpret_cast<char*>(this)+0x18);
+		om::TreeNode* node = head->First();
+		if (node)
+			return reinterpret_cast<AudioObjectPart*>(reinterpret_cast<char*>(node)-0x8C);
+		return 0;
+	}
 }
 

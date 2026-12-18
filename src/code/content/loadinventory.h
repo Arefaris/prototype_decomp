@@ -72,6 +72,11 @@ namespace content
 			ObjectName* names;
 			int deleted;
 
+			// 0x10602850: empties the table (name guess)
+			void Clear();
+			// 0x10602E60: called when unknown8 grows past unknown10 (meaning unknown)
+			void Unknown10602E60();
+
 			// The name of object, or the empty name
 			ObjectName GetName(LoadObject* object)
 			{

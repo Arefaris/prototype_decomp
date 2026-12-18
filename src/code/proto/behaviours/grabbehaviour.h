@@ -125,6 +125,8 @@ namespace proto
 		{
 		}
 		virtual void Slot1();
+		// 0x102C8A50: what slot 1 does (1762 bytes; meaning unknown)
+		void Unknown102C8A50();
 		virtual void OnMessage(engine::Message* message);
 		// 0x102C6950
 		static content::ClassInfo* GetClassInfo();

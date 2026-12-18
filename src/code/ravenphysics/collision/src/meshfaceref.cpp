@@ -581,6 +581,23 @@ namespace ravenphysics
 	void CollisionVolume6::DumpHull()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x106855B0
+	void ConvexMesh::AddVolume(CollisionVolume* volume)
+	{
+		if (geometry.end < geometry.capacity)
+		{
+			MeshElement* element = geometry.end++;
+			if (element != 0)
+			{
+				element->volume = 0;
+				element->unknown4 = 0;
+			}
+		}
+		geometry.end[-1].volume = volume;
+		geometry.end[-1].unknown4 = 0;
+		static_cast<CollisionVolume6*>(volume)->SetUnknown120((int)this);
+	}
 }
 
 namespace math

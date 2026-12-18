@@ -1630,7 +1630,7 @@ namespace pure3d
 		virtual ParticleGenerator* Unknown4(int maxParticles);
 		virtual ParticleGenerator* Unknown5();
 		virtual void Unknown7();
-		virtual void Update(ParticleUpdateData* data);
+		// Slot 9 (Update) is the base's (0x107A0340)
 		virtual void Generate(ParticleUpdateData* data, void* unknownE4);
 		// Slot 6 (0x107425F0): only the base's animation
 		virtual void Unknown6(float time);

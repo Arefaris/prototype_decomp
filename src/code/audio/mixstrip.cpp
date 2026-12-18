@@ -119,4 +119,11 @@ namespace audio
 	{
 		return om::FindEntityType(typeid(Mix));
 	}
+
+	// FUNCTION: ENGINE 0x105CF7F0
+	bool Mix::Slot5(void* argument)
+	{
+		Unknown105CF7C0();
+		return Slot6(argument);
+	}
 }

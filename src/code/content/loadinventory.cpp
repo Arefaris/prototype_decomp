@@ -26,7 +26,7 @@ namespace content
 	void LoadInventory::Clear()
 	{
 		core::CriticalSectionEnter(gInventoryLock);
-		reinterpret_cast<LoadInventory*>(table)->LoadInventory::Release();
+		table->Clear();
 		unsigned char* sentinel = unknown10 + 8;
 		*reinterpret_cast<int*>(unknown10 + 4) = 0;
 		if (sentinel != *reinterpret_cast<unsigned char**>(sentinel + 8))
@@ -45,7 +45,7 @@ namespace content
 		t->unknownC = value;
 		if (value && static_cast<unsigned int>(t->unknown8) > static_cast<unsigned int>(t->unknown10))
 		{
-			reinterpret_cast<LoadInventory*>(t)->LoadInventory::Slot6();
+			t->Unknown10602E60();
 		}
 		core::CriticalSectionLeave(gInventoryLock);
 	}

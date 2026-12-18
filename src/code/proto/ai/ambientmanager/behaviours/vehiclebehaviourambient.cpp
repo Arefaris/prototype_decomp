@@ -1832,6 +1832,24 @@ namespace proto
 			return false;
 		return mode;
 	}
+
+	// FUNCTION: ENGINE 0x10431520
+	float VehicleBehaviourAmbient::Unknown10431520(engine::GameObjectHandle* handle, int lanes)
+	{
+		engine::GameObject* object = handle->Get();
+		if (object != 0)
+		{
+			float result = 0.0f;
+			GetIntersectionStateMessage msg(lanes);
+			object->SendMessage(&msg);
+			if (msg.lightState != 1)
+			{
+				result = msg.timeLeft;
+			}
+			return result;
+		}
+		return -1.0f;
+	}
 }
 
 namespace proto

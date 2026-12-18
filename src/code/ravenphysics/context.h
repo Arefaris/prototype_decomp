@@ -240,8 +240,8 @@ namespace ravenphysics
 	class PlacementTracker
 	{
 	public:
-		// 0x10686DA0
-		void Reset();
+		// 0x10686DA0: answers the tracker itself
+		PlacementTracker* Reset();
 		// 0x10686DB0
 		void SetPosition(const math::Vector& position);
 		// Empties the tracker's own tables and their counters (0x10688470; name guess)

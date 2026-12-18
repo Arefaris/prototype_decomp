@@ -357,6 +357,11 @@ namespace proto
 		}
 	}
 
+	// FUNCTION: ENGINE 0x102C98E0
+	void GrabAutoSpawnBehaviour::Slot1()
+	{
+		Unknown102C8A50();
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
