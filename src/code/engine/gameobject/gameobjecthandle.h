@@ -96,6 +96,8 @@ namespace engine
 		}
 		// 0x1006B210 (a kept function of another unit that callers do not expand): whether the object exists
 		bool Exists() const;
+		// 0x107FC6D0 (name guess): whether the object exists (another copy of Exists, called by the attachments)
+		bool Unknown107FC6D0() const;
 		bool IsValid() const
 		{
 			return index != 0xffff && GetGameObjectEntries()[index].serial == serial && GetGameObjectEntries()[index].object != 0;

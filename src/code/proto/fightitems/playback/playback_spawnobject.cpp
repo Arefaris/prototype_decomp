@@ -1,5 +1,6 @@
 // Fight items of the playback group: SpawnObjectTrack, ManageLifetimeTrack (unit 0x1025C660 - 0x1025E0E0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/playback/playback_spawnobject.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 #include <new>
 
 namespace proto
@@ -9,6 +10,27 @@ namespace proto
 		namespace playback
 		{
 			fight::Property** gSpawnObjectTrackProperties;  // 0x11255CFC
+
+			// FUNCTION: ENGINE 0x1025B3E0
+			fight::Action* SpawnObjectTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new SpawnObjectAction(this, listener, owner);
+			}
+
+			// FUNCTION: ENGINE 0x1025B450
+			// NONMATCHING: 49.3 %; the engine adds 0xFFFF0000 where ours subtracts 0x10000, and its failure return sits between the tests
+#ifdef NONMATCHING
+			fight::Action* ManageLifetimeTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				motion::TrackOwner* trackOwner = (motion::TrackOwner*)owner;
+				if (trackOwner == 0 || trackOwner->kind + 0xFFFF0000 > 0x1FFFF)
+				{
+					return 0;
+				}
+				engine::GameObjectHandle handle = trackOwner->handle;
+				return new ManageLifetimeAction(this, handle);
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x1025C660
 			bool SpawnObjectTrack::SetTimeBegin(float newValue)

@@ -143,6 +143,16 @@ namespace proto
 			return fight::FindTrackFactory(name, &caster);
 		}
 
+		// FUNCTION: ENGINE 0x104FBEA0
+		fight::Action* DecalTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+		{
+			if (owner == 0)
+			{
+				return 0;
+			}
+			return new DecalAction(this, (HitEffectParams*)owner);
+		}
+
 		// FUNCTION: ENGINE 0x10504E60
 		void RegisterDecalTrackFactory(fight::TrackRegistry* registry, const char* name)
 		{
