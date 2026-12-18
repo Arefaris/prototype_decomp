@@ -5,6 +5,11 @@
 #include "code/om/name.h"
 #include <typeinfo>
 
+namespace audio
+{
+	class FileDecoder;
+}
+
 namespace om
 {
 	class DynamicPropertyBase;
@@ -112,6 +117,8 @@ namespace om
 		MetaClassBase* FindMetaClassByName(const ClassName* name);
 		bool InsertByValue(EnumValue* entry);
 		bool InsertEnumValueByName(EnumValue* entry);
+		// 0x105C76A0: enters a decoder of the audio library under its extension; false when one of that extension is there already (name guess)
+		bool InsertDecoder(audio::FileDecoder* decoder);
 
 		TreeNode* root;
 		TreeNode nil;
