@@ -583,6 +583,8 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x106853F0
+	// NONMATCHING: the zero-count path pops the saved register earlier than the engine (about 92 %)
+#ifdef NONMATCHING
 	void ConvexMesh::Reserve(int count)
 	{
 		if (count != 0)
@@ -590,8 +592,8 @@ namespace ravenphysics
 			geometry.begin = (MeshElement*)new unsigned char[count * 8];
 			if (geometry.begin != 0)
 			{
-				geometry.end = geometry.begin;
 				geometry.capacity = geometry.begin + count;
+				geometry.end = geometry.begin;
 				return;
 			}
 		}
@@ -599,6 +601,7 @@ namespace ravenphysics
 		geometry.end = 0;
 		geometry.capacity = 0;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x106855B0
 	void ConvexMesh::AddVolume(CollisionVolume* volume)

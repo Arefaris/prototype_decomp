@@ -140,23 +140,30 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x1065F540
+	// NONMATCHING: the set branch and the clear branch load the mask and combine the bits in another order (the first half of the engine matches, about 60 %)
+#ifdef NONMATCHING
 	void BroadPhaseObject::SetState(unsigned char mask, bool set)
 	{
+		unsigned int bits = mask;
 		unsigned char value = asleep | (unknown3E1 << 1) | (unknown3E2 << 2);
 		if (set)
 		{
-			value |= mask;
+			value |= bits;
+			asleep = value & 1;
+			unknown3E1 = (value >> 1) & 1;
+			unknown3E2 = (value >> 2) & 1;
+			return;
 		}
-		else
-		{
-			value &= ~mask;
-		}
+		value &= ~bits;
 		asleep = value & 1;
 		unknown3E1 = (value >> 1) & 1;
 		unknown3E2 = (value >> 2) & 1;
 	}
+#endif
 
-		// FUNCTION: ENGINE 0x10687C10
+	// FUNCTION: ENGINE 0x10687C10
+	// NONMATCHING: the loop body is compiled in another order (about 16 %)
+#ifdef NONMATCHING
 	void PlacementTracker::Track(ObjectList* objects)
 	{
 		for (void** i = objects->begin; i != objects->end; i++)
@@ -164,19 +171,24 @@ namespace ravenphysics
 			PhysicsObject* object = (PhysicsObject*)*i;
 			if (!object->IsSkipped() && object->objectCount != 0)
 			{
-				for (unsigned int j = 0; j < object->objectCount; j++)
+				unsigned int j = 0;
+				do
 				{
 					CollisionObject* collision = object->objects[j];
 					if (!collision->IsFlag2() && (collision->state & 0x80000000))
 					{
 						collision->shape->AddScaledVelocity(position);
 					}
-				}
+					j++;
+				} while (j != object->objectCount);
 			}
 		}
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10687CA0
+	// NONMATCHING: the loop test and the call are ordered differently (about 60 %)
+#ifdef NONMATCHING
 	void PlacementTracker::Untrack(ObjectList* objects)
 	{
 		for (void** i = objects->begin; i != objects->end; i++)
@@ -184,13 +196,16 @@ namespace ravenphysics
 			PhysicsObject* object = (PhysicsObject*)*i;
 			if (!object->IsSkipped() && object->objectCount != 0)
 			{
-				for (unsigned int j = 0; j < object->objectCount; j++)
+				unsigned int j = 0;
+				do
 				{
 					object->objects[j]->shape->ClearAccumulated();
-				}
+					j++;
+				} while (j != object->objectCount);
 			}
 		}
 	}
+#endif
 
 // FUNCTION: ENGINE 0x106561F0
 	ProfileTimer::ProfileTimer()
