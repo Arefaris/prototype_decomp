@@ -8,6 +8,8 @@
 
 namespace proto
 {
+	class FEHudPopup;
+
 	// The markers the hud draws over objects
 	class MarkerList
 	{
@@ -28,7 +30,10 @@ namespace proto
 	class PopupController
 	{
 	public:
-		unsigned char unknown0[0x20];
+		unsigned char unknown0[0xC];
+		// The pop-up of the smart hints (name guess)
+		FEHudPopup* passive;  // +0xC
+		unsigned char unknown10[0x10];
 		FEHudDisguiseActions* disguiseActions;  // +0x20
 	};
 

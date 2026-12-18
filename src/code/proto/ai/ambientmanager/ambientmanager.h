@@ -217,6 +217,8 @@ namespace proto
 		void RemoveVehicle(VehicleBehaviourAmbient* vehicle);
 		// 0x1040A110: lets go of the name a car was registered under (the flag is the car's)
 		void ReleaseName(const core::Name<core::CaseSensitiveKey>& name, bool flag);
+		// 0x104124E0: takes the element out of the list at +0x5A8 (name unknown)
+		void Unknown104124E0(const void* element);
 		// 0x1041F210: registers the script natives
 		void RegisterScript();
 		// 0x10409990 / 0x104099B0: keeps the spawner under the name it makes objects of (the vehicle spawners / the

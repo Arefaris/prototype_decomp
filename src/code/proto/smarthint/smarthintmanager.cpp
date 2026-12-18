@@ -9,6 +9,8 @@
 #include "code/core/heap.h"
 #include "code/engine/frontend/frontend.h"
 #include "code/engine/luascriptmanager.h"
+#include "code/proto/frontend/fehudpopup.h"
+#include "code/proto/fightitems/ai/aihudhelpers.h"
 
 namespace proto
 {
@@ -89,6 +91,20 @@ namespace proto
 			return;
 		}
 		timerLog->Clear(index);
+	}
+
+	// FUNCTION: ENGINE 0x1059B1A0
+	void SmartHintManager::HideShown()
+	{
+		if (shown.state == 2 && shown.kind == 1)
+		{
+			AdvanceShown();
+			PopupController* popups = GetFrontEndHud()->GetPopups();
+			if (popups->passive != 0)
+			{
+				popups->passive->ClosePassivePopupUnflagged();
+			}
+		}
 	}
 
 	// FUNCTION: ENGINE 0x1059B1E0

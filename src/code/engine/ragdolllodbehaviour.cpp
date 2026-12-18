@@ -52,6 +52,13 @@ namespace engine
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x10926440
+	void RagdollLODBehaviour::OnActiveChanged(bool active)
+	{
+		Unknown109263C0(active);
+		Behaviour::OnActiveChanged(active);
+	}
+
 	// FUNCTION: ENGINE 0x109263A0
 	bool RagdollLODBehaviour::Slot2()
 	{

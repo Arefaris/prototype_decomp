@@ -113,6 +113,8 @@ namespace pure3d
 		void Touch(void* data);
 		// 0x106E77E0: gives the data of an animation back (name guess)
 		void FreeData(void* data);
+		// 0x106E7720: takes the header of the data out of the manager and frees it (name unknown)
+		void Unknown106E7720(AnimationDataHeader* header);
 
 		unsigned char unknown0[0x10];
 		// The lock of the manager (a critical section)

@@ -30,7 +30,7 @@ namespace engine
 			bool IsFlagged() const;
 			// 0x108258B0: the name at +8 of the data
 			const core::Name<core::CaseSensitiveKey>* GetName() const;
-			// 0x108258E0: vftable slot 0x17 of the drawable's +0x78 object (not reconstructed)
+			// 0x108258E0: vftable slot 0x17 of the drawable's +0x78 object
 			void* GetParameters();
 			// 0x10825930
 			const math::AABB* GetBounds() const;

@@ -1,5 +1,6 @@
 #include "code/engine/render/drawablearchetype.h"
 #include "code/pure3d/drawable.h"
+#include "code/pure3d/framecontroller.h"
 #include "code/pure3d/pose.h"
 
 namespace engine
@@ -66,6 +67,21 @@ namespace engine
 				return drawable->GetSkeleton()->CreatePose(3);
 			}
 			return 0;
+		}
+
+		// FUNCTION: ENGINE 0x108258E0
+		void* DrawableArchetype::GetParameters()
+		{
+			void* result = 0;
+			if (drawable != 0)
+			{
+				pure3d::FrameController* controller = drawable->GetUnknown78();
+				if (controller != 0)
+				{
+					result = static_cast<pure3d::AnimationFrameController*>(controller)->GetAnimation();
+				}
+			}
+			return result;
 		}
 
 		// FUNCTION: ENGINE 0x10825AD0
