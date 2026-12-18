@@ -31,6 +31,10 @@ namespace engine
 		// 0x109263C0: acts on the object's collision object when it is found in the table (name unknown)
 		void Unknown109263C0(bool active);
 		virtual void OnMessage(Message* message);
+		// 0x10925260: empties the collision objects of the object held in unknown18 (name guess)
+		void Unknown10925260();
+		// 0x10926460: takes the collision state of the object back when the message is the one it waits for (name guess)
+		void Unknown10926460(Message* message);
 
 		int unknownC;
 		int unknown10;

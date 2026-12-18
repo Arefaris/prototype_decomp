@@ -72,6 +72,45 @@ namespace engine
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x10870BA0
+	// NONMATCHING: the engine pushes the node argument of Erase after it has addressed the old list's tree (90.7 %)
+#ifdef NONMATCHING
+	void AudioSoundList::Adopt(AudioSound* sound)
+	{
+		sound->list->tree.Erase(&sound->node);
+		sound->list = this;
+		tree.InsertAudioSound(sound);
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x10871580
+	// NONMATCHING: the engine keeps the list pointer in a stack word and the unknown flag in a register (43 %)
+#ifdef NONMATCHING
+	void AudioSoundList::RemoveAll(int unknown)
+	{
+		AudioSound* current = NodeToItem<AudioSound>(tree.First());
+		AudioSound* following = 0;
+		if (current != 0)
+		{
+			following = NodeToItem<AudioSound>(tree.Next(&current->node));
+		}
+		while (IsPresent(current))
+		{
+			Remove(current, unknown);
+			AudioSound* previous = following;
+			if (following != 0)
+			{
+				following = NodeToItem<AudioSound>(tree.Next(&following->node));
+			}
+			else
+			{
+				following = 0;
+			}
+			current = previous;
+		}
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x10870AF0
 	AudioSoundList::AudioSoundList(const AudioName& newName) :
 		name(newName),
