@@ -5162,6 +5162,7 @@ _luaL_error = 0x10639480 ; function size:0x31 | luaL_error (Lua 5.1)
 ??$sort@PAULightDistance@pure3d@@@std@@YAXPAULightDistance@pure3d@@0@Z = 0x10718AF0 ; function size:0x1B | sort (template instance of the light selection's sort; name guess)
 ?Fill@LightSelection@pure3d@@QAEXPAVPassContext@2@@Z = 0x10718B30 ; function size:0x286 | pure3d::LightSelection::Fill (name guess)
 ?CollectLights@LightingScene@pure3d@@QAEHPAULightList@2@@Z = 0x10756630 ; function size:0x69 | pure3d::LightingScene::CollectLights (another unit; name guess)
+?CollectUnboundedLights@LightingScene@pure3d@@QAEHPAULightList@2@@Z = 0x107565C0 ; function size:0x68 | pure3d::LightingScene::CollectUnboundedLights (name guess)
 ??0LightSelection@pure3d@@QAE@XZ = 0x10718830 ; function size:0x8B | pure3d::LightSelection constructor (name guess)
 ??1LightSelection@pure3d@@QAE@XZ = 0x107188C0 ; function size:0x3C | pure3d::LightSelection destructor (name guess)
 ??_GLightSelection@pure3d@@QAEPAXI@Z = 0x10718930 ; function size:0x1E | pure3d::LightSelection scalar deleting destructor
