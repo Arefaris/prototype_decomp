@@ -112225,3 +112225,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10444D70@VehicleBehaviourAICharacter@proto@@QAEXPAUMessage@engine@@@Z = 0x10444D70 ; function size:0x12B | proto::VehicleBehaviourAICharacter::Unknown10444D70: the message with id 0x3A (name guess)
 ?Unknown102C5E00@GrabbableBehaviour@proto@@QAEXPAUMessage@engine@@@Z = 0x102C5E00 ; function size:0x463 | proto::GrabbableBehaviour::Unknown102C5E00: the message of type 0x3C id 6 (name guess)
 ?Unknown10715D90@ShadowRenderManager@pure3d@@QAEXHH@Z = 0x10715D90 ; function size:0x15C | pure3d::ShadowRenderManager::Unknown10715D90 (name guess)
+?Unknown10560610@WebOfIntrigueManager@proto@@QAEXPAVNode@12@@Z = 0x10560610 ; function size:0x48 | proto::WebOfIntrigueManager::Unknown10560610 (name guess)

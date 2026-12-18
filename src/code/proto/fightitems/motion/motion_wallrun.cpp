@@ -738,6 +738,21 @@ namespace proto
 				return new WallOrientAction(this, handle, AsSurfaceEventOwner(owner));
 			}
 
+			// FUNCTION: ENGINE 0x101305E0
+			void WallOrientAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					choreo::Puppet* puppet = engine::GetPuppet(object);
+					if (puppet != 0)
+					{
+						puppet->RemoveDriver(driver, false);
+					}
+				}
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+			}
+
 			// FUNCTION: ENGINE 0x10132820
 			// EQUIVALENT: scheduling of the float loads: the engine keeps the negation constant in xmm0 and loads the three matrix components before the subtractions, ours subtracts from memory; every operation, its order and the stores are the engine's (41.8 %)
 			bool WallOrientAction::Slot5(int arg, float value)

@@ -52,6 +52,8 @@ namespace proto
 		// RTTI: proto::WebOfIntrigueManager::Node (a node of the web: its index is at +8)
 		class Node;
 
+		// 0x10560610 (the name is a guess): files a node in the manager's list of nodes to show
+		void Unknown10560610(Node* node);
 		// 0x1055CC40: the node of the web an object is the target of (null when it is none; name guess)
 		Node* FindNode(engine::GameObjectHandle handle);
 		// 0x1055CA30: gives a node the transform of its locator (name guess)
