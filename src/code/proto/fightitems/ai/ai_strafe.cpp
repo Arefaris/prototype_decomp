@@ -1719,6 +1719,25 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1020E9D0
+			bool TryOpenStrafeRunAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (Unknown103B8B80(object).Get() == 0)
+				{
+					return false;
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x1020D2E0
 			TryOpenStrafeRunAction::~TryOpenStrafeRunAction()
 			{
