@@ -35,6 +35,12 @@ namespace proto
 		// vftable slot 1 (0x10465950; it jumps to the setup of the fade at 0x104653D0), 4 (0x10465010) and 6 (0x10465960),
 		// left to the engine
 		virtual void Slot1();
+		// 0x104653D0 (name guess): binds the drawable's shader values once the firearm is dropped
+		void SetUpBindings();
+		// 0x10465500 / 0x10465620 (names unknown): the first takes the object the message names (null when none), the
+		// second takes no argument
+		void Unknown10465500(engine::GameObject* object);
+		void Unknown10465620();
 		virtual void Update(float dt, unsigned short mask);
 		virtual void OnMessage(engine::Message* message);
 

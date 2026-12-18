@@ -160,6 +160,8 @@ namespace proto
 	struct AmbientBlock
 	{
 		AmbientBlock();
+		// 0x10427210: keeps the spawner under its name in the list (name guess)
+		void Unknown10427210(AmbientSpawner* spawner);
 		unsigned char unknown0[0x8C];
 	};
 
@@ -219,6 +221,8 @@ namespace proto
 		void ReleaseName(const core::Name<core::CaseSensitiveKey>& name, bool flag);
 		// 0x104124E0: takes the element out of the list at +0x5A8 (name unknown)
 		void Unknown104124E0(const void* element);
+		// 0x104124B0: puts the element at the end of the list at +0x5AC when there is room (name unknown)
+		void Unknown104124B0(void* element);
 		// 0x1041F210: registers the script natives
 		void RegisterScript();
 		// 0x10409990 / 0x104099B0: keeps the spawner under the name it makes objects of (the vehicle spawners / the

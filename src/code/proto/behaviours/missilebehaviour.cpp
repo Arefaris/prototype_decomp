@@ -1,5 +1,6 @@
 #include "code/proto/behaviours/missilebehaviour.h"
 #include "code/core/refptr.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 
 namespace engine
 {
@@ -19,6 +20,12 @@ namespace choreo
 
 namespace proto
 {
+	// The reply the owner sends with the attachment state: its handle is at +0xC of the message
+	struct OwnerReply : public engine::Message
+	{
+		engine::GameObjectHandle handle;
+	};
+
 	// 0x10D977EC: 10.0f in the pooled constants (name guess)
 	extern const float gTen;
 	// 0x10DA3664: 50.0f (name guess)
@@ -115,6 +122,35 @@ namespace proto
 		Listen(0x22, true);
 		Listen(0x1a, true);
 		Listen(0x22, true);
+	}
+
+	// FUNCTION: ENGINE 0x1046BCD0
+	bool MissileBehaviour::Slot2()
+	{
+		Unknown104699A0(false);
+		return engine::Behaviour::Slot2();
+	}
+
+	// FUNCTION: ENGINE 0x10468030
+	void MissileBehaviour::Slot10(int unused)
+	{
+		Unknown10467FA0();
+		engine::GameObject* object = owner;
+		reinterpret_cast<OwnerReply*>(unused)->handle = engine::GetHandle(object);
+	}
+
+	// FUNCTION: ENGINE 0x104684C0
+	void MissileBehaviour::OnPostedMessage(engine::Message* message)
+	{
+		if (message->type == 3)
+		{
+			if ((unsigned short)message->id == 9)
+			{
+				Unknown10468090(message);
+			}
+			return;
+		}
+		WeaponBehaviour::OnPostedMessage(message);
 	}
 
 	// FUNCTION: ENGINE 0x10467E30
