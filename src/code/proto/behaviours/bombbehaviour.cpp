@@ -1,4 +1,6 @@
 #include "code/proto/behaviours/bombbehaviour.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/playbackmessage.h"
 
 namespace engine
 {
@@ -6,6 +8,8 @@ namespace engine
 	{
 		extern const float gOne;
 	}
+	extern core::Name<core::CaseSensitiveKey> gInitial3;
+	extern core::Name<core::CaseSensitiveKey> gFinal4;
 }
 
 namespace choreo
@@ -65,6 +69,24 @@ namespace proto
 		unknownA4.x = 0.0f;
 		unknownA4.y = choreo::gMinusOne;
 		unknownA4.z = 0.0f;
+	}
+
+	// FUNCTION: ENGINE 0x10464950
+	void BombBehaviour::Slot1()
+	{
+		MissileBehaviour::Slot1();
+		core::Name<core::CaseSensitiveKey> empty("", 1);
+		engine::PlaybackMessage message(engine::gInitial3, empty, false, false, 0.0f);
+		owner->SendMessage(&message);
+	}
+
+	// FUNCTION: ENGINE 0x104649F0
+	void BombBehaviour::Slot17(int a)
+	{
+		MissileBehaviour::Slot17(a);
+		core::Name<core::CaseSensitiveKey> empty("", 1);
+		engine::PlaybackMessage message(engine::gFinal4, empty, false, false, 0.0f);
+		owner->SendMessage(&message);
 	}
 
 	// FUNCTION: ENGINE 0x10464880

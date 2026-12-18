@@ -1,5 +1,6 @@
 #include "code/proto/behaviours/missilespawnerbehaviour.h"
 #include "code/core/refptr.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 
 namespace proto
 {
@@ -143,6 +144,24 @@ namespace proto
 	{
 		core::SafeRelease(missileTemplate);
 		core::SafeRelease(missileSpawnProfile);
+	}
+
+	// The output of a shot: the handle of the missile sits behind eleven words of the argument (names guessed)
+	struct MissileShotOutput
+	{
+		unsigned char unknown0[0xC];
+		engine::GameObjectHandle missile;
+	};
+
+	// FUNCTION: ENGINE 0x1046EE20
+	void MissileSpawnerBehaviour::Slot10(int unused)
+	{
+		if (clipCount > 0)
+		{
+			clipCount--;
+			engine::GameObject* spawned = SpawnMissile();
+			reinterpret_cast<MissileShotOutput*>(unused)->missile = engine::GetHandle(spawned);
+		}
 	}
 }
 

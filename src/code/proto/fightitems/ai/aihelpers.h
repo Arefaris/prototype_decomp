@@ -68,6 +68,8 @@ namespace proto
 		float Unknown10381F60(float value);
 		// 0x10385420: releases the volume the object reserved (name guess)
 		void Unknown10385420(engine::GameObjectHandle handle);
+		// 0x10384300: whether the token list has an entry of the kind it is asked for (name guess)
+		bool Unknown10384300();
 		// 0x10384460 / 0x103844F0: reserves a position for a time (name guesses)
 		void Unknown10384460(const math::Vector* position, float time, bool targets);
 		void Unknown103844F0(const math::Vector* position, float time);
