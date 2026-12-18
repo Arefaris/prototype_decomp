@@ -1,5 +1,6 @@
 #include "code/proto/npctype.h"
 #include "code/core/refptr.h"
+#include "code/proto/ai/ambientmanager/ambientmanager.h"
 
 namespace proto
 {
@@ -51,6 +52,13 @@ namespace proto
 			}
 		}
 		core::SafeRelease(shaderPalette);
+	}
+
+	// FUNCTION: ENGINE 0x1047B090
+	bool NPCType::IsReady()
+	{
+		gAmbientManager->Unknown104124E0(this);
+		return true;
 	}
 
 	// FUNCTION: ENGINE 0x1047B250

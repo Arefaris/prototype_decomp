@@ -115,7 +115,7 @@ namespace proto
 		void SendExitPause();
 		// 0x1059B510: switches the manager on or off (off hides what is shown)
 		void SetActive(bool active);
-		// 0x1059B1A0: hides the hint on screen when it is the one being shown (not reconstructed)
+		// 0x1059B1A0: hides the hint on screen when it is the one being shown
 		void HideShown();
 		// 0x1059B5A0 / 0x1059B6C0: makes the two logs and their game database entries / takes them down (name guess)
 		void CreateLogs();

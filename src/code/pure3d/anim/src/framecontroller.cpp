@@ -4,6 +4,8 @@
 
 #include "code/core/refptr.h"
 #include "code/pure3d/framecontroller.h"
+#include "code/pure3d/primitive.h"
+#include "code/pure3d/shader.h"
 
 namespace engine
 {
@@ -53,6 +55,13 @@ namespace pure3d
 	// FUNCTION: ENGINE 0x10776FC0
 	FrameController::~FrameController()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x1072E610
+	// The shader a controller sets the values of is kept at +0x40, the member of ShaderAnimationController
+	void FrameController::SetBindingSource(void* source)
+	{
+		core::RefAssign(static_cast<ShaderAnimationController*>(this)->mShader, (Shader*)source);
 	}
 
 	// FUNCTION: ENGINE 0x10776FD0

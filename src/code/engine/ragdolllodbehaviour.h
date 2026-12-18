@@ -28,6 +28,8 @@ namespace engine
 		virtual void Slot1();
 		virtual bool Slot2();
 		virtual void OnActiveChanged(bool active);
+		// 0x109263C0: acts on the object's collision object when it is found in the table (name unknown)
+		void Unknown109263C0(bool active);
 		virtual void OnMessage(Message* message);
 
 		int unknownC;

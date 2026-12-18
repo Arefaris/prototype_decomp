@@ -869,6 +869,12 @@ namespace pure3d
 		}
 	}
 
+	// FUNCTION: ENGINE 0x106E77E0
+	void AnimationMemoryManager::FreeData(void* data)
+	{
+		Unknown106E7720((AnimationDataHeader*)data - 1);
+	}
+
 	// FUNCTION: ENGINE 0x106E9820
 	unsigned int SwapColour(unsigned int colour)
 	{
