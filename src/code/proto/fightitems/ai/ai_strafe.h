@@ -710,6 +710,16 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x38
 				unsigned char unknown3C[0x24];
 			};
+			// RTTI: proto::fightitems::ai::TryStrafeRunAction (fight::Action; size 0x100; the engine's constructor is not reconstructed)
+			class TryStrafeRunAction : public fight::Action
+			{
+			public:
+				// 0x1020E820
+				TryStrafeRunAction(TryStrafeRunTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEffect, fight::Track* newListener);
+
+				unsigned char unknown1C[0xE4];
+			};
+
 			// ---- actions end
 		}
 	}

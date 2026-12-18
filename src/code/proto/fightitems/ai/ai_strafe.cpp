@@ -1809,6 +1809,13 @@ namespace proto
 				StrafeRunParams* params = AsStrafeRunParams(owner);
 				return new StrafeRunAction(this, handle, params);
 			}
+			// FUNCTION: ENGINE 0x1020F270
+			fight::Action* TryStrafeRunTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new TryStrafeRunAction(this, handle, effect, listener);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<CanStrafeRunCondition>;
 			template class fight::PropertyIntConstRange<CanStrafeRunCondition>;

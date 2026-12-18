@@ -56867,6 +56867,7 @@ __imp__isspace = 0x11331ECC ; data size:0x4 | __imp__isspace (another unit; name
 ?CreateTryStrafeRunTrackFactory@ai@fightitems@proto@@YAPAVTrackFactory@fight@@PBD@Z = 0x1024D030 ; function size:0x1B | proto::fightitems::ai::CreateTryStrafeRunTrackFactory (name guess)
 ?RegisterTryStrafeRunTrackFactory@ai@fightitems@proto@@YAXPAVTrackRegistry@fight@@PBD@Z = 0x1024F310 ; function size:0x26 | proto::fightitems::ai::RegisterTryStrafeRunTrackFactory (name guess)
 ?CreateAction@TryStrafeRunTrack@ai@fightitems@proto@@UAEPAVAction@fight@@PAVTrack@6@PAUIRefCount@core@@1@Z = 0x1020F270 ; function size:0x44 | proto::fightitems::ai::TryStrafeRunTrack::CreateAction vftable slot (another unit)
+??0TryStrafeRunAction@ai@fightitems@proto@@QAE@PAVTryStrafeRunTrack@123@VGameObjectHandle@engine@@PAUIRefCount@core@@PAVTrack@fight@@@Z = 0x1020E820 ; function size:0x85 | proto::fightitems::ai::TryStrafeRunAction::TryStrafeRunAction (name guess)
 ?gCanStrafeRunConditionProperties@ai@fightitems@proto@@3PAPAVProperty@fight@@A = 0x11255BA4 ; data size:0x4 | proto::fightitems::ai::CanStrafeRunCondition: the property list (name guess)
 ?gStrafeRunTrackProperties@ai@fightitems@proto@@3PAPAVProperty@fight@@A = 0x11255BA8 ; data size:0x4 | proto::fightitems::ai::StrafeRunTrack: the property list (name guess)
 ?gSimpleOpenStrafeRunTrackProperties@ai@fightitems@proto@@3PAPAVProperty@fight@@A = 0x11255BAC ; data size:0x4 | proto::fightitems::ai::SimpleOpenStrafeRunTrack: the property list (name guess)
