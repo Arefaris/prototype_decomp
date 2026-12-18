@@ -344,6 +344,20 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new PowerRagdollByPuppetAction(this, handle);
 	}
+	// FUNCTION: ENGINE 0x1092FC80
+	fight::Action* PowerRagdollByPoseTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+	{
+		GameObjectHandle handle = GetObjectHandle(owner);
+		return new PowerRagdollByPoseAction(this, handle);
+	}
+
+	// FUNCTION: ENGINE 0x1092FCC0
+	fight::Action* PowerRagdollByAnimationTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+	{
+		GameObjectHandle handle = GetObjectHandle(owner);
+		return new PowerRagdollByAnimationAction(this, handle);
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -883,6 +883,39 @@ namespace proto
 		return 20;
 	}
 
+	namespace fightitems
+	{
+		namespace motion
+		{
+			bool __stdcall IsUnlockableAvailable(int player, int unlockable);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10579600
+	// NONMATCHING: the engine keeps the table pointer in a register across the availability calls; the loop of ours does not (best 7 %)
+#ifdef NONMATCHING
+	int UnlockTable::CountUnlocked(int first, int last)
+	{
+		int count = 0;
+		if (first != 0 && last != 0)
+		{
+			int index = last;
+			if (last >= first)
+			{
+				for (; index >= first; index--)
+				{
+					if (fightitems::motion::IsUnlockableAvailable(0, index))
+					{
+						break;
+					}
+				}
+			}
+			count = index - first + 1;
+		}
+		return count;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x10579560
 	void UnlockTable::SetAllActivated(int player, bool on)
 	{

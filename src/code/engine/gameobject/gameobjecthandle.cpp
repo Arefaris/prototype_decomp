@@ -27,6 +27,24 @@ namespace engine
 		engine::DeferUpdate(*this, force);
 	}
 
+	// FUNCTION: ENGINE 0x10885E10
+	// NONMATCHING: the engine reads the handle's words and the Flash table in another order (30.6 % so far); the table is the Flash movie table
+#ifdef NONMATCHING
+	bool GameObjectHandle::SetUnknown9C(bool value) const
+	{
+		render::FlashMovie** slot = render::gFlashMovieTable->Find(*reinterpret_cast<const render::FlashMovieHandler*>(this));
+		if (slot != 0)
+		{
+			render::FlashMovie* movie = *slot;
+			if (movie != 0)
+			{
+				return reinterpret_cast<GameObject*>(movie)->SetUnknown9C(value);
+			}
+		}
+		return false;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x107EE380
 	bool GameObjectHandle::RouterAdd(const MessageListeners& listeners) const
 	{
