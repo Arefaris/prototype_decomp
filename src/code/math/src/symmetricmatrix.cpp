@@ -132,6 +132,18 @@ namespace math
 		out.ClearTranslation();
 	}
 
+	// FUNCTION: ENGINE 0x107D96C0
+	// NONMATCHING: the engine loads the matrix and the vector into registers first and stores the three results at the end
+	// (11 % to 13 %)
+#ifdef NONMATCHING
+	void SymmetricMatrix::Transform(const Vector& v, Vector& out) const
+	{
+		out.x = xy * v.y + xz * v.z + xx * v.x;
+		out.y = yy * v.y + xy * v.x + yz * v.z;
+		out.z = zz * v.z + yz * v.y + xz * v.x;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x107D9510
 	void SymmetricMatrix::SkewTransform(const Vector& v)
 	{

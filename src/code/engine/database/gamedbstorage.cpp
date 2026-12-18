@@ -4,6 +4,12 @@
 
 namespace engine
 {
+	namespace StorageManager
+	{
+		void Request4(int a, int b);
+		void Request2(int a, int b, const unsigned short* text, int c, int d, const bool* e, bool f);
+	}
+
 	// FUNCTION: ENGINE 0x108A5BB0
 	GameDBStorage::GameDBStorage() : callback(0), timestampSubject(0), timestampObserved(false), state(0), unknown14(0), data(0), player(-1), profileSize(0)
 	{
@@ -52,16 +58,28 @@ namespace engine
 		callback = newCallback;
 	}
 
+	// FUNCTION: ENGINE 0x108A5770
+	// NONMATCHING: the engine pushes the int e unchanged for the bool argument of StorageManager::Request2; a conversion
+	// to bool adds a setne (25.9 %)
+#ifdef NONMATCHING
+	bool GameDBStorage::Save(unsigned int player, void* buffer, int a, int b, int c, int d, int e)
+	{
+		if (state != 0)
+		{
+			return false;
+		}
+		StorageManager::Request2((int)buffer, (int)player, (const unsigned short*)a, b, c, (const bool*)d, e != 0);
+		unknown14 = buffer;
+		this->player = player;
+		state = 4;
+		return true;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x108A5870
 	bool GameDBStorage::IsOperationInProgress()
 	{
 		return state != 0;
-	}
-
-	// FUNCTION: ENGINE 0x108A5830
-	namespace StorageManager
-	{
-		void Request4(int a, int b);
 	}
 
 	bool GameDBStorage::Slot7(int a, int b)
