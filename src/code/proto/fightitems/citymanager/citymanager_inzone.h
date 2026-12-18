@@ -6,6 +6,7 @@
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
+#include "code/proto/citymanager.h"
 #include "code/proto/fightitems/citymanager/citymanagerdata.h"
 
 namespace proto
