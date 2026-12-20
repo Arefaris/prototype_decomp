@@ -257,6 +257,30 @@ namespace engine
 		fight::BranchFactoryCasterTemplate<fight::BranchFactoryTemplate<NISRootNode> > caster;
 		registry->AddFactory(fight::FindBranchFactory(gNISRootNodeText, &caster));
 	}
+
+	// What the owner is seen as: an IRefCount-derived object whose kind says whether it is a game object,
+	// and that keeps the NIS handler of the sequences it plays (the names are guesses)
+	struct NISOwner : core::IRefCount
+	{
+		int unknown4;
+		unsigned int kind;             // +0x8: the kind that says whether the owner is a game object
+		unsigned char unknownC[0x10];  // +0xC
+		NISHandler* handler;           // +0x1C: the handler of the sequences (name guess)
+	};
+
+	// FUNCTION: ENGINE 0x108A8230
+	// EQUIVALENT: the same operations in the same order; the engine keeps the owner in ecx and tests the kind with
+	// add eax, 0xFFFEFFFB, ours keeps it in eax, folds the same constant into a sub and puts the failure block first
+	// (21.9 %)
+	NISHandler* GetOwnerNISHandler(core::IRefCount* owner)
+	{
+		NISOwner* object = (NISOwner*)owner;
+		if (object != 0 && object->kind + 0xfffefffb <= 0xfffa)
+		{
+			return object->handler;
+		}
+		return 0;
+	}
 }
 
 // Kept copies (template instances and compiler-generated functions of this unit):

@@ -22,6 +22,14 @@ namespace pure3d
 	{
 	}
 
+	// FUNCTION: ENGINE 0x106283E0
+	dxProgram* dxTechniques::Unknown106283E0()
+	{
+		int idx = Find(&gShaderZFill);
+		void* ptr = entries[idx];
+		return *reinterpret_cast<dxProgram**>(reinterpret_cast<char*>(ptr) + 0x10);
+	}
+
 	// FUNCTION: ENGINE 0x10628400
 	dxProgram* dxTechniques::Unknown10628400()
 	{

@@ -33,6 +33,10 @@ namespace audio
 		// 0x105CC090 / 0x105CE070
 		bool GetSolo() const;
 		void SetSolo(bool newSolo);
+		// 0x105CCBD0 / 0x105CCC00: walk the mix's strips and recompute their state after the solo flag was set /
+		// cleared (name guess)
+		void Unknown105CCBD0();
+		void Unknown105CCC00();
 		// 0x105C2600 / 0x105CC0A0
 		float GetReverb1() const;
 		void SetReverb1(float newReverb1);

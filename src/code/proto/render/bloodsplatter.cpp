@@ -73,7 +73,26 @@ namespace proto
 	}
 
 	int BloodSplatter::sCount = 0;
+}
 
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x102CC900
+	void PrimitiveFlagWord::SetBit(int bit, bool on)
+	{
+		if (on)
+		{
+			Unknown102CC2A0(bit);
+		}
+		else
+		{
+			Unknown102CC2C0(bit);
+		}
+	}
+}
+
+namespace proto
+{
 	// FUNCTION: ENGINE 0x102CC940
 	// NONMATCHING: the arithmetic and calls are the engine's; the engine stores the vftable after the counter and the
 	// shader argument are loaded, ours right after the primitive's constructor (about 52 %)

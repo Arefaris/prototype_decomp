@@ -9,6 +9,8 @@
 #include "code/engine/system/streamtrigger.h"
 #include "code/engine/system/tagset.h"
 #include "code/math/vector.h"
+#include "code/proto/render/midgroundmanager.h"
+#include "code/pure3d/context.h"
 #include <new>
 
 namespace engine
@@ -673,6 +675,16 @@ namespace proto
 		group->Create(0, false);
 		engine::gStreamManager->slotGroups.PushBack(group);
 		return group;
+	}
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1082E3F0
+	void RegisterSlotGroup(StreamSlotGroup* group)
+	{
+		gStreamManager->slotGroupMap->Insert(((pure3d::ContextName*)&group->name)->GetHash(),
+			(engine::render::Drawable*)group);
 	}
 }
 

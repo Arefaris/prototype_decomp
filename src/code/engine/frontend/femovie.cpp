@@ -6,6 +6,7 @@
 #include "code/core/strings.h"
 #include "code/engine/system/enginememory.h"
 #include "code/engine/updatecontext.h"
+#include <stdarg.h>
 
 namespace engine
 {
@@ -63,6 +64,14 @@ namespace engine
 		void Invoke(const char* function, const FEMovie::Value* arguments, int count);
 	};
 
+	// The Flash movie the front end's calls go to (the render unit's object; the name is a guess)
+	class FlashMovie
+	{
+	public:
+		// 0x10885A60 (name guess): calls an ActionScript function with a format and its arguments
+		void CallASFunction(const char* function, const char* format, char* arguments);
+	};
+
 	// The front end as the game state sees it: the name of the state it plays (name guess for the class)
 	class FrontEnd
 	{
@@ -73,7 +82,18 @@ namespace engine
 		int unknown0;
 		int unknown4;
 		char name[0x20];  // +8
+		unsigned char unknown28[4];
+		FlashMovie movie;  // +0x2C: the Flash movie the script calls go to
 	};
+
+	// FUNCTION: ENGINE 0x10872840
+	void Unknown10872840(FrontEnd* frontEnd, const char* function, const char* format, ...)
+	{
+		va_list args;
+		va_start(args, format);
+		frontEnd->movie.CallASFunction(function, format, args);
+		va_end(args);
+	}
 
 	class FrontendUpdater
 	{

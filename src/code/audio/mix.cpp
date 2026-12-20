@@ -462,6 +462,23 @@ namespace audio
 		stripsByName.Erase(strip != 0 ? &strip->node : 0);
 	}
 
+	// FUNCTION: ENGINE 0x105CE070
+	void MixStrip::SetSolo(bool newSolo)
+	{
+		if (newSolo != solo)
+		{
+			solo = newSolo;
+			if (newSolo)
+			{
+				Unknown105CCBD0();
+			}
+			else
+			{
+				Unknown105CCC00();
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x105CEE60
 	MixStrip* Mix::FindStrip(const om::ClassName* name)
 	{
