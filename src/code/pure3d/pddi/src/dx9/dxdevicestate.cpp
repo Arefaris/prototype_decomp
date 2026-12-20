@@ -7,6 +7,15 @@
 
 namespace pure3d
 {
+	// GLOBAL: 0x11276F28 (name guess): counts the starts of the back end
+	int gBackendStartCount = 0;
+
+	// FUNCTION: ENGINE 0x10627FB0
+	void Unknown10627FB0()
+	{
+		gBackendStartCount += 1;
+	}
+
 	// FUNCTION: ENGINE 0x10627FC0
 	dxTexture* GetBlackTexture()
 	{

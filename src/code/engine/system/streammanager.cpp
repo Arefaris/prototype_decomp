@@ -2,6 +2,7 @@
 #include "code/engine/system/streammanager.h"
 
 #include "code/core/heap.h"
+#include "code/engine/system/streamdriverbehaviour.h"
 #include "code/engine/fight/trackfactory.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/system/streampackage.h"
@@ -36,6 +37,12 @@ namespace engine
 			manager->unknown114 = 2;
 			break;
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1082BF40
+	void Unknown1082BF40()
+	{
+		gStreamManager->transitionPriority = 0xFFFF;
 	}
 
 	// FUNCTION: ENGINE 0x1082BEE0

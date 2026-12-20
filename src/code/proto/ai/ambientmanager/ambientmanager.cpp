@@ -253,6 +253,18 @@ namespace proto
 		unknown603 = ignore;
 	}
 
+	// FUNCTION: ENGINE 0x10409990
+	void AmbientManager::AddVehicleSpawner(AmbientSpawner* spawner)
+	{
+		unknownE4.AddSpawner(spawner);
+	}
+
+	// FUNCTION: ENGINE 0x104099B0
+	void AmbientManager::AddPedestrianSpawner(AmbientSpawner* spawner)
+	{
+		unknown170.AddSpawner(spawner);
+	}
+
 	// FUNCTION: ENGINE 0x104099A0
 	void AmbientManager::VehicleSpawnerReady(AmbientSpawner* spawner)
 	{

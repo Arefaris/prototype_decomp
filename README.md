@@ -16,7 +16,7 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 
 ```text
 Code       █████████░░░░░░░░░░░░░░░░░░░░░  31.581 %
-Functions  ████████████████░░░░░░░░░░░░░░  54.261 %  (76153 / 140347)
+Functions  ████████████████░░░░░░░░░░░░░░  54.264 %  (76158 / 140347)
   audio       953 functions matched, 37,343 bytes
   choreo      614 functions matched, 34,138 bytes
   compress     42 functions matched, 1,411 bytes
@@ -24,15 +24,15 @@ Functions  ████████████████░░░░░░░
   content     523 functions matched, 26,448 bytes
   core       1623 functions matched, 80,637 bytes
   crypto       69 functions matched, 21,107 bytes
-  engine    16944 functions matched, 701,308 bytes
+  engine    16945 functions matched, 701,324 bytes
   gfx         109 functions matched, 2,534 bytes
   lua         591 functions matched, 59,211 bytes
   math        207 functions matched, 25,653 bytes
   mgraph     8200 functions matched, 318,894 bytes
   music      1296 functions matched, 44,314 bytes
   om         1217 functions matched, 53,687 bytes
-  proto     36467 functions matched, 1,352,103 bytes
-  pure3d     4766 functions matched, 219,367 bytes
+  proto     36469 functions matched, 1,352,125 bytes
+  pure3d     4768 functions matched, 219,383 bytes
   ravenphysics  2427 functions matched, 94,800 bytes
   scaleformp3d    67 functions matched, 2,567 bytes
 ```

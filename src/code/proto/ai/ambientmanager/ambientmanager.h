@@ -160,6 +160,8 @@ namespace proto
 	struct AmbientBlock
 	{
 		AmbientBlock();
+		// 0x10427210 (name guess): registers a spawner under the block's name
+		void AddSpawner(AmbientSpawner* spawner);
 		unsigned char unknown0[0x8C];
 	};
 

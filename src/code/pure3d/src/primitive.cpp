@@ -23,6 +23,15 @@ namespace pure3d
 	// 0x106F3B10: the flush of the streams the context started
 	void Unknown106F3B10();
 
+	// GLOBAL: 0x1127EF74 (name guess): counts a frame the display drew
+	int gDisplayFrameCount = 0;
+
+	// FUNCTION: ENGINE 0x106F36C0
+	void Unknown106F36C0()
+	{
+		gDisplayFrameCount += 1;
+	}
+
 	// FUNCTION: ENGINE 0x106F31D0
 	void RenderStateBackup::Restore()
 	{
