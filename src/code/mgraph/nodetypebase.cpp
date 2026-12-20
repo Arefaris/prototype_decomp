@@ -24,6 +24,12 @@ namespace mgraph
 		engine::gTreeHeadObject10.Erase(node);
 	}
 
+	// FUNCTION: ENGINE 0x10AD1460
+	void RegisterNodeType(NodeTypeBase* nodeType)
+	{
+		engine::gTreeHeadObject10.InsertNodeTypeKey(nodeType);
+	}
+
 	// FUNCTION: ENGINE 0x10AD1860
 	NodeTypeBase::NodeTypeBase(const unsigned int& newFlags, const om::ClassName& newName) :
 		instanceCount(0),

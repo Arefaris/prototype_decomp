@@ -2,6 +2,7 @@
 // nisnodes.cpp; the file name is a guess, the unit starts at 0x108A71B0 and has no assert path). Names are guesses unless the
 // RTTI gives them.
 #include "code/engine/nis/nisnodes.h"
+#include "code/engine/fight/nisanimationactions.h"
 #include "code/engine/fight/nisspawnaction.h"
 #include "code/engine/system/streampackage.h"
 
@@ -167,6 +168,17 @@ namespace engine
 	bool NISRootNode::Slot11(fight::Sequencer* sequencer, void* params, int a)
 	{
 		return sequencer->SetPending(this, (int)sequencer, (core::IRefCount*)params, a);
+	}
+
+	// ---- engine::NISHandler ------------------------------------------------------------------------------------------
+
+	// FUNCTION: ENGINE 0x108A7450
+	void NISHandler::Unknown108A7450(fight::Branch* node)
+	{
+		if (node != 0)
+		{
+			sequence = node;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108A7A10

@@ -95,6 +95,12 @@ namespace om
 		// 0x105C0750 (attributes), 0x105C07B0 (properties), 0x105C0780 (methods): takes the objects that have their tree
 		// node at 8 out one by one and deletes them
 		template<class T> void DeleteAll();
+		// 0x10AD1290 (name guess): enters a node type into the registry of the node types: the object's tree node
+		// sits at 0x1C and its 64-bit name key at 0x10; false when an object of that key is there already
+		bool InsertNodeTypeKey(void* object);
+		// 0x10AD3010 (name guess): enters a pin data type into the registry of the pin data types: the object's
+		// tree node sits at 0x10 and its 64-bit name key at 0x8; false when an object of that key is there already
+		bool InsertPinDataTypeKey(void* object);
 		// 0x105C07E0 (attributes), 0x105C0890 (methods), 0x105C0940 (properties): the first object of a name, for the objects
 		// that have their tree node at 8 (names guessed)
 		template<class T> T* FindByClassName(const ClassName* name);
