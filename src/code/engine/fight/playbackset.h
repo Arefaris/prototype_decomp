@@ -10,6 +10,10 @@
 namespace engine
 {
 	class GameObject;
+	namespace render
+	{
+		class DrawableArchetype;
+	}
 
 	// RTTI: engine::PlaybackSet (0x38 bytes)
 	class PlaybackSet : public fight::Branch
@@ -35,7 +39,7 @@ namespace engine
 		static void ClearProperties();
 
 		core::Name<core::CaseSensitiveKey> logicTreeName;  // +0x28
-		core::IRefCount* unknown30;
+		render::DrawableArchetype* unknown30;
 		int unknown34;
 	};
 

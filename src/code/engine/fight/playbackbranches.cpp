@@ -3,6 +3,8 @@
 // and has no assert path). Names are guesses unless the RTTI gives them.
 #include "code/engine/fight/playbackset.h"
 
+#include "code/engine/render/drawablearchetype.h"
+
 namespace engine
 {
 	// The texts the two branch kinds register their factories under (0x111D7DC4 / 0x111D7F34)
@@ -45,6 +47,12 @@ namespace engine
 	{
 		logicTreeName = value;
 		return true;
+	}
+
+	// FUNCTION: ENGINE 0x108B08F0
+	PlaybackSet::~PlaybackSet()
+	{
+		core::SafeRelease(unknown30);
 	}
 
 	// FUNCTION: ENGINE 0x108B08C0

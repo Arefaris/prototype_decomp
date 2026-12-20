@@ -102585,6 +102585,7 @@ _sSlot11Value = 0x112536C0 ; data size:0x4 | the collision action unit's file st
 ?sMaxRawHeight@Heightmap@proto@@2GB = 0x10DFA880 ; data size:0x2 | proto::Heightmap::sMaxRawHeight (name guess)
 ?sInvalidHeight@Heightmap@proto@@2GB = 0x10DFA774 ; data size:0x2 | proto::Heightmap::sInvalidHeight (name guess)
 ?Unknown10385420@StrafeRunTokens@proto@@QAEXVGameObjectHandle@engine@@@Z = 0x10385420 ; function size:0xAC | proto::StrafeRunTokens::Unknown10385420 (name guess)
+?Unknown10382990@StrafeRunTokens@proto@@QAEXVGameObjectHandle@engine@@@Z = 0x10382990 ; function size:0x4F | proto::StrafeRunTokens::Unknown10382990 (name guess)
 ?Unknown103B8330@proto@@YAXPAVGameObject@engine@@PBVVector@math@@PBUMoveParams@1@@Z = 0x103B8330 ; function size:0x77 | proto::Unknown103B8330 (name guess)
 ?SendGotoFlyPath@proto@@YAXPAVGameObject@engine@@PAXPBUFlyPathParams@1@@Z = 0x103B83D0 ; function size:0x56 | proto::SendGotoFlyPath (name guess)
 ?Unknown10385DA0@SoldierBudgets@proto@@QAE_NVGameObjectHandle@engine@@@Z = 0x10385DA0 ; function size:0x20 | proto::SoldierBudgets::Unknown10385DA0 (name guess)

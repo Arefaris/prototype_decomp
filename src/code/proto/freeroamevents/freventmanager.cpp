@@ -28,6 +28,8 @@ namespace proto
 
 	// The name of the game database entry of the received unlock keys (0x1126E4B8)
 	extern core::Name<core::CaseSensitiveKey> gUnlockKeysName;
+	// The key of the game database string that names the level (0x1126E538)
+	extern core::Name<core::CaseSensitiveKey> gLevelNameKey;
 
 	// FUNCTION: ENGINE 0x105878D0
 	void CollectibleLog::Clear()
@@ -39,6 +41,12 @@ namespace proto
 	void CollectibleLog::Add(const core::Name<core::CaseSensitiveKey>* name)
 	{
 		log->Set(FindIndex(name));
+	}
+
+	// FUNCTION: ENGINE 0x10587B70
+	void FREventManager::Unknown10587B70()
+	{
+		engine::gGameDatabase->AddObserver(gLevelNameKey, this, 0, 0);
 	}
 
 	// FUNCTION: ENGINE 0x10587BB0

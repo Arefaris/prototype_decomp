@@ -1724,6 +1724,15 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1020C030
+			void PredefinedPatrolAction::Slot6()
+			{
+				proto::AISystem* aiSystem = proto::gAISystem;
+				StrafeRunTokens* tokens = aiSystem->strafeRunTokens;
+				tokens->Unknown10385420(target);
+				tokens->Unknown10382990(target);
+			}
+
 			// FUNCTION: ENGINE 0x1020C020
 			void TryOpenStrafeRunAction::Slot6()
 			{

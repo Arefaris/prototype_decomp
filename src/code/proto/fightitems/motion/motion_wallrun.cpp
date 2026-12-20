@@ -724,6 +724,21 @@ namespace proto
 				engine::AssignRefCountedCopy2(&surfaceEvent, newEvent);
 			}
 
+			// FUNCTION: ENGINE 0x101305E0
+			void WallOrientAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					choreo::Puppet* puppet = engine::GetPuppet(object);
+					if (puppet != 0)
+					{
+						puppet->RemoveDriver(driver, false);
+					}
+				}
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+			}
+
 			// FUNCTION: ENGINE 0x10130590
 			WallOrientAction::~WallOrientAction()
 			{
