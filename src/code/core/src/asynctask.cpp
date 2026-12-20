@@ -517,4 +517,11 @@ namespace core
 		CreateAsyncTaskSystem(&gAsyncTasks, count, processMask, processMask, false, 0, 0, config->priority,
 			"core::AsyncTaskWorker");
 	}
+
+	// FUNCTION: ENGINE 0x10B7FD90
+	void DestroyAsyncTaskGroup(AsyncTaskGroup* group)
+	{
+		WaitAsyncTaskGroup(group);
+		EventDestroy(group);
+	}
 }

@@ -673,6 +673,60 @@ template class Closure1<proto::FrontEndState, void, const char*>;
 template void engine::LuaScriptManager::RegisterMethod<proto::FrontEndState, void, const char*>(const char*,
 	proto::FrontEndState*, void (proto::FrontEndState::*)(const char*));
 
+namespace proto
+{
+	// The head-up display's screen, as far as the unit's calls need it (the names are guesses)
+	class HudScreen
+	{
+	public:
+		// 0x104AB820: the step of the screen for the value (name guess)
+		void Unknown104AB820(bool value);
+		// 0x104AB640: the screen's step for its mode (name unknown)
+		void Unknown104AB640();
+		// 0x104ABC60: the screen's step that brings the pause menu's sounds back (name unknown)
+		void Unknown104ABC60();
+
+		unsigned char unknown0[0xB];
+		bool unknownB;  // +0xB: the flag Unknown104ABC60 sets (name guess)
+	};
+
+	class PauseMenuState
+	{
+	public:
+		// 0x1049BAF0 (name guess): the pause menu's step that ignores this and reads only the globals
+		void Unknown1049BAF0();
+	};
+
+	class FrontEndHud
+	{
+	public:
+		// 0x104B0D00: the screen of the HUD (name unknown)
+		HudScreen* Unknown104B0D00();
+	};
+	FrontEndHud* GetFrontEndHud();
+	PauseMenuState* GetPauseMenuState();
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x104B1860
+	void Unknown104B1860(bool value)
+	{
+		proto::GetFrontEndHud()->Unknown104B0D00()->Unknown104AB820(value);
+	}
+}
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x104ABC60
+	void HudScreen::Unknown104ABC60()
+	{
+		PauseMenuState* state = GetPauseMenuState();
+		state->Unknown1049BAF0();
+		unknownB = true;
+		Unknown104AB640();
+	}
+}
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x104AA980

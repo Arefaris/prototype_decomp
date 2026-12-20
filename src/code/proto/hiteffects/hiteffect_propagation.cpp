@@ -169,6 +169,19 @@ namespace proto
 	}
 }
 
+namespace proto
+{
+	namespace fightitems
+	{
+		// FUNCTION: ENGINE 0x10503730
+		bool RegisterAt10503730Factories(fight::TrackRegistry* registry)
+		{
+			HitEffectManager::RegisterPropagationTrackFactory(registry, "propagation");
+			return true;
+		}
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x10510B50
 // FUNCTION: ENGINE 0x10510B60
