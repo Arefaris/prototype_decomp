@@ -116951,3 +116951,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_R0?AVProtoTranslucentPassBase@pure3d@@@8 = 0x111B9A98 ; data | data RTTI type descriptor of .?AVProtoTranslucentPassBase@pure3d@@
 ??_R0?AVProtoTranslucentPass@pure3d@@@8 = 0x111B9C4C ; data | data RTTI type descriptor of .?AVProtoTranslucentPass@pure3d@@
 ??1ProtoTranslucentPassBase@pure3d@@UAE@XZ = 0x10771F20 ; function size:0x39 | referred to by protopasses2.cpp (name guess)
+?gConstraintsUnknown1127CD58@ravenphysics@@3_NA = 0x1127CD58 ; data | referred to by constraints.cpp (name guess)

@@ -459,6 +459,149 @@ namespace ravenphysics
 	}
 }
 
+namespace ravenphysics
+{
+	// The meta types of the constraints, built on first use (the loader of the physics objects asks for them)
+	// 0x1127CD58 (name guess)
+	extern bool gConstraintsUnknown1127CD58;
+
+	// FUNCTION: ENGINE 0x1065D330
+	void Unknown1065D330()
+	{
+		gConstraintsUnknown1127CD58 = true;
+	}
+
+	// FUNCTION: ENGINE 0x1065D3D0
+	content::ClassMetaType* GetBallInSocketMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintBallInSocket::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintBallInSocket::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065D510
+	content::ClassMetaType* GetPerpendicular2AxesMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintPerpendicular2Axes::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintPerpendicular2Axes::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065D5B0
+	content::ClassMetaType* GetHingeMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintHinge::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintHinge::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065D830
+	content::ClassMetaType* GetSliderMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintSlider::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintSlider::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065D8D0
+	content::ClassMetaType* GetInsideOfConeMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintInsideOfCone::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintInsideOfCone::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065D970
+	content::ClassMetaType* GetInsideOfSphereMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintInsideOfSphere::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintInsideOfSphere::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065DA10
+	content::ClassMetaType* GetAngularVelocityMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintAngularVelocity::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintAngularVelocity::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065DBF0
+	content::ClassMetaType* GetAngularSpringMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintAngularSpring::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintAngularSpring::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065DD30
+	content::ClassMetaType* GetSpringAlongAxisMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintSpringAlongAxis::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintSpringAlongAxis::GetMembers());
+		}
+		return sType;
+	}
+
+	// FUNCTION: ENGINE 0x1065DDD0
+	content::ClassMetaType* GetAlign2AxesMetaType()
+	{
+		static content::ClassMetaType* sType;
+		if (sType == 0)
+		{
+			static content::ClassMetaType sStorage(ConstraintAlign2Axes::GetClassInfo());
+			sType = &sStorage;
+			sStorage.SetMembers(ConstraintAlign2Axes::GetMembers());
+		}
+		return sType;
+	}
+}
+
 // The lazily built reflection types of the constraint classes, kept as out-of-line instances
 // FUNCTION: ENGINE 0x1065D470
 template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintUniversalJoint>();
