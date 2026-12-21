@@ -592,3 +592,6 @@ namespace pure3d
 		return 1104;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10715C60

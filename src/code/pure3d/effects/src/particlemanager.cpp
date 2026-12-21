@@ -544,3 +544,7 @@ template void pure3d::VertexStream<math::pddiColour>::Init(pure3d::dxVertexDecla
 // FUNCTION: ENGINE 0x106EC170
 template pure3d::VertexStream<math::pddiColour>::VertexStream(pure3d::dxVertexDeclaration* lock,
 	core::Name<core::CaseInsensitiveKey32> name);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106EE3F0
+// FUNCTION: ENGINE 0x106EEFA0

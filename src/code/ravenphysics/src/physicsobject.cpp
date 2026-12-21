@@ -953,3 +953,7 @@ namespace ravenphysics
 	// Kept copy: the compiler's scalar deleting destructor of PhysicsLink; its annotation stands without a definition
 	// FUNCTION: ENGINE 0x10661020
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1065F7E0
+// FUNCTION: ENGINE 0x1065F860

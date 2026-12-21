@@ -481,3 +481,7 @@ namespace music
 // FUNCTION: ENGINE 0x105E3000
 // FUNCTION: ENGINE 0x105E3100
 // FUNCTION: ENGINE 0x105E38C0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105E2EE0
+// FUNCTION: ENGINE 0x105E31A0

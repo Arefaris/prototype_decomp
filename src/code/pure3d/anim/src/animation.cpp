@@ -1946,3 +1946,4 @@ template void core::SafeRelease<pure3d::ChannelLoader>(pure3d::ChannelLoader*& o
 // FUNCTION: ENGINE 0x106E8530
 // FUNCTION: ENGINE 0x106E97D0
 // FUNCTION: ENGINE 0x106E97F0
+// FUNCTION: ENGINE 0x106E8CF0
