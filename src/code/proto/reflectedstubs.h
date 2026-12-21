@@ -271,13 +271,24 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknown0[0x60];
+		void* unknown0;
+		math::Vector pos;  // +4
+		math::Vector ori;  // +0x10
+		container::StringC<64> text;  // +0x1C
 	};
 
 
 	class MovementBehaviour : public engine::Behaviour
 	{
 	public:
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		unsigned char unknownC[0x2C - sizeof(engine::Behaviour)];
+		float speed;  // +0x2C
+		float brakingDistance;
+		unsigned char unknown34[0xFA - 0x34];
+		bool softRestriction;  // +0xFA
 	};
 
 	class FlyingBehaviour : public proto::MovementBehaviour
@@ -287,7 +298,9 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x534 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x1D0 - sizeof(proto::MovementBehaviour)];
+		float minHeight;  // +0x1D0
+		unsigned char unknownTail[0x534 - 0x1D4];
 	};
 
 	class WeaponBehaviour : public engine::Behaviour
@@ -322,7 +335,21 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0xAC - sizeof(engine::Behaviour)];
+		void* drawable;  // +0xC
+		void* drawableMediumLOD;  // +0x10
+		unsigned char unknown14[0x40 - 0x14];
+		int numLODs;  // +0x40
+		float stickToGroundPeriod;  // +0x44
+		float stickToGroundLength;  // +0x48
+		unsigned char unknown4C[0x4D - 0x4C];
+		bool copyPose;  // +0x4D
+		bool copyPhysicsVelocity;  // +0x4E
+		bool ignorePatrolInLOD;  // +0x4F
+		unsigned char unknown50[0x70 - 0x50];
+		float frozenSpeed;  // +0x70
+		float frozenVerticalSpeed;  // +0x74
+		bool horizontalPatrol;  // +0x78
+		unsigned char unknownTail[0xAC - 0x79];
 	};
 
 	class AttachBillboardBehaviour : public engine::Behaviour
@@ -539,16 +566,6 @@ namespace proto
 		unsigned char unknownTail[0xA0 - sizeof(engine::Behaviour)];
 	};
 
-	class SquadPerceptionBehaviour : public engine::Behaviour
-	{
-	public:
-		explicit SquadPerceptionBehaviour(engine::GameObject* newOwner);
-		static content::ClassInfo* GetClassInfo();
-		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
-	};
-
 	class ThreatBallBehaviour : public engine::TriggerBehaviour
 	{
 	public:
@@ -586,7 +603,15 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x558 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x240 - sizeof(proto::MovementBehaviour)];
+		float minHeight;  // +0x240
+		float maxHeight;  // +0x244
+		float width;  // +0x248
+		float radius;  // +0x24C
+		float maxTimeBlocked;  // +0x250
+		unsigned char unknown254[0x268 - 0x254];
+		void* intersectionProperties;  // +0x268
+		unsigned char unknownTail[0x558 - 0x26C];
 	};
 
 	class TankMovementBehaviour : public proto::MovementBehaviour
@@ -596,7 +621,18 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x848 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x23C - sizeof(proto::MovementBehaviour)];
+		float minHeight;  // +0x23C
+		float maxHeight;
+		float radius;
+		float width;
+		float lookAheadDistance;  // +0x24C
+		int unknown250;
+		float maxTimeBlocked;  // +0x254
+		unsigned char unknown258[0x828 - 0x258];
+		void* combatIntersectionProperties;  // +0x828
+		void* idleIntersectionProperties;
+		unsigned char unknownTail[0x848 - 0x830];
 	};
 
 	class HelicopterMovementBehaviour : public proto::FlyingBehaviour
@@ -627,7 +663,22 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x164 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x128 - sizeof(proto::MovementBehaviour)];
+		float maxTimeInPosition;  // +0x128
+		float minTimeInPosition;  // +0x12C
+		float weightTimeInPosition;  // +0x130
+		float weightHysteresis;  // +0x134
+		float weightDistance;  // +0x138
+		float preferredDistance;  // +0x13C
+		float maxDistance;  // +0x140
+		float maxReach;  // +0x144
+		float weightTargetInReach;  // +0x148
+		float weightOtherEnemyInReach;  // +0x14C
+		float maxReachThrow;  // +0x150
+		float weightTargetInReachThrow;  // +0x154
+		float weightOtherEnemyInReachThrow;  // +0x158
+		float maxDistComingOutAttack;  // +0x15C
+		float weightComingOutAttackTarget;  // +0x160
 	};
 
 	class NPCRenderBehaviour : public engine::Behaviour
@@ -648,16 +699,6 @@ namespace proto
 		static content::MemberList* GetMembers();
 	
 		unsigned char unknownTail[0xE4 - sizeof(proto::SquadCommanderBehaviour)];
-	};
-
-	class StayOnRooftopBehaviour : public engine::Behaviour
-	{
-	public:
-		explicit StayOnRooftopBehaviour(engine::GameObject* newOwner);
-		static content::ClassInfo* GetClassInfo();
-		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x90 - sizeof(engine::Behaviour)];
 	};
 
 	class WeaponConfigurationBehaviour : public engine::Behaviour
@@ -717,7 +758,8 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
+		math::Vector cameraPosition;  // +0xC
+		float cameraFOV;  // +0x18
 	};
 
 }

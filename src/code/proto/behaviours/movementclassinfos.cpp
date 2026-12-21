@@ -1,4 +1,8 @@
 #include "code/proto/reflectedstubs.h"
+#include "code/ravenphysics/context.h"
+
+#define ENGINE_OFFSET(type, member) \
+	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
 // The ClassInfo of the flying, formation, helicopter movement and disguise behaviours, which are declared in
 // proto/reflectedstubs.h until their layouts are recovered. Units 0x103CA070, 0x103D7880, 0x103DA2E0 and 0x103DD860 (no
@@ -25,6 +29,23 @@ namespace proto
 		return &sInfo;
 	}
 
+	// FUNCTION: ENGINE 0x103D7FC0
+	content::MemberList* FlyingBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<MovementBehaviour>();
+		static content::BaseClassCasterImpl<MovementBehaviour, FlyingBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<FlyingBehaviour, float, 0>("p"),
+				ENGINE_OFFSET(FlyingBehaviour, minHeight), "minHeight" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x103DA2E0
 	content::ClassInfo* FormationBehaviour::GetClassInfo()
 	{
@@ -33,6 +54,16 @@ namespace proto
 		sInfo.name = "proto::FormationBehaviour";
 		sInfo.code = "pn";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103DB3C0
+	content::MemberList* FormationBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<SquadCommanderBehaviour>();
+		static content::BaseClassCasterImpl<SquadCommanderBehaviour, FormationBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x103DD860
@@ -59,4 +90,176 @@ namespace proto
 	void Unknown103DB290()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x103E3830
+	content::ClassInfo* HunterMovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "proto::HunterMovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103E6E10
+	content::ClassInfo* HydraMovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "proto::HydraMovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103E76D0
+	content::MemberList* HydraMovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<MovementBehaviour>();
+		static content::BaseClassCasterImpl<MovementBehaviour, HydraMovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 0>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxTimeInPosition), "maxTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, minTimeInPosition), "minTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 2>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTimeInPosition), "weightTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 3>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightHysteresis), "weightHysteresis" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 4>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightDistance), "weightDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 5>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, preferredDistance), "preferredDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 6>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxDistance), "maxDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 7>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxReach), "maxReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 8>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTargetInReach), "weightTargetInReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 9>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightOtherEnemyInReach), "weightOtherEnemyInReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 10>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxReachThrow), "maxReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 11>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTargetInReachThrow), "weightTargetInReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 12>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightOtherEnemyInReachThrow), "weightOtherEnemyInReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 13>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxDistComingOutAttack), "maxDistComingOutAttack" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 14>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightComingOutAttackTarget), "weightComingOutAttackTarget" }
+		};
+		sList.members = sMembers;
+		sList.count = 15;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x103EC090
+	content::ClassInfo* MovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "MovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103ECBD0
+	content::MemberList* MovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<engine::Behaviour>();
+		static content::BaseClassCasterImpl<engine::Behaviour, MovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, float, 0>("p"),
+				ENGINE_OFFSET(MovementBehaviour, speed), "speed" },
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(MovementBehaviour, brakingDistance), "brakingDistance" },
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, bool, 0>("p"),
+				ENGINE_OFFSET(MovementBehaviour, softRestriction), "softRestriction" }
+		};
+		sList.members = sMembers;
+		sList.count = 3;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x103FC290
+	content::ClassInfo* TankMovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "TankMovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103FD9C0
+	content::MemberList* TankMovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<MovementBehaviour>();
+		static content::BaseClassCasterImpl<MovementBehaviour, TankMovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 0>("pn"),
+				ENGINE_OFFSET(TankMovementBehaviour, lookAheadDistance), "lookAheadDistance" },
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(TankMovementBehaviour, minHeight), "minHeight" },
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 2>("p"),
+				ENGINE_OFFSET(TankMovementBehaviour, maxHeight), "maxHeight" },
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 3>("p"),
+				ENGINE_OFFSET(TankMovementBehaviour, width), "width" },
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 4>("p"),
+				ENGINE_OFFSET(TankMovementBehaviour, radius), "radius" },
+			{ content::GetMemberPrimitiveMetaType<TankMovementBehaviour, float, 5>("p"),
+				ENGINE_OFFSET(TankMovementBehaviour, maxTimeBlocked), "maxTimeBlocked" },
+			{ content::GetMemberReferenceMetaType<TankMovementBehaviour, ravenphysics::IntersectionPropertiesLoader, 0>("pn"),
+				ENGINE_OFFSET(TankMovementBehaviour, combatIntersectionProperties), "combatIntersectionProperties" },
+			{ content::GetMemberReferenceMetaType<TankMovementBehaviour, ravenphysics::IntersectionPropertiesLoader, 1>("pn"),
+				ENGINE_OFFSET(TankMovementBehaviour, idleIntersectionProperties), "idleIntersectionProperties" }
+		};
+		sList.members = sMembers;
+		sList.count = 8;
+		return &sList;
+	}
 }
+
+// Kept copies (inline members, template instances and compiler-generated functions of this unit):
+// FUNCTION: ENGINE 0x103D7A10
+// FUNCTION: ENGINE 0x103DA740
+// FUNCTION: ENGINE 0x103E71E0
+// FUNCTION: ENGINE 0x103FC4C0
+// FUNCTION: ENGINE 0x103D7F80
+// FUNCTION: ENGINE 0x103E7310
+// FUNCTION: ENGINE 0x103E7350
+// FUNCTION: ENGINE 0x103E7390
+// FUNCTION: ENGINE 0x103E73D0
+// FUNCTION: ENGINE 0x103E7410
+// FUNCTION: ENGINE 0x103E7450
+// FUNCTION: ENGINE 0x103E7490
+// FUNCTION: ENGINE 0x103E74D0
+// FUNCTION: ENGINE 0x103E7510
+// FUNCTION: ENGINE 0x103E7550
+// FUNCTION: ENGINE 0x103E7590
+// FUNCTION: ENGINE 0x103E75D0
+// FUNCTION: ENGINE 0x103E7610
+// FUNCTION: ENGINE 0x103E7650
+// FUNCTION: ENGINE 0x103E7690
+// FUNCTION: ENGINE 0x103FD770
+// FUNCTION: ENGINE 0x103FD7B0
+// FUNCTION: ENGINE 0x103FD7F0
+// FUNCTION: ENGINE 0x103FD830
+// FUNCTION: ENGINE 0x103FD870
+// FUNCTION: ENGINE 0x103FD8B0
+// FUNCTION: ENGINE 0x103FD900
+// FUNCTION: ENGINE 0x103FD960
+// FUNCTION: ENGINE 0x103D79A0
+// FUNCTION: ENGINE 0x103EC6D0
+// FUNCTION: ENGINE 0x103ECB10
+// FUNCTION: ENGINE 0x103ECB50
+// FUNCTION: ENGINE 0x103ECB90

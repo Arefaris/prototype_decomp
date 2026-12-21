@@ -243,6 +243,16 @@ namespace proto
 		return &sInfo;
 	}
 
+	// FUNCTION: ENGINE 0x102F41C0
+	content::ClassInfo* TreadEffects::Tread::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "proto::TreadEffectsPlugin::Tread";
+		sInfo.code = "p";
+		return &sInfo;
+	}
+
 	// FUNCTION: ENGINE 0x102F4200
 	content::ClassInfo* TreadEffects::GetClassInfo()
 	{
@@ -955,6 +965,36 @@ namespace proto
 		return &sList;
 	}
 
+	// FUNCTION: ENGINE 0x102F6770
+	content::MemberList* TreadEffects::Tread::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetNameMetaType<Tread>(true, true, "p"), PROTO_NAME_OFFSET(Tread, primGroup), "primGroup" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x102FC730
+	content::MemberList* TreadEffects::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetNameMetaType<TreadEffects>(false, false, "p"),
+				content::MemberOffset((core::Name<core::CaseInsensitiveKey32>*)&((TreadEffects*)0)->shaderPatch,
+					(int)&((TreadEffects*)0)->shaderPatch), "shaderPatch" },
+			{ content::GetClassMetaType<Tread>(), PROTO_OFFSET(TreadEffects, left), "left" },
+			{ content::GetClassMetaType<Tread>(), PROTO_OFFSET(TreadEffects, right), "right" }
+		};
+		sList.members = sMembers;
+		sList.count = 3;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x10302C70
 	content::MemberList* AlignedAxleConstraintProperties::GetMembers()
 	{
@@ -1652,3 +1692,7 @@ namespace proto
 // FUNCTION: ENGINE 0x10306B90
 // FUNCTION: ENGINE 0x10306D20
 // FUNCTION: ENGINE 0x10306EB0
+// FUNCTION: ENGINE 0x102F5FE0
+// FUNCTION: ENGINE 0x102F6020
+// FUNCTION: ENGINE 0x102F6060
+// FUNCTION: ENGINE 0x102F96C0
