@@ -137,11 +137,11 @@ namespace pure3d
 			return "D3DDECLTYPE_D3DCOLOR";
 		case 5:
 			return "D3DDECLTYPE_UBYTE4";
-		case 6:
-			return "D3DDECLTYPE_UBYTE4N";
-		case 7:
-			return "D3DDECLTYPE_SHORT2";
 		case 8:
+			return "D3DDECLTYPE_UBYTE4N";
+		case 6:
+			return "D3DDECLTYPE_SHORT2";
+		case 7:
 			return "D3DDECLTYPE_SHORT4";
 		case 9:
 			return "D3DDECLTYPE_SHORT2N";

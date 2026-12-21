@@ -775,9 +775,6 @@ namespace om
 		return om::Allocate(Unknown10AB7C20(), 0x38, 8);
 	}
 
-	// FUNCTION: ENGINE 0x10ABAAA0
-	template Name<CaseSensitive64BitKey>::Name();
-
 	// FUNCTION: ENGINE 0x10ABAAE0
 	template Name<CaseInsensitive64BitKey>::Name();
 

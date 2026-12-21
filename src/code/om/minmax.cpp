@@ -25,10 +25,4 @@ namespace om
 		return "";
 	}
 
-	// FUNCTION: ENGINE 0x105BC990
-	const char* Unknown105BC990()
-	{
-		return "";
-	}
-
 }

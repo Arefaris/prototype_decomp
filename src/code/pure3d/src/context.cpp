@@ -13,6 +13,8 @@
 #include "code/pure3d/drawable.h"
 #include "code/pure3d/pddi/dx9/dxcontext.h"
 #include "code/pure3d/shadows/shadowrendermanager.h"
+// LoadDebugFont's stack slots depend on how many declarations precede it; without this header they swap
+#include "code/pure3d/light.h"
 #include "code/pure3d/lighting.h"
 #include "code/pure3d/pass/rendertargetmanager.h"
 #include "code/pure3d/loaders/drawableloaders.h"
