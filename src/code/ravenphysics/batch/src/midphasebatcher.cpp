@@ -18,6 +18,7 @@ namespace ravenphysics
 		long unused[3];
 	};
 
+	// FUNCTION: ENGINE 0x106918F0
 	template PaddedCounter* ScratchStack::AllocOne<PaddedCounter>(int);
 
 	// The reads of a counter other threads change (the engine's atomic helpers, inlined)
