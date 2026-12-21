@@ -36,6 +36,12 @@ namespace mgraph
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x10AC3910
+	void AddPreEvaluateCommandEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(AddPreEvaluateCommandEvent), __alignof(AddPreEvaluateCommandEvent));
+	}
+
 	// FUNCTION: ENGINE 0x10AC3930
 	inline AddPreEvaluateCommandEvent::~AddPreEvaluateCommandEvent()
 	{
@@ -57,6 +63,12 @@ namespace mgraph
 	const char* AddPreEvaluateCommandEvent::AllocationTag()
 	{
 		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC39A0
+	void AddPostEvaluateCommandEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(AddPostEvaluateCommandEvent), __alignof(AddPostEvaluateCommandEvent));
 	}
 
 	// FUNCTION: ENGINE 0x10AC39C0
@@ -82,6 +94,12 @@ namespace mgraph
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x10AC3A30
+	void RemovePreEvaluateCommandEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(RemovePreEvaluateCommandEvent), __alignof(RemovePreEvaluateCommandEvent));
+	}
+
 	// FUNCTION: ENGINE 0x10AC3A50
 	inline RemovePreEvaluateCommandEvent::~RemovePreEvaluateCommandEvent()
 	{
@@ -103,6 +121,12 @@ namespace mgraph
 	const char* RemovePreEvaluateCommandEvent::AllocationTag()
 	{
 		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC3AC0
+	void RemovePostEvaluateCommandEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(RemovePostEvaluateCommandEvent), __alignof(RemovePostEvaluateCommandEvent));
 	}
 
 	// FUNCTION: ENGINE 0x10AC3AE0
@@ -211,6 +235,12 @@ namespace mgraph
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x10AC6380
+	void AddGraphToContextEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(AddGraphToContextEvent), __alignof(AddGraphToContextEvent));
+	}
+
 	// FUNCTION: ENGINE 0x10AC63A0
 	inline AddGraphToContextEvent::~AddGraphToContextEvent()
 	{
@@ -257,6 +287,12 @@ namespace mgraph
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x10AC64A0
+	void RemoveGraphFromContextEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(RemoveGraphFromContextEvent), __alignof(RemoveGraphFromContextEvent));
+	}
+
 	// FUNCTION: ENGINE 0x10AC64C0
 	inline RemoveGraphFromContextEvent::~RemoveGraphFromContextEvent()
 	{
@@ -278,6 +314,12 @@ namespace mgraph
 	const char* RemoveGraphFromContextEvent::AllocationTag()
 	{
 		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC6540
+	void SetChannelEnabledEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(SetChannelEnabledEvent), __alignof(SetChannelEnabledEvent));
 	}
 
 	// FUNCTION: ENGINE 0x10AC6560

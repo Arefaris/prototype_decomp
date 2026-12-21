@@ -9,6 +9,15 @@
 #include "code/om/delegate.h"
 #include "code/om/refcount.h"
 
+// The allocation of the events whose operator delete is an out-of-line function of the engine (defined in events.cpp)
+#define MGRAPH_EVENT_ALLOCATION(Type) \
+	static void* operator new(size_t) \
+	{ \
+		return om::Allocate(Type::AllocationTag(), sizeof(Type), __alignof(Type)); \
+	} \
+	static void operator delete(void* memory); \
+	static const char* AllocationTag()
+
 namespace mgraph
 {
 	// A command of the evaluation pass (RTTI not recovered; the name is a guess): the context deletes it with the list
@@ -147,7 +156,7 @@ namespace mgraph
 		explicit AddPreEvaluateCommandEvent(void* newCommand);
 		virtual ~AddPreEvaluateCommandEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(AddPreEvaluateCommandEvent);
+		MGRAPH_EVENT_ALLOCATION(AddPreEvaluateCommandEvent);
 
 		void* command;  // 8
 	};
@@ -158,7 +167,7 @@ namespace mgraph
 		explicit AddPostEvaluateCommandEvent(void* newCommand);
 		virtual ~AddPostEvaluateCommandEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(AddPostEvaluateCommandEvent);
+		MGRAPH_EVENT_ALLOCATION(AddPostEvaluateCommandEvent);
 
 		void* command;  // 8
 	};
@@ -169,7 +178,7 @@ namespace mgraph
 		explicit RemovePreEvaluateCommandEvent(void* newCommand);
 		virtual ~RemovePreEvaluateCommandEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(RemovePreEvaluateCommandEvent);
+		MGRAPH_EVENT_ALLOCATION(RemovePreEvaluateCommandEvent);
 
 		void* command;  // 8
 	};
@@ -180,7 +189,7 @@ namespace mgraph
 		explicit RemovePostEvaluateCommandEvent(void* newCommand);
 		virtual ~RemovePostEvaluateCommandEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(RemovePostEvaluateCommandEvent);
+		MGRAPH_EVENT_ALLOCATION(RemovePostEvaluateCommandEvent);
 
 		void* command;  // 8
 	};
@@ -203,7 +212,7 @@ namespace mgraph
 		explicit AddGraphToContextEvent(Graph* newTarget);
 		virtual ~AddGraphToContextEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(AddGraphToContextEvent);
+		MGRAPH_EVENT_ALLOCATION(AddGraphToContextEvent);
 
 		Graph* target;  // 8
 	};
@@ -226,7 +235,7 @@ namespace mgraph
 		explicit RemoveGraphFromContextEvent(Graph* newTarget);
 		virtual ~RemoveGraphFromContextEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(RemoveGraphFromContextEvent);
+		MGRAPH_EVENT_ALLOCATION(RemoveGraphFromContextEvent);
 
 		Graph* target;  // 8
 	};
@@ -237,7 +246,7 @@ namespace mgraph
 		SetChannelEnabledEvent(Graph* newTarget, unsigned int newChannel, bool newEnabled);
 		virtual ~SetChannelEnabledEvent();
 		virtual void Execute(Context* context);
-		OM_ALLOCATION(SetChannelEnabledEvent);
+		MGRAPH_EVENT_ALLOCATION(SetChannelEnabledEvent);
 
 		Graph* target;  // 8
 		unsigned int channel;  // 0xC
