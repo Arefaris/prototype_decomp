@@ -12,6 +12,7 @@
 #include "code/audio/renderer.h"
 #include "code/mgraph/envelope.h"
 #include "code/mgraph/nodes.h"
+#include "code/om/metaclass.h"
 #include "code/om/metatype.h"
 
 namespace audio
@@ -345,4 +346,14 @@ namespace engine
 		audio::gRemotePlayers->ReleaseFinished();
 		audio::gEventQueue->Publish();
 	}
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10AA9EA0
+	template int MetaClass<mgraph::TriggerData>::Slot5();
+	// FUNCTION: ENGINE 0x10AA9EB0
+	template void MetaClass<mgraph::TriggerData>::Slot6(void*);
+	// FUNCTION: ENGINE 0x10AA9BE0
+	template const type_info* MetaClass<mgraph::TriggerData>::GetType();
 }

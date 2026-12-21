@@ -87,4 +87,74 @@ public:
 	GFile* mFile;                  // 0x10
 };
 
+// A file that was never opened: every operation fails (vftable 0x10E8DA3C, twenty slots; the last is its own)
+class GUnopenedFile : public GFile
+{
+public:
+	virtual ~GUnopenedFile()
+	{
+	}
+	virtual const char* GetFilePath();
+	virtual bool IsValid();
+	virtual bool IsWritable();
+	virtual int Tell();
+	virtual long long LTell();
+	virtual int GetLength();
+	virtual long long LGetLength();
+	virtual int GetErrorCode();
+	virtual int Write(const unsigned char* buffer, int count);
+	virtual int Read(unsigned char* buffer, int count);
+	virtual int SkipBytes(int count);
+	virtual int BytesAvailable();
+	virtual bool Flush();
+	virtual int Seek(int offset, int origin);
+	virtual long long LSeek(long long offset, int origin);
+	virtual bool ChangeSize(int size);
+	virtual int CopyFromStream(GFile* source, int count);
+	virtual bool Close();
+	virtual bool Unknown4C();
+};
+
+// A file on disk, through a stdio stream (vftable 0x10E8E3C4, nineteen slots; member names are guesses)
+class GFILEFile : public GFile
+{
+public:
+	virtual ~GFILEFile()
+	{
+		if (mValid)
+		{
+			Close();
+		}
+		if (mPath)
+		{
+			GMemory::Free(mPath);
+		}
+	}
+	virtual const char* GetFilePath();
+	virtual bool IsValid();
+	virtual bool IsWritable();
+	virtual int Tell();
+	virtual long long LTell();
+	virtual int GetLength();
+	virtual long long LGetLength();
+	virtual int GetErrorCode();
+	virtual int Write(const unsigned char* buffer, int count);
+	virtual int Read(unsigned char* buffer, int count);
+	virtual int SkipBytes(int count);
+	virtual int BytesAvailable();
+	virtual bool Flush();
+	virtual int Seek(int offset, int origin);
+	virtual long long LSeek(long long offset, int origin);
+	virtual bool ChangeSize(int size);
+	virtual int CopyFromStream(GFile* source, int count);
+	virtual bool Close();
+
+	char* mPath;                   // 0x10
+	bool mValid;                   // 0x14
+	void* mFile;                   // 0x18
+	int mFlags;                    // 0x1C
+	int mError;                    // 0x20
+	int mUnknown24;                // 0x24
+};
+
 #endif

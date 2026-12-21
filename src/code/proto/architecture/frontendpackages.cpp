@@ -332,5 +332,15 @@ namespace proto
 	}
 }
 
+namespace container
+{
+	// FUNCTION: ENGINE 0x104E1D10
+	template char* StringC<256>::Data();
+	// FUNCTION: ENGINE 0x104E1D20
+	template const char* StringC<256>::ConstData() const;
+	// FUNCTION: ENGINE 0x104E1D30
+	template int StringC<256>::Capacity() const;
+}
+
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x104E1D00

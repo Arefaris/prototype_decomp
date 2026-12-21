@@ -991,6 +991,20 @@ namespace pure3d
 // FUNCTION: ENGINE 0x10D89210
 // FUNCTION: ENGINE 0x10D89220
 
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x10771490
+	ParameterHandlerTypeless* ProtoTranslucentPassBase::GetParameterHandler()
+	{
+		return &parameters;
+	}
+
+	// FUNCTION: ENGINE 0x1076F9B0
+	void ProtoMidgroundPass::VisitChildren(void* context)
+	{
+	}
+}
+
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10764E30
 // FUNCTION: ENGINE 0x10765490

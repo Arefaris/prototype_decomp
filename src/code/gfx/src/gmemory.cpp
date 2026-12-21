@@ -179,3 +179,43 @@ int Unknown10968AD0()
 {
 	return 0;
 }
+
+// FUNCTION: ENGINE 0x10965230
+void* GStandardAllocator::Alloc(unsigned int size)
+{
+	return Unknown10964DF0(size, 0, 0);
+}
+
+// FUNCTION: ENGINE 0x10965250
+void GStandardAllocator::Free(void* block)
+{
+	Unknown10965020(block, 0);
+}
+
+// FUNCTION: ENGINE 0x10965260
+void* GStandardAllocator::AllocAligned(unsigned int size, unsigned int alignment, unsigned int extra)
+{
+	if (alignment == 0)
+	{
+		alignment = 4;
+	}
+	return Unknown10964DF0(size, alignment, extra);
+}
+
+// FUNCTION: ENGINE 0x10965280
+void GStandardAllocator::FreeAligned(void* block)
+{
+	Unknown10965020(block, 1);
+}
+
+// FUNCTION: ENGINE 0x109655D0
+int GStandardBlockAllocator::Unknown10()
+{
+	return (int)((char*)this + 8);
+}
+
+// FUNCTION: ENGINE 0x10965640
+int GStandardAllocator::Unknown10()
+{
+	return (int)((char*)this + 0x510);
+}

@@ -16,10 +16,14 @@ namespace audio
 	class RendererImpl : public RenderDriverModelHarness
 	{
 	public:
+		// Slot 1: the value at 0x68 (name guessed)
+		virtual int Slot1();
+
 		unsigned char unknown4[0x48];
 		RendererDriver* driver;  // 0x4C: the driver in use
 		unsigned char unknown50[4];
 		om::TreeHead drivers;  // 0x54: the drivers the renderer may use, ordered by name
+		int unknown68;           // 0x68
 	};
 
 	class Renderer

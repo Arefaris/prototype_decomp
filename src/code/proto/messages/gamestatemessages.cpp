@@ -1,4 +1,5 @@
 #include "code/proto/messages/gamestatemessages.h"
+#include "code/proto/savegamemanager.h"
 #include "code/engine/luaenvironmentmessage.h"
 #include "code/proto/scenariomessages.h"
 
@@ -309,4 +310,34 @@ void Unknown1047F780()
 // FUNCTION: ENGINE 0x1047F8F0
 void Unknown1047F8F0()
 {
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1047F940
+	bool GameDataBaseClient::Slot0(int argument0, int argument1, int argument2)
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1047F950
+	bool GameDataBaseClient::Slot1(int argument)
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1047F960
+	void GameDataBaseClient::Slot2(int argument)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1047F970
+	void GameDataBaseClient::Slot3(bool result)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1047F980
+	void GameDataBaseClient::Slot4(bool result)
+	{
+	}
 }

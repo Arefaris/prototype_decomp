@@ -659,6 +659,24 @@ namespace container
 		StringLiteral literal(other);
 		return EndsWith(literal, caseSensitive);
 	}
+
+	// FUNCTION: ENGINE 0x104AA700
+	char* StringLiteral::Data()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x104AA710
+	const char* StringLiteral::ConstData() const
+	{
+		return text;
+	}
+
+	// FUNCTION: ENGINE 0x104AA720
+	int StringLiteral::Capacity() const
+	{
+		return 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

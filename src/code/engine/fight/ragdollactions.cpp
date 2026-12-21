@@ -358,6 +358,22 @@ namespace engine
 		return new PowerRagdollByAnimationAction(this, handle);
 	}
 
+	// FUNCTION: ENGINE 0x1092E070
+	void PowerRagdollByPoseAction::Slot6()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1092E060
+	bool PowerRagdollByPoseAction::Slot7(int arg, float value)
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1092E0F0
+	void PowerRagdollByAnimationAction::Slot6()
+	{
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

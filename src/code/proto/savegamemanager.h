@@ -17,9 +17,9 @@ namespace engine
 	class GameDataBaseClient
 	{
 	public:
-		virtual void Slot0();
-		virtual void Slot1();
-		virtual void Slot2();
+		virtual bool Slot0(int argument0, int argument1, int argument2);
+		virtual bool Slot1(int argument);
+		virtual void Slot2(int argument);
 		virtual void Slot3(bool result);
 		virtual void Slot4(bool result);
 	};
@@ -32,9 +32,9 @@ namespace proto
 	public:
 		// The overrides of the base class's slots: 0x1047FEE0, 0x1047FEF0 and 0x1047FF00 (other ranges), 0x10480000 and
 		// 0x10480020; the destructor is the last slot (deleting destructor 0x10487D70)
-		virtual void Slot0();
-		virtual void Slot1();
-		virtual void Slot2();
+		virtual bool Slot0(int argument0, int argument1, int argument2);
+		virtual bool Slot1(int argument);
+		virtual void Slot2(int argument);
 		virtual void Slot3(bool result);
 		virtual void Slot4(bool result);
 		virtual ~SaveGameManager();

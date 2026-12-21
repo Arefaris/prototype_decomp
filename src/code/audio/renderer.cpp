@@ -43,6 +43,12 @@ namespace om
 
 namespace audio
 {
+	// FUNCTION: ENGINE 0x105D11C0
+	int RendererImpl::Slot1()
+	{
+		return unknown68;
+	}
+
 	// The folddown of the 8 mixer bins (L, R, C, LFE, Ls, Rs, Lb, Rb) to the device channels (0x105E4CD0). The
 	// engine's table at 0x10E30E58 has one operation list per FoldDownType: each op is {kind, value, a, b}:
 	// 1 scales bin a by value, 2 adds bin b * value to bin a, 3 zeroes bin a. The types: Off and 7.1 have no

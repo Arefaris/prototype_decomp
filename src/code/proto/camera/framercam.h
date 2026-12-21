@@ -3,15 +3,23 @@
 #ifndef PROTO_CAMERA_FRAMERCAM_H
 #define PROTO_CAMERA_FRAMERCAM_H
 
+#include "code/engine/camera/camera.h"
+
 namespace proto
 {
 	// proto::FramerCam (RTTI name): the camera of the framer
-	class FramerCam
+	class FramerCam : public engine::camera::Camera
 	{
 	public:
+		// vftable slot 4: the flag at 0x7C (name guessed)
+		virtual bool Slot4();
+
 		// 0x10347A90 / 0x10347AA0: counts the blocks that keep the framer from moving the camera
 		void AddBlock();
 		void RemoveBlock();
+
+		unsigned char unknown48[0x7C - 0x48];
+		bool unknown7C;
 	};
 }
 
