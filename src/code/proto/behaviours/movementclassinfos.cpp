@@ -197,3 +197,9 @@ namespace proto
 		return &sList;
 	}
 }
+
+// Kept copies (inline members, template instances and compiler-generated functions of this unit):
+// FUNCTION: ENGINE 0x103D7A10
+// FUNCTION: ENGINE 0x103DA740
+// FUNCTION: ENGINE 0x103E71E0
+// FUNCTION: ENGINE 0x103FC4C0

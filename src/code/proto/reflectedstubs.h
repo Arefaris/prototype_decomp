@@ -750,7 +750,8 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
+		math::Vector cameraPosition;  // +0xC
+		float cameraFOV;  // +0x18
 	};
 
 }
