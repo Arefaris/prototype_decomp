@@ -42,6 +42,18 @@ namespace engine
 	{
 	}
 
+	// 0x1088A690 (another part of this unit, not reconstructed)
+	void Unknown1088A690();
+	// What the pause state sets after the messages are cleared (name unknown)
+	extern int gUnknown11316E5C;
+
+	// FUNCTION: ENGINE 0x1088A9D0
+	void Unknown1088A9D0(int value)
+	{
+		Unknown1088A690();
+		gUnknown11316E5C = value;
+	}
+
 	// FUNCTION: ENGINE 0x1088AA30
 	void Unknown1088AA30()
 	{

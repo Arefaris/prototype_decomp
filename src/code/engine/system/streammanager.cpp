@@ -4,6 +4,7 @@
 #include "code/core/heap.h"
 #include "code/engine/system/streamdriverbehaviour.h"
 #include "code/engine/fight/trackfactory.h"
+#include "code/engine/frontend/feeventhandler.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/system/streampackage.h"
 #include "code/engine/system/streamtrigger.h"
@@ -710,6 +711,13 @@ namespace engine
 	{
 		gStreamManager->slotGroupMap->Insert(((pure3d::ContextName*)&group->name)->GetHash(),
 			(engine::render::Drawable*)group);
+	}
+
+	// FUNCTION: ENGINE 0x1082EA10
+	void UnregisterSlotGroup(StreamSlotGroup* group)
+	{
+		reinterpret_cast<FEEventMap*>(gStreamManager->slotGroupMap)->Remove(((pure3d::ContextName*)&group->name)->GetHash(),
+			(char*)group);
 	}
 }
 

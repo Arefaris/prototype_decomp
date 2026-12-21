@@ -54,11 +54,17 @@ namespace engine
 			void AddA(float a, float b, float c, const math::Vector* vector, int index);
 			void AddB(float a, float b, float c, float d, const math::Vector* vector, int index);
 			void SetParameter(float value);
+			// 0x108D51C0 / 0x108D51A0 / 0x108D4AA0: the parameter's step of the second and of the first list (names guessed)
+			void SetParameterB(float value);
+			void SetParameterA(float value);
+			void Step(float value, void* records, int count);
 			// 0x108D4FC0: the offset of the history at time, written to matrix; false when it holds nothing (name and
 			// parameters guessed)
 			bool Evaluate(float time, bool all, math::Matrix* matrix);
 
-			unsigned char unknown0[0x6e8];
+			// 32 records of 0x34 bytes of the second list, then 2 of the first
+			unsigned char unknown0[0x680];
+			unsigned char unknown680[0x68];
 			int unknown6E8;
 			int unknown6EC;
 		};

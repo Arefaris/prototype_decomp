@@ -7,6 +7,27 @@
 
 namespace engine
 {
+	// Set by the movie player around a movie (name unknown)
+	extern bool gUnknown111CAA18;
+	// The handle of the first display (name guessed)
+	extern int gFirstDisplay;
+
+	// FUNCTION: ENGINE 0x1085F920
+	void Unknown1085F920(bool value)
+	{
+		gUnknown111CAA18 = value;
+	}
+
+	// FUNCTION: ENGINE 0x1085FBF0
+	int* GetFirstDisplay(int* out)
+	{
+		*out = gFirstDisplay;
+		return out;
+	}
+}
+
+namespace engine
+{
 	namespace render
 	{
 		// FUNCTION: ENGINE 0x1085FDB0

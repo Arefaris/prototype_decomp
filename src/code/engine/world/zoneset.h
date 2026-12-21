@@ -30,6 +30,10 @@ namespace engine
 		// 0x108951F0: takes a zone away that was added (name unknown; the advertisement mappings hand it the word they
 		// keep at +0x90)
 		void Unknown108951F0(void* zone);
+		// 0x10894E30 / 0x10894E60 / 0x10894F90 (not reconstructed; names and parameters guessed)
+		void Unknown10894E30(void* zone, int first, int second, float third);
+		void Unknown10894E60();
+		void Unknown10894F90();
 
 		int unknown0;
 		const char* name;  // +4
@@ -40,6 +44,9 @@ namespace engine
 		int unknown18;
 		unsigned int total;  // +0x1C
 		unsigned int largest;  // +0x20
+		unsigned char unknown24[0x78 - 0x24];
+		// The zones that were added, linked through the word at +0x10 of each
+		void* zones;  // +0x78
 	};
 
 	// 0x10894830
