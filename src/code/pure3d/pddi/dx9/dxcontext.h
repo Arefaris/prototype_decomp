@@ -152,6 +152,24 @@ namespace pure3d
 		unsigned int stamp;
 	};
 
+	// The base of the device extensions (RTTI pure3d::pddiExtension, one slot: the deleting destructor)
+	class pddiExtension
+	{
+	public:
+		virtual ~pddiExtension();
+	};
+
+	// The memory imager extension (RTTI pure3d::pddiExtMemoryImager, five slots)
+	class pddiExtMemoryImager : public pddiExtension
+	{
+	public:
+		virtual void Slot1() = 0;
+		// Slot 2: nothing (name guessed)
+		virtual int Slot2(int argument0, int argument1, int argument2);
+		virtual void Slot3() = 0;
+		virtual void Slot4() = 0;
+	};
+
 	// The shader a draw goes through: the draw's own or the context's (RTTI dxShader; its slots 4 and 6 are the
 	// ones the context uses)
 	class dxShader : public pddiShaderCommon
