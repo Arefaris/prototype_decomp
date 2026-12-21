@@ -101,8 +101,18 @@ namespace engine
 		RagdollBehaviour(engine::GameObject* owner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// vftable slot 1 (0x10927CC0) and Update (0x109276D0)
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		// Parts of the two (not reconstructed; names unknown)
+		void Unknown10925140();
+		void Unknown109266C0(float dt);
+		void Unknown10926790(float dt);
+		void Unknown10927A00();
+		void Unknown10927A30();
 
-		unsigned char unknownC[8];
+		engine::BaseAttribute* physicsObjectAttribute;  // +0xC
+		engine::BaseAttribute* drawableAttribute;  // +0x10
 		ravenphysics::PhysicsObjectFactory* ragdollFactory;  // +0x14
 		ravenphysics::PhysicsObjectFactory* lowLODRagdollFactory;  // +0x18
 		ravenphysics::PhysicsObjectFactory* ragdoll;  // +0x1C

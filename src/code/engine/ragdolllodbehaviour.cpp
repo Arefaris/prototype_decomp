@@ -153,6 +153,35 @@ namespace engine
 		}
 	}
 
+	// FUNCTION: ENGINE 0x109276D0
+	void RagdollBehaviour::Update(float dt, unsigned short mask)
+	{
+		if (!(0.00001f >= dt))
+		{
+			if (mask == 0x20)
+			{
+				Unknown109266C0(dt);
+			}
+			else if (mask == 0x40)
+			{
+				Unknown10926790(dt);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10927CC0
+	void RagdollBehaviour::Slot1()
+	{
+		physicsObjectAttribute = owner->FindAttribute(gPhysicsObjectAttributeName);
+		drawableAttribute = owner->FindAttribute(proto::gDrawableAttributeName);
+		if (createRagdollPhysicsObject)
+		{
+			Unknown10927A30();
+		}
+		Unknown10925140();
+		Unknown10927A00();
+	}
+
 	// FUNCTION: ENGINE 0x109274D0
 	content::MemberList* RagdollLODBehaviour::GetMembers()
 	{
