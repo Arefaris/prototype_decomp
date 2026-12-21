@@ -363,6 +363,32 @@ template dtask::CopyCommand* dtask::AllocateCommand<dtask::CopyCommand>();
 // EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register)
 template dtask::CompressorLimiterCommand* dtask::AllocateCommand<dtask::CompressorLimiterCommand>();
 
+	// FUNCTION: ENGINE 0x105C5420
+	void Unknown105C5420()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5DB0
+	void Unknown105C5DB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5DD0
+	void Unknown105C5DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5E40
+	void Unknown105C5E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5F00
+	void Unknown105C5F00()
+	{
+	}
+}
+
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x105C4AE0
 // FUNCTION: ENGINE 0x105C4F40

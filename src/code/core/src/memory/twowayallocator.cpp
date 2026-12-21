@@ -405,6 +405,31 @@ namespace core
 	void Unknown10645720()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1063D450
+	void Unknown1063D450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D460
+	void Unknown1063D460()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D710
+	void Unknown1063D710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D720
+	void Unknown1063D720()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D730
+	void Unknown1063D730()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

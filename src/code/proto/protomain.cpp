@@ -148,6 +148,25 @@ namespace proto
 	core::Name<core::CaseSensitiveKey> gGroupName11316F28("NISStreamGroup", 0);
 	core::Name<core::CaseSensitiveKey> gGroupName11316F58("NISAnimStreamGroup", 0);
 
+	// FUNCTION: ENGINE 0x104E1E20
+	void Unknown104E1E20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E1E90
+	void Unknown104E1E90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E1EA0
+	void Unknown104E1EA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D85900
+	void Unknown10D85900()
+	{
+	}
 }
 
 namespace proto

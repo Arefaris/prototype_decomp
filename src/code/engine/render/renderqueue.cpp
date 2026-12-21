@@ -127,5 +127,55 @@ namespace engine
 					return 0;
 				}
 #endif
+
+		// FUNCTION: ENGINE 0x1085F5F0
+		void Unknown1085F5F0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F600
+		void Unknown1085F600()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F610
+		void Unknown1085F610()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F640
+		void Unknown1085F640()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F840
+		void Unknown1085F840()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F860
+		void Unknown1085F860()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F870
+		void Unknown1085F870()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F880
+		void Unknown1085F880()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085F900
+		void Unknown1085F900()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1085FC60
+		void Unknown1085FC60()
+		{
+		}
 	}
 }

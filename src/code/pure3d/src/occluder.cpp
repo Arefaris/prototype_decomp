@@ -208,6 +208,28 @@ namespace pure3d
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x107810E0
+	void Unknown107810E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10781110
+	void Unknown10781110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10781230
+	void Unknown10781230()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107816B0
+	const char* Unknown107816B0()
+	{
+		return "1.2.3.0-ATG";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

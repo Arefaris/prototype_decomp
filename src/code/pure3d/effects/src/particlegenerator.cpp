@@ -848,4 +848,34 @@ namespace pure3d
 		ParticleGenerator::Update(data);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10747B70
+	int Unknown10747B70()
+	{
+		return 6;
+	}
+
+	// FUNCTION: ENGINE 0x10747B80
+	int Unknown10747B80()
+	{
+		return 2;
+	}
+
+	// FUNCTION: ENGINE 0x10747B90
+	int Unknown10747B90()
+	{
+		return 3;
+	}
+
+	// FUNCTION: ENGINE 0x10747BA0
+	int Unknown10747BA0()
+	{
+		return 2;
+	}
+
+	// FUNCTION: ENGINE 0x10747BB0
+	int Unknown10747BB0()
+	{
+		return 1;
+	}
 }

@@ -229,6 +229,31 @@ namespace content
 	void Unknown10292620()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10291DD0
+	void Unknown10291DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10291E50
+	void Unknown10291E50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10291ED0
+	void Unknown10291ED0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10291EE0
+	void Unknown10291EE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10291EF0
+	void Unknown10291EF0()
+	{
+	}
 }
 
 namespace engine
@@ -398,6 +423,21 @@ namespace engine
 
 	// FUNCTION: ENGINE 0x1029E580
 	void Unknown1029E580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1029E7B0
+	void Unknown1029E7B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1029E7C0
+	void Unknown1029E7C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1029E7D0
+	void Unknown1029E7D0()
 	{
 	}
 }

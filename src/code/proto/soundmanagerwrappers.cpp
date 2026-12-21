@@ -24,6 +24,42 @@ namespace audio
 	{
 		return a > b ? a : b;
 	}
+	// FUNCTION: ENGINE 0x1049BDF0
+	const char* Unknown1049BDF0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1049BE70
+	const char* Unknown1049BE70()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1049BE80
+	const char* Unknown1049BE80()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1049BE90
+	const char* Unknown1049BE90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1049BEA0
+	const char* Unknown1049BEA0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1049BEB0
+	const char* Unknown1049BEB0()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

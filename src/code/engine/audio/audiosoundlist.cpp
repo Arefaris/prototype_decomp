@@ -161,4 +161,46 @@ namespace engine
 	void Unknown1086E500()
 	{
 	}
+	// FUNCTION: ENGINE 0x1086E150
+	const char* Unknown1086E150()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E190
+	const char* Unknown1086E190()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E1C0
+	const char* Unknown1086E1C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E240
+	const char* Unknown1086E240()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E280
+	const char* Unknown1086E280()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E2B0
+	const char* Unknown1086E2B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1086E580
+	const char* Unknown1086E580()
+	{
+		return "";
+	}
+
 }

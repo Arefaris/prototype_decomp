@@ -568,6 +568,52 @@ namespace om
 	{
 		return 8;
 	}
+
+	// FUNCTION: ENGINE 0x105E50F0
+	void Unknown105E50F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E5100
+	int Unknown105E5100()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105E5110
+	void Unknown105E5110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8700
+	void Unknown105E8700()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8710
+	void Unknown105E8710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8730
+	void Unknown105E8730()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8750
+	void Unknown105E8750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8780
+	void Unknown105E8780()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E8F80
+	void Unknown105E8F80()
+	{
+	}
 }
 
 namespace om

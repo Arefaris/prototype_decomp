@@ -120,6 +120,77 @@ namespace om
 	template Command1<void,String>* CommandMember1<DynamicProperty<String>,DynamicProperty<String>,void,String>::Create(DynamicProperty<String>*, CommandMember1<DynamicProperty<String>,DynamicProperty<String>,void,String>::Function);
 	template DelegatePropertyBase* DynamicProperty<String>::CreateDelegate();
 	template DynamicProperty<String>::DynamicProperty(const ClassName&, String);
+
+	// FUNCTION: ENGINE 0x108556E0
+	void Unknown108556E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108556F0
+	void Unknown108556F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10855700
+	const char* Unknown10855700()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10855710
+	const char* Unknown10855710()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10855740
+	const char* Unknown10855740()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108557A0
+	const char* Unknown108557A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10855810
+	const char* Unknown10855810()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10855830
+	const char* Unknown10855830()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10855880
+	const char* Unknown10855880()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108561D0
+	const char* Unknown108561D0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10856210
+	const char* Unknown10856210()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10856230
+	const char* Unknown10856230()
+	{
+		return "";
+	}
+
 }
 
 namespace engine

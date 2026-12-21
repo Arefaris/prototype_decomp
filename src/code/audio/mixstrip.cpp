@@ -135,6 +135,34 @@ namespace audio
 	{
 	Unknown105CF7C0();
 }
+
+	// FUNCTION: ENGINE 0x105C25A0
+	void Unknown105C25A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C25B0
+	void Unknown105C25B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C28B0
+	const char* Unknown105C28B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C2900
+	const char* Unknown105C2900()
+	{
+		return "";
+	}
+
+
+	// FUNCTION: ENGINE 0x105D0FF0
+	void Unknown105D0FF0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

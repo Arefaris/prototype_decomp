@@ -240,6 +240,98 @@ namespace proto
 	{
 		return *(float*)((char*)this + 0x5FC);
 	}
+
+	// FUNCTION: ENGINE 0x1040B8D0
+	void Unknown1040B8D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B960
+	void Unknown1040B960()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B9F0
+	void Unknown1040B9F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BDC0
+	void Unknown1040BDC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BE00
+	void Unknown1040BE00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF20
+	void Unknown1040BF20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF50
+	void Unknown1040BF50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF60
+	void Unknown1040BF60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF70
+	void Unknown1040BF70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF80
+	void Unknown1040BF80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BF90
+	void Unknown1040BF90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BFA0
+	void Unknown1040BFA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BFB0
+	void Unknown1040BFB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BFC0
+	void Unknown1040BFC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BFD0
+	void Unknown1040BFD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BFF0
+	void Unknown1040BFF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040C270
+	int Unknown1040C270()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1040C280
+	int Unknown1040C280()
+	{
+		return 0;
+	}
 }
 
 namespace proto

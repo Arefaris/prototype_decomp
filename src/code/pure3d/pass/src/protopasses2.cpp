@@ -644,6 +644,58 @@ namespace pure3d
 	void Unknown10770400()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107683B0
+	void Unknown107683B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107683C0
+	void Unknown107683C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10768D70
+	void Unknown10768D70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107698C0
+	void Unknown107698C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076B610
+	void Unknown1076B610()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076B620
+	void Unknown1076B620()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076B630
+	void Unknown1076B630()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076B670
+	int Unknown1076B670()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1076B680
+	int Unknown1076B680()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x107A6570
+	void Unknown107A6570()
+	{
+	}
 }
 
 // ---- the instances of the parameter handlers ----

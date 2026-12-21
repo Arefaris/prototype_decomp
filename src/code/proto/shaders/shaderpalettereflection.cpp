@@ -16,6 +16,26 @@ namespace content
 {
 	template<> void EnumInfo<proto::ShaderPaletteEntryType>::Get(const char** name, const EnumValue** values, int* count,
 		const char** code);
+
+	// FUNCTION: ENGINE 0x10D82B40
+	void Unknown10D82B40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82B50
+	void Unknown10D82B50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82B60
+	void Unknown10D82B60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82B70
+	void Unknown10D82B70()
+	{
+	}
 }
 
 namespace proto
@@ -33,6 +53,21 @@ namespace proto
 		{ "EntryType_Float4", 1 },
 		{ "EntryType_Colour", 2 }
 	};
+
+	// FUNCTION: ENGINE 0x1007F440
+	void Unknown1007F440()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10080880
+	void Unknown10080880()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E5300
+	void Unknown102E5300()
+	{
+	}
 }
 
 namespace content

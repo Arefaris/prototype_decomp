@@ -482,4 +482,74 @@ namespace core
 		while (!(tasks->flags & 1));
 		return count;
 	}
+
+	// FUNCTION: ENGINE 0x10B81C20
+	void Unknown10B81C20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B81C30
+	void Unknown10B81C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B81C40
+	bool Unknown10B81C40()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10B81C50
+	bool Unknown10B81C50()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10B81C60
+	int Unknown10B81C60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81C70
+	int Unknown10B81C70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81C80
+	int Unknown10B81C80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81C90
+	int Unknown10B81C90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81CA0
+	int Unknown10B81CA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81CB0
+	int Unknown10B81CB0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81CC0
+	int Unknown10B81CC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B81CD0
+	int Unknown10B81CD0()
+	{
+		return 0;
+	}
 }

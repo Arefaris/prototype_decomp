@@ -623,6 +623,24 @@ namespace music
 	void Unknown105D5160()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105D2E10
+	void Unknown105D2E10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D51B0
+	const char* Unknown105D51B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105D51C0
+	const char* Unknown105D51C0()
+	{
+		return "";
+	}
+
 }
 
 namespace music
@@ -1181,6 +1199,38 @@ namespace om
 	template<> void MetaClass<music::CueEventSetFade>::Slot6(void* object)
 	{
 		delete static_cast<music::CueEventSetFade*>(object);
+	}
+
+	// FUNCTION: ENGINE 0x105E5120
+	int Unknown105E5120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105E5130
+	void Unknown105E5130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E5140
+	int Unknown105E5140()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105E5150
+	void Unknown105E5150()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F88F0
+	void Unknown105F88F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F8900
+	void Unknown105F8900()
+	{
 	}
 }
 

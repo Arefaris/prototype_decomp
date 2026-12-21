@@ -269,6 +269,39 @@ namespace proto
 	void Unknown100773E0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1005DCE0
+	int Unknown1005DCE0()
+	{
+		return 1;
+	}
+
+	// FUNCTION: ENGINE 0x1006A1D0
+	void Unknown1006A1D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1006A1E0
+	void Unknown1006A1E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1006A270
+	int Unknown1006A270()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1006A280
+	int Unknown1006A280()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10076210
+	void Unknown10076210()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

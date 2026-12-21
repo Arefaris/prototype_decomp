@@ -306,4 +306,65 @@ void* GetPngIoPointer(void* data)
 {
 	return *reinterpret_cast<void**>(reinterpret_cast<char*>(data) + 0x54);
 }
+
+	// FUNCTION: ENGINE 0x10782C10
+	void Unknown10782C10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107823F0
+	const char* Unknown107823F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x107921E0
+	const char* Unknown107921E0()
+	{
+		return "\n libpng version 1.2.8 - December 3, 2004\n   Copyright (c) 1998-2004 Glenn Randers-Pehrson\n   Copyright (c) 1996-1997 Andreas Dilger\n   Copyright (c) 1995-1996 Guy Eric Schalnat, Group 42, Inc.\n";
+	}
+
+	// FUNCTION: ENGINE 0x107921F0
+	const char* Unknown107921F0()
+	{
+		return "1.2.8";
+	}
+
+	// FUNCTION: ENGINE 0x10792200
+	const char* Unknown10792200()
+	{
+		return "1.2.8";
+	}
+
+	// FUNCTION: ENGINE 0x10792210
+	const char* Unknown10792210()
+	{
+		return " libpng version 1.2.8 - December 3, 2004 (header)\n";
+	}
+
+
+	// FUNCTION: ENGINE 0x10782C20
+	void Unknown10782C20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10782C30
+	void Unknown10782C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10782EE0
+	void Unknown10782EE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10782EF0
+	void Unknown10782EF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10782F00
+	void Unknown10782F00()
+	{
+	}
 }

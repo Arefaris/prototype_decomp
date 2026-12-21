@@ -46,6 +46,61 @@ namespace pure3d
 			{
 				return false;
 			}
+
+			// FUNCTION: ENGINE 0x10721880
+			void Unknown10721880()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x107218F0
+			void Unknown107218F0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721960
+			void Unknown10721960()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x107219D0
+			void Unknown107219D0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721A40
+			void Unknown10721A40()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721AC0
+			void Unknown10721AC0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721B50
+			void Unknown10721B50()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721D20
+			void Unknown10721D20()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721D30
+			void Unknown10721D30()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721D40
+			void Unknown10721D40()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10721D50
+			void Unknown10721D50()
+			{
+			}
 		}
 	}
 }

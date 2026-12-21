@@ -912,6 +912,11 @@ namespace audio
 	}
 }
 
+	// FUNCTION: ENGINE 0x105C6D30
+	void Unknown105C6D30()
+	{
+	}
+
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10AAE4A0
 // FUNCTION: ENGINE 0x10AAE4D0

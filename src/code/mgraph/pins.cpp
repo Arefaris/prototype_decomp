@@ -1674,6 +1674,42 @@ namespace mgraph
 	template mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::InputPin(void*, Name<CaseSensitive64BitKey> const*, int, int, mgraph::Packet<DynamicArray<Complex,unsigned short> >);
 	// FUNCTION: ENGINE 0x10B10550
 	template mgraph::InputPin<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::~InputPin();
+	// FUNCTION: ENGINE 0x10AB0930
+	const char* Unknown10AB0930()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0D3A0
+	const char* Unknown10B0D3A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0E990
+	const char* Unknown10B0E990()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0FF80
+	const char* Unknown10B0FF80()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B33DD0
+	const char* Unknown10B33DD0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B345B0
+	const char* Unknown10B345B0()
+	{
+		return "";
+	}
+
 }
 
 namespace om

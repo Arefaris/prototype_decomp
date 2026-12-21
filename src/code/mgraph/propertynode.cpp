@@ -1032,6 +1032,48 @@ namespace mgraph
 	template void mgraph::PropertyPropertyDelegate<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Set(DynamicArray<Complex,unsigned short>);
 	// FUNCTION: ENGINE 0x10B408B0
 	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::SetNumChannels(unsigned int);
+
+	// FUNCTION: ENGINE 0x10B138A0
+	const char* Unknown10B138A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B147E0
+	const char* Unknown10B147E0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B163C0
+	const char* Unknown10B163C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B39C80
+	const char* Unknown10B39C80()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B3CD30
+	const char* Unknown10B3CD30()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B3E5E0
+	const char* Unknown10B3E5E0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B6D370
+	const char* Unknown10B6D370()
+	{
+		return "";
+	}
 }
 
 namespace om

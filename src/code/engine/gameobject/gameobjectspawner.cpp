@@ -188,6 +188,51 @@ namespace engine
 	// FUNCTION: ENGINE 0x107F2330
 	// FUNCTION: ENGINE 0x107F24A0
 	// FUNCTION: ENGINE 0x107F24C0
+
+	// FUNCTION: ENGINE 0x10299560
+	void Unknown10299560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102995E0
+	void Unknown102995E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299670
+	void Unknown10299670()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102996F0
+	void Unknown102996F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299700
+	void Unknown10299700()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299710
+	void Unknown10299710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299730
+	void Unknown10299730()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299740
+	void Unknown10299740()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10299750
+	void Unknown10299750()
+	{
+	}
 }
 
 namespace engine
