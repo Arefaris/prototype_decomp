@@ -115579,6 +115579,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10B6D450@mgraph@@YAPBDXZ = 0x10B6D450 ; function size:0x6 | mgraph::Unknown10B6D450 (const_int: name, unit and free-function signature are guesses; returns a string literal decoded from the PE target)
 ?Unknown10B74A90@mgraph@@YAPBDXZ = 0x10B74A90 ; function size:0x6 | mgraph::Unknown10B74A90 (const_int: name, unit and free-function signature are guesses; returns a string literal decoded from the PE target)
 ?Unknown10B70C00@mgraph@@YAPBDXZ = 0x10B70C00 ; function size:0x6 | mgraph::Unknown10B70C00 (const_int: name, unit and free-function signature are guesses; returns a string literal decoded from the PE target)
+<<<<<<< HEAD
 ?Unknown102EE990@proto@@YAXXZ = 0x102EE990 ; function size:0x1 | proto::Unknown102EE990 (empty_void: name, unit and free-function signature are guesses)
 ?Unknown10D8B470@content@@YAXXZ = 0x10D8B470 ; function size:0x1 | content::Unknown10D8B470 (empty_void: name, unit and free-function signature are guesses)
 ?Unknown10D8B4A0@engine@@YAXXZ = 0x10D8B4A0 ; function size:0x1 | engine::Unknown10D8B4A0 (empty_void: name, unit and free-function signature are guesses)
@@ -115763,3 +115764,13 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10887D60@OLSGameMessage@engine@@QAEXE@Z = 0x10887D60 ; function size:0xA | engine::OLSGameMessage::Unknown10887D60 (field_set: the class is the one its unit's neighbours have, the method name is a guess)
 ?Unknown108FECF0@VariableSimRateDefault@engine@@QAEXH@Z = 0x108FECF0 ; function size:0xD | engine::VariableSimRateDefault::Unknown108FECF0 (field_set: the class is the one its unit's neighbours have, the method name is a guess)
 ?Unknown1027E8D0@ResetTargetClassMessage@proto@@QAEXE@Z = 0x1027E8D0 ; function size:0xD | proto::ResetTargetClassMessage::Unknown1027E8D0 (field_set_8: the class is the one its unit's neighbours have, the method name is a guess)
+=======
+?gLoadJobLock@content@@3PAEA = 0x11276A6C ; data | content load job lock (critical section) (name guess)
+?gLoadThreadData@content@@3HA = 0x112769B0 ; data size:0x4 | content load thread data (name guess)
+?Unknown10606D70@LoadManager@content@@QAEXH@Z = 0x10606D70 ; function size:0x17 | content::LoadManager::Unknown10606D70 (name guess)
+?gMissionObjectivesManager@proto@@3PAVMissionObjectivesManager@1@A = 0x1126CCC8 ; data size:0x4 | proto::gMissionObjectivesManager (name guess)
+??0MissionObjectivesManager@proto@@QAE@XZ = 0x104BD6B0 ; function size:0x3CA | proto::MissionObjectivesManager::MissionObjectivesManager (name guess)
+??1MissionObjectivesManager@proto@@QAE@XZ = 0x104BCB60 ; function size:0x48 | proto::MissionObjectivesManager::~MissionObjectivesManager (name guess)
+?SetNumChannels@?$Switch@V?$Packet@M@mgraph@@@mgraph@@UAEXI@Z = 0x10B45390 ; function size:0x14F | mgraph::Switch<Packet<float> >::SetNumChannels (name guess)
+?SetNumChannels@?$Switch@V?$Packet@VVector@om@@@mgraph@@@mgraph@@UAEXI@Z = 0x10B46800 ; function size:0x15D | mgraph::Switch<Packet<Vector> >::SetNumChannels (name guess)
+>>>>>>> oc/part2

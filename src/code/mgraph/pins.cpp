@@ -1530,6 +1530,14 @@ namespace mgraph
 	template void mgraph::OutputPin<mgraph::Packet<bool> >::Slot3(unsigned int, void*);
 	// FUNCTION: ENGINE 0x10B5C130
 	template void mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::Slot3(unsigned int, void*);
+	// FUNCTION: ENGINE 0x10B4E9C0
+	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::GetPacketType();
+	// FUNCTION: ENGINE 0x10B4E9D0
+	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::GetPacketTypeCached();
+	// FUNCTION: ENGINE 0x10B4E940
+	template void mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B4EAA0
+	template mgraph::OutputPin<mgraph::Packet<mgraph::EnvelopeData> >::~OutputPin();
 	// FUNCTION: ENGINE 0x10B5C1A0
 	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::Slot3(unsigned int, void*);
 	// FUNCTION: ENGINE 0x10B05370

@@ -32,6 +32,11 @@ namespace content
 		LoadInventory* GetInventory();
 		// 0x10608B40: takes the stream the job reads from
 		void SetStream(LoadStream* stream);
+
+		unsigned char unknown4[16];
+		int status;  // +0x14: 3 once the load is done (name guess)
+		LoadInventory* inventory;  // +0x18
+		LoadStream* stream;  // +0x1C
 	};
 
 	class LoadManager
@@ -56,10 +61,15 @@ namespace content
 		void Idle();
 		// 0x10606D30: whether the calling thread is the loading thread (it reads nothing of the object)
 		bool IsCurrentThread();
+		void Unknown10606D70(int unused);
 	};
 
 	// 0x11276A64
 	extern LoadManager* gLoadManager;
+	// 0x11276A6C: the critical section GetStatus reads the status under (name guess)
+	extern unsigned char gLoadJobLock[24];
+	// 0x112769B0: its address is the loading thread's thread-local data value (name guess)
+	extern int gLoadThreadData;
 }
 
 #endif

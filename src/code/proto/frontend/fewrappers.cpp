@@ -126,7 +126,13 @@ namespace proto
 		{
 			MissionObjectivesStatusFirst
 		};
+
+		MissionObjectivesManager();
+		~MissionObjectivesManager();
+
+		char unknown0[0xF88];
 	};
+	MissionObjectivesManager* gMissionObjectivesManager;
 	class StaticMarkerFilter
 	{
 	};
@@ -868,6 +874,12 @@ namespace proto
 			unknown10 = false;
 			engine::RemoveRealTimeTask(this);
 		}
+	}
+
+	// FUNCTION: ENGINE 0x104BDB70
+	void CreateMissionObjectivesManager()
+	{
+		gMissionObjectivesManager = new MissionObjectivesManager();
 	}
 }
 

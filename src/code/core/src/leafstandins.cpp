@@ -3,6 +3,9 @@
 #include "code/core/interlocked.h"
 #include "code/core/memutils.h"
 #include "code/core/leafstandins.h"
+#include "code/core/criticalsection.h"
+#include "code/content/chunkhandler.h"
+#include "code/content/loadmanager.h"
 
 namespace leaf
 {
@@ -997,5 +1000,52 @@ namespace leaf
 	int Unknown10613BD0()
 	{
 		return 1;
+	}
+}
+
+namespace content
+{
+	// FUNCTION: ENGINE 0x106089D0
+	LoadInventory* LoadJob::GetInventory()
+	{
+		return inventory;
+	}
+
+	// FUNCTION: ENGINE 0x106089E0
+	int LoadJob::GetStatus()
+	{
+		core::CriticalSectionEnter(gLoadJobLock);
+		int result = status;
+		core::CriticalSectionLeave(gLoadJobLock);
+		return result;
+	}
+
+	// FUNCTION: ENGINE 0x10608B40
+	void LoadJob::SetStream(LoadStream* newStream)
+	{
+		if (newStream != 0)
+		{
+			newStream->AddRef();
+		}
+		if (stream != 0)
+		{
+			stream->Release();
+		}
+		stream = newStream;
+	}
+
+	// FUNCTION: ENGINE 0x106070B0
+	void LoadManager::Yield()
+	{
+		Unknown10606D70(1);
+	}
+
+	// FUNCTION: ENGINE 0x10606D70
+	void LoadManager::Unknown10606D70(int unused)
+	{
+		if (core::GetThreadData() != (int)&gLoadThreadData)
+		{
+			core::ThreadSleep(0);
+		}
 	}
 }
