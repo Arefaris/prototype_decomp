@@ -20,19 +20,10 @@ namespace core
 
 	struct MemoryAllocatorMalloc : IMemoryAllocator
 	{
-		// Both are inlined into the deleting destructor and the system-allocator initialiser below, which is
-		// why they are defined here; the compiler still emits the out-of-line copies (0x106465B0, 0x10646610)
-		MemoryAllocatorMalloc()
-		{
-			bytesAllocated = 0;
-			allocationCount = 0;
-			CoreName();
-		}
-		virtual ~MemoryAllocatorMalloc()
-		{
-			// The result is ignored (a debug hook whose break was compiled out)
-			IsDebuggerPresent();
-		}
+		// Defined inline in memoryallocatormalloc.cpp (0x106465B0, 0x10646610), above the system-allocator
+		// initialiser and the deleting destructor that inline them
+		MemoryAllocatorMalloc();
+		virtual ~MemoryAllocatorMalloc();
 		virtual void AddRef();
 		virtual void Release();
 		virtual void* Alloc(unsigned int size);
