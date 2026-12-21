@@ -938,3 +938,9 @@ namespace core
 	// FUNCTION: ENGINE 0x1065FD60
 	template void SafeRelease<ravenphysics::JointSet>(ravenphysics::JointSet*&);
 }
+
+namespace ravenphysics
+{
+	// Kept copy: the compiler's scalar deleting destructor of PhysicsLink; its annotation stands without a definition
+	// FUNCTION: ENGINE 0x10661020
+}
