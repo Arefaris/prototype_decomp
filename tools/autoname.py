@@ -27,6 +27,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import autokept  # noqa: E402
 import autopermute  # noqa: E402
 import autosynth  # noqa: E402
 import objcmp  # noqa: E402
@@ -410,10 +411,184 @@ def passTemplateTwins(store, image, base, sizes, knownByAddr, secs):
 	return count
 
 
+def findUniqueCompiledMatches(records, image, base, sizes, version="PROTOPC_2025"):
+	"""Intersect autoname records with existing compiled .obj COMDATs for strict 1-to-1 100% matches."""
+	known = objcmp.loadSymbols(version)
+	knownAddrs = set(known.values())
+	annotated, unitStats = autokept.scanSources(ROOT)
+
+	clsToSuffix = {}
+	classesPath = ROOT / "config" / version / "classes.tsv"
+	if classesPath.exists():
+		with classesPath.open(encoding="utf-8") as f:
+			for r in csv.DictReader(f, delimiter="\t"):
+				cls = r.get("class") or ""
+				mangled = r.get("mangled") or ""
+				if cls and mangled.startswith((".?AV", ".?AU")):
+					clsToSuffix.setdefault(cls, mangled[4:])
+
+	buckets = collections.defaultdict(list)
+	for r in records:
+		addr = r["address"]
+		if addr in annotated or addr in knownAddrs or addr not in sizes:
+			continue
+		passName = r["pass"]
+		name = r["proposed_name"]
+		if passName == "vft_ddtor":
+			cls = name.split("::`", 1)[0]
+			suffix = clsToSuffix.get(cls)
+			if suffix:
+				firstTok = suffix.split("@", 1)[0]
+				buckets[("ddtor", firstTok)].append((f"??_G{suffix}", r))
+				buckets[("ddtor", firstTok)].append((f"??_E{suffix}", r))
+		elif passName == "vft_ctor":
+			if "::" not in name:
+				continue
+			cls = name.rsplit("::", 1)[0]
+			suffix = clsToSuffix.get(cls)
+			if suffix:
+				firstTok = suffix.split("@", 1)[0]
+				buckets[("ctor", firstTok)].append((f"??0{suffix}", r))
+		elif passName == "vft_dtor":
+			if "::~" not in name:
+				continue
+			cls = name.rsplit("::~", 1)[0]
+			suffix = clsToSuffix.get(cls)
+			if suffix:
+				firstTok = suffix.split("@", 1)[0]
+				buckets[("dtor", firstTok)].append((f"??1{suffix}", r))
+		elif passName == "vft_inherit":
+			if "::" not in name:
+				continue
+			cls, method = name.rsplit("::", 1)
+			suffix = clsToSuffix.get(cls)
+			if suffix:
+				buckets[("inherit", method)].append((f"?{method}@{suffix}", r))
+
+	objRoot = ROOT / "build" / version / "obj"
+	verified = {}
+	for objPath in sorted(objRoot.rglob("*.obj")):
+		relObj = objPath.relative_to(objRoot).with_suffix(".cpp").as_posix()
+		relSrc = f"src/{relObj}"
+		if relSrc not in unitStats:
+			continue
+		try:
+			coff = objcmp.Coff(objPath)
+		except Exception:
+			continue
+		for symName, value, section, storage in coff.symbols:
+			if section <= 0 or symName in known:
+				continue
+			if not coff.sections[section - 1]["name"].startswith(".text"):
+				continue
+			if symName.startswith(("??_G", "??_E")):
+				bkey = ("ddtor", symName[4:].split("@", 1)[0])
+			elif symName.startswith("??0"):
+				bkey = ("ctor", symName[3:].split("@", 1)[0])
+			elif symName.startswith("??1"):
+				bkey = ("dtor", symName[3:].split("@", 1)[0])
+			elif symName.startswith("?") and not symName.startswith("??"):
+				bkey = ("inherit", symName[1:].split("@", 1)[0])
+			else:
+				continue
+			cands = buckets.get(bkey)
+			if not cands:
+				continue
+			matchedCands = [(prefix, rec) for prefix, rec in cands if symName.startswith(prefix)]
+			if not matchedCands:
+				continue
+			try:
+				code, mask = coff.function(symName)
+			except KeyError:
+				continue
+			for _, rec in matchedCands:
+				addr = rec["address"]
+				sz = sizes[addr]
+				if len(code) != sz:
+					continue
+				if image[addr - base] == 0xE9 and code[:1] != b"\xe9":
+					continue
+				original = image[addr - base:addr - base + sz]
+				if not all(mask[k] or code[k] == original[k] for k in range(sz)):
+					continue
+				key = (symName, addr)
+				if key in verified:
+					if relSrc not in verified[key]["owners"]:
+						verified[key]["owners"].append(relSrc)
+					continue
+				if objcmp.checkConstants(coff, symName, original, image, base, known):
+					continue
+				if objcmp.checkTargets(coff, symName, original, addr, image, base, known):
+					continue
+				verified[key] = {
+					"symbol": symName,
+					"address": addr,
+					"size": sz,
+					"pass": rec["pass"],
+					"proposed_name": rec["proposed_name"],
+					"owners": [relSrc],
+				}
+
+	symToAddrs = collections.defaultdict(set)
+	addrToSyms = collections.defaultdict(set)
+	for symName, addr in verified:
+		symToAddrs[symName].add(addr)
+		addrToSyms[addr].add(symName)
+
+	unique = [
+		entry
+		for (symName, addr), entry in sorted(verified.items(), key=lambda kv: kv[0][1])
+		if len(symToAddrs[symName]) == 1 and len(addrToSyms[addr]) == 1
+	]
+	return unique, unitStats
+
+
+def applyUniqueCompiledMatches(matches, unitStats, version="PROTOPC_2025"):
+	"""Append 1-to-1 matched symbols to config/<version>/symbols.txt and annotate owning .cpp units."""
+	byAddress, _ = autokept.loadPrimaryByAddress(version)
+	usedNamesPerUnit = {}
+	for rel, info in unitStats.items():
+		names = set()
+		for a in info["addrs"]:
+			if a in byAddress:
+				names.add(byAddress[a][1])
+		usedNamesPerUnit[rel] = names
+
+	newSymbolLines = []
+	assignments = collections.defaultdict(list)
+	for m in sorted(matches, key=lambda x: x["address"]):
+		sym = m["symbol"]
+		addr = m["address"]
+		sz = m["size"]
+		candidates = [rel for rel in m["owners"] if sym not in usedNamesPerUnit.get(rel, ())]
+		if not candidates:
+			continue
+		owner = autokept.chooseOwner(candidates, sym, addr, unitStats)
+		assignments[owner].append(addr)
+		usedNamesPerUnit[owner].add(sym)
+		demangled = autosynth.demangleSymbol(sym) or m["proposed_name"]
+		newSymbolLines.append(f"{sym} = 0x{addr:08X} ; function size:0x{sz:X} | {demangled}")
+
+	if newSymbolLines:
+		symPath = ROOT / "config" / version / "symbols.txt"
+		text = symPath.read_text(encoding="utf-8")
+		if text and not text.endswith("\n"):
+			text += "\n"
+		text += "\n".join(newSymbolLines) + "\n"
+		symPath.write_text(text, encoding="utf-8", newline="\n")
+
+	written = 0
+	for rel, addrs in sorted(assignments.items()):
+		written += autokept.appendAnnotations(unitStats[rel]["path"], addrs)
+	return len(newSymbolLines), written, len(assignments)
+
+
 def main():
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--version", default="PROTOPC_2025")
 	parser.add_argument("--out-dir", default=str(ROOT / "local" / "scratch" / "autoname"))
+	parser.add_argument("--match-objs", action="store_true", help="intersect recovered names with compiled .obj COMDATs")
+	parser.add_argument("--apply", action="store_true", help="write 1-to-1 matched symbols and kept-copy annotations (requires --match-objs)")
 	args = parser.parse_args()
 
 	t0 = time.time()
@@ -505,6 +680,28 @@ def main():
 	summaryPath.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 	print(f"\nTOTAL: {len(records):,} unique unnamed functions named ({len(highConf):,} high-confidence >= 0.85) in {time.time() - t0:.2f}s")
 	print(f"Summary: {summaryPath}")
+
+	if args.match_objs:
+		tm = time.time()
+		matches, unitStats = findUniqueCompiledMatches(records, image, base, sizes, version=args.version)
+		matchTsv = outDir / "matched_objs.tsv"
+		with matchTsv.open("w", encoding="utf-8", newline="\n") as f:
+			f.write("address\tsize\tpass\tsymbol\tproposed_name\towners\n")
+			for m in matches:
+				ownersStr = ";".join(m["owners"])
+				f.write(f"0x{m['address']:08X}\t{m['size']}\t{m['pass']}\t{m['symbol']}\t{m['proposed_name']}\t{ownersStr}\n")
+		mByPass = collections.Counter(m["pass"] for m in matches)
+		mBytes = sum(m["size"] for m in matches)
+		print(f"\nMATCH-OBJS: {len(matches):,} strictly 1-to-1 unique compiled matches ({mBytes:,} bytes) in {time.time() - tm:.2f}s")
+		for passName, c in mByPass.most_common():
+			pb = sum(m["size"] for m in matches if m["pass"] == passName)
+			print(f"  {passName:12s}: {c:5d} funcs, {pb:7d} bytes")
+		print(f"Matches TSV: {matchTsv}")
+		if args.apply:
+			nSyms, nAnn, nFiles = applyUniqueCompiledMatches(matches, unitStats, version=args.version)
+			print(f"Applied {nSyms} symbols to symbols.txt and {nAnn} kept-copy annotations across {nFiles} files.")
+		else:
+			print("Dry-run only. Re-run with --match-objs --apply to write symbols and annotations.")
 
 
 if __name__ == "__main__":
