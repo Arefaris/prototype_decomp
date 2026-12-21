@@ -31,9 +31,23 @@ namespace engine
 			virtual void OnPostedMessage(engine::Message* message);
 			virtual void OnMessage(engine::Message* message);
 
+			// 0x1083C3C0 (name guess): the address of the word behind +0x14, plus 4
+			int Unknown1083C3C0();
+			// 0x1083BE60 (name guess): the handle the object at +0x14 returns through its vftable slot 1
+			void* Unknown1083BE60();
+			// 0x1083CC30 (name guess)
+			void Unknown1083CC30();
+			// 0x1083D860 (name guess): takes the time step and the mask (ret 8)
+			void Unknown1083D860(float dt, int mask);
+
 			// Slot 1 looks the owner's drawable attribute up (0x1083C980)
 			BaseAttribute* drawableAttribute;  // +0xC
-			unsigned char unknown10[0x34];
+			unsigned char unknown10[0x4];
+			void* unknown14;  // +0x14
+			bool unknown18;  // +0x18
+			unsigned char unknown19[0x1F];
+			int unknown38;  // +0x38
+			unsigned char unknown3C[0x8];
 		};
 	}
 

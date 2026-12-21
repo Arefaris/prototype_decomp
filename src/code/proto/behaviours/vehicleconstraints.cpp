@@ -1,6 +1,7 @@
 #include "code/proto/behaviours/vehicleconstraints.h"
 #include "code/core/refptr.h"
 #include "code/engine/driving/carattributes.h"
+#include "code/engine/gameobject/gameobject.h"
 #include "code/pure3d/pose.h"
 
 namespace content
@@ -24,6 +25,7 @@ namespace content
 
 namespace proto
 {
+	extern core::Name<core::CaseSensitiveKey> gDrawableAttributeName;
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 #define PROTO_NAME_OFFSET(type, member) \
@@ -186,6 +188,18 @@ namespace proto
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x10308DF0
+	bool VehicleWheelSuspensionProperties::Slot5()
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10309120
+	bool VehicleDoorProperties::Slot5()
+	{
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x10309140
 	VehicleMassProperties::VehicleMassProperties()
 	{
@@ -204,11 +218,18 @@ namespace proto
 
 	// FUNCTION: ENGINE 0x10308260
 	VehicleConstraintsBehaviour::VehicleConstraintsBehaviour(engine::GameObject* newOwner) :
-		engine::Behaviour(newOwner), sharedProperties(0), unknown10(0), unknown14(0), unknown18(true)
+		engine::Behaviour(newOwner), sharedProperties(0), unknown10(0), drawableAttribute(0), unknown18(true)
 	{
 		Listen(3, true);
 		Listen(6, true);
 		Listen(2, true);
+	}
+
+	// FUNCTION: ENGINE 0x1030DEA0
+	void VehicleConstraintsBehaviour::Slot1()
+	{
+		Unknown1030DBA0();
+		drawableAttribute = owner->FindAttribute(gDrawableAttributeName);
 	}
 
 	// FUNCTION: ENGINE 0x10307A10

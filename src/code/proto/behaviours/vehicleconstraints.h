@@ -16,6 +16,11 @@
 #include "code/proto/arrayhelper.h"
 #include "code/ravenphysics/massproperties.h"
 
+namespace engine
+{
+	class BaseAttribute;
+}
+
 namespace proto
 {
 	// The limits and damping of a wheel's suspension (0x1C bytes)
@@ -25,6 +30,8 @@ namespace proto
 		VehicleWheelSuspensionProperties(); //@0x10308D60
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// Slot 5 (0x10308DF0): always true
+		virtual bool Slot5();
 
 		float maxSuspensionStretch;  // +8
 		float maxSuspensionCompression;  // +0xC
@@ -46,6 +53,8 @@ namespace proto
 		VehicleDoorProperties(); //@0x103090B0
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// Slot 5 (0x10309120): always true
+		virtual bool Slot5();
 
 		// The angle is kept in radians and reflected in degrees
 		float GetDoorOpenAngle() const;
@@ -193,9 +202,13 @@ namespace proto
 		virtual void OnMessage(engine::Message* message);
 		virtual ~VehicleConstraintsBehaviour();
 
+		// 0x1030DBA0 (name unknown): called by Slot1 with the object as this
+		void Unknown1030DBA0();
+
 		VehicleConstraintProperties* sharedProperties;  // +0xC
 		int unknown10;
-		int unknown14;
+		// The owner's drawable attribute (found by Slot1)
+		engine::BaseAttribute* drawableAttribute;  // +0x14
 		bool unknown18;
 		unsigned char unknown19[3];
 	};

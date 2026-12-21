@@ -164,6 +164,24 @@ namespace proto
 
 			// ---- actions begin
 
+			// The action of SpawnObjectTrack (0x48 bytes; the constructor 0x10259F40, name guess)
+			class SpawnObjectAction : public fight::Action
+			{
+			public:
+				SpawnObjectAction(SpawnObjectTrack* track, fight::Track* listener, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x2C];
+			};
+
+			// The action of ManageLifetimeTrack (0x2C bytes; the constructor 0x1025B200, name guess)
+			class ManageLifetimeAction : public fight::Action
+			{
+			public:
+				ManageLifetimeAction(ManageLifetimeTrack* track, engine::GameObjectHandle target);
+
+				unsigned char unknown1C[0x10];
+			};
+
 			// ---- actions end
 		}
 	}

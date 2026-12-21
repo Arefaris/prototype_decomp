@@ -1,3 +1,5 @@
+#include <string.h>
+
 #include "code/engine/physics/physicsmanager.h"
 #include "code/core/interlocked.h"
 #include "code/container/arraydynamicnew.h"
@@ -14,6 +16,21 @@ namespace ravenphysics
 	// The keys the manager's table holds are the objects' ids, so a key's slot is its index in the table. The chain
 	// of a bucket runs from buckets[bucket] through next[] and ends at 0xFFFF; every slot is taken once, so
 	// Insert of a key the table already holds gives it a second slot.
+
+	// FUNCTION: ENGINE 0x106883B0
+	// NONMATCHING: the engine reads the bucket count as a full dword (no zero extension) and keeps the stack in another register, 19 %
+#ifdef NONMATCHING
+	void KeyTable::Init(unsigned short slots, unsigned short buckets, ScratchStack* stack)
+	{
+		next = (unsigned short*)stack->Alloc(slots * 2, 16);
+		slotCount = slots;
+		unsigned short* bucketStart = (unsigned short*)stack->Alloc(buckets * 2, 16);
+		this->buckets = bucketStart;
+		bucketCount = buckets;
+		memset(bucketStart, 0xff, buckets * 2);
+		memset(next, 0xff, slotCount * 2);
+	}
+#endif
 
 	// FUNCTION: ENGINE 0x107E4990
 	unsigned int KeyTable::GetBucket(unsigned int key) const

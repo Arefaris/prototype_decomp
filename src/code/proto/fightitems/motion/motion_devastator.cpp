@@ -1,6 +1,7 @@
 // Fight items of the motion group: DevastatorTargetConditionGroupCondition, DevastatorAvailableCondition, DevastatorTargetDistanceCondition, DevastatorTargetGroundSpikeTrack, DevastatorTrack, DevastatorUsedTrack, DevastatorTargetExecuteTrack, TendrilDevastatorTrack, DevastatorTargetHitTrack (unit 0x101561B0 - 0x101598C0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_devastator.h"
 #include "code/proto/fightitems/motion/motionmessages.h"
+#include "code/engine/gameobject/gameobjectparams.h"
 
 namespace proto
 {
@@ -27,6 +28,32 @@ namespace proto
 			{
 				fight::FreePropertyList(&gDevastatorTargetConditionGroupConditionProperties);
 			}
+
+			// The owner of a devastator target condition: a target event that keeps the handle at +0x18 (name guess)
+			struct DevastatorTargetEventOwner : TrackOwner
+			{
+				unsigned char unknown10[0x8];
+				engine::GameObjectHandle target;  // +0x18
+			};
+
+			// FUNCTION: ENGINE 0x100B2CD0
+			// NONMATCHING: 32.2 %; the engine lays out the guard's return block and the call sequence differently
+#ifdef NONMATCHING
+			bool DevastatorTargetConditionGroupCondition::Evaluate(int a, int b, int c, int d)
+			{
+				DevastatorTargetEventOwner* owner = (DevastatorTargetEventOwner*)c;
+				if (owner != 0 && owner->kind == 0x2100C)
+				{
+					engine::GameObjectParams* params = new engine::GameObjectParams(0x10001);
+					params->AddRef();
+					params->handle = owner->target;
+					bool result = conditions.Evaluate(a, 0, (int)params, d);
+					params->Release();
+					return result;
+				}
+				return false;
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x10156810
 			DevastatorTargetConditionGroupCondition::DevastatorTargetConditionGroupCondition() : fight::Condition(0)
@@ -1091,6 +1118,50 @@ namespace proto
 				TrackOwner* trackOwner = (TrackOwner*)owner;
 				TrackOwner* checked = (trackOwner == 0) ? 0 : ((trackOwner->kind + 0xFFFF0000 <= 0x1ffff) ? trackOwner : 0);
 				return new DevastatorUsedAction(checked->handle);
+			}
+
+			// The owner a target action keeps: null unless it is a devastator target event (kind 0x2100C)
+			inline core::IRefCount* AsDevastatorTargetOwner(core::IRefCount* owner)
+			{
+				if (owner == 0)
+				{
+					return 0;
+				}
+				return (((TrackOwner*)owner)->kind == 0x2100C) ? owner : 0;
+			}
+
+			// FUNCTION: ENGINE 0x100B7500
+			fight::Action* DevastatorTargetExecuteTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new DevastatorTargetExecuteAction(this, AsDevastatorTargetOwner(owner));
+			}
+
+			// FUNCTION: ENGINE 0x100B7550
+			fight::Action* DevastatorTargetHitTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new DevastatorTargetHitAction(this, AsDevastatorTargetOwner(owner));
+			}
+
+			// FUNCTION: ENGINE 0x100B75A0
+			fight::Action* DevastatorTargetGroundSpikeTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new DevastatorTargetGroundSpikeAction(this, AsDevastatorTargetOwner(owner));
+			}
+
+			// FUNCTION: ENGINE 0x100B75F0
+			// EQUIVALENT: the same calls and reads in the same order; the engine keeps the owner's handle in esi and ours in ecx (97.5 % and 97.4 %)
+			fight::Action* DevastatorTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				TrackOwner* checked = AsActionOwner(owner);
+				return new DevastatorAction(this, checked->handle);
+			}
+
+			// FUNCTION: ENGINE 0x100B70D0
+			// EQUIVALENT: the same calls and reads in the same order; the engine keeps the owner's handle in esi and ours in ecx (97.5 % and 97.4 %)
+			fight::Action* TendrilDevastatorTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				TrackOwner* checked = AsActionOwner(owner);
+				return new TendrilDevastatorAction(this, checked->handle);
 			}
 
 			// FUNCTION: ENGINE 0x100B3D90

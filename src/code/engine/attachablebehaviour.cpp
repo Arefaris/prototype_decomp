@@ -14,6 +14,56 @@ namespace engine
 		{
 			drawableAttribute = owner->FindAttribute(proto::gDrawableAttributeName);
 		}
+
+		namespace
+		{
+			// The message of type 0xF that the attachments answer with a word at +0xC (name guess)
+			struct AttachmentMessage : public Message
+			{
+				int value;  // +0xC
+			};
+		}
+
+		// FUNCTION: ENGINE 0x1083C3C0
+		int AttachableBehaviour::Unknown1083C3C0()
+		{
+			return reinterpret_cast<int>(unknown14) + 4;
+		}
+
+		// FUNCTION: ENGINE 0x1083C9A0
+		void AttachableBehaviour::OnPostedMessage(Message* message)
+		{
+			if (message->type == 0xF)
+			{
+				switch (static_cast<unsigned short>(message->id))
+				{
+				case 6:
+					static_cast<AttachmentMessage*>(message)->value = Unknown1083C3C0();
+					break;
+				case 8:
+					static_cast<AttachmentMessage*>(message)->value = unknown38;
+					break;
+				}
+			}
+		}
+
+		// FUNCTION: ENGINE 0x1083E1F0
+		// NONMATCHING: 50.8 %; the engine passes the mask's dword as it lies on the stack (mov), ours zero-extends the word (movzx)
+#ifdef NONMATCHING
+		void AttachableBehaviour::Update(float dt, unsigned short mask)
+		{
+			if (unknown18)
+			{
+				void* handle = Unknown1083BE60();
+				if (reinterpret_cast<GameObjectHandle*>(handle)->Unknown107FC6D0())
+				{
+					Unknown1083D860(dt, mask);
+					return;
+				}
+				Unknown1083CC30();
+			}
+		}
+#endif
 	}
 
 	// FUNCTION: ENGINE 0x1083BBA0

@@ -460,6 +460,51 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x1C
 			};
 
+			// The action of DevastatorTargetExecuteTrack (0x30 bytes; the constructor 0x100B5080, name guess)
+			class DevastatorTargetExecuteAction : public fight::Action
+			{
+			public:
+				DevastatorTargetExecuteAction(DevastatorTargetExecuteTrack* track, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// The action of DevastatorTargetHitTrack (0x30 bytes; the constructor 0x100B5270, name guess)
+			class DevastatorTargetHitAction : public fight::Action
+			{
+			public:
+				DevastatorTargetHitAction(DevastatorTargetHitTrack* track, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x14];
+			};
+
+			// The action of DevastatorTargetGroundSpikeTrack (0x2C bytes; the constructor 0x100B5750, name guess)
+			class DevastatorTargetGroundSpikeAction : public fight::Action
+			{
+			public:
+				DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner);
+
+				unsigned char unknown1C[0x10];
+			};
+
+			// The action of DevastatorTrack (0xA0 bytes; the constructor 0x100B5E10, name guess)
+			class DevastatorAction : public fight::Action
+			{
+			public:
+				DevastatorAction(DevastatorTrack* track, engine::GameObjectHandle target);
+
+				unsigned char unknown1C[0x84];
+			};
+
+			// The action of TendrilDevastatorTrack (0x78 bytes; the constructor 0x100B4DF0, name guess)
+			class TendrilDevastatorAction : public fight::Action
+			{
+			public:
+				TendrilDevastatorAction(TendrilDevastatorTrack* track, engine::GameObjectHandle target);
+
+				unsigned char unknown1C[0x5C];
+			};
+
 			// ---- actions end
 		}
 	}
