@@ -586,3 +586,10 @@ namespace core
 	// FUNCTION: ENGINE 0x10653800
 	template void RefAssign<ravenphysics::ColliderTypeNames>(ravenphysics::ColliderTypeNames*&, ravenphysics::ColliderTypeNames*);
 }
+
+namespace ravenphysics
+{
+	// Kept copy: the compiler's vector deleting destructor of IntersectionPropertiesEntry (delete[] in
+	// ClearIntersectionPropertyRegistry); its annotation stands without a definition
+	// FUNCTION: ENGINE 0x10653AC0
+}
