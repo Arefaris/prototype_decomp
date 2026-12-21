@@ -677,3 +677,20 @@ namespace
 // FUNCTION: ENGINE 0x103BA580
 // FUNCTION: ENGINE 0x103BA5B0
 // FUNCTION: ENGINE 0x103BA5E0
+
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x1005E540
+	void AssignCoreRef(core::IRefCount*& pointer, core::IRefCount* object)
+	{
+		if (object != 0)
+		{
+			object->AddRef();
+		}
+		if (pointer != 0)
+		{
+			pointer->Release();
+		}
+		pointer = object;
+	}
+}

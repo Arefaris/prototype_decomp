@@ -4,6 +4,19 @@
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x101078F0
+	inline SetFloatDelayTokenMsg::SetFloatDelayTokenMsg(float newDelay) : TokenMessage(2), delay(newDelay)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10107930
+	inline SetFloatDelayTokenMsg::~SetFloatDelayTokenMsg()
+	{
+	}
+}
+
+namespace proto
+{
 	namespace fightitems
 	{
 		namespace motion

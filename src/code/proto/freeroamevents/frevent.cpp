@@ -3,6 +3,14 @@
 #include "code/engine/database/gamedatabase.h"
 #include "code/proto/freeroamevents/freventmanager.h"
 
+namespace engine
+{
+	namespace driving
+	{
+		extern const float gZero;
+	}
+}
+
 namespace core
 {
 	int SNPrintfCount(char* destination, int size, const char* format, ...);
@@ -142,6 +150,16 @@ namespace proto
 	int FREventInfo::GetCurrentEPAward()
 	{
 		return GetEventStatistic(name, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10586660
+	unsigned char FREvent::IsAvailable()
+	{
+		if (Unknown105865D0(0) && timer == engine::driving::gZero)
+		{
+			return 1;
+		}
+		return 0;
 	}
 
 	// FUNCTION: ENGINE 0x10586800

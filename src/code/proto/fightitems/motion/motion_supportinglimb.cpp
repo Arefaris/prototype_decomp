@@ -2174,3 +2174,33 @@ namespace proto
 // FUNCTION: ENGINE 0x101BB950
 // FUNCTION: ENGINE 0x101BB9A0
 // FUNCTION: ENGINE 0x101BB9F0
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1011AAF0
+	void AssignRefCountedCopy2(core::IRefCount** slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x1011AB30
+	void SafeReleaseRefCopy2(IRefCount*& slot)
+	{
+		if (slot != 0)
+		{
+			slot->Release();
+			slot = 0;
+		}
+	}
+}

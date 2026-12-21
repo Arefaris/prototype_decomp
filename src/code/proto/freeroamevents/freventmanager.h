@@ -81,6 +81,8 @@ namespace proto
 		bool Unknown105865D0(int a);
 		// 0x10586660: whether the event is open for the player (name guess)
 		unsigned char IsAvailable();
+		// 0x105869C0 (349 bytes): the step the manager makes for an event that is open (name unknown)
+		void Unknown105869C0(int value, bool flag);
 		// 0x105859A0: unlocks the event when the key is the one it waits for
 		bool Unlock(const core::Name<core::CaseSensitiveKey>& key);
 		// 0x105860F0: makes the marker of the event (not reconstructed)
@@ -88,7 +90,9 @@ namespace proto
 		// 0x105862C0: the game object the event is attached to
 		const engine::GameObjectHandle& GetHandle(engine::GameObjectHandle* result);
 
-		unsigned char unknown0[4];
+		unsigned char unknown0;
+		bool unknown1;  // +1: the flag the manager's step checks (name guess)
+		unsigned char unknown2[2];
 		FREvent* next;
 		unsigned char unknown8[0x10 - 8];
 		float medalThresholds[3];
@@ -147,7 +151,10 @@ namespace proto
 		// 0x10592DC0
 		void Unknown10592DC0();
 
-		unsigned char unknown0[0xa0];
+		unsigned char unknown0[0xc];
+		int begin;  // +0xC: the pool's first slot entry (name guess)
+		int end;  // +0x10: the pool's end (name guess)
+		unsigned char unknown14[0xa0 - 0x14];
 	};
 
 	// The part of the manager at +0x120 (0x40 bytes) that is told to reset when free roam ends
@@ -262,7 +269,9 @@ namespace proto
 		unsigned char unknown10[4];
 		int unknown14;
 		FREvent* lastEvent;
-		unsigned char unknown1C[0x3c - 0x1c];
+		FREvent** openBegin;  // +0x1C: the events the manager's step goes through (name guess)
+		FREvent** openEnd;  // +0x20
+		unsigned char unknown24[0x3c - 0x24];
 		bool active;
 		bool unlockedAll;
 		unsigned char unknown3E[2];

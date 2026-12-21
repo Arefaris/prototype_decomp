@@ -89,6 +89,18 @@ namespace pure3d
 			Unknown102CC2C0(bit);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x102CC2A0
+	void PrimitiveFlagWord::Unknown102CC2A0(int bit)
+	{
+		bits |= 1 << bit;
+	}
+
+	// FUNCTION: ENGINE 0x102CC2C0
+	void PrimitiveFlagWord::Unknown102CC2C0(int bit)
+	{
+		bits &= ~(1 << bit);
+	}
 }
 
 namespace proto

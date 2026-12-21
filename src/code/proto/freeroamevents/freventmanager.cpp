@@ -338,3 +338,19 @@ namespace proto
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x10588160
 // FUNCTION: ENGINE 0x105883C0
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x10588520
+	void FREventManager::Unknown10588520()
+	{
+		for (FREvent** slot = openBegin; slot != openEnd; slot++)
+		{
+			FREvent* event = *slot;
+			if (event->unknown1 && event->IsAvailable())
+			{
+				event->Unknown105869C0(8, true);
+			}
+		}
+	}
+}
