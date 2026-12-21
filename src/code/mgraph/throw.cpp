@@ -787,3 +787,6 @@ namespace mgraph
 // FUNCTION: ENGINE 0x10B5C020
 // FUNCTION: ENGINE 0x10B5C0B0
 // FUNCTION: ENGINE 0x10B69890
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B4ED40
