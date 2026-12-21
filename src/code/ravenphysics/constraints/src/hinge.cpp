@@ -445,3 +445,5 @@ namespace content
 	// FUNCTION: ENGINE 0x1065BC40
 	template ClassMetaType* GetClassMetaType<ravenphysics::Constraint>();
 }
+// FUNCTION: ENGINE 0x1065BCC0
+// FUNCTION: ENGINE 0x1065C080

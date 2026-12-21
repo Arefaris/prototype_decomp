@@ -99,3 +99,15 @@ namespace content
 	template MetaInstanceCreatorImpl<engine::ConstAttribute<float>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::ConstAttribute<pure3d::Pose*>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x102DAF00
+// FUNCTION: ENGINE 0x102DAF20
+// FUNCTION: ENGINE 0x102DB910
+// FUNCTION: ENGINE 0x10310490
+// FUNCTION: ENGINE 0x103104B0
+// FUNCTION: ENGINE 0x10310970
+// FUNCTION: ENGINE 0x10591370
+// FUNCTION: ENGINE 0x10591390
+// FUNCTION: ENGINE 0x10591F60
+// FUNCTION: ENGINE 0x108DB730

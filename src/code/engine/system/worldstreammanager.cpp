@@ -327,3 +327,5 @@ template engine::StreamTrigger*& container::ArrayFixed<engine::StreamTrigger*, 1
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10854390
 // FUNCTION: ENGINE 0x108547F0
+// FUNCTION: ENGINE 0x1027E680
+// FUNCTION: ENGINE 0x1027F470

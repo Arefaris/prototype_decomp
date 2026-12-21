@@ -17,6 +17,15 @@ template void engine::LuaScriptManager::RegisterMethod<proto::SoundManager, void
 template void engine::LuaScriptManager::RegisterMethod<proto::SoundManager, void, bool>(const char*,
 	proto::SoundManager*, void (proto::SoundManager::*)(bool));
 
+namespace audio
+{
+	// FUNCTION: ENGINE 0x1049BF70
+	float Maximum(const float& a, const float& b)
+	{
+		return a > b ? a : b;
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1049BFB0
 // FUNCTION: ENGINE 0x1049C000

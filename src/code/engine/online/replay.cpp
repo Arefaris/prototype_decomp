@@ -319,3 +319,6 @@ template void engine::LuaScriptManager::RegisterMethod<engine::Replay, void>(con
 // FUNCTION: ENGINE 0x108C2ED0 @ void engine::CreateReplay(void)
 // FUNCTION: ENGINE 0x108C2F10 @ void * engine::Replay::`scalar deleting destructor'(unsigned int)
 // FUNCTION: ENGINE 0x108C2F30 @ void engine::DestroyReplay(void)
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1049BBD0

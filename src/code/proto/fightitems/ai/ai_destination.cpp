@@ -3275,6 +3275,28 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x101FFC10
+			bool DestinationGoToAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return !Unknown103B8440(object);
+			}
+
+			// FUNCTION: ENGINE 0x101FFCC0
+			bool DestinationFlyToAction::Slot7(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return !Unknown103B8440(object);
+			}
+
 			// FUNCTION: ENGINE 0x10201B10
 			// NONMATCHING: the engine's one failure return sits behind the first test (ours at the end), 25 % by bytes
 #ifdef NONMATCHING
@@ -4026,3 +4048,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101FF110
 // FUNCTION: ENGINE 0x101FFB50
 // FUNCTION: ENGINE 0x101FFB80
+// FUNCTION: ENGINE 0x101FE590

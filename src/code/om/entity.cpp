@@ -779,3 +779,6 @@ namespace om
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x105B5260
+// FUNCTION: ENGINE 0x105B49D0
+// FUNCTION: ENGINE 0x105B59F0
+// FUNCTION: ENGINE 0x105B5A10

@@ -451,3 +451,4 @@ namespace content
 
 // Kept copies (compiler-generated and inline functions of this unit):
 // FUNCTION: ENGINE 0x1060E3C0
+// FUNCTION: ENGINE 0x1060E3E0

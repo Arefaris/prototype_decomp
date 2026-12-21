@@ -817,3 +817,4 @@ namespace content
 
 // Kept copies (compiler-generated and inline functions of this unit):
 // FUNCTION: ENGINE 0x1060AF50
+// FUNCTION: ENGINE 0x1060A950

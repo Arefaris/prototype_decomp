@@ -554,3 +554,4 @@ template class container::ArrayDynamic<proto::VehicleDoorList::DoorGroup, contai
 // FUNCTION: ENGINE 0x102EA890
 // FUNCTION: ENGINE 0x102EB9A0
 // FUNCTION: ENGINE 0x102ECE30
+// FUNCTION: ENGINE 0x102EA820

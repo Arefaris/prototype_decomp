@@ -1118,3 +1118,4 @@ template proto::fightitems::motion::TempRegenAbortTrack* core::Link<proto::fight
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x100D1310
+// FUNCTION: ENGINE 0x100D12E0

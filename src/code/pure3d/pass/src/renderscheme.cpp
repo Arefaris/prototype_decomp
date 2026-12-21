@@ -120,3 +120,6 @@ namespace pure3d
 
 	// FUNCTION: ENGINE 0x1074DC10
 	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::~Map();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1074DCF0

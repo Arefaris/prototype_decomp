@@ -404,3 +404,5 @@ namespace music
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x105D3480
 // FUNCTION: ENGINE 0x105E3000
+// FUNCTION: ENGINE 0x105E3100
+// FUNCTION: ENGINE 0x105E38C0

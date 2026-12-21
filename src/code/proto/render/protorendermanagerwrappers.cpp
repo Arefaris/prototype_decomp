@@ -184,3 +184,6 @@ template void engine::LuaScriptManager::RegisterMethod<proto::ProtoRenderManager
 // FUNCTION: ENGINE 0x102E3080
 // FUNCTION: ENGINE 0x102E30F0
 // FUNCTION: ENGINE 0x102E3120
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x102E18B0

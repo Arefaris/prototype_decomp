@@ -15,25 +15,25 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       ██████████░░░░░░░░░░░░░░░░░░░░  32.695 %
-Functions  █████████████████░░░░░░░░░░░░░  56.497 %  (79292 / 140347)
-  audio      1096 functions matched, 41,828 bytes
+Code       ██████████░░░░░░░░░░░░░░░░░░░░  32.778 %
+Functions  █████████████████░░░░░░░░░░░░░  56.694 %  (79568 / 140347)
+  audio      1097 functions matched, 41,865 bytes
   choreo      630 functions matched, 34,610 bytes
   compress     47 functions matched, 1,518 bytes
-  container    55 functions matched, 4,111 bytes
-  content     526 functions matched, 26,370 bytes
-  core       1798 functions matched, 85,217 bytes
+  container    57 functions matched, 4,138 bytes
+  content     529 functions matched, 26,401 bytes
+  core       1808 functions matched, 85,483 bytes
   crypto       71 functions matched, 21,169 bytes
-  engine    17249 functions matched, 711,339 bytes
-  gfx         111 functions matched, 2,592 bytes
+  engine    17310 functions matched, 712,709 bytes
+  gfx         113 functions matched, 2,628 bytes
   lua         597 functions matched, 59,347 bytes
   math        210 functions matched, 25,807 bytes
-  mgraph     9234 functions matched, 356,017 bytes
-  music      1544 functions matched, 51,791 bytes
-  om         1450 functions matched, 59,353 bytes
-  proto     37236 functions matched, 1,382,884 bytes
-  pure3d     4948 functions matched, 226,258 bytes
-  ravenphysics  2435 functions matched, 95,248 bytes
+  mgraph     9264 functions matched, 357,147 bytes
+  music      1547 functions matched, 51,874 bytes
+  om         1454 functions matched, 59,459 bytes
+  proto     37383 functions matched, 1,387,654 bytes
+  pure3d     4959 functions matched, 226,468 bytes
+  ravenphysics  2437 functions matched, 95,266 bytes
   scaleformp3d    71 functions matched, 2,744 bytes
 ```
 

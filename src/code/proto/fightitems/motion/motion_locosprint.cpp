@@ -929,3 +929,5 @@ template proto::fightitems::motion::LocoSprintChargeTrack* core::Link<proto::fig
 // FUNCTION: ENGINE 0x1018A9E0
 // FUNCTION: ENGINE 0x1018AA10
 // FUNCTION: ENGINE 0x1018AA60
+// FUNCTION: ENGINE 0x100E5FF0
+// FUNCTION: ENGINE 0x100E60A0

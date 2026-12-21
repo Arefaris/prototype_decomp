@@ -822,3 +822,4 @@ namespace
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x1027FB50
+// FUNCTION: ENGINE 0x1027ED10

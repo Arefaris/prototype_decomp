@@ -385,3 +385,5 @@ namespace core
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10650140
+// FUNCTION: ENGINE 0x10650070
+// FUNCTION: ENGINE 0x10650090

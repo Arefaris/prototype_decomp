@@ -342,3 +342,6 @@ GImage* __stdcall GImage::CreateImage(ImageFormat format, unsigned long width, u
 	}
 	return image;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10061D80

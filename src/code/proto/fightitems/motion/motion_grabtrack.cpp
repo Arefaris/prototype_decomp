@@ -5134,3 +5134,5 @@ template proto::fightitems::motion::ReactionHitGrabTrack* core::Link<proto::figh
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x1007E5F0
+// FUNCTION: ENGINE 0x1006A8E0
+// FUNCTION: ENGINE 0x100C21C0
