@@ -116938,3 +116938,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown106E7640@AnimationMemoryManager@pure3d@@QAEXPAVStream@compress@@@Z = 0x106E7640 ; function size:0x7A | referred to by animation.cpp (name guess)
 ?Unknown106E8C00@AnimationMemoryManager@pure3d@@QAEHPAVAnimation@2@@Z = 0x106E8C00 ; function size:0x7A | referred to by animation.cpp (name guess)
 ?gAnimationRingEnd@pure3d@@3UAnimationDataHeader@1@A = 0x1127EDC0 ; data | referred to by animation.cpp (name guess)
+?Unknown106EC300@pure3d@@YAXXZ = 0x106EC300 ; function | referred to by particlemanager.cpp (name guess)
+?Unknown106EC3A0@pure3d@@YAXXZ = 0x106EC3A0 ; function size:0x34 | referred to by particlemanager.cpp (name guess)
+?Unknown10716AD0@pure3d@@YAXXZ = 0x10716AD0 ; function size:0xE0E | referred to by particlegeneratorupdate.cpp (name guess)

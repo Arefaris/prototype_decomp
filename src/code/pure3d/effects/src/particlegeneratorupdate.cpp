@@ -8,6 +8,21 @@
 
 namespace pure3d
 {
+	void Unknown10716AD0();
+	void Unknown107178E0();
+
+	// FUNCTION: ENGINE 0x1079C580
+	void Unknown1079C580()
+	{
+		Unknown10716AD0();
+	}
+
+	// FUNCTION: ENGINE 0x1079C590
+	void Unknown1079C590()
+	{
+		Unknown107178E0();
+	}
+
 	// FUNCTION: ENGINE 0x1079CE80
 	void ParticleAttributes::Apply(ParticleUpdateData* data)
 	{

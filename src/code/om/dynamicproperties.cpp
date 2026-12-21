@@ -1685,3 +1685,7 @@ namespace engine
 // FUNCTION: ENGINE 0x10A9EDC0
 // FUNCTION: ENGINE 0x10A9EDF0
 // FUNCTION: ENGINE 0x10A9EE20
+
+// Copies the unit emits of inline functions, template members and compiler-generated functions
+// FUNCTION: ENGINE 0x10A9E8F0
+// FUNCTION: ENGINE 0x10A9E960

@@ -508,3 +508,6 @@ namespace core
 // FUNCTION: ENGINE 0x106508C0
 // FUNCTION: ENGINE 0x106508D0
 // FUNCTION: ENGINE 0x105A1A60
+
+// Copies the unit emits of inline functions, template members and compiler-generated functions
+// FUNCTION: ENGINE 0x10650CB0
