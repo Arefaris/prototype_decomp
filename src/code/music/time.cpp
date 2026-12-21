@@ -147,6 +147,12 @@ namespace music
 	{
 	}
 
+	// FUNCTION: ENGINE 0x105D8F80
+	inline void Time::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(Time), __alignof(Time));
+	}
+
 	// FUNCTION: ENGINE 0x105D87A0
 	const char* Time::AllocationTag()
 	{

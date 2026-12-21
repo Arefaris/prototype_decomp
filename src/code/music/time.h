@@ -36,7 +36,13 @@ namespace music
 		// 0x105D2800 / 0x105D2810
 		void SetIsInMilliseconds(bool newIsInMilliseconds);
 		bool GetIsInMilliseconds() const;
-		OM_ALLOCATION(Time);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(Time::AllocationTag(), sizeof(Time), __alignof(Time));
+		}
+		// 0x105D8F80 (time.cpp)
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		unsigned int note;
 		unsigned int beat;
