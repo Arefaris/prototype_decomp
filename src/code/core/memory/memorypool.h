@@ -16,6 +16,7 @@ namespace core
 
 	struct IMemoryPool : IMemoryAllocator
 	{
+		IMemoryPool();
 		// One block off the free list (null when the pool is exhausted)
 		virtual void* AllocBlock() = 0;
 		// Block index of an address and the address of a block index

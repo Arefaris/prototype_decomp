@@ -223,6 +223,11 @@ namespace core
 		}
 	}
 
+	// FUNCTION: ENGINE 0x1063DA50
+	inline IMemoryPool::IMemoryPool()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1063DA80
 	MemoryPool::MemoryPool()
 	{
