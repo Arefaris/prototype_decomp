@@ -390,8 +390,6 @@ namespace engine
 		{
 		}
 
-		// TODO Evaluate at 0x107F1C50: mov eax, dword ptr [esp + 0xc]; sub esp, 0xc; push esi; push edi; mov esi, ecx; push eax; lea ecx, [esp + 0x24]; push ecx; call 0x107fc7a0; movzx ecx, word ptr [eax]; add esp, 8; cmp cx, 0xffff; je 0x
-
 		// FUNCTION: ENGINE 0x1080B2A0
 		VelocityCondition::~VelocityCondition()
 		{
@@ -500,8 +498,6 @@ namespace engine
 		VelocityAngularCondition::VelocityAngularCondition() : fight::Condition(0), angularVelocity(0.0f), compare(4), direction(0), type(0)
 		{
 		}
-
-		// TODO Evaluate at 0x107F1D00: mov eax, dword ptr [esp + 0xc]; sub esp, 0xc; push esi; push edi; mov esi, ecx; push eax; lea ecx, [esp + 0x24]; push ecx; call 0x107fc7a0; movzx ecx, word ptr [eax]; add esp, 8; cmp cx, 0xffff; je 0x
 
 		// FUNCTION: ENGINE 0x1080B310
 		VelocityAngularCondition::~VelocityAngularCondition()
