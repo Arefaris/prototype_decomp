@@ -60,6 +60,12 @@ namespace proto
 	{
 	public:
 		explicit StayOnRooftopBehaviour(engine::GameObject* newOwner);
+		// 0x103FB330
+		virtual void Slot1();
+		// 0x103FC0E0
+		virtual void Update(float dt, unsigned short mask);
+		// 0x103FB910
+		virtual void OnMessage(engine::Message* message);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 

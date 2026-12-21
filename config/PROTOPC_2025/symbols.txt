@@ -116620,3 +116620,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_R0?AVBridgeCameraBehaviour@proto@@@8 = 0x1107B4BC ; data | data RTTI type descriptor of proto::BridgeCameraBehaviour
 ??$GetMemberVectorMetaType@VBridgeCameraBehaviour@proto@@$0A@@content@@YAPAVVectorMetaType@0@PBD@Z = 0x1032ACB0 ; function size:0x28 | kept template or inline copy of this unit
 ??$GetMemberPrimitiveMetaType@VBridgeCameraBehaviour@proto@@M$0A@@content@@YAPAV?$PrimitiveMetaType@M@0@PBD@Z = 0x1032AEA0 ; function size:0x32 | kept template or inline copy of this unit
+?Slot1@StayOnRooftopBehaviour@proto@@UAEXXZ = 0x103FB330 ; function size:0xF9 | proto::StayOnRooftopBehaviour::Slot1 (name guess)
+?Update@StayOnRooftopBehaviour@proto@@UAEXMG@Z = 0x103FC0E0 ; function size:0xE0 | proto::StayOnRooftopBehaviour::Update
+?OnMessage@StayOnRooftopBehaviour@proto@@UAEXPAUMessage@engine@@@Z = 0x103FB910 ; function size:0x64 | proto::StayOnRooftopBehaviour::OnMessage
+??_7StayOnRooftopBehaviour@proto@@6B@ = 0x10E003B4 ; data size:0x20 | proto::StayOnRooftopBehaviour vftable
