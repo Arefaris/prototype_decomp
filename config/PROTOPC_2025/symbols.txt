@@ -100748,6 +100748,7 @@ _sSlot11Value = 0x112536C0 ; data size:0x4 | the collision action unit's file st
 ?Slot9@PedBehaviour@proto@@UAE_NXZ = 0x1042FC20 ; function size:0x3 | public: virtual bool __thiscall proto::PedBehaviour::Slot9(void) (name guess)
 ?GetPedType@PedBehaviour@proto@@UAEHXZ = 0x10433370 ; function size:0x3 | public: virtual int __thiscall proto::PedBehaviour::GetPedType(void) (name guess)
 ?GetSpeed@CopPedBehaviour@proto@@UAEMXZ = 0x1042F040 ; function size:0x1D | public: virtual float __thiscall proto::CopPedBehaviour::GetSpeed(void) (name guess)
+?Slot11@CopPedBehaviour@proto@@UAE_NXZ = 0x1042F090 ; function size:0x2B | proto::CopPedBehaviour::Slot11 vftable slot 11 (name guess)
 ?Slot9@CopPedBehaviour@proto@@UAE_NXZ = 0x1042F070 ; function size:0x15 | public: virtual bool __thiscall proto::CopPedBehaviour::Slot9(void) (name guess)
 ?Slot12@CopPedBehaviour@proto@@UAEXXZ = 0x1042EFE0 ; function size:0xC | public: virtual void __thiscall proto::CopPedBehaviour::Slot12(void) (name guess)
 ?Slot16@CopPedBehaviour@proto@@UAEXXZ = 0x1042F0D0 ; function size:0x22 | public: virtual void __thiscall proto::CopPedBehaviour::Slot16(void) (name guess)
