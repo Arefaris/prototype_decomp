@@ -2,6 +2,36 @@
 #include "code/proto/fightitems/motion/motion_edge.h"
 #include <new>
 
+namespace engine
+{
+	// FUNCTION: ENGINE 0x100B9080
+	void AssignRefCountedEdgeCopy(core::IRefCount** slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x100B90C0
+	void SafeReleaseRefEdgeCopy(IRefCount** object)
+	{
+		if (*object != 0)
+		{
+			(*object)->Release();
+			*object = 0;
+		}
+	}
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -575,6 +605,31 @@ namespace proto
 				return new EdgeDetectAction(this, listener, effect, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100B95B0
+			EdgeDetectAction::~EdgeDetectAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100B9610
+			EdgeSynchronizeAction::~EdgeSynchronizeAction()
+			{
+				engine::ReleaseDriverCopy2(&driver);
+				core::SafeReleaseRefEdgeCopy(&record);
+			}
+
+			// FUNCTION: ENGINE 0x100B9830
+			EdgeDetectAction::EdgeDetectAction(EdgeDetectTrack* newTrack, fight::Track* newListener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget)
+				: fight::Action(0x800), link(newTrack), listener(reinterpret_cast<fight::Branch*>(newListener)), effect(newEffect), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100B9DD0
+			EdgeSynchronizeAction::EdgeSynchronizeAction(EdgeSynchronizeTrack* newTrack, core::IRefCount* newOwner)
+				: fight::Action(0x600), link(newTrack), record(0), driver(0), unknown30(0.0f, 0.0f, 0.0f)
+			{
+				engine::AssignRefCountedEdgeCopy(&record, newOwner);
+			}
+
 			// ---- actions end
 			template class fight::PropertyVector<EdgeNormalCondition>;
 			template class fight::PropertyFloatConstRange<EdgeNormalCondition>;
@@ -682,3 +737,5 @@ namespace proto
 // FUNCTION: ENGINE 0x1015C220
 // FUNCTION: ENGINE 0x1015C270
 // FUNCTION: ENGINE 0x1015C2C0
+// FUNCTION: ENGINE 0x100B9E60
+// FUNCTION: ENGINE 0x100B98C0

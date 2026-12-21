@@ -3,6 +3,36 @@
 #include "code/proto/fightitems/motion/motionmessages.h"
 #include "code/engine/gameobject/gameobjectparams.h"
 
+namespace engine
+{
+	// FUNCTION: ENGINE 0x100B3070
+	void AssignRefCountedDevastatorCopy(core::IRefCount** slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x100B30B0
+	void SafeReleaseRefDevastatorCopy(IRefCount** object)
+	{
+		if (*object != 0)
+		{
+			(*object)->Release();
+			*object = 0;
+		}
+	}
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -1455,6 +1485,53 @@ namespace proto
 				return damage;
 			}
 
+			// FUNCTION: ENGINE 0x100B3E90
+			DevastatorTargetExecuteAction::~DevastatorTargetExecuteAction()
+			{
+				core::SafeReleaseRefDevastatorCopy(&record);
+			}
+
+			// FUNCTION: ENGINE 0x100B5080
+			DevastatorTargetExecuteAction::DevastatorTargetExecuteAction(DevastatorTargetExecuteTrack* track, core::IRefCount* owner) : fight::Action(0xE00), link(track), record(0), unknown2C(0.0f)
+			{
+				engine::AssignRefCountedDevastatorCopy(&record, owner);
+			}
+
+			// FUNCTION: ENGINE 0x100B3EF0
+			DevastatorTargetHitAction::~DevastatorTargetHitAction()
+			{
+				core::SafeReleaseRefDevastatorCopy(&record);
+			}
+
+			// FUNCTION: ENGINE 0x100B5270
+			DevastatorTargetHitAction::DevastatorTargetHitAction(DevastatorTargetHitTrack* track, core::IRefCount* owner) : fight::Action(0xE00), link(track), record(0), unknown2C(0.0f)
+			{
+				engine::AssignRefCountedDevastatorCopy(&record, owner);
+			}
+
+			// FUNCTION: ENGINE 0x100B3F50
+			DevastatorTargetGroundSpikeAction::~DevastatorTargetGroundSpikeAction()
+			{
+				core::SafeReleaseRefDevastatorCopy(&record);
+			}
+
+			// FUNCTION: ENGINE 0x100B5750
+			DevastatorTargetGroundSpikeAction::DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner) : fight::Action(0xE00), link(track), record(0)
+			{
+				engine::AssignRefCountedDevastatorCopy(&record, owner);
+			}
+
+			// FUNCTION: ENGINE 0x100B3D50
+			TendrilDevastatorAction::~TendrilDevastatorAction()
+			{
+				sequencer.End();
+			}
+
+			// FUNCTION: ENGINE 0x100B4DF0
+			TendrilDevastatorAction::TendrilDevastatorAction(TendrilDevastatorTrack* track, engine::GameObjectHandle target) : fight::Action(0xF00), link(track), target(target)
+			{
+			}
+
 			// ---- actions end
 			template class fight::PropertyConditionGroup<DevastatorTargetConditionGroupCondition>;
 			template class fight::ConditionFactoryTemplate<DevastatorTargetConditionGroupCondition>;
@@ -1658,3 +1735,7 @@ namespace proto
 // FUNCTION: ENGINE 0x100B3100
 // FUNCTION: ENGINE 0x100B3150
 // FUNCTION: ENGINE 0x100B3460
+// FUNCTION: ENGINE 0x100B5110
+// FUNCTION: ENGINE 0x100B5300
+// FUNCTION: ENGINE 0x100B57D0
+// FUNCTION: ENGINE 0x100B4E70
