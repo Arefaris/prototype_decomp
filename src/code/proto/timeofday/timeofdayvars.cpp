@@ -818,6 +818,65 @@ namespace proto
 	template class TimeOfDayVarChannel<math::Colour128>;
 	template class TimeOfDayVarChannel<math::Vector2>;
 
+	typedef TimeOfDayVarChannel<math::Colour128>::Key ColourKey;
+
+	void SortColourKeys(ColourKey* first, ColourKey* last)
+	{
+		void (*sort)(ColourKey*, ColourKey*) = std::sort<ColourKey*>;
+		sort(first, last);
+		void (*sortHeap)(ColourKey*, ColourKey*) = std::sort_heap<ColourKey*>;
+		sortHeap(first, last);
+	}
+
+	// FUNCTION: ENGINE 0x1053F160
+	template<> bool TimeOfDayVarChannel<GlobalLightingRig::Light::LightData>::HasKeys()
+	{
+		return keys.begin != keys.end;
+	}
+
+	// FUNCTION: ENGINE 0x1053F280
+	template<> bool TimeOfDayVarChannel<GlobalLightingRig::SkyParameters>::HasKeys()
+	{
+		return keys.begin != keys.end;
+	}
+
+	// FUNCTION: ENGINE 0x1053F2A0
+	template<> bool TimeOfDayVarChannel<GlobalLightingRig::GlobalLightParameters>::HasKeys()
+	{
+		return keys.begin != keys.end;
+	}
+
+	// FUNCTION: ENGINE 0x1053F2C0
+	template<> bool TimeOfDayVarChannel<GlobalLightingRig::CloudParameters>::HasKeys()
+	{
+		return keys.begin != keys.end;
+	}
+
+	// FUNCTION: ENGINE 0x102A2B40
+	int TimeOfDayVarChannel<FogAreaValues>::GetValueSize()
+	{
+		return sizeof(FogAreaValues);
+	}
+
+	// FUNCTION: ENGINE 0x102A3C20
+	void TimeOfDayVarChannel<FogAreaValues>::Clear()
+	{
+		keys.end = keys.begin;
+	}
+
+	// FUNCTION: ENGINE 0x102A30F0
+	bool TimeOfDayVarChannel<FogAreaValues>::HasKey(float time)
+	{
+		for (unsigned int i = 0; i < keys.Size(); i++)
+		{
+			if (time == keys[i].time)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	// FUNCTION: ENGINE 0x10521D30
 	void Unknown10521D30()
 	{
@@ -1330,3 +1389,24 @@ void VectorMetaTypeGetSet::Set(void* a0, math::Vector const* a1)
 	}
 }
 }
+// FUNCTION: ENGINE 0x10529E50
+// FUNCTION: ENGINE 0x1052BF30
+// FUNCTION: ENGINE 0x1052B510
+// FUNCTION: ENGINE 0x10529F50
+// FUNCTION: ENGINE 0x1052D7E0
+// FUNCTION: ENGINE 0x1052A030
+// FUNCTION: ENGINE 0x10529790
+// FUNCTION: ENGINE 0x10529F90
+// FUNCTION: ENGINE 0x10529EF0
+// FUNCTION: ENGINE 0x1052A3F0
+// FUNCTION: ENGINE 0x10529BC0
+// FUNCTION: ENGINE 0x10529E60
+// FUNCTION: ENGINE 0x105299F0
+// FUNCTION: ENGINE 0x10529C40
+// FUNCTION: ENGINE 0x105296C0
+// FUNCTION: ENGINE 0x1052B740
+// FUNCTION: ENGINE 0x10529AA0
+// FUNCTION: ENGINE 0x1052A280
+// FUNCTION: ENGINE 0x1052CB50
+// FUNCTION: ENGINE 0x1052A080
+// FUNCTION: ENGINE 0x1052AB70
