@@ -952,6 +952,43 @@ namespace proto
 		return false;
 	}
 
+	// FUNCTION: ENGINE 0x102A3140
+	// (SetKey, the header's inline member)
+
+	// FUNCTION: ENGINE 0x102A3C00
+	void TimeOfDayVarChannel<FogAreaValues>::SetKeyValue(float time, const void* value)
+	{
+		SetKey(time, *(const FogAreaValues*)value);
+	}
+
+	// FUNCTION: ENGINE 0x102A4160
+	void TimeOfDayVarChannel<FogAreaValues>::RemoveKey(float time)
+	{
+		if (HasKey(time))
+		{
+			for (unsigned int i = 0; i < keys.Size(); i++)
+			{
+				if (time == keys[i].time)
+				{
+					keys.Erase(keys.begin + i);
+					break;
+				}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102A41F0
+	void TimeOfDayVarChannel<FogAreaValues>::SetSingleKey(float time)
+	{
+		if (HasKeys())
+		{
+			FogAreaValues value = Evaluate(time);
+			Clear();
+			AddKey(time);
+			SetKey(time, value);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10521D30
 	void Unknown10521D30()
 	{
