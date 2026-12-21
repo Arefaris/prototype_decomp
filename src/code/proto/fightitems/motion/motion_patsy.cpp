@@ -28,6 +28,29 @@ namespace proto
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x10100BF0
+	inline SetPatsyDisguiseMsg::SetPatsyDisguiseMsg(engine::GameObjectHandle newPatsy) : DisguiseMessage(0x2c), patsy(newPatsy)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10100C20
+	inline SetPatsyDisguiseMsg::~SetPatsyDisguiseMsg()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10100C80
+	inline GetFailedPatsyDisguiseMsg::GetFailedPatsyDisguiseMsg() : DisguiseMessage(0x2e), patsy()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10100CC0
+	inline GetFailedPatsyDisguiseMsg::~GetFailedPatsyDisguiseMsg()
+	{
+	}
+}
+
+namespace proto
+{
 	namespace fightitems
 	{
 		namespace motion

@@ -17,12 +17,9 @@ namespace proto
 	// RTTI: proto::SetPatsyDisguiseMsg: gives the object its patsy
 	struct SetPatsyDisguiseMsg : public DisguiseMessage
 	{
-		explicit SetPatsyDisguiseMsg(engine::GameObjectHandle newPatsy) : DisguiseMessage(0x2c), patsy(newPatsy)
-		{
-		}
-		virtual ~SetPatsyDisguiseMsg()
-		{
-		}
+		// Defined in motion_patsy.cpp (only that unit makes these)
+		explicit SetPatsyDisguiseMsg(engine::GameObjectHandle newPatsy);
+		virtual ~SetPatsyDisguiseMsg();
 
 		engine::GameObjectHandle patsy;  // +0xC
 	};
@@ -43,12 +40,9 @@ namespace proto
 	// RTTI: proto::GetFailedPatsyDisguiseMsg: the object answers its failed patsy
 	struct GetFailedPatsyDisguiseMsg : public DisguiseMessage
 	{
-		GetFailedPatsyDisguiseMsg() : DisguiseMessage(0x2e), patsy()
-		{
-		}
-		virtual ~GetFailedPatsyDisguiseMsg()
-		{
-		}
+		// Defined in motion_patsy.cpp (only that unit makes these)
+		GetFailedPatsyDisguiseMsg();
+		virtual ~GetFailedPatsyDisguiseMsg();
 
 		engine::GameObjectHandle patsy;  // +0xC
 	};
