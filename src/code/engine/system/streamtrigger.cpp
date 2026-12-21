@@ -7,6 +7,37 @@ namespace engine
 	// GLOBAL: ENGINE 0x1130DE90
 	int StreamTrigger::sUnknown;
 
+	// FUNCTION: ENGINE 0x108C6960
+	content::ClassInfo* StreamTriggerHull::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "engine::StreamTriggerHull";
+		sInfo.code = "pnr";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x108C6F00
+	content::MemberList* StreamTriggerHull::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetArrayDynamicMetaType<StreamTriggerHull,
+				container::ArrayDynamic<math::Plane, container::AllocatorCoreStatic<12, 16> > >(
+				content::GetClassMetaType<math::Plane>(), "pnr"),
+				content::MemberOffset(&((StreamTriggerHull*)0)->planes, (int)&((StreamTriggerHull*)0)->planes), "planes" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x108C7030
+	StreamTriggerHull::StreamTriggerHull()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x108352B0
 	content::ClassInfo* StreamTrigger::GetClassInfo()
 	{

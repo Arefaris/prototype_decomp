@@ -18,7 +18,9 @@ namespace proto
 		void AddBlock();
 		void RemoveBlock();
 
-		unsigned char unknown48[0x7C - 0x48];
+		unsigned char unknown48[0x74 - 0x48];
+		int blockCount;  // +0x74
+		unsigned char unknown78[4];
 		bool unknown7C;
 	};
 }

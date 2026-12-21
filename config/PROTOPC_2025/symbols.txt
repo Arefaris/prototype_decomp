@@ -116045,3 +116045,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Write@CheckpointStream@proto@@QAEXPBXH@Z = 0x1047D3A0 ; function size:0x22 | proto::CheckpointStream::Write (name guess)
 ?Read@CheckpointStream@proto@@QAEXPAXH@Z = 0x1047D3D0 ; function size:0x22 | proto::CheckpointStream::Read (name guess)
 ??_7OLSGameSystemLink@engine@@6BStateRequestCallback@GameFlowManager@1@@ = 0x10E76958 ; data size:0x4 | engine::OLSGameSystemLink vftable (engine::GameFlowManager::StateRequestCallback)
+?Unknown1029E8C0@proto@@YAXXZ = 0x1029E8C0 ; function size:0xE98 | proto::Unknown1029E8C0 (name unknown)
+?Unknown1029FB00@proto@@YAXXZ = 0x1029FB00 ; function size:0x40A | proto::Unknown1029FB00 (name unknown)
+?Unknown102A0010@proto@@YAXXZ = 0x102A0010 ; function size:0x1F4A | proto::Unknown102A0010 (name unknown)

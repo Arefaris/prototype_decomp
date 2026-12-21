@@ -109,6 +109,7 @@ namespace proto
 		HudLayer* Unknown104B0CF0();
 		HudScreen* Unknown104B0D00();
 		void SetVisible(bool visible);
+		void HideElements(int mask);
 		void ShowElements(int mask);
 
 		char unknown00[0x08];
@@ -170,6 +171,16 @@ namespace proto
 			GetMarkers()->Unknown104B5760(false);
 		}
 		reinterpret_cast<FEHudScreen*>(popups)->Show(true, mask);
+	}
+
+	// FUNCTION: ENGINE 0x104B1110
+	void FrontEndHud::HideElements(int mask)
+	{
+		if (mask & 0x800)
+		{
+			GetMarkers()->Unknown104B5760(true);
+		}
+		reinterpret_cast<FEHudScreen*>(popups)->Show(false, mask);
 	}
 }
 
