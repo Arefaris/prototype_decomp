@@ -133,12 +133,3 @@ namespace engine
 // FUNCTION: ENGINE 0x10925040
 // FUNCTION: ENGINE 0x109252A0
 // FUNCTION: ENGINE 0x109252C0
-
-// FUNCTION: ENGINE 0x10926440
-// NONMATCHING: calls the unnamed helper at 0x109263C0 before the base class's OnActiveChanged (0x107EE8F0)
-#ifdef NONMATCHING
-void engine::RagdollLODBehaviour::OnActiveChanged(bool active)
-{
-	// helper 0x109263C0 with active (not reconstructed), then Behaviour::OnActiveChanged(active)
-}
-#endif

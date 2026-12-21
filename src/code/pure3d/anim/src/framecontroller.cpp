@@ -883,12 +883,3 @@ namespace pure3d
 	}
 #endif
 }
-
-// FUNCTION: ENGINE 0x1072E610
-// NONMATCHING: the reference at +0x40 is outside the declared FrameController layout; the engine writes it through the controller
-#ifdef NONMATCHING
-void pure3d::FrameController::SetBindingSource(void* source)
-{
-	// core::RefAssign of the Shader reference at +0x40 with source (RefAssign<Shader>, 0x10021620)
-}
-#endif
