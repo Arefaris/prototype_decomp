@@ -120,3 +120,7 @@ namespace container
 // FUNCTION: ENGINE 0x10D8B330
 // FUNCTION: ENGINE 0x100AB900
 // FUNCTION: ENGINE 0x1030ACA0
+// Kept copies of inline, template and compiler-generated functions of this unit:
+// FUNCTION: ENGINE 0x10061FE0
+// FUNCTION: ENGINE 0x10061FF0
+// FUNCTION: ENGINE 0x10062000

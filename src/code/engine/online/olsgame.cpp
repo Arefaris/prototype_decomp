@@ -214,3 +214,6 @@ void OLSGameSystemLink::Slot8()
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x104DCBF0
+// Kept copies of inline, template and compiler-generated functions of this unit:
+// FUNCTION: ENGINE 0x10888A90
+// FUNCTION: ENGINE 0x108881F0
