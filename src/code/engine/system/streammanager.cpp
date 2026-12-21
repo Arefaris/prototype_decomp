@@ -713,6 +713,27 @@ namespace engine
 			(engine::render::Drawable*)group);
 	}
 
+	// FUNCTION: ENGINE 0x1082E010
+	StreamPackage* FindStreamPackage(const core::Name<core::CaseSensitiveKey>& name)
+	{
+		proto::MidgroundMap::Iterator iterator(*reinterpret_cast<proto::MidgroundMap**>(gStreamManager->unknownEC));
+		return (StreamPackage*)iterator.Find(((pure3d::ContextName*)&name)->GetHash());
+	}
+
+	// FUNCTION: ENGINE 0x1082E050
+	StreamSlotGroup* StreamManager::FindSlotGroup(const content::ObjectName& name)
+	{
+		proto::MidgroundMap::Iterator iterator(gStreamManager->slotGroupMap);
+		return (StreamSlotGroup*)iterator.Find(((pure3d::ContextName*)&name)->GetHash());
+	}
+
+	// FUNCTION: ENGINE 0x1082E090
+	StreamTrigger* FindStreamTrigger(const core::Name<core::CaseSensitiveKey>& name)
+	{
+		proto::MidgroundMap::Iterator iterator(*reinterpret_cast<proto::MidgroundMap**>(gStreamManager->unknown100));
+		return (StreamTrigger*)iterator.Find(((pure3d::ContextName*)&name)->GetHash());
+	}
+
 	// FUNCTION: ENGINE 0x1082EA10
 	void UnregisterSlotGroup(StreamSlotGroup* group)
 	{
