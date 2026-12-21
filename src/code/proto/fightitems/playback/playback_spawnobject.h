@@ -182,6 +182,7 @@ namespace proto
 				ManageLifetimeAction(ManageLifetimeTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x10259CD0
 				virtual ~ManageLifetimeAction();
+				virtual bool Slot5(int arg, float value);  // 0x1025B2B0
 
 				core::Link<ManageLifetimeTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28

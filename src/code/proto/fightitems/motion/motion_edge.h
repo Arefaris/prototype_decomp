@@ -208,6 +208,9 @@ namespace proto
 				EdgeSynchronizeAction(EdgeSynchronizeTrack* newTrack, core::IRefCount* newOwner);
 				// 0x100B9610
 				virtual ~EdgeSynchronizeAction();
+				virtual bool Slot5(int arg, float value);  // 0x100B9E90
+				virtual void Slot6();  // 0x100B96D0
+				virtual bool Slot7(int arg, float value);  // 0x100B9660
 
 				core::Link<EdgeSynchronizeTrack> link;  // +0x1C
 				core::IRefCount* record;  // +0x28
@@ -223,6 +226,7 @@ namespace proto
 				EdgeDetectAction(EdgeDetectTrack* newTrack, fight::Track* newListener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget);
 				// 0x100B95B0
 				virtual ~EdgeDetectAction();
+				virtual bool Slot7(int arg, float value);  // 0x100BA220
 
 				core::Link<EdgeDetectTrack> link;  // +0x1C
 				fight::BranchWatch listener;  // +0x28

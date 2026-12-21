@@ -178,6 +178,7 @@ namespace proto
 				OnlineSetRespawnStateAction(OnlineSetRespawnStateTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x10265B40
 				virtual ~OnlineSetRespawnStateAction();
+				virtual bool Slot5(int arg, float value);  // 0x10266060
 
 				core::Link<OnlineSetRespawnStateTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
@@ -191,6 +192,9 @@ namespace proto
 				explicit OnlineSyncLocalWorldCellStreamingAction(engine::GameObjectHandle newTarget);
 				// 0x10265760
 				virtual ~OnlineSyncLocalWorldCellStreamingAction();
+				virtual bool Slot5(int arg, float value);  // 0x10265770
+				virtual void Slot6();  // 0x10265790
+				virtual bool Slot7(int arg, float value);  // 0x102666D0
 
 				engine::GameObjectHandle target;  // +0x1C
 				unsigned int unknown20;  // +0x20

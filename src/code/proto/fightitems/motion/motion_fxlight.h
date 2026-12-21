@@ -148,6 +148,8 @@ namespace proto
 				FXLight_PointAction(FXLight_PointTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x100C1490
 				virtual ~FXLight_PointAction();
+				virtual bool Slot5(int arg, float value);  // 0x100C1DD0
+				virtual void Slot6();  // 0x100C14C0
 
 				core::Link<FXLight_PointTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28

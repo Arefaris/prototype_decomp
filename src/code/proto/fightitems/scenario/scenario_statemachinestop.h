@@ -58,6 +58,8 @@ namespace proto
 				StateMachineStopAction(StateMachineStopTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner);
 				// 0x101D7D40
 				virtual ~StateMachineStopAction();
+				virtual bool Slot5(int arg, float value);  // 0x101D7C70
+				virtual void Slot6();  // 0x101D7D90
 
 				core::Link<StateMachineStopTrack> link;  // +0x1C
 				core::IRefCount* ownerRef;                // +0x28

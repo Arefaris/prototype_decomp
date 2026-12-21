@@ -1631,6 +1631,8 @@ namespace proto
 				GrabPlayerAction(GrabPlayerTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x100C6560
 				virtual ~GrabPlayerAction();
+				virtual bool Slot5(int arg, float value);  // 0x100C8860
+				virtual void Slot6();  // 0x100C8CB0
 
 				core::Link<GrabPlayerTrack> link;  // +0x1C
 				engine::GameObjectHandle grabbingObject;  // +0x28

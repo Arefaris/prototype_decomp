@@ -484,6 +484,8 @@ namespace proto
 				DevastatorTargetExecuteAction(DevastatorTargetExecuteTrack* track, core::IRefCount* owner);
 				// 0x100B3E90
 				virtual ~DevastatorTargetExecuteAction();
+				virtual bool Slot5(int arg, float value);  // 0x100B2E40
+				virtual bool Slot7(int arg, float value);  // 0x100B5140
 
 				core::Link<DevastatorTargetExecuteTrack> link;  // +0x1C
 				core::IRefCount* record;  // +0x28
@@ -498,6 +500,8 @@ namespace proto
 				DevastatorTargetHitAction(DevastatorTargetHitTrack* track, core::IRefCount* owner);
 				// 0x100B3EF0
 				virtual ~DevastatorTargetHitAction();
+				virtual bool Slot5(int arg, float value);  // 0x100B2E50
+				virtual bool Slot7(int arg, float value);  // 0x100B5330
 
 				core::Link<DevastatorTargetHitTrack> link;  // +0x1C
 				core::IRefCount* record;  // +0x28
@@ -512,6 +516,7 @@ namespace proto
 				DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner);
 				// 0x100B3F50
 				virtual ~DevastatorTargetGroundSpikeAction();
+				virtual bool Slot5(int arg, float value);  // 0x100B5800
 
 				core::Link<DevastatorTargetGroundSpikeTrack> link;  // +0x1C
 				core::IRefCount* record;  // +0x28
@@ -534,6 +539,10 @@ namespace proto
 				TendrilDevastatorAction(TendrilDevastatorTrack* track, engine::GameObjectHandle target);
 				// 0x100B3D50
 				virtual ~TendrilDevastatorAction();
+				virtual fight::Sequencer* GetChild();  // 0x100B2DC0
+				virtual bool Slot5(int arg, float value);  // 0x100B7130
+				virtual void Slot6();  // 0x100B2DD0
+				virtual bool Slot7(int arg, float value);  // 0x100B4EA0
 
 				core::Link<TendrilDevastatorTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28

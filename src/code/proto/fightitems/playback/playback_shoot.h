@@ -100,6 +100,8 @@ namespace proto
 				ShootAction(ShootTrack* newTrack, fight::Track* listener, core::IRefCount* owner);
 				// 0x10258100
 				virtual ~ShootAction();
+				virtual bool Slot5(int arg, float value);  // 0x10258410
+				virtual void Slot6();  // 0x10258140
 
 				core::Link<ShootTrack> link;     // +0x1C
 				core::IRefCount* ownerRef;       // +0x28

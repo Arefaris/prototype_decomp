@@ -92,6 +92,9 @@ namespace proto
 				TimeOfDayBlendAction(TimeOfDayBlendTrack* newTrack);
 				// 0x10261540
 				virtual ~TimeOfDayBlendAction();
+				virtual bool Slot5(int arg, float value);  // 0x10261690
+				virtual void Slot6();  // 0x10261870
+				virtual bool Slot7(int arg, float value);  // 0x10261800
 
 				core::Link<TimeOfDayBlendTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
