@@ -33,7 +33,7 @@ public:
 	virtual GRectF GetBoundsLocal() const;
 	virtual GRectF GetRectBoundsLocal() const;
 	// slot 7
-	virtual int Unknown1C();
+	virtual unsigned int GetVersion() const;
 	// slot 8
 	virtual void* CreateCharacterInstance(void* parent, unsigned int id, void* binding);
 

@@ -23,7 +23,7 @@ bool GFxCharacterDef::DefPointTestLocal(const void* point, bool testShape, const
 }
 
 // FUNCTION: ENGINE 0x1097F7B0
-int GFxCharacterDef::Unknown1C()
+unsigned int GFxCharacterDef::GetVersion() const
 {
 	return 0;
 }
