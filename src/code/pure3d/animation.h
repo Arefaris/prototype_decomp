@@ -98,6 +98,19 @@ namespace pure3d
 		unsigned char unknown1C[4];
 	};
 
+	// One of the pools the manager keeps its data in, by the pool a header names; the headers in use or free form rings
+	// in it (0x2C bytes; names guessed)
+	class AnimationPool
+	{
+	public:
+		// 0x106E7380: puts the header into the ring of the pool
+		void Link(AnimationDataHeader* header);
+		// 0x106E7330: takes the header out of the ring of the pool
+		void Unlink(AnimationDataHeader* header);
+
+		unsigned char unknown0[0x2C];
+	};
+
 	// The manager of the animation memory (the global at 0x1127EDDC)
 	class AnimationMemoryManager
 	{
@@ -118,7 +131,13 @@ namespace pure3d
 
 		unsigned char unknown0[0x10];
 		// The lock of the manager (a critical section)
-		unsigned char unknown10[0x58];
+		unsigned char unknown10[0x1C];
+		// The pools of the data, indexed by the pool of a header (name guess)
+		AnimationPool* pools;  // +0x2C
+		unsigned char unknown30[0x30];
+		// Counts the uses of data that is not in memory (name guess)
+		int unknown60;
+		unsigned char unknown64[0x4];
 		// How many bytes of animation data have been given back (name guess)
 		int mFreed;
 	};

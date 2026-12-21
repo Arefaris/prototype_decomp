@@ -113,6 +113,12 @@ namespace proto
 				return 0.0f;
 			}
 
+			// FUNCTION: ENGINE 0x100B1030
+			fight::Action* DecalTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new DecalAction(this, owner);
+			}
+
 			// FUNCTION: ENGINE 0x10153390
 			DecalTrack::~DecalTrack()
 			{

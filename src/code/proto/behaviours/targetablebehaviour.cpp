@@ -4,12 +4,15 @@
 #include "code/proto/behaviours/targetlockmessages.h"
 #include "code/proto/fightitems/ai/aihelpers.h"
 #include "code/proto/fightitems/motion/motionmessages.h"
+#include "code/proto/faction.h"
 #include "code/pure3d/pose.h"
 #include <new>
 
 namespace proto
 {
 	extern content::ObjectName gDrawableAttributeName;
+	// 0x103BE3E0: the faction attribute of an object (name guess)
+	Faction GetObjectFaction(engine::GameObject* object);
 }
 
 namespace proto
@@ -91,6 +94,18 @@ namespace proto
 				registered = false;
 			}
 		}
+	}
+
+	// FUNCTION: ENGINE 0x102B1410
+	void PropTargetableByAIBehaviour::Slot1()
+	{
+		Faction faction = GetObjectFaction(owner);
+		if (!faction.name.IsEmpty())
+		{
+			gAISystem->AddTargetable(owner);
+			registered = true;
+		}
+		TargetableBehaviour::Slot1();
 	}
 
 	// FUNCTION: ENGINE 0x102B1470

@@ -1719,6 +1719,25 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1020E9D0
+			bool TryOpenStrafeRunAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (Unknown103B8B80(object).Get() == 0)
+				{
+					return false;
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x1020D2E0
 			TryOpenStrafeRunAction::~TryOpenStrafeRunAction()
 			{
@@ -1809,6 +1828,13 @@ namespace proto
 				StrafeRunParams* params = AsStrafeRunParams(owner);
 				return new StrafeRunAction(this, handle, params);
 			}
+			// FUNCTION: ENGINE 0x1020F270
+			fight::Action* TryStrafeRunTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new TryStrafeRunAction(this, handle, effect, listener);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<CanStrafeRunCondition>;
 			template class fight::PropertyIntConstRange<CanStrafeRunCondition>;

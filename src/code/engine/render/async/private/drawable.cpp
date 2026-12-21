@@ -20,6 +20,9 @@
 #include "code/pure3d/pddi/dx9/dxcontext.h"
 #include "code/pure3d/pddi/dx9/dxtexture.h"
 #include "code/core/namecopy.h"
+#include "code/core/refptr.h"
+#include "code/pure3d/primitive.h"
+#include "code/pure3d/shader.h"
 
 #define DRAWABLE_FILE "..\\..\\..\\code\\engine\\render\\async\\private\\drawable.cpp"
 
@@ -2460,6 +2463,17 @@ namespace pure3d
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F210 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("generatorVertSpread", 0)));
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F204 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("meshGeneratorScale", 0)));
 
+	// The members of a state the way the engine's code reaches them past the ones PrimitiveState declares (names guessed)
+	struct PrimitiveStateView
+	{
+		unsigned char unknown0[0xC];
+		Shader* shader;  // +0xC
+		unsigned char unknown10[0x4];
+		unsigned int event;  // +0x14
+		unsigned char unknown18[0x20];
+		float unknown38;  // +0x38
+	};
+
 	// FUNCTION: ENGINE 0x102CC0A0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
 #ifdef NONMATCHING
@@ -2467,6 +2481,24 @@ namespace pure3d
 	{
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x102CC0B0
+	bool PrimitiveState::Unknown6()
+	{
+		return 0.0f == reinterpret_cast<PrimitiveStateView*>(this)->unknown38;
+	}
+
+	// FUNCTION: ENGINE 0x106F2E00
+	void PrimitiveState::Unknown9()
+	{
+		core::EventWait(&reinterpret_cast<PrimitiveStateView*>(this)->event);
+	}
+
+	// FUNCTION: ENGINE 0x106F2F00
+	void PrimitiveState::Unknown106F2F00(int value)
+	{
+		core::RefAssign(reinterpret_cast<PrimitiveStateView*>(this)->shader, reinterpret_cast<Shader*>(value));
+	}
 
 	// FUNCTION: ENGINE 0x102CBFE0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game

@@ -1,6 +1,7 @@
 // The lighting scene (code/pure3d/lighting/lightingscene.cpp, path from the asserts). Names are guesses.
 #include "code/pure3d/light.h"
 #include "code/pure3d/lighting.h"
+#include "code/pure3d/lightselection.h"
 
 namespace pure3d
 {
@@ -52,6 +53,27 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10757A90
+	// FUNCTION: ENGINE 0x10756630
+	int LightingScene::CollectLights(LightList* out)
+	{
+		CollectUnboundedLights(out);
+		int count = 0;
+		for (Light** i = bounded.begin; i != bounded.end; i++)
+		{
+			Light* light = *i;
+			if (light->GetUnknown158())
+			{
+				if (out->end == out->capacity)
+				{
+					return out->end - out->begin;
+				}
+				out->PushBack(light);
+				count++;
+			}
+		}
+		return count;
+	}
+
 	int LightingScene::GetUnboundedCount()
 	{
 		return unbounded.Size();

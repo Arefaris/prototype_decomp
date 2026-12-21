@@ -243,6 +243,20 @@ namespace proto
 			template class fight::PropertyBitfieldConstList<WaitOnCollisionTrack>;
 			template class fight::TrackFactoryTemplate<WaitOnCollisionTrack>;
 			template class fight::TrackFactoryCasterTemplate<WaitOnCollisionTrack>;
+				// FUNCTION: ENGINE 0x1025EB00
+				fight::Action* WaitOnCollisionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+				{
+					engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+					return new WaitOnCollisionAction(this, handle);
+				}
+
+				// FUNCTION: ENGINE 0x1025EBA0
+				fight::Action* OnCollisionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+				{
+					engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+					return new OnCollisionAction(listener, this, effect, owner, handle);
+				}
+
 		}
 	}
 }

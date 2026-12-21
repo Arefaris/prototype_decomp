@@ -581,6 +581,12 @@ namespace proto
 		template class fight::PropertyColour<FXLight_PointTrack>;
 		template class fight::TrackFactoryTemplate<FXLight_PointTrack>;
 		template class fight::TrackFactoryCasterTemplate<FXLight_PointTrack>;
+		// FUNCTION: ENGINE 0x10501390
+		fight::Action* FXLight_PointTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+		{
+			return new FXLight_PointAction(this, owner);
+		}
+
 	}
 }
 

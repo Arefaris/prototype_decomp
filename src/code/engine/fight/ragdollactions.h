@@ -126,6 +126,26 @@ namespace engine
 		core::Link<PowerRagdollByPuppetTrack> link;  // +0x1C
 		GameObjectHandle target;  // +0x28
 	};
+	// RTTI: engine::PowerRagdollByPoseAction (fight::Action; size 0x34; the engine's constructor is not reconstructed)
+	class PowerRagdollByPoseAction : public fight::Action
+	{
+	public:
+		// 0x1092F2B0
+		PowerRagdollByPoseAction(PowerRagdollByPoseTrack* newTrack, GameObjectHandle newTarget);
+
+		unsigned char unknown1C[0x18];
+	};
+
+	// RTTI: engine::PowerRagdollByAnimationAction (fight::Action; size 0x34; the engine's constructor is not reconstructed)
+	class PowerRagdollByAnimationAction : public fight::Action
+	{
+	public:
+		// 0x1092F510
+		PowerRagdollByAnimationAction(PowerRagdollByAnimationTrack* newTrack, GameObjectHandle newTarget);
+
+		unsigned char unknown1C[0x18];
+	};
+
 }
 
 #endif

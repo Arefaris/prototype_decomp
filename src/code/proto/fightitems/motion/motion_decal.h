@@ -72,6 +72,16 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::DecalAction (fight::Action; the engine's constructor is not reconstructed)
+			class DecalAction : public fight::Action
+			{
+			public:
+				// 0x100B0B30
+				DecalAction(DecalTrack* newTrack, core::IRefCount* newOwner);
+
+				unsigned char unknown1C[0x18];
+			};
+
 			// ---- actions end
 		}
 	}

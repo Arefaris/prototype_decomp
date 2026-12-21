@@ -133,6 +133,8 @@ namespace proto
 		// vftable slot 8 (0x1046F060) / 10 (0x1046EE20) / 11 (0x1046E280), left to the engine
 		virtual void Slot8(int a, int b, float c);
 		virtual void Slot10(int unused);
+		// 0x1046EC50 (left to the engine; name guessed): spawns a missile from the template and returns it
+		engine::GameObject* SpawnMissile();
 		virtual void Slot11(int a);
 		// vftable slot 12 (0x1046D420) / 13 (0x1046DB00)
 		virtual AmmoProfileBase* GetAmmoProfile();

@@ -98,6 +98,8 @@ namespace pure3d
 		void RemoveLight(Light* light);
 		// 0x10756630: puts the lights the scene lights up into the list, returns how many it took (name guess)
 		int CollectLights(LightList* out);
+		// 0x107565C0: the same over the unbounded lights (name guess)
+		int CollectUnboundedLights(LightList* out);
 
 		unsigned char unknown0[8];
 		// The lights with a decay range (the ones the visibility regions know) and the ones without; the light's

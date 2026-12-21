@@ -869,6 +869,36 @@ namespace pure3d
 		}
 	}
 
+	// FUNCTION: ENGINE 0x106E7760
+	void AnimationMemoryManager::Use(void* data, int noTouch)
+	{
+		AnimationDataHeader* header = (AnimationDataHeader*)data - 1;
+		if (header->stream == 0)
+		{
+			unknown60++;
+		}
+		else if (!static_cast<char>(noTouch))
+		{
+			Touch(data);
+		}
+		if (header->users == 0)
+		{
+			pools[header->pool].Link(header);
+		}
+		header->users++;
+	}
+
+	// FUNCTION: ENGINE 0x106E77B0
+	void AnimationMemoryManager::Release(void* data)
+	{
+		AnimationDataHeader* header = (AnimationDataHeader*)data - 1;
+		header->users--;
+		if (header->users == 0)
+		{
+			pools[header->pool].Unlink(header);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x106E77E0
 	void AnimationMemoryManager::FreeData(void* data)
 	{

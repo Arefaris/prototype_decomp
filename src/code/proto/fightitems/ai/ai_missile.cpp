@@ -31,6 +31,12 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x101DF9B0
+			bool IsMissileTargetingPlayerCondition::Evaluate(int a, int b, int c, int d)
+			{
+				return gAISystem->strafeRunTokens->Unknown10384300();
+			}
+
 			// FUNCTION: ENGINE 0x1021C6F0
 			void IsMissileTargetingPlayerCondition::RegisterProperties()
 			{

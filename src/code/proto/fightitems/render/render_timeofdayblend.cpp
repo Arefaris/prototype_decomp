@@ -233,6 +233,12 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x102618A0
+			fight::Action* TimeOfDayBlendTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new TimeOfDayBlendAction(this);
+			}
+
 			// ---- actions end
 			template class fight::PropertyName<TimeOfDayBlendTrack>;
 			template class fight::PropertyFloatConstRange<TimeOfDayBlendTrack>;

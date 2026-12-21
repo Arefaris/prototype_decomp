@@ -10,6 +10,12 @@ namespace engine
 
 namespace audio
 {
+	// FUNCTION: ENGINE 0x105C8360
+	void FileManager::AddDecoder(FileDecoder* decoder)
+	{
+		decoders.InsertDecoder(decoder);
+	}
+
 	// The decoders the registration made (statics of the engine, names guessed)
 	extern RadicalAdpcmFileDecoder* gRadicalAdpcmDecoder;  // 0x11327610
 	extern WavFileDecoder* gWavDecoder;  // 0x11327620
