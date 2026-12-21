@@ -8,7 +8,9 @@
 #include "code/om/metaclass.h"
 #include "code/om/reflection.h"
 #include "code/om/classtypecache.h"
+#include "code/core/heap.h"
 #include "code/om/treesearch.h"
+#include <new>
 
 #pragma warning(disable: 4661)
 
@@ -561,6 +563,580 @@ namespace om
 	// FUNCTION: ENGINE 0x105CBF90
 	void Unknown105CBF90()
 	{
+	}
+
+	// The record runs and buffers of the reflection (names guessed)
+	struct Unknown10456960
+	{
+		int Count() const;
+
+		unsigned char* begin;  // 0
+		unsigned char* end;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10456960
+	int Unknown10456960::Count() const
+	{
+		return static_cast<int>((end - begin) / 52);
+	}
+
+	struct Unknown104569A0
+	{
+		int Count() const;
+
+		unsigned char* begin;  // 0
+		unsigned char* end;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x104569A0
+	int Unknown104569A0::Count() const
+	{
+		return static_cast<int>((end - begin) / 12);
+	}
+
+	struct Unknown10428CB0
+	{
+		int Count() const;
+
+		char unknown0[0x24];
+		unsigned char* end;  // 0x24
+	};
+
+	// FUNCTION: ENGINE 0x10428CB0
+	int Unknown10428CB0::Count() const
+	{
+		return static_cast<int>((end - reinterpret_cast<unsigned char*>(const_cast<Unknown10428CB0*>(this))) / 12);
+	}
+
+	struct Unknown10428DC0
+	{
+		int Count() const;
+
+		char unknown0[0x130];
+		unsigned char* end;  // 0x130
+	};
+
+	// FUNCTION: ENGINE 0x10428DC0
+	int Unknown10428DC0::Count() const
+	{
+		return static_cast<int>((end - reinterpret_cast<unsigned char*>(const_cast<Unknown10428DC0*>(this))) / 76);
+	}
+
+	struct Unknown10456980
+	{
+		unsigned char* Next34();
+
+		void* unknown0;  // 0
+		unsigned char* current;  // 4
+		unsigned char* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x10456980
+	unsigned char* Unknown10456980::Next34()
+	{
+		if (current < end)
+		{
+			unsigned char* result = current;
+			current += 0x34;
+			return result;
+		}
+		return 0;
+	}
+
+	struct Unknown104577A0
+	{
+		unsigned char* Next10();
+
+		void* unknown0;  // 0
+		unsigned char* current;  // 4
+		unsigned char* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x104577A0
+	unsigned char* Unknown104577A0::Next10()
+	{
+		if (current < end)
+		{
+			unsigned char* result = current;
+			current += 0x10;
+			return result;
+		}
+		return 0;
+	}
+
+	struct Unknown10456D30
+	{
+		void* Get12(unsigned int index);
+
+		char unknown0[8];
+		void* data;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x10456D30
+	void* Unknown10456D30::Get12(unsigned int index)
+	{
+		return static_cast<char*>(data) + index * 12;
+	}
+
+	struct Unknown104577D0Element
+	{
+		char unknown0[16];
+	};
+
+	struct Unknown104577D0
+	{
+		bool Allocate16(unsigned int count);
+
+		void* data;  // 0
+		Unknown104577D0Element* begin;  // 4
+		Unknown104577D0Element* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x104577D0
+	bool Unknown104577D0::Allocate16(unsigned int count)
+	{
+		if (count != 0)
+		{
+			Unknown104577D0Element* elements = static_cast<Unknown104577D0Element*>(operator new[](count * 16));
+			data = elements;
+			if (elements != 0)
+			{
+				end = reinterpret_cast<Unknown104577D0Element*>(reinterpret_cast<char*>(elements) + count * 16);
+				begin = elements;
+				return true;
+			}
+		}
+		else
+		{
+			data = 0;
+		}
+		begin = 0;
+		end = 0;
+		return false;
+	}
+
+	struct Unknown104578F0
+	{
+		bool Allocate4(unsigned int count);
+
+		void* data;  // 0
+		unsigned int* begin;  // 4
+		unsigned int* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x104578F0
+	bool Unknown104578F0::Allocate4(unsigned int count)
+	{
+		if (count != 0)
+		{
+			unsigned int* elements = static_cast<unsigned int*>(operator new[](count * 4));
+			data = elements;
+			if (elements != 0)
+			{
+				end = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(elements) + count * 4);
+				begin = elements;
+				return true;
+			}
+		}
+		else
+		{
+			data = 0;
+		}
+		begin = 0;
+		end = 0;
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10457970
+	void Unknown10457970(void* destination, void** source)
+	{
+		if (destination != 0)
+		{
+			*static_cast<void**>(destination) = *source;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10457990
+	void Unknown10457990(void** destination, unsigned int count, void* const& value)
+	{
+		void** current = destination;
+		while (count-- != 0)
+		{
+			if (current != 0)
+			{
+				::new (current) void*(value);
+			}
+			current++;
+		}
+	}
+
+	struct Unknown103930D0
+	{
+		void SetPair(void* first, void* second);
+
+		void* first;  // 0
+		void* second;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x103930D0
+	void Unknown103930D0::SetPair(void* newFirst, void* newSecond)
+	{
+		first = newFirst;
+		second = newSecond;
+	}
+
+	struct Unknown10458950
+	{
+		void SetBit(unsigned int bit, bool value);
+
+		char unknown0[4];
+		unsigned int words[1];  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10458950
+	void Unknown10458950::SetBit(unsigned int bit, bool value)
+	{
+		unsigned int& word = words[bit >> 5];
+		if (value)
+		{
+			word |= 1u << (bit & 0x1F);
+		}
+		else
+		{
+			word &= ~(1u << (bit & 0x1F));
+		}
+	}
+
+	struct Unknown104589C0
+	{
+		void GetPair(unsigned int* first, unsigned int* second);
+
+		char unknown0[0x40];
+		unsigned int first;  // 0x40
+		unsigned int second;  // 0x44
+	};
+
+	// FUNCTION: ENGINE 0x104589C0
+	void Unknown104589C0::GetPair(unsigned int* newFirst, unsigned int* newSecond)
+	{
+		*newFirst = first;
+		*newSecond = second;
+	}
+
+	// FUNCTION: ENGINE 0x10459190
+	void __stdcall Unknown10459190(void* memory)
+	{
+		core::HeapFreeAligned(0xB6, memory);
+	}
+
+	// FUNCTION: ENGINE 0x10459220
+	void* __stdcall Unknown10459220(unsigned int size, unsigned int alignment)
+	{
+		return core::HeapAllocAligned(0xB6, size, alignment);
+	}
+
+	// FUNCTION: ENGINE 0x10459240
+	void Unknown10459240(void* destination, void** source)
+	{
+		if (destination != 0)
+		{
+			*static_cast<void**>(destination) = *source;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10459260
+	void Unknown10459260(void* destination, void** source)
+	{
+		if (destination != 0)
+		{
+			*static_cast<void**>(destination) = *source;
+		}
+	}
+
+	struct Unknown1045A360
+	{
+		bool Push(void** value);
+		bool PushSecond(void** value);
+
+		void* unknown0;  // 0
+		void** current;  // 4
+		void** end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x1045A360
+	bool Unknown1045A360::Push(void** value)
+	{
+		if (current < end)
+		{
+			void** slot = current;
+			current++;
+			if (slot != 0)
+			{
+				*slot = *value;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1045A390
+	bool Unknown1045A360::PushSecond(void** value)
+	{
+		if (current < end)
+		{
+			void** slot = current;
+			current++;
+			if (slot != 0)
+			{
+				*slot = *value;
+			}
+			return true;
+		}
+		return false;
+	}
+
+	struct Unknown1045A3E0
+	{
+		bool AllocateHeap(unsigned int count);
+
+		void* data;  // 0
+		unsigned int* begin;  // 4
+		unsigned int* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x1045A3E0
+	bool Unknown1045A3E0::AllocateHeap(unsigned int count)
+	{
+		if (count != 0)
+		{
+			unsigned int* elements = static_cast<unsigned int*>(core::HeapAllocAligned(0xB6, count * 4, 0x10));
+			data = elements;
+			if (elements != 0)
+			{
+				end = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(elements) + count * 4);
+				begin = elements;
+				return true;
+			}
+		}
+		else
+		{
+			data = 0;
+		}
+		begin = 0;
+		end = 0;
+		return false;
+	}
+
+	struct Unknown1045A450
+	{
+		bool AllocateHeap(unsigned int count);
+
+		void* data;  // 0
+		unsigned int* begin;  // 4
+		unsigned int* end;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x1045A450
+	bool Unknown1045A450::AllocateHeap(unsigned int count)
+	{
+		if (count != 0)
+		{
+			unsigned int* elements = static_cast<unsigned int*>(core::HeapAllocAligned(0xB6, count * 4, 0x10));
+			data = elements;
+			if (elements != 0)
+			{
+				end = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(elements) + count * 4);
+				begin = elements;
+				return true;
+			}
+		}
+		else
+		{
+			data = 0;
+		}
+		begin = 0;
+		end = 0;
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x105CCB50
+	void* Unknown105CCB50()
+	{
+		return om::Allocate(Unknown105CC3F0(), 0x40, 8);
+	}
+
+	// FUNCTION: ENGINE 0x105CCF30
+	void* __stdcall Unknown105CCF30(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) - 4;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105CCF50
+	void* __stdcall Unknown105CCF50(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) + 4;
+		}
+		return 0;
+	}
+
+	struct Unknown105CCF70
+	{
+		Unknown105CCF70();
+
+		unsigned int unknown0;
+		unsigned int unknown4;
+	};
+
+	// FUNCTION: ENGINE 0x105CCF70
+	Unknown105CCF70::Unknown105CCF70()
+	{
+		unknown0 = 0;
+		unknown4 = 0;
+	}
+
+	// FUNCTION: ENGINE 0x105CD490
+	bool Unknown105CD490(BinaryStream* stream, float value)
+	{
+		return om::WriteBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE190
+	bool Unknown105CE190(BinaryStream* stream, audio::Mix* value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::Mix>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::Mix));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE1C0
+	bool Unknown105CE1C0(BinaryStream* stream, audio::Mix* value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::Mix>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::Mix));
+		}
+		return cache->WriteBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE1F0
+	bool Unknown105CE1F0(const TextValue* text, audio::Mix** value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::Mix>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::Mix));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE220
+	void Unknown105CE220(TextValue* text, audio::Mix** value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::Mix>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::Mix));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE250
+	bool Unknown105CE250(BinaryStream* stream, audio::MixStrip* value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::MixStrip>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::MixStrip));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE280
+	bool Unknown105CE280(BinaryStream* stream, audio::MixStrip* value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::MixStrip>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::MixStrip));
+		}
+		return cache->WriteBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE2B0
+	bool Unknown105CE2B0(const TextValue* text, audio::MixStrip** value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::MixStrip>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::MixStrip));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x105CE2E0
+	void Unknown105CE2E0(TextValue* text, audio::MixStrip** value)
+	{
+		MetaTypeBase*& cache = ClassTypeCache<audio::MixStrip>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(audio::MixStrip));
+		}
+		cache->WriteText(text, value);
+	}
+
+	struct Unknown10457510
+	{
+		Unknown10457510* SetAll(unsigned char first, unsigned char second, unsigned int third, float fourth, float fifth);
+
+		unsigned char first;  // 0
+		unsigned char second;  // 1
+		unsigned char third;  // 2
+		char unknown3;
+		unsigned int fourth;  // 4
+		float fifth;  // 8
+		float sixth;  // 0xC
+	};
+
+	// FUNCTION: ENGINE 0x10457510
+	Unknown10457510* Unknown10457510::SetAll(unsigned char newFirst, unsigned char newSecond, unsigned int newThird, float newFourth, float newFifth)
+	{
+		first = newFirst;
+		fifth = newFourth;
+		second = newSecond;
+		third = 0;
+		fourth = newThird;
+		sixth = newFifth;
+		return this;
+	}
+
+	struct Unknown105CE800Target
+	{
+		virtual ~Unknown105CE800Target();
+	};
+
+	struct Unknown105CE800 : GarbageList
+	{
+		void RemoveValue(void* value);
+	};
+
+	// FUNCTION: ENGINE 0x105CE800
+	void Unknown105CE800::RemoveValue(void* value)
+	{
+		Remove(value != 0 ? reinterpret_cast<GarbageLink*>(static_cast<char*>(value) + 4) : 0);
+		if (value != 0)
+		{
+			delete static_cast<Unknown105CE800Target*>(value);
+		}
 	}
 }
 

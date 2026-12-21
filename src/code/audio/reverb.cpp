@@ -1,6 +1,8 @@
 // The reverberation effect of the mixer (0x105C3940 - 0x105C4A30).
 #include "code/audio/reverb.h"
 #include "code/audio/dtask.h"
+#include "code/om/refcount.h"
+#include "code/om/tree.h"
 #include <math.h>
 #include <memory.h>
 
@@ -493,6 +495,188 @@ namespace audio
 	// FUNCTION: ENGINE 0x105BB4B0
 	void Unknown105BB4B0()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x105BB470
+	void Unknown105BB470(void* memory)
+	{
+		om::Release(memory, 0x14020, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BB590
+	void Unknown105BB590(void* memory)
+	{
+		om::Release(memory, 0x14, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BB620
+	void* __stdcall Unknown105BB620(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) - 0x38;
+		}
+		return 0;
+	}
+
+	struct Unknown105BB720
+	{
+		unsigned int GetValue(unsigned int index);
+
+		char unknown0[0x480];
+		unsigned int entries[1];  // 0x480, stride 0x484 bytes between entries
+	};
+
+	// FUNCTION: ENGINE 0x105BB720
+	unsigned int Unknown105BB720::GetValue(unsigned int index)
+	{
+		return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x480 + index * 0x484);
+	}
+
+	// FUNCTION: ENGINE 0x105BB600
+	const char* Unknown105BB600()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BB890
+	void* Unknown105BB890()
+	{
+		return om::Allocate(Unknown105BB600(), 0x14020, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BB610
+	const char* Unknown105BB610()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BB8B0
+	void* Unknown105BB8B0()
+	{
+		return om::Allocate(Unknown105BB610(), 0x14, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BBFA0
+	void Unknown105BBFA0(void* memory)
+	{
+		om::Release(memory, 0x830, 4);
+	}
+
+	struct Unknown105BC2A0
+	{
+		Unknown105BC2A0();
+
+		unsigned int unknown0;
+		unsigned int unknown4;
+	};
+
+	// FUNCTION: ENGINE 0x105BC2A0
+	Unknown105BC2A0::Unknown105BC2A0()
+	{
+		unknown0 = 0;
+		unknown4 = 0;
+	}
+
+	struct Unknown105BC2F0Node
+	{
+		Unknown105BC2F0Node* next;  // 0
+		Unknown105BC2F0Node* prev;  // 4
+	};
+
+	struct Unknown105BC2F0
+	{
+		void RemoveValue(Unknown105BC2F0Node* value);
+
+		Unknown105BC2F0Node* first;  // 0
+		Unknown105BC2F0Node* last;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x105BC2F0
+	void Unknown105BC2F0::RemoveValue(Unknown105BC2F0Node* node)
+	{
+		if (node->prev == 0)
+		{
+			first = node->next;
+		}
+		else
+		{
+			node->prev->next = node->next;
+		}
+		if (!(node->next != 0))
+	{
+			last = node->prev;
+		}
+	else
+	{
+			node->next->prev = node->prev;
+		}
+	}
+
+	struct Unknown105C2FD0
+	{
+		void Append14(void* value);
+
+		Unknown105BC2F0Node* first;  // 0
+		Unknown105BC2F0Node* last;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x105C2FD0
+	void Unknown105C2FD0::Append14(void* value)
+	{
+		Unknown105BC2F0Node* node = value != 0 ? reinterpret_cast<Unknown105BC2F0Node*>(static_cast<char*>(value) + 0x14) : 0;
+		if (first == 0)
+		{
+			first = node;
+			node->prev = 0;
+			last = node;
+			node->next = 0;
+		}
+		else
+		{
+			last->next = node;
+			node->prev = last;
+			last = node;
+			node->next = 0;
+		}
+	}
+
+	struct Unknown105C3060
+	{
+		void EraseValue(void* value);
+
+		char unknown0[0x14];
+		om::TreeHead tree;  // 0x14
+	};
+
+	// FUNCTION: ENGINE 0x105C3060
+	void Unknown105C3060::EraseValue(void* value)
+	{
+		tree.Erase(value != 0 ? reinterpret_cast<om::TreeNode*>(static_cast<char*>(value) + 0x28) : 0);
+	}
+
+	// FUNCTION: ENGINE 0x105C3290
+	int Unknown105C3290(int* refCount)
+	{
+		return om::ThreadSafeRefCount::AddRef(&refCount[1]);
+	}
+
+	struct Unknown105C3590
+	{
+		Unknown105C3590* Unknown105C3590Method(void* newValue);
+
+		void* value;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x105C3590
+	Unknown105C3590* Unknown105C3590::Unknown105C3590Method(void* newValue)
+	{
+		value = newValue;
+		if (newValue != 0)
+		{
+			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
+		}
+		return this;
 	}
 }
 

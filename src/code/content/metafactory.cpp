@@ -5,6 +5,7 @@
 #include "code/core/hash.h"
 #include "code/core/heap.h"
 #include "code/engine/gameobject/gameobjectspawner.h"
+#include <new>
 
 namespace content
 {
@@ -207,4 +208,84 @@ content::ClassMetaType* MetaInstanceCreator::GetType()
 {
 	return type;
 }
+
+	struct Unknown105FF9E0
+	{
+		void ClearArrays();
+
+		char unknown0[0x1C];
+		void* first;  // 0x1C
+		void* second;  // 0x20
+	};
+
+	// FUNCTION: ENGINE 0x105FF9E0
+	void Unknown105FF9E0::ClearArrays()
+	{
+		delete[] static_cast<char*>(first);
+		delete[] static_cast<char*>(second);
+	}
+
+	struct Unknown105FFA00
+	{
+		void ClearArrays();
+
+		char unknown0[0x1C];
+		void* first;  // 0x1C
+		void* second;  // 0x20
+	};
+
+	// FUNCTION: ENGINE 0x105FFA00
+	void Unknown105FFA00::ClearArrays()
+	{
+		delete[] static_cast<char*>(first);
+		delete[] static_cast<char*>(second);
+	}
+
+	struct Unknown105FFB20
+	{
+		Unknown105FFB20(void* newFirst);
+
+		void* first;  // 0
+		void* unknown4;  // 4
+		void* unknown8;  // 8
+		void* unknownC;  // 0xC
+		void* unknown10;  // 0x10
+		void* unknown14;  // 0x14
+		void* unknown18;  // 0x18
+	};
+
+	// FUNCTION: ENGINE 0x105FFB20
+	Unknown105FFB20::Unknown105FFB20(void* newFirst)
+	{
+		first = newFirst;
+		unknown8 = 0;
+		unknownC = 0;
+		unknown10 = 0;
+		unknown14 = 0;
+		unknown18 = 0;
+	}
+
+	struct Unknown105FFB50
+	{
+		Unknown105FFB50(void* newFirst);
+
+		void* first;  // 0
+		void* unknown4;  // 4
+		void* unknown8;  // 8
+		void* unknownC;  // 0xC
+		void* unknown10;  // 0x10
+		void* unknown14;  // 0x14
+		void* unknown18;  // 0x18
+	};
+
+	// FUNCTION: ENGINE 0x105FFB50
+	Unknown105FFB50::Unknown105FFB50(void* newFirst)
+	{
+		first = newFirst;
+		unknown8 = 0;
+		unknownC = 0;
+		unknown10 = 0;
+		unknown14 = 0;
+		unknown18 = 0;
+	}
 }

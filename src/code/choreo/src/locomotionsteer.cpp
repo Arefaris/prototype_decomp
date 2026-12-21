@@ -264,6 +264,20 @@ namespace choreo
 	LocomotionSteerDriver::~LocomotionSteerDriver()
 	{
 	}
+
+	struct Unknown1094FC90
+	{
+		float GetFrame(unsigned int index);
+
+		char unknown0[0x58];
+		AnimationClip clips[1];  // 0x58, stride 28 bytes between clips
+	};
+
+	// FUNCTION: ENGINE 0x1094FC90
+	float Unknown1094FC90::GetFrame(unsigned int index)
+	{
+		return reinterpret_cast<AnimationClip*>(reinterpret_cast<char*>(this) + 0x58 + index * 28)->Unknown10952350();
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

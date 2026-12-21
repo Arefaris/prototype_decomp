@@ -32,6 +32,12 @@ namespace audio
 		return _InterlockedAnd(value, -1);
 	}
 
+	// FUNCTION: ENGINE 0x105BA590
+	long Unknown105BA590(volatile long* value)
+	{
+		return _InterlockedAnd(value, -1);
+	}
+
 	// FUNCTION: ENGINE 0x105BA660
 	long AtomicExchange(volatile long* value, const long* newValue)
 	{

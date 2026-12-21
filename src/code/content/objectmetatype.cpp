@@ -1,4 +1,5 @@
 // content::ObjectMetaType: the meta type of a pointer to a reflected object (unit 0x10603820 - 0x10604310).
+#include <math.h>
 #include <string.h>
 
 #include "code/content/metafactory.h"
@@ -389,6 +390,40 @@ namespace content
 		}
 		log->Write("NULL", false);
 		return true;
+	}
+
+	struct Unknown10604270
+	{
+		void ReadValue(void* destination, int count);
+		void WriteValue(const void* source, int count);
+
+		void* stream;  // 0 (binary reader or writer, as told by the call)
+	};
+
+	// FUNCTION: ENGINE 0x10604270
+	void Unknown10604270::ReadValue(void* destination, int count)
+	{
+		static_cast<BinaryReader*>(stream)->Read(destination, count, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10604290
+	void Unknown10604270::WriteValue(const void* source, int count)
+	{
+		static_cast<BinaryWriter*>(stream)->Write(source, count, 4);
+	}
+
+	struct Unknown106042B0
+	{
+		bool IsClose(const float* other, float tolerance) const;
+
+		float values[4];  // 0
+	};
+
+	// FUNCTION: ENGINE 0x106042B0
+	bool Unknown106042B0::IsClose(const float* other, float tolerance) const
+	{
+		return fabsf(values[0] - other[0]) <= tolerance && fabsf(values[1] - other[1]) <= tolerance &&
+			fabsf(values[2] - other[2]) <= tolerance && fabsf(values[3] - other[3]) <= tolerance;
 	}
 }
 

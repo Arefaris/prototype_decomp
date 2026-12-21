@@ -2,6 +2,8 @@
 // om library.
 #include "code/audio/renderer.h"
 #include "code/audio/rendererdriver.h"
+#include "code/core/criticalsection.h"
+#include <string.h>
 #include "code/om/classtypecache.h"
 #include "code/om/metaclass.h"
 
@@ -180,6 +182,104 @@ audio::RendererDriver* Renderer::GetDriver()
 	return *reinterpret_cast<RendererDriver**>(
 		reinterpret_cast<char*>(*reinterpret_cast<void**>(this)) + 0x4c);
 }
+
+	// FUNCTION: ENGINE 0x105D1080
+	void Renderer::Unknown105D1080()
+	{
+		*(int*)((char*)*reinterpret_cast<RendererImpl**>(this) + 0x48) -= 1;
+		core::CriticalSectionLeave((char*)*reinterpret_cast<RendererImpl**>(this) + 0x30);
+	}
+
+	// FUNCTION: ENGINE 0x105D10C0
+	void Renderer::Unknown105D10C0(float value)
+	{
+		RendererImpl* impl = *reinterpret_cast<RendererImpl**>(this);
+		*(float*)((char*)impl + 0x2C) = value;
+	}
+
+	// FUNCTION: ENGINE 0x105D1330
+	void* __stdcall Unknown105D1330(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) + 0x6C;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D1350
+	void* __stdcall Unknown105D1350(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) - 0x6C;
+		}
+		return 0;
+	}
+
+	struct Unknown105D1390Node
+	{
+		char unknown0[0x48];
+		om::String text;  // 0x48
+	};
+
+	// FUNCTION: ENGINE 0x105D1390
+	int Unknown105D1390(const om::String* key, const Unknown105D1390Node* node)
+	{
+		return strcmp(key->GetText(), node->text.GetText());
+	}
+
+	// FUNCTION: ENGINE 0x105D1270
+	const char* Unknown105D1270()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105D13E0
+	void* Unknown105D13E0()
+	{
+		return om::Allocate(Unknown105D1270(), 4, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105D1290
+	const char* Unknown105D1290()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105D1400
+	void* Unknown105D1400()
+	{
+		return om::Allocate(Unknown105D1290(), 0x6C, 4);
+	}
+
+	struct Unknown105D19D0 : om::TreeHead
+	{
+		void* FirstObject();
+		void EraseValue(RendererDriver* driver);
+	};
+
+	// FUNCTION: ENGINE 0x105D19D0
+	void* Unknown105D19D0::FirstObject()
+	{
+		om::TreeNode* node = First();
+		if (node != 0)
+		{
+			return static_cast<char*>(static_cast<void*>(node)) - 0x6C;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D1B20
+	void Unknown105D19D0::EraseValue(RendererDriver* driver)
+	{
+		Erase(driver != 0 ? reinterpret_cast<om::TreeNode*>(reinterpret_cast<char*>(driver) + 0x6C) : 0);
+		if (driver != 0)
+		{
+			delete driver;
+		}
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

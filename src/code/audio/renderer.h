@@ -42,6 +42,8 @@ namespace audio
 		RendererDriver* GetFirstDriver();
 		RendererDriver* GetNextDriver(RendererDriver* driver);
 		RendererDriver* FindDriver(const om::String& name);
+		void Unknown105D1080();
+		void Unknown105D10C0(float value);
 	};
 	// The instance (0x11276854)
 	extern Renderer* gRenderer;
