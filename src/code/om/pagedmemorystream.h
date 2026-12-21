@@ -19,9 +19,7 @@ namespace om
 		virtual bool Read(void* data, unsigned int size);
 		virtual bool GetSize(unsigned int* size);
 		// Slot 7 (0x105BFED0 is the deleting destructor)
-		virtual ~NullStream()
-		{
-		}
+		virtual ~NullStream();
 	};
 
 	class PagedMemoryStream : public Stream

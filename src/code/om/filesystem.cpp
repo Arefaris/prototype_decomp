@@ -63,6 +63,11 @@ namespace om
 	{
 	}
 
+	// FUNCTION: ENGINE 0x105C1050
+	inline FileSystem::~FileSystem()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x105C1080
 	bool FileSystem::Rename(const String& source, const String& destination)
 	{

@@ -64,6 +64,18 @@ namespace core
 		return true;
 	}
 
+	// FUNCTION: ENGINE 0x10644610
+	// Empty in this build: the report file is not written
+	void OpenReportFile(const char* name, bool enable)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10644630
+	inline CrashHandlerBase::CrashHandlerBase()
+		: next(0)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10644640
 	bool CrashHandlerBase::OnCrash(void* context)
 	{
@@ -107,6 +119,14 @@ namespace core
 		{
 			next->OnOutput(message);
 		}
+	}
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x10644620
+	void Unknown10644620()
+	{
 	}
 }
 

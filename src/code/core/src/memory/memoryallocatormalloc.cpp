@@ -29,6 +29,21 @@ namespace core
 	// GLOBAL: ENGINE 0x1127A894
 	static MemoryAllocatorMalloc* sSystemAllocator;
 
+	// FUNCTION: ENGINE 0x106465B0
+	inline MemoryAllocatorMalloc::MemoryAllocatorMalloc()
+	{
+		bytesAllocated = 0;
+		allocationCount = 0;
+		CoreName();
+	}
+
+	// FUNCTION: ENGINE 0x10646610
+	inline MemoryAllocatorMalloc::~MemoryAllocatorMalloc()
+	{
+		// The result is ignored (a debug hook whose break was compiled out)
+		IsDebuggerPresent();
+	}
+
 	// FUNCTION: ENGINE 0x10646590
 	void DestroySystemAllocator()
 	{

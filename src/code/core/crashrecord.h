@@ -73,10 +73,7 @@ namespace core
 	class CrashHandlerBase : public ICrashHandler
 	{
 	public:
-		CrashHandlerBase()
-			: next(0)
-		{
-		}
+		CrashHandlerBase();
 		virtual bool OnCrash(void* context);
 
 		ICrashHandler* next;
@@ -96,6 +93,14 @@ namespace core
 	// 0x10644760 / 0x106447E0: empty (names guessed)
 	void DebugSignal(int value);
 	void DebugWait(int value);
+	// 0x10644610: empty in this build (the name and the flag are guesses; the proto unit passes the report file and autotest)
+	void OpenReportFile(const char* name, bool enable);
+}
+
+namespace engine
+{
+	// 0x10644620 (core), 0x10126280: empty (name unknown)
+	void Unknown10644620();
 }
 
 #endif

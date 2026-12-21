@@ -33,6 +33,16 @@ namespace engine
 	// GLOBAL: ENGINE 0x1130D778
 	RecordedSync gRecordedSyncs[100];
 
+	// FUNCTION: ENGINE 0x10833820
+	inline SyncObjectFactory::SyncObjectFactory(unsigned char newId) : id(newId)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10833840
+	inline SyncObjectFactory::~SyncObjectFactory()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x108339B0
 	SyncObject::SyncObject() : machines(0), sent(0), pressed(0), completed(0), state(0)
 	{
