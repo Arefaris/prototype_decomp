@@ -15,26 +15,26 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       ██████████░░░░░░░░░░░░░░░░░░░░  33.087 %
-Functions  ██████████████████░░░░░░░░░░░░  58.655 %  (82321 / 140347)
-  audio      1342 functions matched, 46,802 bytes
-  choreo      636 functions matched, 34,616 bytes
-  compress     47 functions matched, 1,518 bytes
+Code       ██████████░░░░░░░░░░░░░░░░░░░░  33.096 %
+Functions  ██████████████████░░░░░░░░░░░░  58.959 %  (82747 / 140347)
+  audio      1350 functions matched, 46,842 bytes
+  choreo      641 functions matched, 34,625 bytes
+  compress     48 functions matched, 1,519 bytes
   container    60 functions matched, 4,148 bytes
-  content     551 functions matched, 26,447 bytes
-  core       1833 functions matched, 85,528 bytes
+  content     556 functions matched, 26,459 bytes
+  core       1848 functions matched, 85,555 bytes
   crypto       72 functions matched, 21,170 bytes
-  engine    17863 functions matched, 714,018 bytes
-  gfx         170 functions matched, 3,589 bytes
+  engine    17984 functions matched, 714,255 bytes
+  gfx         174 functions matched, 3,593 bytes
   lua         597 functions matched, 59,347 bytes
-  math        210 functions matched, 25,807 bytes
-  mgraph     9709 functions matched, 359,703 bytes
-  music      1581 functions matched, 51,945 bytes
-  om         1572 functions matched, 60,868 bytes
-  proto     38304 functions matched, 1,406,312 bytes
-  pure3d     5221 functions matched, 226,603 bytes
-  ravenphysics  2498 functions matched, 95,362 bytes
-  scaleformp3d    73 functions matched, 2,748 bytes
+  math        212 functions matched, 25,809 bytes
+  mgraph     9729 functions matched, 359,803 bytes
+  music      1585 functions matched, 51,951 bytes
+  om         1592 functions matched, 60,958 bytes
+  proto     38467 functions matched, 1,406,524 bytes
+  pure3d     5269 functions matched, 226,660 bytes
+  ravenphysics  2507 functions matched, 95,375 bytes
+  scaleformp3d    74 functions matched, 2,749 bytes
 ```
 
 Updated 2026-12-21 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
