@@ -113843,3 +113843,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10B70880@mgraph@@YAHXZ = 0x10B70880 ; function size:0x3 | mgraph::Unknown10B70880 (const_zero: name, unit and free-function signature are guesses)
 ?Unknown10B70890@mgraph@@YAXXZ = 0x10B70890 ; function size:0x1 | mgraph::Unknown10B70890 (empty_void: name, unit and free-function signature are guesses)
 ?Unknown10B708E0@mgraph@@YAHXZ = 0x10B708E0 ; function size:0x3 | mgraph::Unknown10B708E0 (const_zero: name, unit and free-function signature are guesses)
+?Unknown10A9B0B0@engine@@YAHXZ = 0x10A9B0B0 ; function size:0x6 | engine::Unknown10A9B0B0 (name guess; returns the address of the RTTI type descriptor of movie::MovieAudioRenderer, so a literal of ours cannot match it: the engine's function stays, fmvplayer.cpp calls it)
