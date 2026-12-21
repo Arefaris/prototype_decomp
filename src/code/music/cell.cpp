@@ -13,8 +13,26 @@
 
 namespace music
 {
+	// FUNCTION: ENGINE 0x105E0AF0
+	inline void Fade::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(Fade), __alignof(Fade));
+	}
+
+	// FUNCTION: ENGINE 0x105E0BA0
+	inline void FollowAction::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(FollowAction), __alignof(FollowAction));
+	}
+
+	// FUNCTION: ENGINE 0x105DFC80
+	inline void Cell::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(Cell), __alignof(Cell));
+	}
+
 	// FUNCTION: ENGINE 0x105DFC50
-	Cell::~Cell()
+	inline Cell::~Cell()
 	{
 		if (owned != 0)
 		{
@@ -208,6 +226,28 @@ namespace music
 	void MGraphCell::WriteText(om::TextValue* text)
 	{
 		Cell::WriteText(text);
+	}
+
+	// FUNCTION: ENGINE 0x105E01B0
+	inline MGraphCell::MGraphCell()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E0190
+	inline void* MGraphCell::operator new(size_t)
+	{
+		return om::Allocate(AllocationTag(), sizeof(MGraphCell), __alignof(MGraphCell));
+	}
+
+	// FUNCTION: ENGINE 0x105E01D0
+	inline void MGraphCell::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(MGraphCell), __alignof(MGraphCell));
+	}
+
+	// FUNCTION: ENGINE 0x105E01F0
+	inline MGraphCell::~MGraphCell()
+	{
 	}
 
 	// FUNCTION: ENGINE 0x105E02E0

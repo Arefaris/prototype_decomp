@@ -84,7 +84,13 @@ namespace music
 		// 0x105D7320 / 0x105D2830
 		void SetType(const Type& newType);
 		const Type& GetType() const;
-		OM_ALLOCATION(FollowAction);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(FollowAction::AllocationTag(), sizeof(FollowAction), __alignof(FollowAction));
+		}
+		// 0x105E0BA0 (cell.cpp)
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		Type type;
 	};
@@ -99,7 +105,13 @@ namespace music
 		// 0x105D7380 / 0x105D7370
 		void SetLength(const Time& newLength);
 		const Time& GetLength() const;
-		OM_ALLOCATION(Fade);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(Fade::AllocationTag(), sizeof(Fade), __alignof(Fade));
+		}
+		// 0x105E0AF0 (cell.cpp)
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		Time start;
 		Time length;

@@ -33,7 +33,13 @@ namespace music
 	public:
 		// 0x105DFCA0
 		Cell();
-		OM_ALLOCATION(Cell);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(Cell::AllocationTag(), sizeof(Cell), __alignof(Cell));
+		}
+		// 0x105DFC80 (cell.cpp)
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 		// Slot 0 (the body 0x105DFC50 is in cell.cpp, the deleting destructor 0x105DFD00)
 		virtual ~Cell();
 		// Slots 1 to 4 (0x105DFA50 / 0x105DFA70 / 0x105DFA90 / 0x105E0D90): the cell through the description of its class
@@ -72,15 +78,14 @@ namespace music
 	class MGraphCell : public Cell
 	{
 	public:
-		// Inlined by the users (the engine's own copy is 0x105E01B0)
-		MGraphCell()
-		{
-		}
-		OM_ALLOCATION(MGraphCell);
-		// Slot 0 (0x105E01F0 is the body, the deleting destructor 0x105E0240)
-		virtual ~MGraphCell()
-		{
-		}
+		// 0x105E01B0: inline in cell.cpp
+		MGraphCell();
+		// 0x105E0190 / 0x105E01D0 and the tag 0x105DFE10 (cell.cpp)
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
+		// Slot 0 (0x105E01F0 is the body in cell.cpp, the deleting destructor 0x105E0240)
+		virtual ~MGraphCell();
 		// Slots 1 and 2 (0x105E0280 / 0x105E0290): the base class's, in cell.cpp
 		virtual bool ReadText(const om::TextValue* text);
 		virtual void WriteText(om::TextValue* text);
