@@ -579,6 +579,20 @@ namespace music
 	template om::MetaClassBase* CueEventDerived<CueEventSync>::GetMetaClassForRead();
 	// FUNCTION: ENGINE 0x105D6210
 	template om::MetaClassBase* CueEventDerived<CueEventSync>::GetMetaClassForWrite();
+
+	// FUNCTION: ENGINE 0x105F5F00
+	void RegisterCueEventCueStateMeta()
+	{
+	om::String text("CueEventCueState", false);
+	om::MetaClass<CueEventCueState>::Create(om::MakeClassName(text), 0);
+}
+
+	// FUNCTION: ENGINE 0x105F6770
+	void RegisterCueEventCellStateMeta()
+	{
+	om::String text("CueEventCellState", false);
+	om::MetaClass<CueEventCellState>::Create(om::MakeClassName(text), 0);
+}
 }
 
 namespace music

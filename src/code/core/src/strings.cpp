@@ -802,4 +802,15 @@ namespace core
 		}
 		return first && second;
 	}
+
+	// FUNCTION: ENGINE 0x1063B0F0
+	char* StrNCpy(char* destination, char const* source, unsigned int size, unsigned int* remaining)
+	{
+	unsigned int used = StrNCpyTail(destination, source, size);
+	if (remaining != 0)
+	{
+		*remaining = (size == used) ? 0 : size - used - 1;
+	}
+	return destination;
+}
 }

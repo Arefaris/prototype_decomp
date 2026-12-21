@@ -302,6 +302,16 @@ namespace ravenphysics
 		static content::MemberList sList;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1065CCD0
+	content::ClassInfo* Constraint::GetClassInfo()
+	{
+	static content::ClassInfo sInfo;
+	sInfo.version = 1;
+	sInfo.name = "ravenphysics::Constraint";
+	sInfo.code = "p";
+	return &sInfo;
+}
 }
 
 // The getter / setter helpers of the cone's reflection, kept as out-of-line instances

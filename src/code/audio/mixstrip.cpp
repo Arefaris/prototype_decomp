@@ -129,6 +129,12 @@ namespace audio
 		return Slot6(argument);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105D0C90
+	Mix::~Mix()
+	{
+	Unknown105CF7C0();
+}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -54,3 +54,13 @@ namespace proto
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1006FD30
+
+
+namespace ravenphysics
+{
+	// FUNCTION: ENGINE 0x1006FB70
+	float Unknown1006FB70(float a, float b)
+	{
+	return b > a ? b : a;
+	}
+}
