@@ -9,6 +9,8 @@
 #include "code/engine/gameobject/behaviour.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/message.h"
+#include "code/math/vector.h"
+#include "code/ravenphysics/intersectionproperties.h"
 
 namespace proto
 {
@@ -40,6 +42,58 @@ namespace proto
 		bool enabled;  // +0x19
 		float unknown1C;
 		int unknown20;
+	};
+
+	// proto::SquadPerceptionBehaviour (RTTI; base engine::Behaviour; no reflected members)
+	class SquadPerceptionBehaviour : public engine::Behaviour
+	{
+	public:
+		explicit SquadPerceptionBehaviour(engine::GameObject* newOwner);
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
+	};
+
+	// proto::StayOnRooftopBehaviour (RTTI; base engine::Behaviour): member names are the reflected strings
+	class StayOnRooftopBehaviour : public engine::Behaviour
+	{
+	public:
+		explicit StayOnRooftopBehaviour(engine::GameObject* newOwner);
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		int unknownC[6];
+		// What the rooftop ray test collides with, and one more word the constructor clears (name guessed)
+		struct Probe
+		{
+			Probe() : unknown8(0)
+			{
+			}
+
+			ravenphysics::IntersectionProperties properties;
+			int unknown8;
+		};
+
+		Probe probe;  // +0x24
+		int unknown30;
+		math::Vector unknown34;
+		math::Vector unknown40;
+		math::Vector unknown4C;
+		math::Vector unknown58;
+		float unknown64;
+		float lookAheadLengthFar;  // +0x68
+		float lookAheadLengthClose;
+		float rayLength;
+		float speed;
+		float unknown78;
+		float unknown7C;
+		float updateRateFarCheck;  // +0x80
+		float updateRateNearCheck;
+		float unknown88;
+		bool unknown8C;
+		bool unknown8D;
+		bool unknown8E;
 	};
 }
 

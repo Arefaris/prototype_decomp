@@ -287,7 +287,9 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x534 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x1D0 - sizeof(proto::MovementBehaviour)];
+		float minHeight;  // +0x1D0
+		unsigned char unknownTail[0x534 - 0x1D4];
 	};
 
 	class WeaponBehaviour : public engine::Behaviour
@@ -539,16 +541,6 @@ namespace proto
 		unsigned char unknownTail[0xA0 - sizeof(engine::Behaviour)];
 	};
 
-	class SquadPerceptionBehaviour : public engine::Behaviour
-	{
-	public:
-		explicit SquadPerceptionBehaviour(engine::GameObject* newOwner);
-		static content::ClassInfo* GetClassInfo();
-		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
-	};
-
 	class ThreatBallBehaviour : public engine::TriggerBehaviour
 	{
 	public:
@@ -596,7 +588,18 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x848 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknownC[0x23C - sizeof(proto::MovementBehaviour)];
+		float minHeight;  // +0x23C
+		float maxHeight;
+		float radius;
+		float width;
+		float lookAheadDistance;  // +0x24C
+		int unknown250;
+		float maxTimeBlocked;  // +0x254
+		unsigned char unknown258[0x828 - 0x258];
+		void* combatIntersectionProperties;  // +0x828
+		void* idleIntersectionProperties;
+		unsigned char unknownTail[0x848 - 0x830];
 	};
 
 	class HelicopterMovementBehaviour : public proto::FlyingBehaviour
@@ -648,16 +651,6 @@ namespace proto
 		static content::MemberList* GetMembers();
 	
 		unsigned char unknownTail[0xE4 - sizeof(proto::SquadCommanderBehaviour)];
-	};
-
-	class StayOnRooftopBehaviour : public engine::Behaviour
-	{
-	public:
-		explicit StayOnRooftopBehaviour(engine::GameObject* newOwner);
-		static content::ClassInfo* GetClassInfo();
-		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x90 - sizeof(engine::Behaviour)];
 	};
 
 	class WeaponConfigurationBehaviour : public engine::Behaviour
