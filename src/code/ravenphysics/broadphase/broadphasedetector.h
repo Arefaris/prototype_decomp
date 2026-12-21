@@ -186,6 +186,12 @@ namespace ravenphysics
 		unsigned short box;
 		unsigned short kind;
 		short overlapCount;
+
+		// The order along the axis, as the sweep's sort compares the ends
+		bool operator<(const Endpoint& other) const
+		{
+			return position < other.position;
+		}
 	};
 
 	// Writes the begin and end endpoints (x of boundsMin / boundsMax) of boxes 0 .. total - 1, skipping empty and
