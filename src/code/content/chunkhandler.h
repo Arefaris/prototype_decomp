@@ -231,7 +231,11 @@ namespace content
 	class ObjectLoader : public LoadObject
 	{
 	public:
-		virtual ~ObjectLoader();
+		// Empty and defined here: the derived loaders' destructors fold through it to the reference count's
+		// vftable store, as the engine's do
+		virtual ~ObjectLoader()
+		{
+		}
 		// Slot 3, 4: overridden from LoadObject
 		virtual void Slot3(int unused);
 		virtual bool IsReady();
@@ -242,7 +246,10 @@ namespace content
 	class SimpleChunkHandler : public ObjectLoader
 	{
 	public:
-		virtual ~SimpleChunkHandler();
+		// Empty and defined here, like the base's destructor above
+		virtual ~SimpleChunkHandler()
+		{
+		}
 		// Slot 5: makes the reader (0x288 bytes) and loads the object out of it through slot 7
 		virtual void CreateObject(void** object, void** name, void* source, void* unknown, LoadInventory* inventory);
 		// Slot 6: the id of the chunk the handler is registered for (+8)

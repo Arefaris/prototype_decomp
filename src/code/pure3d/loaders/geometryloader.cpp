@@ -10,6 +10,12 @@
 
 namespace pure3d
 {
+	// FUNCTION: ENGINE 0x10B9C330
+	GeometryLoader::~GeometryLoader()
+	{
+		core::SafeRelease(groupLoader);
+	}
+
 	// FUNCTION: ENGINE 0x10B9C3E0
 	void GeometryLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)

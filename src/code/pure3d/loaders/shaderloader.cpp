@@ -187,6 +187,11 @@ namespace pure3d
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x107068D0
+	ShaderLoader::~ShaderLoader()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10706960
 	// EQUIVALENT: 41.8 % of the bytes, 435 of the engine's 617 instructions in its order; the same reads, calls (with
 	// the same arguments), branches and stores. The engine keeps the draw parameters' bit word in a register through

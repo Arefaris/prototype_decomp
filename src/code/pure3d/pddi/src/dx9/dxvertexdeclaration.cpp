@@ -120,8 +120,50 @@ namespace pure3d
 		return made.id;
 	}
 
-	// The name of a declaration type (D3DDECLTYPE_FLOAT1 ... D3DDECLTYPE_UNUSED)
-	const char* GetDeclarationTypeName(int type);
+	// FUNCTION: ENGINE 0x1062AF40
+	const char* GetDeclarationTypeName(int type)
+	{
+		switch (type)
+		{
+		case 0:
+			return "D3DDECLTYPE_FLOAT1";
+		case 1:
+			return "D3DDECLTYPE_FLOAT2";
+		case 2:
+			return "D3DDECLTYPE_FLOAT3";
+		case 3:
+			return "D3DDECLTYPE_FLOAT4";
+		case 4:
+			return "D3DDECLTYPE_D3DCOLOR";
+		case 5:
+			return "D3DDECLTYPE_UBYTE4";
+		case 6:
+			return "D3DDECLTYPE_UBYTE4N";
+		case 7:
+			return "D3DDECLTYPE_SHORT2";
+		case 8:
+			return "D3DDECLTYPE_SHORT4";
+		case 9:
+			return "D3DDECLTYPE_SHORT2N";
+		case 10:
+			return "D3DDECLTYPE_SHORT4N";
+		case 11:
+			return "D3DDECLTYPE_USHORT2N";
+		case 12:
+			return "D3DDECLTYPE_USHORT4N";
+		case 13:
+			return "D3DDECLTYPE_UDEC3";
+		case 14:
+			return "D3DDECLTYPE_DEC3N";
+		case 15:
+			return "D3DDECLTYPE_FLOAT16_2";
+		case 16:
+			return "D3DDECLTYPE_FLOAT16_4";
+		case 17:
+			return "D3DDECLTYPE_UNUSED";
+		}
+		return "D3DDECLTYPE_UNUSED";
+	}
 
 	// One line of the dump: the usage, its index, the stream and the type of an element
 	#define DUMP_ELEMENT(format) 		core::SNPrintf(line, 0x100, format, elements[i].UsageIndex, elements[i].Stream, GetDeclarationTypeName(elements[i].Type))

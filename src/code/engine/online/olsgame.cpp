@@ -185,6 +185,11 @@ namespace engine
 OLSGame::~OLSGame()
 {}
 
+// FUNCTION: ENGINE 0x10888990
+OLSGameSystemLink::~OLSGameSystemLink()
+{
+}
+
 // FUNCTION: ENGINE 0x10888A20
 void OLSGameSystemLink::Slot9()
 {

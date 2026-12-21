@@ -10,6 +10,12 @@
 
 namespace pure3d
 {
+	// FUNCTION: ENGINE 0x10B90BB0
+	PolySkinLoader::~PolySkinLoader()
+	{
+		core::SafeRelease(groupLoader);
+	}
+
 	// FUNCTION: ENGINE 0x10B90CA0
 	void PolySkinLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)

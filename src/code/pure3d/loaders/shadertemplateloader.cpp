@@ -15,6 +15,11 @@ namespace pure3d
 	// 0x1120A1D4: the kind of input each number of the file stands for
 	extern int gShaderInputKinds[6];
 
+	// FUNCTION: ENGINE 0x10B953D0
+	ShaderTemplateLoader::~ShaderTemplateLoader()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10B95780
 	// EQUIVALENT: the same calls, arguments, branches and memory accesses in the same order (39 %); the engine lays the
 	// frame out in 16 bytes more (the name buffers and the matrix keep separate slots) and keeps other scalars in
