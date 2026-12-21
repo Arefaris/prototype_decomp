@@ -116961,3 +116961,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10926790@RagdollBehaviour@engine@@QAEXM@Z = 0x10926790 ; function size:0x51 | referred to by ragdolllodbehaviour.cpp (name guess)
 ?Unknown10927A00@RagdollBehaviour@engine@@QAEXXZ = 0x10927A00 ; function size:0x30 | referred to by ragdolllodbehaviour.cpp (name guess)
 ?Unknown10927A30@RagdollBehaviour@engine@@QAEXXZ = 0x10927A30 ; function size:0xBE | referred to by ragdolllodbehaviour.cpp (name guess)
+?OnMessage@CharacterIntentionBehaviour@engine@@UAEXPAUMessage@2@@Z = 0x1091C580 ; function size:0x5D | engine::CharacterIntentionBehaviour::OnMessage
+?Slot0@SyncManager@engine@@UAEHPAUEvent@12@@Z = 0x108FEA00 ; function size:0x68 | engine::SyncManager::Slot0
+?Unknown108FE510@SyncManager@engine@@QAEXXZ = 0x108FE510 ; function | referred to by syncmanager.cpp (name guess)

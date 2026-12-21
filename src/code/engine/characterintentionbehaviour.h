@@ -19,6 +19,9 @@ namespace engine
 		// 0x1091CBC0 (not reconstructed)
 		explicit CharacterIntentionBehaviour(GameObject* newOwner);
 
+		// vftable slot 7 (0x1091C580): the player control, the queries about the intention and the reset
+		virtual void OnMessage(Message* message);
+
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 

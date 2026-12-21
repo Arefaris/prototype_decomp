@@ -1,7 +1,20 @@
 #include "code/engine/characterintentionbehaviour.h"
+#include "code/engine/gameobject/gameobjectmessages.h"
 
 namespace engine
 {
+	// What the control message and the answered queries look like to this behaviour (member names guessed)
+	struct PlayerControlMessageView : public IntrusiveMessage
+	{
+		int slot;  // +0xC
+		unsigned int inputMap;  // +0x10
+	};
+
+	struct CharacterIntentionQueryAnswer : public CharacterQueryMessage
+	{
+		void* result;  // +0xC
+	};
+
 	// FUNCTION: ENGINE 0x1091C500
 	content::ClassInfo* CharacterIntentionBehaviour::GetClassInfo()
 	{
@@ -10,6 +23,41 @@ namespace engine
 		sInfo.name = "CharacterIntentionBehaviour";
 		sInfo.code = "pn";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x1091C580
+	void CharacterIntentionBehaviour::OnMessage(Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x10:
+			switch ((unsigned short)message->id)
+			{
+			case 0:
+				((CharacterIntentionQueryAnswer*)message)->result = unknown10;
+				break;
+			case 1:
+				((CharacterIntentionQueryAnswer*)message)->result = &control;
+				break;
+			case 4:
+				((CharacterIntention*)unknown10)->Reset();
+				break;
+			case 3:
+				unknown70 = ((CharacterIntentionLockMessage*)message)->locked;
+				break;
+			}
+			break;
+		case 0xE:
+			control.slot = ((PlayerControlMessageView*)message)->slot;
+			control.unknown4 = ((PlayerControlMessageView*)message)->inputMap;
+			if (control.slot != -1)
+			{
+				break;
+			}
+		case 2:
+			((CharacterIntention*)unknown10)->Reset();
+			break;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x1091C600
