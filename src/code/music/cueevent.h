@@ -291,9 +291,7 @@ namespace music
 	class CueEventSetFade : public CueEventDerived<CueEventSetFade>
 	{
 	public:
-		CueEventSetFade()
-		{
-		}
+		CueEventSetFade();
 		// 0x105EBFF0: the fade is a fade out when the kind is 1
 		CueEventSetFade(Fade newFade, int newKind);
 		virtual ~CueEventSetFade();

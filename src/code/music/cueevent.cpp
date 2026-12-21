@@ -12,6 +12,11 @@
 
 namespace music
 {
+	// FUNCTION: ENGINE 0x105EE3E0
+	inline CueEventSetFade::CueEventSetFade()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x105D2A60
 	inline CueEvent::CueEvent()
 	{
