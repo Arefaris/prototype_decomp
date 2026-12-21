@@ -7,6 +7,7 @@
 #include "code/core/heap.h"
 #include <new>
 #include "code/core/refptr.h"
+#include "code/container/arraydynamicallocatornew.h"
 
 namespace ravenphysics
 {
@@ -207,6 +208,22 @@ namespace ravenphysics
 		sInfo.name = "ravenphysics::ColliderTypeNames";
 		sInfo.code = "pr";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10653DE0
+	content::MemberList* ColliderTypeNames::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetArrayDynamicMetaType<ColliderTypeNames,
+				container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew> >(
+				content::GetNameMetaType<ColliderTypeNames>(true, true, "pr"), "pr"),
+				content::MemberOffset(&((ColliderTypeNames*)0)->names, (int)&((ColliderTypeNames*)0)->names), "names" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x106536D0
