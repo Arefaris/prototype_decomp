@@ -66,6 +66,29 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::playback::SuckIntoPlayerAction (9 vftable slots, 0x34 bytes)
+			class SuckIntoPlayerAction : public fight::Action
+			{
+			public:
+				// 0x10257700
+				SuckIntoPlayerAction(SuckIntoPlayerTrack* newTrack, fight::Track* listener, core::IRefCount* newOwner);
+				// 0x102575C0
+				virtual ~SuckIntoPlayerAction();
+
+				// vftable slot 5 (0x102577D0)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10257BB0)
+				virtual void Slot6();
+				// vftable slot 7 (0x10257870)
+				virtual bool Slot7(int arg, float value);
+
+				float unknown1C;                        // +0x1C
+				core::Link<SuckIntoPlayerTrack> link;   // +0x20
+				core::IRefCount* ownerRecord;           // +0x2C
+				engine::GameObjectHandle target;        // +0x30
+			};
+
+
 			// ---- actions end
 		}
 	}

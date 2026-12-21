@@ -190,6 +190,24 @@ namespace proto
 				unsigned char unknown29[0x3];
 			};
 
+			// RTTI: proto::fightitems::online::OnlineSetPairingVolumeStateAction (9 vftable slots, 0x30 bytes)
+			class OnlineSetPairingVolumeStateAction : public fight::Action
+			{
+			public:
+				// 0x102660F0
+				OnlineSetPairingVolumeStateAction(OnlineSetPairingVolumeStateTrack* newTrack, engine::GameObjectHandle newTouch, engine::GameObjectHandle newTrigger);
+				// 0x10265B90
+				virtual ~OnlineSetPairingVolumeStateAction();
+
+				// vftable slot 5 (0x102661B0)
+				virtual bool Slot5(int arg, float value);
+
+				core::Link<OnlineSetPairingVolumeStateTrack> link;  // +0x1C
+				engine::GameObjectHandle touch;                     // +0x28
+				engine::GameObjectHandle trigger;                   // +0x2C
+			};
+
+
 			// ---- actions end
 		}
 	}

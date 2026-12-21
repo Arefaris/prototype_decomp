@@ -363,6 +363,20 @@ namespace proto
 				return new OnlineSyncLocalWorldCellStreamingAction(handle);
 			}
 
+			// FUNCTION: ENGINE 0x10265B90
+			OnlineSetPairingVolumeStateAction::~OnlineSetPairingVolumeStateAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x102660F0
+			OnlineSetPairingVolumeStateAction::OnlineSetPairingVolumeStateAction(OnlineSetPairingVolumeStateTrack* newTrack, engine::GameObjectHandle newTouch, engine::GameObjectHandle newTrigger)
+				: fight::Action(0x200), link(newTrack)
+			{
+				touch = newTouch;
+				trigger = newTrigger;
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<OnlineFlagPlayerDeathTrack>;
 			template class fight::TrackFactoryTemplate<OnlineFlagPlayerDeathTrack>;
@@ -463,3 +477,4 @@ namespace proto
 // FUNCTION: ENGINE 0x102688F0
 // FUNCTION: ENGINE 0x10268940
 // FUNCTION: ENGINE 0x10268990
+// FUNCTION: ENGINE 0x10266180

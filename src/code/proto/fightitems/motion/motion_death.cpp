@@ -1,5 +1,6 @@
 // Fight items of the motion group: DeathOnEndTrack, DeathTrack (unit 0x10151930 - 0x101521B0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_death.h"
+#include "code/proto/fightitems/motion/motionactionmessages.h"
 
 namespace proto
 {
@@ -206,6 +207,25 @@ namespace proto
 				return grabberIsOriginator;
 			}
 
+			// FUNCTION: ENGINE 0x100AFE70
+			DeathOnEndAction::~DeathOnEndAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100B0050
+			DeathOnEndAction::DeathOnEndAction(engine::GameObjectHandle newTarget) : fight::Action(0x400), target(newTarget)
+			{
+				GetDamageOriginator(target.Get(), originator);
+			}
+
+			// FUNCTION: ENGINE 0x100B0630
+			fight::Action* DeathOnEndTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new DeathOnEndAction(handle);
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<DeathOnEndTrack>;
 			template class fight::TrackFactoryTemplate<DeathOnEndTrack>;
@@ -243,3 +263,4 @@ namespace proto
 // FUNCTION: ENGINE 0x10152110
 // FUNCTION: ENGINE 0x10152140
 // FUNCTION: ENGINE 0x10152160
+// FUNCTION: ENGINE 0x100AFF50

@@ -1,5 +1,6 @@
 // Fight items of the playback group: SuckIntoPlayerTrack (unit 0x102573D0 - 0x1025BC30; no assert path, the file name is a guess).
 #include "code/proto/fightitems/playback/playback_suckintoplayer.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -162,6 +163,27 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x102575C0
+			SuckIntoPlayerAction::~SuckIntoPlayerAction()
+			{
+				core::SafeReleaseRef(ownerRecord);
+			}
+
+			// FUNCTION: ENGINE 0x10257700
+			SuckIntoPlayerAction::SuckIntoPlayerAction(SuckIntoPlayerTrack* newTrack, fight::Track* listener, core::IRefCount* newOwner)
+				: fight::Action(0xE00), unknown1C(0.0f), link(newTrack), ownerRecord(0)
+			{
+				target = engine::GetObjectHandle(newOwner);
+				engine::AssignRefCounted(&ownerRecord, newOwner);
+			}
+
+			// FUNCTION: ENGINE 0x10257D40
+			fight::Action* SuckIntoPlayerTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new SuckIntoPlayerAction(this, listener, owner);
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<SuckIntoPlayerTrack>;
 			template class fight::PropertyVector<SuckIntoPlayerTrack>;
@@ -187,3 +209,4 @@ namespace proto
 // FUNCTION: ENGINE 0x1025BB90
 // FUNCTION: ENGINE 0x1025BBC0
 // FUNCTION: ENGINE 0x1025BBE0
+// FUNCTION: ENGINE 0x102577A0

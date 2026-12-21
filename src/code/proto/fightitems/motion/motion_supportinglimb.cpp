@@ -12,6 +12,16 @@ namespace proto
 	{
 		namespace motion
 		{
+			// The owner a supporting limb action keeps: null when the owner is none or not a supporting limb event (kind 0x21006)
+			inline core::IRefCount* AsSupportingLimbEventOwner(core::IRefCount* owner)
+			{
+				if (owner == 0)
+				{
+					return 0;
+				}
+				return (((TrackOwner*)owner)->kind == 0x21006) ? owner : 0;
+			}
+
 			fight::Property** gSupportingLimbTestSurfaceNormalVelocityArcConditionProperties;  // 0x11254B10
 
 			// FUNCTION: ENGINE 0x101B7170
@@ -1532,6 +1542,27 @@ namespace proto
 				RegisterSupportingSurfaceNormalVelocityArcConditionFactory(registry, "supportingSurfaceNormalVelocityArc");
 			}
 
+			// FUNCTION: ENGINE 0x1011C200
+			SupportingLimbSetActiveAction::~SupportingLimbSetActiveAction()
+			{
+				core::SafeReleaseRefCopy2(eventRecord);
+			}
+
+			// FUNCTION: ENGINE 0x1011D5B0
+			SupportingLimbSetActiveAction::SupportingLimbSetActiveAction(SupportingLimbSetActiveTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent)
+				: fight::Action(0x200), link(newTrack), target(newTarget), eventRecord(0)
+			{
+				engine::AssignRefCountedCopy2(&eventRecord, newEvent);
+			}
+
+			// FUNCTION: ENGINE 0x1011DED0
+			fight::Action* SupportingLimbSetActiveTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = AsActionOwner(owner)->handle;
+				return new SupportingLimbSetActiveAction(this, handle, AsSupportingLimbEventOwner(owner));
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<SupportingLimbTestSurfaceNormalVelocityArcCondition>;
 			template class fight::PropertyFloatConstRange<SupportingLimbTestSurfaceNormalVelocityArcCondition>;
@@ -2209,3 +2240,4 @@ namespace core
 		}
 	}
 }
+// FUNCTION: ENGINE 0x1011D640
