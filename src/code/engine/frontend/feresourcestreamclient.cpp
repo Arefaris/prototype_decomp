@@ -3,6 +3,7 @@
 #include <new>
 #include "code/engine/frontend/feresourcestreamclient.h"
 #include "code/scaleformp3d/resourcedictionary.h"
+#include "code/engine/system/streampackage.h"
 
 namespace engine
 {
@@ -13,6 +14,13 @@ namespace engine
 	void SetUseKeyboardTexts(bool value)
 	{
 		gUseKeyboardTexts = value;
+	}
+
+	// FUNCTION: ENGINE 0x10873310
+	bool FEResourceStreamClient::Unload(StreamPackageInstance* instance)
+	{
+		inventory->Remove(instance->package->name, instance->inventory, true);
+		return true;
 	}
 
 	// FUNCTION: ENGINE 0x10873F30
