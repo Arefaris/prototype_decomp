@@ -243,11 +243,6 @@ namespace proto
 					unsigned char unknownAC[0x4];
 
 			public:
-				float Unknown1013D860();
-				float Unknown1013D870();
-				bool Unknown1013D880();
-
-			public:
 				int Unknown10094AA0();
 			};
 

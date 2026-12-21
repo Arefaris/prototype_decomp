@@ -2139,24 +2139,6 @@ namespace proto
 			{
 			}
 
-			// FUNCTION: ENGINE 0x1013D860
-			float AnimationBlendVerticalAimTrack::Unknown1013D860()
-			{
-				return 0.0f;
-			}
-
-			// FUNCTION: ENGINE 0x1013D870
-			float AnimationBlendVerticalAimTrack::Unknown1013D870()
-			{
-				return -1.0f;
-			}
-
-			// FUNCTION: ENGINE 0x1013D880
-			bool AnimationBlendVerticalAimTrack::Unknown1013D880()
-			{
-				return false;
-			}
-
 			// FUNCTION: ENGINE 0x10094AA0
 			int AnimationBlendVerticalAimTrack::Unknown10094AA0()
 			{

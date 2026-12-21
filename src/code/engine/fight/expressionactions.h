@@ -80,14 +80,6 @@ namespace engine
 		public:
 			int Unknown108F4D30();
 			int Unknown108F4D40();
-
-		public:
-			void* Unknown108F4BA0();
-			float Unknown108F4BB0();
-			float Unknown108F4BC0();
-			float Unknown108F4BD0();
-			float Unknown108F4BE0();
-			int Unknown108F4BF0();
 		};
 
 		// RTTI: engine::animation::PuppetMoveAction (9 vftable slots, size 0x3C)

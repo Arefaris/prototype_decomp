@@ -1760,12 +1760,6 @@ namespace proto
 			template class fight::TrackFactoryTemplate<ShootTakeAmmoFromParentTrack>;
 			template class fight::TrackFactoryCasterTemplate<ShootTakeAmmoFromParentTrack>;
 
-			// FUNCTION: ENGINE 0x101104A0
-			unsigned char ShootTrack::Unknown101104A0()
-			{
-				return *(unsigned char*)((char*)this + 0x59);
-			}
-
 			// FUNCTION: ENGINE 0x10110510
 			float ShootAutoTargetTrack::Unknown10110510()
 			{

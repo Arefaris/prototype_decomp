@@ -38,9 +38,6 @@ namespace content
 
 		// The reference count (AddRef / Release are interlocked)
 		volatile int refCount;
-
-	public:
-		void Unknown10076660(int a0);
 	};
 
 	// content::MetaLoadObject (RTTI: 7 slots, the reflected load objects' base)
@@ -50,9 +47,6 @@ namespace content
 		virtual bool Slot5();
 		// Takes the name the object is kept under (meaning guessed from the game objects)
 		virtual void SetName(const ObjectName& name);
-
-	public:
-		void Unknown10076830(int a0);
 	};
 
 	// The lock of every inventory (a critical section, 0x11276950)

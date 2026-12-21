@@ -474,9 +474,6 @@ namespace proto
 					bool applyOnParent;  // +0x58
 					bool fixedDirection;  // +0x59
 					unsigned char unknown5A[0x6];
-
-			public:
-				unsigned char Unknown101104A0();
 			};
 
 			extern fight::Property** gShootTrackProperties;
