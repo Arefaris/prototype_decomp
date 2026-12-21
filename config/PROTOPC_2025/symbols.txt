@@ -116023,3 +116023,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown103F2B30@content@@YAPAV?$PrimitiveMetaType@_N@1@PBD@Z = 0x103F2B30 ; function size:0x32 | content::Unknown103F2B30 (name guess)
 ?Unknown103F2B70@content@@YAPAV?$PrimitiveMetaType@M@1@PBD@Z = 0x103F2B70 ; function size:0x32 | content::Unknown103F2B70 (name guess)
 
+?Unknown104B5760@MarkerList@proto@@QAEX_N@Z = 0x104B5760 ; function size:0xA | proto::MarkerList::Unknown104B5760 (name unknown)
