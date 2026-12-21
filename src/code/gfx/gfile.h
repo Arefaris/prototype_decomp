@@ -87,6 +87,43 @@ public:
 	GFile* mFile;                  // 0x10
 };
 
+// A file buffered in memory through another one (vftable 0x10E8E35C, nineteen slots; member names are guesses)
+class GBufferedFile : public GDelegatedFile
+{
+public:
+	GBufferedFile();
+	GBufferedFile(GFile* file);
+	virtual ~GBufferedFile();
+	virtual int Tell();
+	virtual long long LTell();
+	virtual int GetLength();
+	virtual long long LGetLength();
+	virtual int Write(const unsigned char* buffer, int count);
+	virtual int Read(unsigned char* buffer, int count);
+	virtual int SkipBytes(int count);
+	virtual int BytesAvailable();
+	virtual bool Flush();
+	virtual int Seek(int offset, int origin);
+	virtual long long LSeek(long long offset, int origin);
+	virtual bool ChangeSize(int size);
+	virtual int CopyFromStream(GFile* source, int count);
+	virtual bool Close();
+
+	// Writes the buffered data out, or seeks the file back over the buffered read data (names guessed)
+	void FlushBuffer();
+	// Reads the next buffer-full from the file (name guessed)
+	void LoadBuffer();
+	// Sets the buffering direction (1 reads, 2 writes); false when there is no buffer or the file is not writable
+	bool SetBufferMode(int mode);
+
+	unsigned char* buffer;  // 0x14
+	int mode;               // 0x18: 0 none, 1 read, 2 write
+	int bufferPos;          // 0x1C
+	int bufferEnd;          // 0x20
+	int unknown24;          // 0x24
+	long long position;     // 0x28: the file position the buffer starts at
+};
+
 // A file that was never opened: every operation fails (vftable 0x10E8DA3C, twenty slots; the last is its own)
 class GUnopenedFile : public GFile
 {

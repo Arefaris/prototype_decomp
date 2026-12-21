@@ -3,6 +3,7 @@
 #include "code/gfx/gfile.h"
 #include <errno.h>
 #include <stdio.h>
+#include <string.h>
 
 // FUNCTION: ENGINE 0x10959720
 unsigned int GFile::ReadUInt32()
@@ -556,4 +557,206 @@ bool GFILEFile::Close()
 	mFile = 0;
 	mError = 0;
 	return true;
+}
+// FUNCTION: ENGINE 0x1097AB30
+GBufferedFile::~GBufferedFile()
+{
+	if (mFile)
+	{
+		FlushBuffer();
+	}
+	if (buffer)
+	{
+		GMemory::FreeAligned(buffer);
+	}
+	if (mFile)
+	{
+		mFile->Release();
+	}
+}
+
+// FUNCTION: ENGINE 0x1097A6D0
+void GBufferedFile::FlushBuffer()
+{
+	switch (mode)
+	{
+	case 1:
+		if (bufferEnd - bufferPos > 0)
+		{
+			position = mFile->LSeek(bufferPos - bufferEnd, 1);
+		}
+		bufferEnd = 0;
+		bufferPos = 0;
+		break;
+	case 2:
+		{
+			int written = mFile->Write(buffer, bufferPos);
+			position += written;
+			bufferPos = 0;
+		}
+		break;
+	}
+}
+// FUNCTION: ENGINE 0x1097AB70
+bool GBufferedFile::SetBufferMode(int newMode)
+{
+	if (buffer == 0)
+	{
+		return false;
+	}
+	if (newMode != mode)
+	{
+		FlushBuffer();
+	}
+	if (newMode == 2)
+	{
+		if (mFile == 0 || !mFile->IsWritable())
+		{
+			return false;
+		}
+	}
+	mode = newMode;
+	bufferPos = 0;
+	bufferEnd = 0;
+	return true;
+}
+
+// FUNCTION: ENGINE 0x1097A780
+int GBufferedFile::Tell()
+{
+	if (mode == 1)
+	{
+		return (int)position - bufferEnd + bufferPos;
+	}
+	int result = mFile->Tell();
+	if (result != -1)
+	{
+		switch (mode)
+		{
+		case 1:
+			result += bufferPos - bufferEnd;
+			break;
+		case 2:
+			result += bufferPos;
+			break;
+		}
+	}
+	return result;
+}
+// FUNCTION: ENGINE 0x1097A820
+int GBufferedFile::GetLength()
+{
+	int result = mFile->GetLength();
+	if (result != -1 && mode == 2)
+	{
+		int current = mFile->Tell() + bufferPos;
+		if (current > result)
+		{
+			result = current;
+		}
+	}
+	return result;
+}
+// FUNCTION: ENGINE 0x1097ABD0
+int GBufferedFile::Write(const unsigned char* data, int count)
+{
+	if (mode != 2)
+	{
+		if (!SetBufferMode(2))
+		{
+			int written = mFile->Write(data, count);
+			if (written > 0)
+			{
+				position += written;
+			}
+			return written;
+		}
+	}
+	if (0x1FF8 - bufferPos < count)
+	{
+		FlushBuffer();
+		if (count > 0x1000)
+		{
+			int written = mFile->Write(data, count);
+			if (written > 0)
+			{
+				position += written;
+			}
+			return written;
+		}
+	}
+	memcpy(buffer + bufferPos, data, count);
+	bufferPos += count;
+	return count;
+}
+// FUNCTION: ENGINE 0x1097A910
+int GBufferedFile::BytesAvailable()
+{
+	int available = mFile->BytesAvailable();
+	switch (mode)
+	{
+	case 1:
+		available += bufferEnd - bufferPos;
+		break;
+	case 2:
+		available -= bufferPos;
+		if (available < 0)
+		{
+			return 0;
+		}
+		break;
+	}
+	return available;
+}
+
+// FUNCTION: ENGINE 0x1097A940
+bool GBufferedFile::Flush()
+{
+	FlushBuffer();
+	return mFile->Flush();
+}
+// FUNCTION: ENGINE 0x1097AAE0
+bool GBufferedFile::ChangeSize(int size)
+{
+	FlushBuffer();
+	return mFile->ChangeSize(size);
+}
+
+// FUNCTION: ENGINE 0x1097A570
+int GBufferedFile::CopyFromStream(GFile* source, int count)
+{
+	unsigned char data[0x4000];
+	int total = 0;
+	while (count != 0)
+	{
+		int chunk = count > 0x4000 ? 1 : count;
+		int got = source->Read(data, chunk);
+		int written = 0;
+		if (got > 0)
+		{
+			written = Write(data, got);
+		}
+		total += written;
+		count -= written;
+		if (written < chunk)
+		{
+			break;
+		}
+	}
+	return total;
+}
+
+// FUNCTION: ENGINE 0x1097AB00
+bool GBufferedFile::Close()
+{
+	switch (mode)
+	{
+	case 1:
+		mode = 0;
+		break;
+	case 2:
+		FlushBuffer();
+		break;
+	}
+	return mFile->Close();
 }

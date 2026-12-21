@@ -597,6 +597,15 @@ template class container::ArrayDynamic<proto::VehicleDoorList::DoorGroup, contai
 // FUNCTION: ENGINE 0x10308990
 // FUNCTION: ENGINE 0x1030ACB0
 
+namespace proto
+{
+	// FUNCTION: ENGINE 0x10309130
+	bool VehicleWheelList::Slot5()
+	{
+		return true;
+	}
+}
+
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x102EA330
 // FUNCTION: ENGINE 0x102EA400
