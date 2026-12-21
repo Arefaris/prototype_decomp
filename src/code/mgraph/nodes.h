@@ -234,6 +234,9 @@ namespace mgraph
 	template<class Op> class __declspec(align(8)) Operator2 : public Node
 	{
 		MGRAPH_NODE_BODY_PLAIN(Operator2);
+
+	public:
+		virtual void Slot16(EvaluationFrame* frame);
 	};
 	template<class Op> const char* Operator2<Op>::AllocationTag()
 	{
@@ -242,6 +245,9 @@ namespace mgraph
 	template<class Op> class __declspec(align(8)) UnaryMath : public Node
 	{
 		MGRAPH_NODE_BODY_PLAIN(UnaryMath);
+
+	public:
+		virtual void Slot16(EvaluationFrame* frame);
 	};
 	template<class Op> const char* UnaryMath<Op>::AllocationTag()
 	{
@@ -524,9 +530,31 @@ namespace mgraph
 	{
 		return "";
 	}
+	// The switch node: puts out the case input the selector "#" names (member names guessed)
 	template<class P> class __declspec(align(8)) Switch : public Node
 	{
-		MGRAPH_NODE_BODY(Switch, Node, 0x60);
+	public:
+		Switch(Graph* newGraph, const om::ClassName& newName);
+		virtual ~Switch()
+		{
+		}
+		virtual void SetNumChannels(unsigned int newCount);
+		virtual void Slot16(EvaluationFrame* frame);
+		OM_ALLOCATION(Switch);
+
+		void SetNumCases(unsigned int count);
+		unsigned int GetNumCases() const;
+
+		// What the node keeps for each channel: the case it put out last
+		struct Channel
+		{
+			Channel();
+			void Evaluate(Switch* node, EvaluationFrame* frame);
+			unsigned int selected;
+		};
+
+		unsigned int numCases;  // 0x50
+		om::DynamicArray<Channel, unsigned short> channels;  // 0x54
 	};
 	template<class P> const char* Switch<P>::AllocationTag()
 	{

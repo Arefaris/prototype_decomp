@@ -4,6 +4,116 @@
 
 #pragma warning(disable: 4661)
 
+// The packet arrays' element release: the engine takes the packets out without the virtual dispatch
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B2AD20
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<float,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<float,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<float,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B44AC0
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<bool,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<bool,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<bool,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B454E0
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<unsigned int,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<unsigned int,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B459A0
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B46440
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<Vector,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<Vector,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<Vector,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B46A10
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	// FUNCTION: ENGINE 0x10B46BA0
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >* elements, unsigned short count)
+	{
+		if (count > 0)
+		{
+			unsigned int remaining = count;
+			do
+			{
+				elements->mgraph::Packet<DynamicArray<Complex,unsigned short> >::~Packet();
+				elements++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+}
+
 namespace mgraph
 {
 	using namespace om;
@@ -163,6 +273,8 @@ namespace mgraph
 	template void mgraph::Throw<mgraph::Packet<String> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10B34E00
 	template bool mgraph::Throw<mgraph::Packet<String> >::Slot8(void*);
+	// FUNCTION: ENGINE 0x10B34F50
+	template mgraph::Throw<mgraph::Packet<String> >::~Throw();
 	// FUNCTION: ENGINE 0x10B34FA0
 	template void mgraph::Throw<mgraph::Packet<String> >::Slot16(mgraph::EvaluationFrame*);
 	// FUNCTION: ENGINE 0x10B35000
@@ -370,6 +482,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<float,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B4E6D0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<float,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B4E7F0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<float,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B56380
 	template void mgraph::Throw<mgraph::Packet<bool> >::SetNumChannels(unsigned int);
 	// FUNCTION: ENGINE 0x10B56980
@@ -391,6 +505,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<bool,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B599C0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<bool,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B59AE0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<bool,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B59BC0
 	template mgraph::Throw<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B59CF0
@@ -399,6 +515,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B59E90
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B59FB0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<unsigned int,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5A090
 	template mgraph::Throw<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B5A1C0
@@ -407,6 +525,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5A360
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5A480
+	template mgraph::Throw<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5A560
 	template mgraph::Throw<mgraph::Packet<DynamicArray<String,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B5A690
@@ -415,6 +535,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<String,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5A830
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<String,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5A950
+	template mgraph::Throw<mgraph::Packet<DynamicArray<String,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5A9A0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<String,unsigned short> > >::SetNumChannels(unsigned int);
 	// FUNCTION: ENGINE 0x10B5AA30
@@ -425,6 +547,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5AD00
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5AE20
+	template mgraph::Throw<mgraph::Packet<DynamicArray<Vector,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5AF00
 	template mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B5B030
@@ -433,6 +557,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5B1D0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5B2F0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5B3D0
 	template mgraph::Throw<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B5B500
@@ -441,12 +567,16 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5B6A0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5B7C0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<Complex,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B5B9D0
 	template void mgraph::Throw<mgraph::Packet<mgraph::EnvelopeData> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10B5BA80
 	template bool mgraph::Throw<mgraph::Packet<mgraph::EnvelopeData> >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B5BAF0
 	template void mgraph::Throw<mgraph::Packet<mgraph::EnvelopeData> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B5BC00
+	template mgraph::Throw<mgraph::Packet<mgraph::EnvelopeData> >::~Throw();
 	// FUNCTION: ENGINE 0x10B5BDC0
 	template void mgraph::Catch<mgraph::Packet<mgraph::EnvelopeData> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10B5BDE0
@@ -515,6 +645,8 @@ namespace mgraph
 	template bool mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::Slot8(void*);
 	// FUNCTION: ENGINE 0x10B696B0
 	template void mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B697D0
+	template mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::~Throw();
 	// FUNCTION: ENGINE 0x10B698C0
 	template<> Node* NodeType<mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > > >::CreateNode(void* graph, const ClassName* nodeName)
 	{
@@ -794,3 +926,25 @@ namespace mgraph
 // FUNCTION: ENGINE 0x10B2EDB0
 // FUNCTION: ENGINE 0x10B30840
 // FUNCTION: ENGINE 0x10B4EEC0
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B38FA0
+	template DynamicArray<mgraph::Packet<DynamicArray<float,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F440
+	template DynamicArray<mgraph::Packet<DynamicArray<bool,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F5A0
+	template DynamicArray<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F5D0
+	template DynamicArray<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F600
+	template DynamicArray<mgraph::Packet<DynamicArray<String,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F740
+	template DynamicArray<mgraph::Packet<DynamicArray<Vector,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F880
+	template DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F8B0
+	template DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F8E0
+	template DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::~DynamicArray();
+}
