@@ -1229,3 +1229,11 @@ namespace proto
 // FUNCTION: ENGINE 0x100AE900
 // FUNCTION: ENGINE 0x100AEAB0
 // FUNCTION: ENGINE 0x100A2950
+
+
+namespace fight
+{
+	// FUNCTION: ENGINE 0x101504B0
+	int PropertyTypeConditionGroup::GetType() const
+	{ return 10; }
+}

@@ -490,6 +490,10 @@ namespace proto
 			template class fight::TrackFactoryTemplate<DelayedSequenceTrack>;
 			template class fight::TrackFactoryCasterTemplate<DelayedSequenceTrack>;
 		}
+
+	// FUNCTION: ENGINE 0x102061F0
+	void RegisterAt102061F0Factories(fight::TrackRegistry* a0)
+	{}
 	}
 }
 

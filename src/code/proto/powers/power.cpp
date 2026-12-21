@@ -236,3 +236,17 @@ namespace container
 // FUNCTION: ENGINE 0x10087520
 // FUNCTION: ENGINE 0x10087860
 // FUNCTION: ENGINE 0x10D811B0
+
+
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x1007F230
+	void ReleaseCoreRef(core::IRefCount* & object)
+	{
+		if (object != 0)
+		{
+			object->Release();
+			object = 0;
+		}
+	}
+}

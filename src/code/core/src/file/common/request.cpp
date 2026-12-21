@@ -1142,6 +1142,18 @@ namespace core
 	{
 		CoreName();
 	}
+
+	// FUNCTION: ENGINE 0x1064C470
+	void InitMountsHook()
+	{}
+
+	// FUNCTION: ENGINE 0x1064C490
+	int GetMountsSlotValue()
+	{ return 0; }
+
+	// FUNCTION: ENGINE 0x1064C480
+	void ShutdownMountsHook()
+	{}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

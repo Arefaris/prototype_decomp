@@ -101,6 +101,10 @@ namespace pure3d
 	{
 		bits &= ~(1 << bit);
 	}
+
+	// FUNCTION: ENGINE 0x102CBFE0
+	void PrimitiveState::Unknown8(void* a0)
+	{}
 }
 
 namespace proto

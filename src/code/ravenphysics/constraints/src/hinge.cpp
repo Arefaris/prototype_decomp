@@ -416,6 +416,20 @@ namespace ravenphysics
 	// FUNCTION: ENGINE 0x1066B420
 	// FUNCTION: ENGINE 0x1066B490
 	// FUNCTION: ENGINE 0x1066B500
+
+	// FUNCTION: ENGINE 0x1065AC90
+	void Constraint::Rotate(math::Matrix const* a0)
+	{}
+
+	// FUNCTION: ENGINE 0x1065ACA0
+	void Constraint::ScaleBy(math::Vector const* a0)
+	{}
+
+	// FUNCTION: ENGINE 0x1065AE30
+	void* CollisionHandle::GetObject() const
+	{
+		return (PhysicsObject*)gCollisionObjectTable->entries.begin[index].object;
+	}
 }
 
 template class VectorMemberGetSetter<ravenphysics::ConstraintBallInSocket>;

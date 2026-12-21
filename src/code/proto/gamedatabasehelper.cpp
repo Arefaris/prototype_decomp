@@ -253,6 +253,10 @@ namespace proto
 			database->ResetSubject(name, player);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x104DF2C0
+	void NotifyFreeRoamChanged()
+	{}
 }
 
 namespace proto

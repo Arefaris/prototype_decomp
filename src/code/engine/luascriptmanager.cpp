@@ -3304,3 +3304,45 @@ namespace engine
 // FUNCTION: ENGINE 0x107FEE70
 // FUNCTION: ENGINE 0x107FEF30
 // FUNCTION: ENGINE 0x107FEF60
+
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x103675E0
+	bool GetNumber(lua_State* L, float* value)
+	{
+		bool result = true;
+		if (lua_type(L, -1) != LUA_TNUMBER)
+		{
+			result = false;
+		}
+		else
+		{
+			*value = lua_tonumber(L, -1);
+		}
+		lua_settop(L, -2);
+		return result;
+	}
+
+	// FUNCTION: ENGINE 0x103676D0
+	bool GetBoolean(lua_State* L, bool* value)
+	{
+		bool result = true;
+		switch (lua_type(L, -1))
+		{
+		case LUA_TNIL:
+			*value = false;
+			break;
+		case LUA_TBOOLEAN:
+			*value = lua_toboolean(L, -1) != 0;
+			break;
+		case LUA_TNUMBER:
+			*value = lua_tonumber(L, -1) != 0.0f;
+			break;
+		default:
+			result = false;
+		}
+		lua_settop(L, -2);
+		return result;
+	}
+}

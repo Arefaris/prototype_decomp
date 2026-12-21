@@ -617,3 +617,31 @@ namespace proto
 // FUNCTION: ENGINE 0x1050DD80
 // FUNCTION: ENGINE 0x1050DDB0
 // FUNCTION: ENGINE 0x1050DE40
+
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x104FF200
+	void ReleaseSharedRef(core::IRefCount* & object)
+	{
+		if (object != 0)
+		{
+			object->Release();
+			object = 0;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x104FF220
+	void AssignSharedRef(core::IRefCount* * slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}

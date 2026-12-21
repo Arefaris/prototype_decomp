@@ -219,6 +219,18 @@ namespace proto
 			PedBehaviour::SetState(newState);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x104333F0
+	bool PedBehaviour::GetLowMorale()
+	{ return *(bool*)((char*)this + 0xDC); }
+
+	// FUNCTION: ENGINE 0x104335E0
+	int PedBehaviour::GetState()
+	{ return *(int*)((char*)this + 0x64); }
+
+	// FUNCTION: ENGINE 0x104335D0
+	int PedBehaviour::GetAlertState()
+	{ return *(int*)((char*)this + 0x70); }
 }
 
 

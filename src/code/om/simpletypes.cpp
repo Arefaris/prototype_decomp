@@ -235,3 +235,11 @@ namespace om
 // FUNCTION: ENGINE 0x10A9D780
 // FUNCTION: ENGINE 0x10A9D7C0
 // FUNCTION: ENGINE 0x10A9D7D0
+
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x10A9B0B0
+	int Unknown10A9B0B0()
+	{ return 0x111F2BD4; }
+}

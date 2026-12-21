@@ -284,4 +284,8 @@ namespace engine
 		}
 		core::UnregisterHeap(heap);
 	}
+
+	// FUNCTION: ENGINE 0x107DEAD0
+	void Unknown107DEAD0()
+	{}
 }

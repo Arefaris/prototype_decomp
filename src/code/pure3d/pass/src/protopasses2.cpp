@@ -591,6 +591,14 @@ namespace pure3d
 		entries.AddEntry(0x23, true);
 		shadowEntries.AddEntry(0x23, true);
 	}
+
+	// FUNCTION: ENGINE 0x10765CA0
+	void LetterBoxPass::Unknown10765CA0(int a0)
+	{}
+
+	// FUNCTION: ENGINE 0x10765CB0
+	void LetterBoxPass::Unknown10765CB0(int a0, int a1, int a2, int a3)
+	{}
 }
 
 // ---- the instances of the parameter handlers ----

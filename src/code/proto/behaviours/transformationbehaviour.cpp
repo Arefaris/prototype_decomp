@@ -12,3 +12,11 @@ namespace proto
 		return &sInfo;
 	}
 }
+
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1007E800
+	void DBObserver::OnDBSlot1(int a0, int a1)
+	{}
+}

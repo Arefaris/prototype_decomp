@@ -575,6 +575,10 @@ namespace proto
 			template class fight::ConditionFactoryCasterTemplate<UnlockableCondition>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10126280
+	void Unknown10126280()
+	{}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

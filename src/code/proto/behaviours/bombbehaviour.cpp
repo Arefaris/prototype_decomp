@@ -119,6 +119,10 @@ namespace proto
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x104647B0
+	void WeaponBehaviour::Slot11(int a0)
+	{}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

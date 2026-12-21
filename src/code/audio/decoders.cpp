@@ -170,6 +170,16 @@ namespace audio
 			gP3dDecoder = 0;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x105C6E60
+	bool Equal(int const* first, int const* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

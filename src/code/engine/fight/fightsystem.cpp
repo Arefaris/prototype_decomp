@@ -451,6 +451,10 @@ namespace engine
 		RegisterTurnInputConditionFactory(registry, "turnInput");
 		RegisterSupportingSurfaceConditionFactories(registry);
 	}
+
+	// FUNCTION: ENGINE 0x10811F80
+	void Unknown10811F80()
+	{}
 }
 
 namespace fight

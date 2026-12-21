@@ -240,6 +240,10 @@ namespace ravenphysics
 		local.y = other.local.y;
 		local.z = other.local.z;
 	}
+
+	// FUNCTION: ENGINE 0x106805C0
+	void CollisionVolume6::DumpHull()
+	{}
 }
 
 // Kept copies of the unit's inline functions and template instances

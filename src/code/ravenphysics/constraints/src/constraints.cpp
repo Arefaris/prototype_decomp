@@ -295,6 +295,13 @@ namespace ravenphysics
 	// FUNCTION: ENGINE 0x1066AE30
 	// FUNCTION: ENGINE 0x1066AEA0
 	// FUNCTION: ENGINE 0x1066AF10
+
+	// FUNCTION: ENGINE 0x1065CD10
+	content::MemberList* Constraint::GetMembers()
+	{
+		static content::MemberList sList;
+		return &sList;
+	}
 }
 
 // The getter / setter helpers of the cone's reflection, kept as out-of-line instances
