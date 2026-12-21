@@ -8,6 +8,7 @@
 #include "code/engine/controller/inputsystem.h"
 #include "code/engine/frontend/frontend.h"
 #include "code/engine/function.h"
+#include "code/engine/online/ols.h"
 #include "code/engine/message.h"
 #include "code/proto/architecture/frontendpackages.h"
 #include "code/proto/freeroamevents/freventmanager.h"
@@ -25,6 +26,18 @@ namespace engine
 	void SetGameStateScreen(int number, int kind, const char* name);
 	// 0x108391A0: asks for the game state with that index in that mode (name guess)
 	void RequestGameStateByIndex(int index, int mode);
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x108449A0
+	void OLS::SendMessage(OLSMessage* message)
+	{
+		for (Callback* callback = callbacks.First(); callback != 0; callback = callbacks.Next(callback))
+		{
+			callback->OnMessage(message);
+		}
+	}
 }
 
 namespace engine

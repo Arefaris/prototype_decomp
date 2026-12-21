@@ -1064,6 +1064,7 @@ namespace proto
 		}
 		virtual engine::ScenarioMessage* Clone(void* memory, int unused);
 		virtual bool WriteEvent();
+		virtual void WriteFields(engine::LuaScriptManager* context);
 
 		static engine::ScenarioHandleInfo GetHandleInfo()
 		{

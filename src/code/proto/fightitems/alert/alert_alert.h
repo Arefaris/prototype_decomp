@@ -11,10 +11,19 @@
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 #include "code/proto/fightitems/alert/alertdata.h"
+#include "code/proto/faction.h"
 
 namespace fight
 {
 	bool CompareInts(int op, const int* lhs, const int* rhs);
+}
+
+namespace proto
+{
+	// 0x103BE3E0
+	Faction GetObjectFaction(engine::GameObject* object);
+	// 0x103C22A0
+	bool IsMilitaryDisguiseNotBlown(engine::GameObject* object);
 }
 
 namespace proto
@@ -1212,6 +1221,8 @@ namespace proto
 				ScenarioMessageAction(ScenarioMessageTrack* newTrack, engine::GameObjectHandle newTarget);
 				// 0x1026A3B0
 				virtual ~ScenarioMessageAction();
+				// 0x1026C200: sends the track's event message for the begin or the end (name guess)
+				void SendEventMessage();
 
 				// vftable slot 5 (0x1026D030)
 				virtual bool Slot5(int arg, float value);

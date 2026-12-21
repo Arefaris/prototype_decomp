@@ -585,6 +585,27 @@ namespace ravenphysics
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x106853F0
+	// NONMATCHING: the zero-count path pops the saved register earlier than the engine (about 92 %)
+#ifdef NONMATCHING
+	void ConvexMesh::Reserve(int count)
+	{
+		if (count != 0)
+		{
+			geometry.begin = (MeshElement*)new unsigned char[count * 8];
+			if (geometry.begin != 0)
+			{
+				geometry.capacity = geometry.begin + count;
+				geometry.end = geometry.begin;
+				return;
+			}
+		}
+		geometry.begin = 0;
+		geometry.end = 0;
+		geometry.capacity = 0;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x106855B0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
 #ifdef NONMATCHING

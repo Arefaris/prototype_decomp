@@ -144,6 +144,17 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::RadialBlurAction (0xA4 bytes; base fight::Action)
+			class RadialBlurAction : public fight::Action
+			{
+			public:
+				// 0x10104880
+				RadialBlurAction(RadialBlurTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner);
+
+				core::Link<RadialBlurTrack> link;  // +0x1C
+				unsigned char unknown28[0x7C];  // +0x28
+			};
+
 			// ---- actions end
 		}
 	}

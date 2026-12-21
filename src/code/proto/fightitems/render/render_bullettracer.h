@@ -124,4 +124,17 @@ namespace proto
 	}
 }
 
+namespace proto
+{
+	// RTTI: proto::BulletTracerAction (0x3C bytes; base fight::Action)
+	class BulletTracerAction : public fight::Action
+	{
+	public:
+		// 0x10260250
+		BulletTracerAction(fightitems::render::BulletTracerTrack* newTrack, fight::Track* newListener, engine::GameObjectHandle newTarget);
+
+		unsigned char unknown1C[0x20];  // +0x1C
+	};
+}
+
 #endif

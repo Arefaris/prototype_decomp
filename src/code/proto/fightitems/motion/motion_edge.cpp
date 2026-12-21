@@ -1,5 +1,6 @@
 // Fight items of the motion group: EdgeNormalCondition, EdgePositionCondition, EdgeDetectTrack, EdgeSynchronizeTrack (unit 0x1015AC70 - 0x1015C310; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_edge.h"
+#include <new>
 
 namespace proto
 {
@@ -535,6 +536,43 @@ namespace proto
 			float EdgeSynchronizeTrack::GetBlendOutTime() const
 			{
 				return blendOutTime;
+			}
+
+// Owners of the synchronize actions are only kept when they carry the engine's type word
+			namespace
+			{
+				struct TypedRefCount : core::IRefCount
+				{
+					unsigned int unknown4;
+					unsigned int typeWord;  // +8
+				};
+			}
+
+			// FUNCTION: ENGINE 0x100BA760
+			// NONMATCHING: the engine loads the owner from its argument slot after the allocation and keeps this in esi; best 32.8 %
+#ifdef NONMATCHING
+			fight::Action* EdgeSynchronizeTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				void* memory = operator new(sizeof(EdgeSynchronizeAction));
+				if (memory == 0)
+				{
+					return 0;
+				}
+				core::IRefCount* filteredOwner = 0;
+				if (owner != 0)
+				{
+					int mask = (static_cast<TypedRefCount*>(owner)->typeWord != 0x21009) - 1;
+					filteredOwner = reinterpret_cast<core::IRefCount*>(mask & reinterpret_cast<int>(owner));
+				}
+				return new (memory) EdgeSynchronizeAction(this, filteredOwner);
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x100BA1C0
+			fight::Action* EdgeDetectTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new EdgeDetectAction(this, listener, effect, handle);
 			}
 
 			// ---- actions end

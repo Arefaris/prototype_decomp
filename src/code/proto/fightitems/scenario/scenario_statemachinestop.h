@@ -40,6 +40,16 @@ namespace proto
 					float timeEnd;  // +0x14
 			};
 
+			// RTTI: proto::fightitems::scenario::StateMachineStopAction (0x30 bytes; base fight::Action)
+			class StateMachineStopAction : public fight::Action
+			{
+			public:
+				// 0x101D7E80
+				StateMachineStopAction(StateMachineStopTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner);
+
+				unsigned char unknown1C[0x14];  // +0x1C
+			};
+
 			extern fight::Property** gStateMachineStopTrackProperties;
 			fight::TrackFactory* CreateStateMachineStopTrackFactory(const char* name);
 			void RegisterStateMachineStopTrackFactory(fight::TrackRegistry* registry, const char* name);

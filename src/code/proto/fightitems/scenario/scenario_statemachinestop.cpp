@@ -87,6 +87,12 @@ namespace proto
 				registry->AddFactory(fight::FindTrackFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x101D7F50
+			fight::Action* StateMachineStopTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new StateMachineStopAction(this, listener, owner);
+			}
+
 			template class fight::PropertyFloatConstRange<StateMachineStopTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineStopTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineStopTrack>;
