@@ -2620,3 +2620,13 @@ namespace music
 // FUNCTION: ENGINE 0x105F17B0
 // FUNCTION: ENGINE 0x105F17D0
 // FUNCTION: ENGINE 0x105F1900
+
+namespace music
+{
+	// FUNCTION: ENGINE 0x105EC110
+	template void CueEventDerived<CueEventCellPlayerState>::operator delete(void*);
+	// FUNCTION: ENGINE 0x105EC250
+	template void CueEventDerived<CueEventSetBPM>::operator delete(void*);
+	// FUNCTION: ENGINE 0x105EC890
+	template void CueEventDerived<CueEventCueState>::operator delete(void*);
+}
