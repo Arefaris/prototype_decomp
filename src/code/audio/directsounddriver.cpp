@@ -1,8 +1,10 @@
 // The audio renderer driver of the DirectSound devices (0x10ABCF20 - 0x10AC0000): the slots of the driver class and the
 // forms of its enumerations in text and binary form.
 #include "code/audio/drivers.h"
+#include "code/core/criticalsection.h"
 #include "code/om/invoke.h"
 #include "code/om/metaproperty.h"
+#include <intrin.h>
 
 namespace audio
 {
@@ -41,6 +43,47 @@ namespace audio
 			cache = om::FindMetaType(typeid(DirectSoundRendererDriverImpl));
 		}
 		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10ABF6F0
+	DirectSoundRendererDriverModel::DirectSoundRendererDriverModel() :
+		RendererDriverModel(om::String::Wrap("Direct Sound")),
+		unknown10(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABCF20
+	long __fastcall Unknown10ABCF20(int unused, volatile long* value)
+	{
+		return _InterlockedAnd(value, -1);
+	}
+
+	struct Unknown10ABCF70
+	{
+		void ResetSemaphore();
+
+		char semaphore[4];
+	};
+
+	// FUNCTION: ENGINE 0x10ABCF70
+	void Unknown10ABCF70::ResetSemaphore()
+	{
+		core::SemaphoreDestroy(&semaphore);
+		core::SemaphoreCreate(&semaphore, 0);
+	}
+
+	// FUNCTION: ENGINE 0x10ABD030
+	DirectSoundRendererDriverImpl::Thread::Thread(DirectSoundRendererDriverImpl* newDriver) :
+		om::Thread("audio::DirectSoundRendererDriverImpl", &om::ThreadSettings(-1), om::gThreadEntryCallback),
+		driver(newDriver)
+	{
+		SetPriority(4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABEE80
+	void Unknown10ABEE80(void* memory)
+	{
+		om::Release(memory, 0x258, 4);
 	}
 }
 

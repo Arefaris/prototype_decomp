@@ -1,6 +1,7 @@
 // The compressor and limiter effect of the mixer (0x105C4A70 - 0x105C5120).
 #include "code/audio/compressorlimiter.h"
 #include "code/audio/dtask.h"
+#include "code/core/criticalsection.h"
 #include <math.h>
 #include <memory.h>
 
@@ -220,6 +221,137 @@ namespace audio
 			command->channelCount = channelCount;
 			command->unknownA4 = unknown44;
 		}
+	}
+
+	// The queue of the dsp thread and the accessors around it (names guessed)
+	extern unsigned int gUnknown11276818;  // 0x11276818
+	extern void* gUnknown1127682C;  // 0x1127682C
+
+	// FUNCTION: ENGINE 0x105C5260
+	void* Unknown105C5260()
+	{
+		if (gUnknown11276818 != 0)
+		{
+			return reinterpret_cast<void*>(gUnknown11276818 - 4);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105C5270
+	void* Unknown105C5270(unsigned int* value)
+	{
+		if (value[1] != 0)
+		{
+			return reinterpret_cast<void*>(value[1] - 4);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105C52C0
+	void Unknown105C52C0(unsigned int size)
+	{
+		dtask::gQueueSize = size;
+		char* buffer = static_cast<char*>(om::Allocate("dtask::TaskQueue", size, 0x10));
+		dtask::gQueueBase = buffer;
+		dtask::gQueueCursor = buffer;
+	}
+
+	// FUNCTION: ENGINE 0x105C52F0
+	void Unknown105C52F0()
+	{
+		om::Release(dtask::gQueueBase, dtask::gQueueSize, 0x10);
+	}
+
+	// FUNCTION: ENGINE 0x105C5340
+	void Unknown105C5340(void* semaphore)
+	{
+		core::SemaphoreRelease(semaphore, 1);
+	}
+
+	// FUNCTION: ENGINE 0x105C53E0
+	void Unknown105C53E0(void* memory)
+	{
+		om::Release(memory, 8, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105C5430
+	void Unknown105C5430()
+	{
+		if (gUnknown1127682C != 0)
+		{
+			struct Unknown105C5430Target
+			{
+				virtual void Run() = 0;
+			};
+			reinterpret_cast<Unknown105C5430Target*>(gUnknown1127682C)->Run();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105C54D0
+	const char* Unknown105C54D0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C54E0
+	void* Unknown105C54E0()
+	{
+		return om::Allocate(Unknown105C54D0(), 8, 4);
+	}
+
+	struct Unknown105C54A0Base
+	{
+		virtual ~Unknown105C54A0Base()
+		{
+		}
+	};
+
+	struct Unknown10AB54A0
+	{
+		Unknown105C54A0Base* SetValue(Unknown105C54A0Base* newValue);
+
+		Unknown105C54A0Base* value;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x105C54A0
+	Unknown105C54A0Base* Unknown10AB54A0::SetValue(Unknown105C54A0Base* newValue)
+	{
+		if (value != newValue)
+		{
+			if (value != 0)
+			{
+				delete value;
+			}
+			value = newValue;
+		}
+		return value;
+	}
+
+	struct Unknown10AB5500
+	{
+		void SetValue(Unknown105C54A0Base* newValue);
+
+		unsigned int unknown0[0xC];
+		Unknown105C54A0Base* value;  // 0x30
+	};
+
+	// FUNCTION: ENGINE 0x105C5500
+	void Unknown10AB5500::SetValue(Unknown105C54A0Base* newValue)
+	{
+		if (value != newValue)
+		{
+			if (value != 0)
+			{
+				delete value;
+			}
+			value = newValue;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105C5D70
+	void Unknown105C5D70(float* value, float added)
+	{
+		*value += added;
 	}
 }
 

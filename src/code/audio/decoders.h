@@ -63,31 +63,36 @@ namespace audio
 	class PageStreamer
 	{
 	public:
-		OM_ALLOCATION(PageStreamer);
+		static void* operator new(size_t size);
+		static const char* AllocationTag();
 		unsigned int unknown0[0x10];
 	};
 	class RadicalAdpcmFile
 	{
 	public:
-		OM_ALLOCATION(RadicalAdpcmFile);
+		static void* operator new(size_t size);
+		static const char* AllocationTag();
 		unsigned int unknown0[0x1D];
 	};
 	class RadicalAdpcmDecoder
 	{
 	public:
-		OM_ALLOCATION(RadicalAdpcmDecoder);
+		static void* operator new(size_t size);
+		static const char* AllocationTag();
 		unsigned int unknown0[0x10];
 	};
 	class WavData
 	{
 	public:
-		OM_ALLOCATION(WavData);
+		static void* operator new(size_t size);
+		static const char* AllocationTag();
 		unsigned int unknown0[0x1D];
 	};
 	class WavDataDecoder
 	{
 	public:
-		OM_ALLOCATION(WavDataDecoder);
+		static void* operator new(size_t size);
+		static const char* AllocationTag();
 		unsigned int unknown0[8];
 	};
 

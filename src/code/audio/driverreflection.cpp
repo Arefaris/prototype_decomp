@@ -7,6 +7,7 @@
 #include "code/om/metaenum.h"
 #include "code/om/metamethod.h"
 #include "code/om/metaproperty.h"
+#include <intrin.h>
 
 #pragma warning(disable: 4661)
 
@@ -651,6 +652,698 @@ namespace om
 	// FUNCTION: ENGINE 0x10ABD420
 	void Unknown10ABD420()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB6DD0
+	MetaTypeBase* Unknown10AB6DD0()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<AudioFile>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(AudioFile));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10AB81F0
+	MetaTypeBase* Unknown10AB81F0()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MmeRendererDriver>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MmeRendererDriver));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10AB84A0
+	MetaTypeBase* Unknown10AB84A0()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WAVEFORMAT>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WAVEFORMAT));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10AB89E0
+	bool Unknown10AB89E0(const TextValue* text, WAVEFORMAT* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WAVEFORMAT>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WAVEFORMAT));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AB8A10
+	void Unknown10AB8A10(TextValue* text, const WAVEFORMAT* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WAVEFORMAT>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WAVEFORMAT));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AB8D00
+	bool Unknown10AB8D00(BinaryStream* stream, WAVEFORMAT* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WAVEFORMAT>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WAVEFORMAT));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AB8D30
+	bool Unknown10AB8D30(BinaryStream* stream, WAVEFORMAT value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WAVEFORMAT>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WAVEFORMAT));
+		}
+		return cache->WriteBinary(stream, &value);
+	}
+
+	// FUNCTION: ENGINE 0x10AB6AF0
+	void Unknown10AB6AF0()
+	{
+		EntityTypeBase* type = FindEntityType(typeid(AudioFile));
+		if (type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10AB6B70
+	void Unknown10AB6B70()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(AudioFileType));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10ABAA90
+	const char* Unknown10ABAA90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ABAC40
+	void* Unknown10ABAC40()
+	{
+		return om::Allocate(Unknown10ABAA90(), 0x16C, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10AB7C20
+	const char* Unknown10AB7C20()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AB83D0
+	void* Unknown10AB83D0()
+	{
+		return om::Allocate(Unknown10AB7C20(), 0x38, 8);
+	}
+
+	// FUNCTION: ENGINE 0x10ABAAA0
+	template Name<CaseSensitive64BitKey>::Name();
+
+	// FUNCTION: ENGINE 0x10ABAAE0
+	template Name<CaseInsensitive64BitKey>::Name();
+
+	// FUNCTION: ENGINE 0x10ABAB20
+	bool Unknown10ABAB20(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABAB30
+	bool Unknown10ABAB30(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABAB40
+	bool Unknown10ABAB40(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABAB80
+	bool Unknown10ABAB80(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABAC10
+	bool Unknown10ABAC10(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABABB0
+	void* Unknown10ABABB0(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) + 0x164;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABABD0
+	void* Unknown10ABABD0(void* value)
+	{
+		if (value != 0)
+		{
+			return static_cast<char*>(value) - 0x164;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABBD70
+	int Unknown10ABBD70(int* refCount)
+	{
+		return ThreadSafeRefCount::AddRef(&refCount[1]);
+	}
+
+	// FUNCTION: ENGINE 0x10ABBDB0
+	int Unknown10ABBDB0(int* refCount)
+	{
+		return ThreadSafeRefCount::AddRef(&refCount[1]);
+	}
+
+	// FUNCTION: ENGINE 0x10ABAAD0
+	const char* Unknown10ABAAD0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ABAC60
+	void* Unknown10ABAC60()
+	{
+		return om::Allocate(Unknown10ABAAD0(), 0x3C, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABAB10
+	const char* Unknown10ABAB10()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ABAC90
+	void* Unknown10ABAC90()
+	{
+		return om::Allocate(Unknown10ABAB10(), 0x30, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABB460
+	MetaTypeBase* Unknown10ABB460()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<WdmKsRendererDriver>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(WdmKsRendererDriver));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10ABDEC0
+	MetaTypeBase* Unknown10ABDEC0()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<DirectSoundRendererDriverImpl>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(DirectSoundRendererDriverImpl));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10ABE920
+	MetaTypeBase* Unknown10ABE920()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<BufferLocation>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(BufferLocation));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10ABE940
+	MetaTypeBase* Unknown10ABE940()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MixType>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MixType));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x10ABE960
+	MetaTypeBase* Unknown10ABE960()
+	{
+		MetaTypeBase*& cache = MetaTypeCache<Focus>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(Focus));
+		}
+		return cache;
+	}
+
+	struct Unknown10ABB4F0Node
+	{
+		Unknown10ABB4F0Node* next;  // 0
+		Unknown10ABB4F0Node* prev;  // 4
+	};
+
+	struct Unknown10ABB4F0
+	{
+		void Append164(void* value);
+		void Append34(void* value);
+		void* Get164(void* value);
+		void* Get34(void* value);
+
+		Unknown10ABB4F0Node* first;  // 0
+		Unknown10ABB4F0Node* last;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10ABB4F0
+	void Unknown10ABB4F0::Append164(void* value)
+	{
+		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x164) : 0;
+		if (first == 0)
+		{
+			first = node;
+			node->prev = 0;
+			last = node;
+			node->next = 0;
+		}
+		else
+		{
+			last->next = node;
+			node->prev = last;
+			last = node;
+			node->next = 0;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10ABB580
+	void Unknown10ABB4F0::Append34(void* value)
+	{
+		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x34) : 0;
+		if (first == 0)
+		{
+			first = node;
+			node->prev = 0;
+			last = node;
+			node->next = 0;
+		}
+		else
+		{
+			last->next = node;
+			node->prev = last;
+			last = node;
+			node->next = 0;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10ABB550
+	void* Unknown10ABB4F0::Get164(void* value)
+	{
+		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x164) : 0;
+		Unknown10ABB4F0Node* next = node->next;
+		if (next != 0)
+		{
+			return reinterpret_cast<char*>(next) - 0x164;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABB5D0
+	void* Unknown10ABB4F0::Get34(void* value)
+	{
+		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x34) : 0;
+		Unknown10ABB4F0Node* next = node->next;
+		if (next != 0)
+		{
+			return reinterpret_cast<char*>(next) - 0x34;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABB5F0
+	bool Unknown10ABB5F0(const unsigned int* first, const unsigned int* second)
+	{
+		if (Unknown10ABAC10(first, second))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	struct Unknown10ABBF80
+	{
+		Unknown10ABBF80* Unknown10ABBF80Method(void* newValue);
+		Unknown10ABBF80* Unknown10ABC020Method(void* newValue);
+
+		void* value;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x10ABBF80
+	Unknown10ABBF80* Unknown10ABBF80::Unknown10ABBF80Method(void* newValue)
+	{
+		value = newValue;
+		if (newValue != 0)
+		{
+			ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
+		}
+		return this;
+	}
+
+	// FUNCTION: ENGINE 0x10ABC020
+	Unknown10ABBF80* Unknown10ABBF80::Unknown10ABC020Method(void* newValue)
+	{
+		value = newValue;
+		if (newValue != 0)
+		{
+			ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
+		}
+		return this;
+	}
+
+	// FUNCTION: ENGINE 0x10ABC140
+	void Unknown10ABC140(void* memory)
+	{
+		om::Release(memory, 0x3C, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABC390
+	void Unknown10ABC390(void* memory)
+	{
+		om::Release(memory, 0x16C, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABD470
+	bool Unknown10ABD470(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD480
+	bool Unknown10ABD480(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD490
+	bool Unknown10ABD490(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD4A0
+	bool Unknown10ABD4A0(const unsigned int* first, const unsigned int* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD890
+	bool Unknown10ABD890(const unsigned char* first, const unsigned char* second)
+	{
+		if (*first == *second)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10ABE130
+	bool Unknown10ABE130(const unsigned char* first, const unsigned char* second)
+	{
+		if (Unknown10ABD890(first, second))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD460
+	const char* Unknown10ABD460()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ABDA50
+	void* Unknown10ABDA50()
+	{
+		return om::Allocate(Unknown10ABD460(), 0x258, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10ABF850
+	void Unknown10ABF850()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(BufferLocation));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10ABF8F0
+	void Unknown10ABF8F0()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(MixType));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10ABF990
+	void Unknown10ABF990()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(Focus));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10AC0150
+	bool Unknown10AC0150(const TextValue* text, BufferLocation* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<BufferLocation>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(BufferLocation));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0180
+	void Unknown10AC0180(TextValue* text, const BufferLocation* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<BufferLocation>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(BufferLocation));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC01B0
+	bool Unknown10AC01B0(const TextValue* text, MixType* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MixType>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MixType));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC01E0
+	void Unknown10AC01E0(TextValue* text, const MixType* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MixType>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MixType));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0210
+	bool Unknown10AC0210(const TextValue* text, Focus* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<Focus>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(Focus));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0240
+	void Unknown10AC0240(TextValue* text, const Focus* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<Focus>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(Focus));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0790
+	bool Unknown10AC0790(BinaryStream* stream, BufferLocation* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<BufferLocation>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(BufferLocation));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC07C0
+	bool Unknown10AC07C0(BinaryStream* stream, MixType* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MixType>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MixType));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC07F0
+	bool Unknown10AC07F0(BinaryStream* stream, Focus* value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<Focus>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(Focus));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0820
+	bool Unknown10AC0820(BinaryStream* stream, BufferLocation value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<BufferLocation>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(BufferLocation));
+		}
+		return cache->WriteBinary(stream, &value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0850
+	bool Unknown10AC0850(BinaryStream* stream, MixType value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<MixType>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(MixType));
+		}
+		return cache->WriteBinary(stream, &value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0880
+	bool Unknown10AC0880(BinaryStream* stream, Focus value)
+	{
+		MetaTypeBase*& cache = MetaTypeCache<Focus>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(Focus));
+		}
+		return cache->WriteBinary(stream, &value);
+	}
+
+	// FUNCTION: ENGINE 0x10AC0400
+	void Unknown10AC0400()
+	{
+		MetaTypeBase* type = FindMetaType(typeid(BufferLocation));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+		type = FindMetaType(typeid(MixType));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+		type = FindMetaType(typeid(Focus));
+		if (ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+		MetaTypeBase*& cache = MetaTypeCache<DirectSoundRendererDriverImpl>::type;
+		if (cache == 0)
+		{
+			cache = FindMetaType(typeid(DirectSoundRendererDriverImpl));
+		}
+		type = cache;
+		if (ThreadSafeRefCount::Release(&cache->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+		cache = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC2080
+	long __fastcall Unknown10AC2080(int unused, volatile long* value)
+	{
+		return _InterlockedAnd(value, -1);
 	}
 }
 
