@@ -154,3 +154,6 @@ namespace om
 	// FUNCTION: ENGINE 0x10B0F870
 	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const& DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::operator[](unsigned short) const;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B06260

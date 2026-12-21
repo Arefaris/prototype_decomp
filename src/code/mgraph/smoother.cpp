@@ -213,3 +213,10 @@ using namespace mgraph;
 	template mgraph::Smoother::Channel& om::DynamicArray<mgraph::Smoother::Channel,unsigned short>::operator[](unsigned short);
 	// FUNCTION: ENGINE 0x10B75D40
 	template mgraph::Smoother::Channel const& om::DynamicArray<mgraph::Smoother::Channel,unsigned short>::operator[](unsigned short) const;
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B75CF0
+// FUNCTION: ENGINE 0x10B75F20
+// FUNCTION: ENGINE 0x10B75F50
+// FUNCTION: ENGINE 0x10B76260
+// FUNCTION: ENGINE 0x10B76440

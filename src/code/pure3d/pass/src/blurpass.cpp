@@ -175,3 +175,6 @@ namespace pure3d
 
 	// FUNCTION: ENGINE 0x1075EFD0
 	template pure3d::ParameterHandler<pure3d::BlurPass>::~ParameterHandler();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1075F060

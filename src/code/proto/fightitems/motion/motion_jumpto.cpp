@@ -455,3 +455,4 @@ template core::Link<proto::fightitems::motion::JumpToTrack>::Link(proto::fightit
 // FUNCTION: ENGINE 0x10186540
 // FUNCTION: ENGINE 0x10186570
 // FUNCTION: ENGINE 0x10186590
+// FUNCTION: ENGINE 0x100E1780

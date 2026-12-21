@@ -548,3 +548,5 @@ namespace crypto
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1093FE90
+// FUNCTION: ENGINE 0x10940680
+// FUNCTION: ENGINE 0x10940770

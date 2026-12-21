@@ -208,3 +208,4 @@ template void PolicyArrayInstance::Resize(unsigned int, const proto::CharacterBu
 // FUNCTION: ENGINE 0x103890C0
 // FUNCTION: ENGINE 0x103896E0
 // FUNCTION: ENGINE 0x10389820
+// FUNCTION: ENGINE 0x10D83790

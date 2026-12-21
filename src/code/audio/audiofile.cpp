@@ -73,3 +73,10 @@ namespace audio
 		return om::FindEntityType(typeid(AudioFile));
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AB67C0
+// FUNCTION: ENGINE 0x10AB6830
+// FUNCTION: ENGINE 0x10AB6C70
+// FUNCTION: ENGINE 0x10AB6D90
+// FUNCTION: ENGINE 0x10AB6FD0

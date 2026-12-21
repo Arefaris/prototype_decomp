@@ -138,3 +138,4 @@ template void engine::render::QueueObjRenderEvent<proto::MidgroundTextureManager
 // FUNCTION: ENGINE 0x10567800
 // FUNCTION: ENGINE 0x10567850
 // FUNCTION: ENGINE 0x10567950
+// FUNCTION: ENGINE 0x104D7740

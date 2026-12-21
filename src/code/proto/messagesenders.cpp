@@ -536,3 +536,10 @@ namespace proto
 		return false;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1005F9E0
+// FUNCTION: ENGINE 0x1006F8E0
+// FUNCTION: ENGINE 0x1006FC00
+// FUNCTION: ENGINE 0x1006FC30
+// FUNCTION: ENGINE 0x103551B0

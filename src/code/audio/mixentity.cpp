@@ -28,3 +28,7 @@ namespace om
 	// FUNCTION: ENGINE 0x105CCD20
 	template void* EntityType<audio::Mix>::operator new(size_t);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105CF1C0
+// FUNCTION: ENGINE 0x105CF3E0

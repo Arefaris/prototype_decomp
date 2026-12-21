@@ -532,3 +532,9 @@ namespace scaleformp3d
 	// restores the saved registers before the virtual call (67.6 %)
 	bool (FlashFileHandler::*gKeepFlashFileHandlerOpen)(const char*, int, int) = &FlashFileHandler::Open;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1095BDF0
+// FUNCTION: ENGINE 0x1095BF00
+// FUNCTION: ENGINE 0x1095C720
+// FUNCTION: ENGINE 0x1095C9C0

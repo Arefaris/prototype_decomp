@@ -1442,3 +1442,6 @@ template core::Link<proto::fightitems::motion::HunterShortRangeCorner2Track>::Li
 // FUNCTION: ENGINE 0x1017FFA0
 // FUNCTION: ENGINE 0x1017FFF0
 // FUNCTION: ENGINE 0x10180040
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x100D6E60

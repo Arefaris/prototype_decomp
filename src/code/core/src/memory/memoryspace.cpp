@@ -104,3 +104,7 @@ namespace core
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D66930
 // FUNCTION: ENGINE 0x10D86880
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10645E90
+// FUNCTION: ENGINE 0x10645EC0

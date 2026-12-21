@@ -486,3 +486,8 @@ namespace pure3d
 		return flags;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1073EDA0
+// FUNCTION: ENGINE 0x1073EF00
+// FUNCTION: ENGINE 0x1073F890

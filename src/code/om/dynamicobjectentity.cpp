@@ -154,3 +154,10 @@ namespace om
 		new EntityType<DynamicObjectEntity>("DynamicObjectEntity", sizeof(DynamicObjectEntity), __alignof(DynamicObjectEntity), 1);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105C1B90
+// FUNCTION: ENGINE 0x105C1D50
+// FUNCTION: ENGINE 0x105C1E40
+// FUNCTION: ENGINE 0x105C1FC0
+// FUNCTION: ENGINE 0x105C2200

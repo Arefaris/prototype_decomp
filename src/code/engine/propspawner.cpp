@@ -313,3 +313,4 @@ template void container::ArrayDynamic<engine::TreeState, container::AllocatorNew
 // The lookup of a prop spawner by name (the filter the inventory is handed)
 // FUNCTION: ENGINE 0x108423C0
 template class content::LoadInventory::DynamicCaster<engine::PropSpawner>;
+// FUNCTION: ENGINE 0x10842D40

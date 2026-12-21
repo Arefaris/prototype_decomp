@@ -301,3 +301,11 @@ namespace pure3d
 		}
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1072EE10
+// FUNCTION: ENGINE 0x1072EE30
+// FUNCTION: ENGINE 0x1072EE70
+// FUNCTION: ENGINE 0x1072F880
+// FUNCTION: ENGINE 0x1072F8A0
+// FUNCTION: ENGINE 0x10730540

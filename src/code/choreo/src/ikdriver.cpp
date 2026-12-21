@@ -93,3 +93,6 @@ namespace choreo
 		task->SetIK(this);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10949910

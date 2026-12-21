@@ -498,3 +498,12 @@ namespace core
 		*library = created;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10650290
+// FUNCTION: ENGINE 0x10650720
+// FUNCTION: ENGINE 0x10650890
+// FUNCTION: ENGINE 0x106508A0
+// FUNCTION: ENGINE 0x106508B0
+// FUNCTION: ENGINE 0x106508C0
+// FUNCTION: ENGINE 0x106508D0

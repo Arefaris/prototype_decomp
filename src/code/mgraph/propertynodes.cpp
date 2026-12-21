@@ -86,3 +86,18 @@ namespace mgraph
 	// FUNCTION: ENGINE 0x10B16320
 	template void mgraph::PropertyNode<mgraph::Packet<Complex> >::operator delete(void*);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B13F50
+// FUNCTION: ENGINE 0x10B14040
+// FUNCTION: ENGINE 0x10B14EE0
+// FUNCTION: ENGINE 0x10B14FC0
+// FUNCTION: ENGINE 0x10B16AC0
+// FUNCTION: ENGINE 0x10B16BA0
+// FUNCTION: ENGINE 0x10B38210
+// FUNCTION: ENGINE 0x10B382F0
+// FUNCTION: ENGINE 0x10B383A0
+// FUNCTION: ENGINE 0x10B39880
+// FUNCTION: ENGINE 0x10B39970
+// FUNCTION: ENGINE 0x10B39A20
+// FUNCTION: ENGINE 0x10B3E370

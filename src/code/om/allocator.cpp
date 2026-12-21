@@ -124,3 +124,10 @@ namespace om
 		ReleaseFrom(GetAllocator(), memory, size, alignment);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105B7370
+// FUNCTION: ENGINE 0x105B7380
+// FUNCTION: ENGINE 0x105B7410
+// FUNCTION: ENGINE 0x105B7420
+// FUNCTION: ENGINE 0x105B75E0

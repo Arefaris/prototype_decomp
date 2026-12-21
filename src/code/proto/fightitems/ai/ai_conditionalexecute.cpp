@@ -214,3 +214,4 @@ template core::Link<proto::fightitems::ai::ConditionalExecuteTrack>::Link(proto:
 // FUNCTION: ENGINE 0x101E85C0
 // FUNCTION: ENGINE 0x101E8610
 // FUNCTION: ENGINE 0x101E8580
+// FUNCTION: ENGINE 0x101E87B0

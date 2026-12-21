@@ -327,3 +327,6 @@ namespace container
 // the default element the reflection helper's Insert used; kept as the engine kept it
 template engine::StreamTriggerHull&
 	content::ArrayDynamicHelper<container::ArrayDynamic<engine::StreamTriggerHull, container::AllocatorCoreStatic<12, 16> > >::Default();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10836620

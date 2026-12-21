@@ -919,3 +919,13 @@ namespace core
 		sXInputSystem->Update();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106493D0
+// FUNCTION: ENGINE 0x10649500
+// FUNCTION: ENGINE 0x106495D0
+// FUNCTION: ENGINE 0x10649610
+// FUNCTION: ENGINE 0x106496A0
+// FUNCTION: ENGINE 0x106498F0
+// FUNCTION: ENGINE 0x10649900
+// FUNCTION: ENGINE 0x10649A10

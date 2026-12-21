@@ -87,3 +87,6 @@ namespace choreo
 		SetPose(reinterpret_cast<pure3d::Pose*>(const_cast<DriverInfo*>(&info)));
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10951A00

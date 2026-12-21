@@ -116,3 +116,6 @@ namespace choreo
 		return mName.GetHash();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1094A5F0

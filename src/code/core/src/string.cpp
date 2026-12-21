@@ -315,3 +315,11 @@ namespace core
 		*string = new(heap) String();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10647F70
+// FUNCTION: ENGINE 0x106485C0
+// FUNCTION: ENGINE 0x10648610
+// FUNCTION: ENGINE 0x10648680
+// FUNCTION: ENGINE 0x10648700
+// FUNCTION: ENGINE 0x10648720

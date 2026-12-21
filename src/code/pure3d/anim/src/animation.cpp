@@ -1935,3 +1935,9 @@ template void core::SafeRelease<pure3d::AnimationMemoryBlock>(pure3d::AnimationM
 
 // FUNCTION: ENGINE 0x106E8220
 template void core::SafeRelease<pure3d::ChannelLoader>(pure3d::ChannelLoader*& object);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1060DBB0
+// FUNCTION: ENGINE 0x106E8530
+// FUNCTION: ENGINE 0x106E97D0
+// FUNCTION: ENGINE 0x106E97F0

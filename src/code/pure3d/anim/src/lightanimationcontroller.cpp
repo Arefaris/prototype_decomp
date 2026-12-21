@@ -70,3 +70,6 @@ namespace pure3d
 		SetLight(dynamic_cast<Light*>(target));
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x107B3980

@@ -961,3 +961,4 @@ template content::EnumMetaType* content::GetEnumMetaType<proto::UnlockableMultip
 // FUNCTION: ENGINE 0x10579760
 // FUNCTION: ENGINE 0x105797E0
 // FUNCTION: ENGINE 0x10578EA0
+// FUNCTION: ENGINE 0x103CA920

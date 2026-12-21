@@ -495,3 +495,6 @@ namespace pure3d
 		mPose->mData.mFlags |= 3;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x107343B0

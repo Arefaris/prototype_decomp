@@ -310,3 +310,9 @@ namespace pure3d
 		Unknown10741120(time);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10741E20
+// FUNCTION: ENGINE 0x10741FC0
+// FUNCTION: ENGINE 0x107421F0
+// FUNCTION: ENGINE 0x10742340

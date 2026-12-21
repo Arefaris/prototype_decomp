@@ -285,3 +285,4 @@ template core::Link<proto::fightitems::motion::LaserTrack>::~Link();
 // FUNCTION: ENGINE 0x10187C00
 // FUNCTION: ENGINE 0x100E3B30
 // FUNCTION: ENGINE 0x100E3B00
+// FUNCTION: ENGINE 0x100E4180

@@ -223,3 +223,20 @@ using namespace mgraph;
 	template void mgraph::NodeType<mgraph::Filter>::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B72720
 	template void om::MetaMethod1<mgraph::Filter,mgraph::Filter,void,dsp::BiQuadFilterType>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B70AF0
+// FUNCTION: ENGINE 0x10B70B10
+// FUNCTION: ENGINE 0x10B70D80
+// FUNCTION: ENGINE 0x10B70E10
+// FUNCTION: ENGINE 0x10B71190
+// FUNCTION: ENGINE 0x10B711C0
+// FUNCTION: ENGINE 0x10B711F0
+// FUNCTION: ENGINE 0x10B71220
+// FUNCTION: ENGINE 0x10B71250
+// FUNCTION: ENGINE 0x10B71380
+// FUNCTION: ENGINE 0x10B713E0
+// FUNCTION: ENGINE 0x10B71850
+// FUNCTION: ENGINE 0x10B71930
+// FUNCTION: ENGINE 0x10B71CA0
+// FUNCTION: ENGINE 0x10B72100

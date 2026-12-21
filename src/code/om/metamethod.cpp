@@ -156,3 +156,9 @@ namespace om
 		newOwner->properties.InsertByName(this);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105CC000
+// FUNCTION: ENGINE 0x105CC020
+// FUNCTION: ENGINE 0x105CC030
+// FUNCTION: ENGINE 0x105D78A0

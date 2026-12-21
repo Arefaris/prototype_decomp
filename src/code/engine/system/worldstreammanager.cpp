@@ -323,3 +323,7 @@ template engine::StreamTrigger*& container::ArrayDynamic<engine::StreamTrigger*,
 template int container::ArrayFixed<engine::StreamTrigger*, 16>::Size() const;
 // FUNCTION: ENGINE 0x10854330
 template engine::StreamTrigger*& container::ArrayFixed<engine::StreamTrigger*, 16>::operator[](int);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10854390
+// FUNCTION: ENGINE 0x108547F0

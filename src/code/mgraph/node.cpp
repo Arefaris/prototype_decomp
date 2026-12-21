@@ -323,3 +323,6 @@ namespace om
 	// FUNCTION: ENGINE 0x10AC9040
 	template const char* DynamicArray<mgraph::OutputPinBase*,unsigned short>::AllocationTag();
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10ACB180

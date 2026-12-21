@@ -546,3 +546,5 @@ template proto::fightitems::motion::JumpAnimationTrack* core::Link<proto::fighti
 // FUNCTION: ENGINE 0x10185860
 // FUNCTION: ENGINE 0x10185890
 // FUNCTION: ENGINE 0x101858B0
+// FUNCTION: ENGINE 0x10063190
+// FUNCTION: ENGINE 0x100E0450

@@ -119,3 +119,11 @@ namespace om
 	// FUNCTION: ENGINE 0x10AB33E0
 	template mgraph::Packet<float>* DynamicArray<mgraph::Packet<float>, unsigned short>::Allocate(unsigned short);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AB0550
+// FUNCTION: ENGINE 0x10AB1060
+// FUNCTION: ENGINE 0x10AB3010
+// FUNCTION: ENGINE 0x10AB3270
+// FUNCTION: ENGINE 0x10AB3420
+// FUNCTION: ENGINE 0x10AC3300

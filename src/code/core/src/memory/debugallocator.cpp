@@ -519,3 +519,8 @@ namespace core
 		return debug;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B81140
+// FUNCTION: ENGINE 0x10B81190
+// FUNCTION: ENGINE 0x10B81410

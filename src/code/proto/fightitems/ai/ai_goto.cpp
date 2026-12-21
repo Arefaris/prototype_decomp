@@ -832,3 +832,8 @@ template core::Link<proto::fightitems::ai::DumbGotoTrack>::Link(proto::fightitem
 // FUNCTION: ENGINE 0x101F69E0
 // FUNCTION: ENGINE 0x101E3C20
 // FUNCTION: ENGINE 0x101E3CA0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x101E4680
+// FUNCTION: ENGINE 0x101F6B70
+// FUNCTION: ENGINE 0x101F6E80

@@ -179,3 +179,6 @@ namespace proto
 		unknown13B0 = value;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x104D9A80

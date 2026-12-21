@@ -143,3 +143,6 @@ namespace engine
 // FUNCTION: ENGINE 0x108D69E0 @ engine::DebugOutputFilter::DebugOutputFilter(void)
 // FUNCTION: ENGINE 0x108D6A10 @ void * engine::DebugOutputFilter::`scalar deleting destructor'(unsigned int)
 // FUNCTION: ENGINE 0x108D6A30 @ void engine::CreateDebugOutputFilter(void)
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x108D6870

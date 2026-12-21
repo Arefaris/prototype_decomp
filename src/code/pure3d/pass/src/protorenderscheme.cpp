@@ -305,3 +305,8 @@ namespace math
 
 	// FUNCTION: ENGINE 0x10719570
 	template int container::Map<core::Name<core::CaseSensitiveKey>, pure3d::PassSlot, pure3d::PassMapAllocator>::CompareKey(const void*, const container::TreeBase::Node*);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x107192F0
+// FUNCTION: ENGINE 0x107193E0
+// FUNCTION: ENGINE 0x10719510

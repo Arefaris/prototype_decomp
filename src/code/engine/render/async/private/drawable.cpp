@@ -2678,3 +2678,8 @@ namespace engine
 // FUNCTION: ENGINE 0x107EBD40
 // FUNCTION: ENGINE 0x107EBD60
 // FUNCTION: ENGINE 0x107EBD80
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1005F300
+// FUNCTION: ENGINE 0x102E1880
+// FUNCTION: ENGINE 0x102EE7D0

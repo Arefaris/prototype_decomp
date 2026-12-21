@@ -47,3 +47,6 @@ namespace choreo
 		return static_cast<LocomotionDriver*>(driver);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x109516C0

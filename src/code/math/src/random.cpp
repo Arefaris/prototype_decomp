@@ -87,3 +87,7 @@ namespace math
 	}
 #endif
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x100699D0
+// FUNCTION: ENGINE 0x10069A10

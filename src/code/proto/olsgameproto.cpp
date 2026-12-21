@@ -96,3 +96,9 @@ namespace proto
 		engine::OLSGameSystemLink::Slot8();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x104DC600
+// FUNCTION: ENGINE 0x104DC6D0
+// FUNCTION: ENGINE 0x104DC730
+// FUNCTION: ENGINE 0x104DC800

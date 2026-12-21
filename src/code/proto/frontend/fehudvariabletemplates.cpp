@@ -12,3 +12,9 @@ namespace proto
 {
 	template class FEHudVariableTemplate<SymbolPathStoragePolicy_FixedLength, 1>;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x104DA4A0
+// FUNCTION: ENGINE 0x104DA530
+// FUNCTION: ENGINE 0x104DA550
+// FUNCTION: ENGINE 0x104DA590

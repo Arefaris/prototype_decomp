@@ -1092,3 +1092,12 @@ namespace engine
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D741D0
 // FUNCTION: ENGINE 0x10D89DF0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x104A62A0
+// FUNCTION: ENGINE 0x1087B9F0
+// FUNCTION: ENGINE 0x1087BC00
+// FUNCTION: ENGINE 0x1087BCC0
+// FUNCTION: ENGINE 0x1087BCF0
+// FUNCTION: ENGINE 0x1087BD20
+// FUNCTION: ENGINE 0x1087BD50

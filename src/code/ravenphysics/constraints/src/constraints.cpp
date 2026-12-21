@@ -305,3 +305,5 @@ template class VectorMemberGetSetter<ravenphysics::ConstraintInsideOfCone>;
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x106617B0
 // FUNCTION: ENGINE 0x1066AD30
+// FUNCTION: ENGINE 0x10069C10
+// FUNCTION: ENGINE 0x1065E410

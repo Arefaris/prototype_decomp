@@ -281,3 +281,8 @@ namespace core
 		*drive = new (heap) RamDrive(device, (unsigned int)size, heap);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106520B0
+// FUNCTION: ENGINE 0x106520C0
+// FUNCTION: ENGINE 0x10652370

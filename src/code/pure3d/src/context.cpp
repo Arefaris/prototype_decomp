@@ -932,3 +932,7 @@ template class content::LoadInventory::DynamicCaster<pure3d::TextureFont>;
 template pure3d::Drawable* content::LoadInventory::Find<pure3d::Drawable>(const content::ObjectName& name);
 // FUNCTION: ENGINE 0x1070FBE0
 template pure3d::TextureFont* content::LoadInventory::Find<pure3d::TextureFont>(const char* name);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1070F820
+// FUNCTION: ENGINE 0x1070FC30

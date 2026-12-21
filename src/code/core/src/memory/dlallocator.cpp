@@ -1153,3 +1153,11 @@ namespace core
 		return allocator;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1064AE40
+// FUNCTION: ENGINE 0x1064AE60
+// FUNCTION: ENGINE 0x1064B380
+// FUNCTION: ENGINE 0x1064BFC0
+// FUNCTION: ENGINE 0x1064C230
+// FUNCTION: ENGINE 0x1064C290

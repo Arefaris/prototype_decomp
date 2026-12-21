@@ -233,3 +233,7 @@ namespace pure3d
 	}
 #endif
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106DDA40
+// FUNCTION: ENGINE 0x106DE020

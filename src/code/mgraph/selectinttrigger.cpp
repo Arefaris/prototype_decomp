@@ -110,3 +110,9 @@ using namespace mgraph;
 	template void om::MetaMethod1<mgraph::SelectIntFromTrigger,mgraph::SelectIntFromTrigger,void,unsigned int>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 	// FUNCTION: ENGINE 0x10B75770
 	template void mgraph::NodeType<mgraph::SelectIntFromTrigger>::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B74B60
+// FUNCTION: ENGINE 0x10B74D90
+// FUNCTION: ENGINE 0x10B74DC0
+// FUNCTION: ENGINE 0x10B75380

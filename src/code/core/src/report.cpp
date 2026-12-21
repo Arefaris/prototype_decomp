@@ -616,3 +616,9 @@ namespace core
 		return ReportV(kind, tag, file, line, expression, format, arguments);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1063BC60
+// FUNCTION: ENGINE 0x1063BC80
+// FUNCTION: ENGINE 0x1063BCB0
+// FUNCTION: ENGINE 0x106444E0

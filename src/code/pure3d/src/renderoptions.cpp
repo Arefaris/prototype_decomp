@@ -256,3 +256,6 @@ namespace pure3d
 
 	// FUNCTION: ENGINE 0x1074E8D0
 	template pure3d::ParameterHandler<pure3d::RenderOptions>::~ParameterHandler();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1074EB50

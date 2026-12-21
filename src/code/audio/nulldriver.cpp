@@ -120,3 +120,12 @@ namespace audio
 		return thread.IsCurrentThread();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105E6670
+// FUNCTION: ENGINE 0x105E66A0
+// FUNCTION: ENGINE 0x10AB7310
+// FUNCTION: ENGINE 0x10AB7350
+// FUNCTION: ENGINE 0x10AB7560
+// FUNCTION: ENGINE 0x10AB7680
+// FUNCTION: ENGINE 0x10AC2930

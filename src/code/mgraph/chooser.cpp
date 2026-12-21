@@ -88,3 +88,7 @@ using namespace mgraph;
 	template mgraph::NodeType<mgraph::Chooser>::~NodeType();
 	// FUNCTION: ENGINE 0x10B6DCE0
 	template void mgraph::NodeType<mgraph::Chooser>::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6D530
+// FUNCTION: ENGINE 0x10B6DC00

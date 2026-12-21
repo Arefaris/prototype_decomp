@@ -280,3 +280,11 @@ namespace engine
 		return 1;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B7B510
+// FUNCTION: ENGINE 0x10B7B530
+// FUNCTION: ENGINE 0x10B7B570
+// FUNCTION: ENGINE 0x10B7B590
+// FUNCTION: ENGINE 0x10B7B5B0
+// FUNCTION: ENGINE 0x10B7B5C0

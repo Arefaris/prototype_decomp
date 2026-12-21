@@ -201,3 +201,14 @@ namespace mgraph
 	template mgraph::NodeType<mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> > >::~NodeType();
 	// FUNCTION: ENGINE 0x10B6BA90
 	template void mgraph::NodeType<mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> > >::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6AE20
+// FUNCTION: ENGINE 0x10B6AE40
+// FUNCTION: ENGINE 0x10B6AE60
+// FUNCTION: ENGINE 0x10B6AEA0
+// FUNCTION: ENGINE 0x10B6AEE0
+// FUNCTION: ENGINE 0x10B6AF20
+// FUNCTION: ENGINE 0x10B6AFC0
+// FUNCTION: ENGINE 0x10B6B590
+// FUNCTION: ENGINE 0x10B6B6B0

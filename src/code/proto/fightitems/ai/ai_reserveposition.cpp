@@ -1465,3 +1465,7 @@ template core::Link<proto::fightitems::ai::ReserveTargetsPositionTrack>::Link(pr
 // FUNCTION: ENGINE 0x101EE100
 // FUNCTION: ENGINE 0x101EE380
 // FUNCTION: ENGINE 0x101E3BB0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x101E4650
+// FUNCTION: ENGINE 0x101EE630

@@ -178,3 +178,10 @@ namespace engine
 		return new AudioDialoguePersonalityLoader;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10856430
+// FUNCTION: ENGINE 0x108564C0
+// FUNCTION: ENGINE 0x10856670
+// FUNCTION: ENGINE 0x10857F80
+// FUNCTION: ENGINE 0x108582A0

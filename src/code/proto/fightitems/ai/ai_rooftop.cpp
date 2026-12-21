@@ -723,3 +723,6 @@ template core::Link<proto::fightitems::ai::RooftopDestinationFindTrack>::Link(pr
 // FUNCTION: ENGINE 0x10209070
 // FUNCTION: ENGINE 0x10209370
 // FUNCTION: ENGINE 0x10215650
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x101E0500

@@ -546,3 +546,11 @@ template class container::ArrayDynamic<proto::VehicleDoorList::DoorGroup, contai
 // FUNCTION: ENGINE 0x1030DE70
 // FUNCTION: ENGINE 0x10308990
 // FUNCTION: ENGINE 0x1030ACB0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x102EA330
+// FUNCTION: ENGINE 0x102EA400
+// FUNCTION: ENGINE 0x102EA7D0
+// FUNCTION: ENGINE 0x102EA890
+// FUNCTION: ENGINE 0x102EB9A0
+// FUNCTION: ENGINE 0x102ECE30

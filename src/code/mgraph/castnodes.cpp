@@ -315,3 +315,13 @@ using namespace mgraph;
 	template mgraph::CastBoolToTrigger::LastValue const& om::DynamicArray<mgraph::CastBoolToTrigger::LastValue,unsigned short>::operator[](unsigned short) const;
 	// FUNCTION: ENGINE 0x10B6C110
 	template mgraph::CastTriggerToBool::Level const& om::DynamicArray<mgraph::CastTriggerToBool::Level,unsigned short>::operator[](unsigned short) const;
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6C060
+// FUNCTION: ENGINE 0x10B6C090
+// FUNCTION: ENGINE 0x10B6C710
+// FUNCTION: ENGINE 0x10B6C8D0
+// FUNCTION: ENGINE 0x10B6CC00
+// FUNCTION: ENGINE 0x10B6CC20
+// FUNCTION: ENGINE 0x10B6CED0
+// FUNCTION: ENGINE 0x10B6CEF0

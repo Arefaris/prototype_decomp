@@ -253,3 +253,12 @@ namespace core
 		*out = pool;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1063D490
+// FUNCTION: ENGINE 0x1063D4B0
+// FUNCTION: ENGINE 0x1063D4C0
+// FUNCTION: ENGINE 0x1063D4E0
+// FUNCTION: ENGINE 0x1063D890
+// FUNCTION: ENGINE 0x1063DA10
+// FUNCTION: ENGINE 0x1063DA60

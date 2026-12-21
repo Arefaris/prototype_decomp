@@ -142,3 +142,8 @@ namespace core
 		sControllerSystem = new (heap) ControllerSystem(listener, heap, options);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10642640
+// FUNCTION: ENGINE 0x10643A60
+// FUNCTION: ENGINE 0x10643AD0

@@ -629,3 +629,6 @@ namespace om
 // The dynamic initialisers and atexit stubs of the unit's globals:
 // FUNCTION: ENGINE 0x10D66440
 // FUNCTION: ENGINE 0x10D866B0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1008CE60

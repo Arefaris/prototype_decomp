@@ -89,3 +89,6 @@ void GMemory::FreeAligned(void* block)
 {
 	sGlobalAllocator->FreeAligned(block);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10959480

@@ -62,3 +62,8 @@ namespace pure3d
 		return new BillboardQuadGroupAnimationController(*this);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x107B3B90
+// FUNCTION: ENGINE 0x107B3BB0
+// FUNCTION: ENGINE 0x107B3F60

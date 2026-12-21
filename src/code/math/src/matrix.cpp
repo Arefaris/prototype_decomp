@@ -879,3 +879,6 @@ namespace math
 		RotationAxisAngle(axis, -angle);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10064900

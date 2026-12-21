@@ -202,3 +202,9 @@ namespace core
 		_controlfp_s(&control, 0x30000, 0);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10647BF0
+// FUNCTION: ENGINE 0x10647DE0
+// FUNCTION: ENGINE 0x10647EC0
+// FUNCTION: ENGINE 0x10647ED0

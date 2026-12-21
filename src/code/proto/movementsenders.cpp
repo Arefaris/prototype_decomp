@@ -694,3 +694,9 @@ namespace pure3d
 		pointer = object;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1005E880
+// FUNCTION: ENGINE 0x1005E910
+// FUNCTION: ENGINE 0x1005FA40
+// FUNCTION: ENGINE 0x10079EA0

@@ -2569,3 +2569,6 @@ namespace ravenphysics
 	}
 #endif
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10658AE0

@@ -280,3 +280,9 @@ namespace om
 	// FUNCTION: ENGINE 0x10B63E00
 	template void om::MetaMethod1<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >,mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >,void,DynamicArray<mgraph::EnvelopeData,unsigned short> const&>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B32D10
+// FUNCTION: ENGINE 0x10B412B0
+// FUNCTION: ENGINE 0x10B488E0
+// FUNCTION: ENGINE 0x10B48930

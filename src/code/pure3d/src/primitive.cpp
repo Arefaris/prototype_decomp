@@ -195,3 +195,6 @@ namespace pure3d
 
 // FUNCTION: ENGINE 0x106F3740
 template void core::SafeRelease<pure3d::dxVertexBuffer>(pure3d::dxVertexBuffer*& object);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106F3CB0

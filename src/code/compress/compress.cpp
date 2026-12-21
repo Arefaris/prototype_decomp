@@ -465,3 +465,10 @@ namespace compress
 		return id;
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106DC290
+// FUNCTION: ENGINE 0x106DC2F0
+// FUNCTION: ENGINE 0x106DC300
+// FUNCTION: ENGINE 0x106DC3B0
+// FUNCTION: ENGINE 0x106DC660

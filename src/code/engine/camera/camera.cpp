@@ -201,3 +201,4 @@ template class PrimitiveMemberGetSetter<engine::camera::Camera, float>;
 // FUNCTION: ENGINE 0x1084DBE0
 // FUNCTION: ENGINE 0x1084DC50
 // FUNCTION: ENGINE 0x1032A380
+// FUNCTION: ENGINE 0x104E8110

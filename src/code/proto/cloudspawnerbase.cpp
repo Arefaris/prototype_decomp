@@ -532,3 +532,9 @@ template proto::CloudSpawnerBase::TagWrapper& content::ArrayDynamicHelper<proto:
 // FUNCTION: ENGINE 0x104F0380
 // FUNCTION: ENGINE 0x104F0900
 // FUNCTION: ENGINE 0x104FF600
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x102A73A0
+// FUNCTION: ENGINE 0x102A7490
+// FUNCTION: ENGINE 0x102A74F0
+// FUNCTION: ENGINE 0x10D85A30

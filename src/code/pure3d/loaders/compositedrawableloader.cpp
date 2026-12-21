@@ -247,3 +247,4 @@ namespace pure3d
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x108E6AA0
+// FUNCTION: ENGINE 0x107786C0

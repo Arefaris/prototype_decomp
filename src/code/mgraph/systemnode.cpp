@@ -126,3 +126,7 @@ using namespace mgraph;
 	template mgraph::NodeType<mgraph::SystemNode>::~NodeType();
 	// FUNCTION: ENGINE 0x10B77500
 	template void mgraph::NodeType<mgraph::SystemNode>::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B770D0
+// FUNCTION: ENGINE 0x10B77370

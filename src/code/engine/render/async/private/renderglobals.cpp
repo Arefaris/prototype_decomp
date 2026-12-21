@@ -942,3 +942,8 @@ template void core::SafeRelease<pure3d::Drawable>(pure3d::Drawable*& object);
 
 // The drawable table's slot constructor
 // FUNCTION: ENGINE 0x108179A0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1008CD60
+// FUNCTION: ENGINE 0x108191A0
+// FUNCTION: ENGINE 0x108191F0

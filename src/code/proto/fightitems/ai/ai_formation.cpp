@@ -791,3 +791,10 @@ template core::Link<proto::fightitems::ai::ReformTrack>::Link(proto::fightitems:
 // FUNCTION: ENGINE 0x101F3AB0
 // FUNCTION: ENGINE 0x101F3AE0
 // FUNCTION: ENGINE 0x101ED5C0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x101F3D70
+// FUNCTION: ENGINE 0x101F3DD0
+// FUNCTION: ENGINE 0x101F4690
+// FUNCTION: ENGINE 0x101F4930
+// FUNCTION: ENGINE 0x101F5730

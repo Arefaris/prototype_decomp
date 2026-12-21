@@ -592,3 +592,6 @@ namespace om
 	// FUNCTION: ENGINE 0x10AC68C0
 	template mgraph::ConnectionData* DynamicArray<mgraph::ConnectionData,unsigned short>::Allocate(unsigned short);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AC8430

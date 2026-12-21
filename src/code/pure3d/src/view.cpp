@@ -390,3 +390,6 @@ namespace pure3d
 		GetWorldRay(local, outNear, outFar);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1073A6D0

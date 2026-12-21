@@ -56,3 +56,6 @@ GRefCountBase<GRenderer>* KeepRendererBaseConstructor()
 	return new GRefCountBase<GRenderer>;
 }
 #pragma inline_depth()
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1095DC60

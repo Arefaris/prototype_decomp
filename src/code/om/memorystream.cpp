@@ -86,3 +86,6 @@ namespace om
 		return String("MemoryStream (unknown name)", false);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105E4660

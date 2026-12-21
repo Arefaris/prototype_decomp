@@ -149,3 +149,9 @@ namespace mgraph
 		DeleteConnections();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AB0D50
+// FUNCTION: ENGINE 0x10AD1820
+// FUNCTION: ENGINE 0x10AD1C80
+// FUNCTION: ENGINE 0x10AD1CA0

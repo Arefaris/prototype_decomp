@@ -502,3 +502,10 @@ template dtask::ReverbCommand* dtask::AllocateCommand<dtask::ReverbCommand>();
 // FUNCTION: ENGINE 0x105C40A0
 // EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register)
 template dtask::AddCommand* dtask::AllocateCommand<dtask::AddCommand>();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105BB440
+// FUNCTION: ENGINE 0x105BB450
+// FUNCTION: ENGINE 0x105BBE70
+// FUNCTION: ENGINE 0x105C3BF0
+// FUNCTION: ENGINE 0x105C40D0

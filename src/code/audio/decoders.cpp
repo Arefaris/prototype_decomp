@@ -171,3 +171,13 @@ namespace audio
 		}
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AAE4A0
+// FUNCTION: ENGINE 0x10AAE4D0
+// FUNCTION: ENGINE 0x10AAE930
+// FUNCTION: ENGINE 0x10AAE990
+// FUNCTION: ENGINE 0x10AAF6B0
+// FUNCTION: ENGINE 0x10AAF780
+// FUNCTION: ENGINE 0x10AB0050
+// FUNCTION: ENGINE 0x10AB0100

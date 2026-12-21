@@ -36,3 +36,7 @@ namespace mgraph
 		return new mgraph::Node(static_cast<Graph*>(graph), *nodeName);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AC9250
+// FUNCTION: ENGINE 0x10ACAEB0

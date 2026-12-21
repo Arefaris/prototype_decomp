@@ -371,3 +371,5 @@ template void std::_Sort<pure3d::LightDistance*, int>(pure3d::LightDistance*, pu
 // FUNCTION: ENGINE 0x10718AF0
 template void std::sort<pure3d::LightDistance*>(pure3d::LightDistance*, pure3d::LightDistance*);
 
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10718930

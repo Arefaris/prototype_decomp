@@ -1051,3 +1051,8 @@ namespace engine
 	// core::Link<EffectTrack>'s copy constructor (the effect action's begin builds its by-value argument with it)
 	// FUNCTION: ENGINE 0x10805B90
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x108075A0
+// FUNCTION: ENGINE 0x10807690
+// FUNCTION: ENGINE 0x10807770

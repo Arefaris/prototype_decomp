@@ -176,3 +176,6 @@ namespace pure3d
 		*name = content::ObjectName(text, 1);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B9C310

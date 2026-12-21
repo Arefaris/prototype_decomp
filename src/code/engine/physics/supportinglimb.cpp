@@ -1080,3 +1080,4 @@ template engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry& content:
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x108EFA20
+// FUNCTION: ENGINE 0x100ECB50

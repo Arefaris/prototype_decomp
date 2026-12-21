@@ -273,3 +273,9 @@ namespace audio
 		delete om::FindEntityType(typeid(mgraph::Patch));
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105B9570
+// FUNCTION: ENGINE 0x105B96E0
+// FUNCTION: ENGINE 0x105B9E30
+// FUNCTION: ENGINE 0x105BA070

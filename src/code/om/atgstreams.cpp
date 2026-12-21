@@ -141,3 +141,7 @@ namespace om
 		return target->GetName() + String("(ErrorLogging)", 0);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6A2A0
+// FUNCTION: ENGINE 0x10B6A390

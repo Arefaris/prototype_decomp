@@ -230,3 +230,8 @@ using namespace mgraph;
 	template mgraph::Delay::Channel& om::DynamicArray<mgraph::Delay::Channel,unsigned short>::operator[](unsigned short);
 	// FUNCTION: ENGINE 0x10B6E670
 	template mgraph::Delay::Channel const& om::DynamicArray<mgraph::Delay::Channel,unsigned short>::operator[](unsigned short) const;
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6E620
+// FUNCTION: ENGINE 0x10B6E8C0
+// FUNCTION: ENGINE 0x10B6EAC0

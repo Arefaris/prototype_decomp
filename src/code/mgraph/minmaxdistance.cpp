@@ -142,3 +142,7 @@ using namespace mgraph;
 	template om::DynamicArray<mgraph::MinMaxDistance::Channel,unsigned short>::~DynamicArray();
 	// FUNCTION: ENGINE 0x10B73D00
 	template mgraph::MinMaxDistance::Channel const& om::DynamicArray<mgraph::MinMaxDistance::Channel,unsigned short>::operator[](unsigned short) const;
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B73CB0
+// FUNCTION: ENGINE 0x10B74270

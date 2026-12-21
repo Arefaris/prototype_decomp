@@ -496,3 +496,6 @@ namespace core
 		drive->Submit(new DriveOpenRequest(this), key, 0);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1064F760

@@ -43,3 +43,4 @@ template content::MetaObjectTemplate* content::LoadInventory::Find<content::Meta
 // FUNCTION: ENGINE 0x10386EB0
 // FUNCTION: ENGINE 0x10386EC0
 // FUNCTION: ENGINE 0x10387CD0
+// FUNCTION: ENGINE 0x1006ADA0

@@ -659,3 +659,6 @@ namespace container
 	template class ArrayDynamicNew<pure3d::DefaultPoolRenderTarget*>;
 	template class ArrayDynamicNew<pure3d::DefaultPoolDepthStencil*>;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10625640

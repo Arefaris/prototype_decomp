@@ -118,3 +118,8 @@ namespace engine
 		return new EffectLODBiasAction(this, owner);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x108B97B0
+// FUNCTION: ENGINE 0x108B9A70
+// FUNCTION: ENGINE 0x108BA140

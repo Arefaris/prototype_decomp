@@ -1110,3 +1110,6 @@ namespace pure3d
 		return MakeTexture(existing, &header, stream, type, usage, levels, depth, level, slice);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1072A500

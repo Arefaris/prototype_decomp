@@ -542,3 +542,9 @@ namespace engine
 	}
 #endif
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10887340
+// FUNCTION: ENGINE 0x10887360
+// FUNCTION: ENGINE 0x10887380
+// FUNCTION: ENGINE 0x10887CD0

@@ -96,3 +96,7 @@ namespace engine
 template class content::LoadInventory::DynamicCaster<scaleformp3d::ResourceDictionary>;
 // FUNCTION: ENGINE 0x10873540
 template class content::LoadInventory::DynamicCaster<engine::FEResourceStreamClient::TextBibleEntry>;
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10873410
+// FUNCTION: ENGINE 0x108734E0

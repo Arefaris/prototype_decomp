@@ -70,3 +70,4 @@ template void engine::LuaScriptManager::RegisterMethod<engine::OLSProfileStorage
 // FUNCTION: ENGINE 0x1088B040
 // FUNCTION: ENGINE 0x1088B090
 // FUNCTION: ENGINE 0x1088B0B0
+// FUNCTION: ENGINE 0x1088B4A0

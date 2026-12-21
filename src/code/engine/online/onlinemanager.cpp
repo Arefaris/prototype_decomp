@@ -117,3 +117,4 @@ namespace engine
 
 // Kept copies (inline members of this unit):
 // FUNCTION: ENGINE 0x108BF1A0
+// FUNCTION: ENGINE 0x108BF8A0

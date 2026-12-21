@@ -762,3 +762,5 @@ namespace music
 // Kept copies of the scalar deleting destructors the compiler makes for the classes of this unit (their
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x105DD4D0
+// FUNCTION: ENGINE 0x105DCB40
+// FUNCTION: ENGINE 0x105DF8B0

@@ -2630,3 +2630,13 @@ namespace music
 	// FUNCTION: ENGINE 0x105EC890
 	template void CueEventDerived<CueEventCueState>::operator delete(void*);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105D3200
+// FUNCTION: ENGINE 0x105D3230
+// FUNCTION: ENGINE 0x105D3250
+// FUNCTION: ENGINE 0x105E4F90
+// FUNCTION: ENGINE 0x105F4070
+// FUNCTION: ENGINE 0x105F40A0
+// FUNCTION: ENGINE 0x105F40D0
+// FUNCTION: ENGINE 0x105F4100

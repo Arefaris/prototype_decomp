@@ -106,3 +106,6 @@ namespace choreo
 		mMatrix.Identity();
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10955E50

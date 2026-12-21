@@ -811,3 +811,6 @@ namespace math
 		return IntersectsCentredBox(box.extents, local);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x100F6A60

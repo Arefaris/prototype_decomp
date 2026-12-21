@@ -298,3 +298,8 @@ namespace core
 		StartThread(&thread, Run, this, 4, 0x8000, heap, 0, "core::DriveThread");
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10652770
+// FUNCTION: ENGINE 0x10652780
+// FUNCTION: ENGINE 0x10652A50

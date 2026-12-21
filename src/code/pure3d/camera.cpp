@@ -569,3 +569,6 @@ namespace pure3d
 		SetFov(other.fov);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106DD140

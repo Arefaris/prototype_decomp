@@ -2016,3 +2016,8 @@ template proto::fightitems::motion::PushFromObstacleTrack* core::Link<proto::fig
 // FUNCTION: ENGINE 0x10198760
 // FUNCTION: ENGINE 0x10198790
 // FUNCTION: ENGINE 0x101987B0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x100FBB80
+// FUNCTION: ENGINE 0x100FD590
+// FUNCTION: ENGINE 0x100FD630

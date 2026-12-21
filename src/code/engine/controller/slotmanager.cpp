@@ -194,3 +194,4 @@ namespace engine
 
 // Kept copies (template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x108A1A40
+// FUNCTION: ENGINE 0x108A1D00

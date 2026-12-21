@@ -167,3 +167,6 @@ namespace om
 		return core::GetThreadData() == reinterpret_cast<int>(&thread);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105C2570

@@ -26,3 +26,7 @@ namespace om
 	// EQUIVALENT: shrink-wrap: the engine saves esi before testing the cached type, ours behind it (87.5 %)
 	template void EntityType<mgraph::Graph>::ReleaseMetaType();
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AC6600
+// FUNCTION: ENGINE 0x10AC8400

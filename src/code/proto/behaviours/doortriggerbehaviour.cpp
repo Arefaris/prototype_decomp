@@ -323,3 +323,4 @@ template class container::ArrayFixed<engine::GameObjectHandle, 10>;
 // FUNCTION: ENGINE 0x10556100
 // FUNCTION: ENGINE 0x10556140
 // FUNCTION: ENGINE 0x10556AD0
+// FUNCTION: ENGINE 0x10259230

@@ -179,3 +179,9 @@ using namespace mgraph;
 	template void om::DynamicArray<unsigned int,unsigned short>::ReleaseElements(unsigned int*, unsigned short);
 	// FUNCTION: ENGINE 0x10B6F450
 	template om::DynamicArray<unsigned int,unsigned short>::~DynamicArray();
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B6F420
+// FUNCTION: ENGINE 0x10B6F650
+// FUNCTION: ENGINE 0x10B6F680
+// FUNCTION: ENGINE 0x10B6FAE0

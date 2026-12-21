@@ -446,3 +446,4 @@ template class container::ArrayDynamic<proto::TokenWeights::Weight, container::A
 // FUNCTION: ENGINE 0x10410BA0
 // FUNCTION: ENGINE 0x10415050
 // FUNCTION: ENGINE 0x1041CAD0
+// FUNCTION: ENGINE 0x10D84140

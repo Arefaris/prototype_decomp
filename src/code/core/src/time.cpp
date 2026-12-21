@@ -474,3 +474,8 @@ namespace core
 		*out = new (heap) TimerList(count, heap);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1063CF60
+// FUNCTION: ENGINE 0x1063D100
+// FUNCTION: ENGINE 0x1063D190

@@ -421,3 +421,14 @@ namespace om
 	// FUNCTION: ENGINE 0x10B10830
 	template void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >*, mgraph::Packet<DynamicArray<Complex,unsigned short> > const*, unsigned short);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B05520
+// FUNCTION: ENGINE 0x10B05E60
+// FUNCTION: ENGINE 0x10B06950
+// FUNCTION: ENGINE 0x10B07610
+// FUNCTION: ENGINE 0x10B07AA0
+// FUNCTION: ENGINE 0x10B082A0
+// FUNCTION: ENGINE 0x10B08E60
+// FUNCTION: ENGINE 0x10B09C40
+// FUNCTION: ENGINE 0x10B0A8E0

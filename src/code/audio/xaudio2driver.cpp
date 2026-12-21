@@ -446,3 +446,8 @@ namespace audio
 	}
 #endif
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AC2190
+// FUNCTION: ENGINE 0x10AC21F0
+// FUNCTION: ENGINE 0x10AC2C00

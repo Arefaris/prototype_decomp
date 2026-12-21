@@ -115,3 +115,6 @@ namespace engine
 		new audio::RemotePlayerEvent_Param1<unsigned int>(player, &audio::RemotePlayer::Play, 0);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x1087F8F0

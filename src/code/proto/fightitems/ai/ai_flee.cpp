@@ -226,3 +226,4 @@ template core::Link<proto::fightitems::ai::FleeTrack>::Link(proto::fightitems::a
 // FUNCTION: ENGINE 0x101F3090
 // FUNCTION: ENGINE 0x101F30E0
 // FUNCTION: ENGINE 0x101F3260
+// FUNCTION: ENGINE 0x101F32F0

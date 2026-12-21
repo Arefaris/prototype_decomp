@@ -483,3 +483,8 @@ namespace core
 		*drive = new (heap) Win32Drive(device, heap);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106515F0
+// FUNCTION: ENGINE 0x10651600
+// FUNCTION: ENGINE 0x10651730
