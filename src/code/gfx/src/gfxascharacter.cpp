@@ -1,0 +1,240 @@
+// The script side of the characters of the Scaleform GFx library inside the engine DLL (see gfxascharacter.h).
+#include "code/gfx/gfxascharacter.h"
+
+// FUNCTION: ENGINE 0x109B8990
+int GASObjectInterface::Object04(int argument)
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B89A0
+bool GASObjectInterface::Object3C()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B89B0
+bool GASObjectInterface::Object40()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B89C0
+void GASObjectInterface::Object44(int argument0, int argument1, int argument2)
+{
+}
+
+// FUNCTION: ENGINE 0x109B8BA0
+bool GFxASCharacter::Unknown98() const
+{
+	return (mASFlags >> 15) != 0;
+}
+
+// FUNCTION: ENGINE 0x109B8BB0
+int GFxASCharacter::Unknown10()
+{
+	return mUnknown7C;
+}
+
+// FUNCTION: ENGINE 0x109B8BC0
+void GFxASCharacter::Unknown1C(int argument)
+{
+	mUnknown7C = argument;
+	Unknown10A0B560();
+}
+
+// FUNCTION: ENGINE 0x109B8BD0
+void GFxASCharacter::UnknownA4(bool visible)
+{
+	if (visible)
+	{
+		mASFlags |= 1;
+	}
+	else
+	{
+		mASFlags &= ~1;
+	}
+	Unknown10A0B560();
+}
+
+// FUNCTION: ENGINE 0x109B8C00
+bool GFxASCharacter::Unknown0C()
+{
+	return mASFlags & 1;
+}
+
+// FUNCTION: ENGINE 0x109B8C10
+bool GFxASCharacter::Unknown14()
+{
+	return (mASFlags >> 12) & 1;
+}
+
+// FUNCTION: ENGINE 0x109B8C20
+bool GFxASCharacter::UnknownB4() const
+{
+	return true;
+}
+
+// FUNCTION: ENGINE 0x109B8C30
+bool GFxASCharacter::UnknownB8() const
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8C40
+void GFxASCharacter::UnknownBC(int argument0, int argument1, int argument2)
+{
+}
+
+// FUNCTION: ENGINE 0x109B8C50
+void GFxASCharacter::UnknownC4()
+{
+}
+
+// FUNCTION: ENGINE 0x109B8C60
+bool GFxASCharacter::UnknownC8(int argument0, int argument1)
+{
+	return true;
+}
+
+// FUNCTION: ENGINE 0x109B8CA0
+int GFxASCharacter::UnknownD8() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8CB0
+int GFxASCharacter::UnknownD4() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8CC0
+bool GFxASCharacter::UnknownDC(const GFxEventId& event)
+{
+	return OnEvent(event);
+}
+
+// FUNCTION: ENGINE 0x109B8CD0
+int GFxASCharacter::UnknownE0(int argument0, int argument1)
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8CE0
+void GFxASCharacter::SetCallback(void (__cdecl* function)(void* data), void* data)
+{
+	mCallback.mFunction = function;
+	mCallback.mData = data;
+}
+
+// FUNCTION: ENGINE 0x109B8D00
+void GFxASCharacter::CallCallback()
+{
+	if (mCallback.mFunction)
+	{
+		mCallback.mFunction(mCallback.mData);
+	}
+}
+
+// FUNCTION: ENGINE 0x109B8D20
+int GFxASCharacter::UnknownEC() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8DA0
+int GFxASCharacter::Unknown94() const
+{
+	return 1;
+}
+
+// FUNCTION: ENGINE 0x109B8DB0
+bool GFxASCharacter::UnknownF8(int argument0, int argument1)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8DC0
+bool GFxASCharacter::UnknownFC(int argument0, int argument1)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8DD0
+int GFxASCharacter::Unknown100() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8DE0
+bool GFxASCharacter::Unknown104(int argument0, int argument1, int argument2)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8DF0
+void GFxASCharacter::Unknown108(int argument)
+{
+}
+
+// FUNCTION: ENGINE 0x109B8E00
+void GFxASCharacter::Unknown10C(int argument)
+{
+}
+
+// FUNCTION: ENGINE 0x109B8E10
+bool GFxASCharacter::Unknown110(int argument)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8E20
+int GFxASCharacter::Unknown120() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109B8E30
+void GFxASCharacter::Unknown9C(int argument)
+{
+	mUnknown8E = (unsigned char)argument;
+}
+
+// FUNCTION: ENGINE 0x109B8E40
+unsigned char GFxASCharacter::UnknownA0() const
+{
+	return mUnknown8E;
+}
+
+// FUNCTION: ENGINE 0x10A0BBE0
+bool GFxASCharacter::UnknownB0() const
+{
+	if (mASFlags & 0x180)
+	{
+		return (mASFlags & 0x180) == 0x180;
+	}
+	GFxASCharacter* top = (GFxASCharacter*)Unknown54();
+	if (top != this)
+	{
+		return top->UnknownB0();
+	}
+	return true;
+}
+
+// FUNCTION: ENGINE 0x10A0C150
+void* GFxASCharacter::UnknownA8() const
+{
+	return GetMovieRoot()->mLog.Get();
+}
+
+// FUNCTION: ENGINE 0x10A0ED20
+void* GFxASCharacter::Unknown08()
+{
+	GFxImportData* data = Unknown10A0E880();
+	if (data)
+	{
+		return &data->mUnknown08;
+	}
+	return GFxCharacter::Unknown08();
+}

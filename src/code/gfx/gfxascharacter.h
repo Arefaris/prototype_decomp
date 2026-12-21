@@ -54,6 +54,10 @@ public:
 	virtual bool Unknown14();
 	virtual void Unknown1C(int argument);
 	virtual GFxASCharacter* Unknown58() const;
+	virtual int Unknown94() const;
+	virtual bool Unknown98() const;
+	virtual void Unknown9C(int argument);
+	virtual unsigned char UnknownA0() const;
 
 	// slot 41
 	virtual void UnknownA4(bool visible);
@@ -92,7 +96,7 @@ public:
 	// 0x10A0B560
 	void Unknown10A0B560();
 	// 0x10A0E880
-	GFxASCharacterData* Unknown10A0E880();
+	GFxImportData* Unknown10A0E880();
 
 	GFxASCharacterData* mData;      // 0x78
 	int mUnknown7C;                 // 0x7C

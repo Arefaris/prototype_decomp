@@ -72,6 +72,14 @@ struct GFxEventId
 	unsigned char mKeyboardIndex;  // 0x0D
 };
 
+// What a character that was imported keeps of where it came from
+class GFxImportData
+{
+public:
+	unsigned char unknown00[8];
+	int mUnknown08; // 0x08
+};
+
 // What the objects of the script keep of a character
 class GFxASCharacterData
 {
@@ -132,7 +140,7 @@ public:
 	virtual int Unknown94() const;
 	virtual bool Unknown98() const;
 	virtual void Unknown9C(int argument);
-	virtual bool UnknownA0() const;
+	virtual unsigned char UnknownA0() const;
 
 	unsigned char unknown14[0x24 - 0x14];
 	GFxCharacter* mParent; // 0x24
