@@ -39,6 +39,12 @@ namespace pure3d
 	{
 		return (dxTechniques*)shaderTemplate;
 	}
+
+	// FUNCTION: ENGINE 0x1062BE50
+	int pddiExtMemoryImager::Slot2(int argument0, int argument1, int argument2)
+	{
+		return 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

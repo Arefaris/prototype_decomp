@@ -97,6 +97,49 @@ namespace pure3d
 			{
 			}
 
+			// FUNCTION: ENGINE 0x10722880
+			void ConsumeEffect::Unknown10722880()
+			{
+				unsigned char value = unknownA4 == 2 ? 0 : 0xFF;
+				for (unsigned int i = 0; i < unknown60; i++)
+				{
+					unknown40[i] = value;
+					unknown50[i] = value;
+				}
+			}
+
+			// FUNCTION: ENGINE 0x10724CD0
+			void ConsumeEffect::Advance(float dt, bool update)
+			{
+				if (update)
+				{
+					if (unknownA0 > 0)
+					{
+						Unknown10722880();
+						Unknown10724600();
+						unknownA0--;
+						return;
+					}
+					if (unknown9F && unknown9E)
+					{
+						unknown9D = true;
+						unknown9C = true;
+						unknown9E = false;
+					}
+					if (unknown9D && !unknown9E)
+					{
+						if (unknown9C)
+						{
+							Unknown107228C0();
+							Unknown10724600();
+							return;
+						}
+						Unknown10722C80(dt);
+						Unknown10724600();
+					}
+				}
+			}
+
 			// FUNCTION: ENGINE 0x10721D50
 			void Unknown10721D50()
 			{

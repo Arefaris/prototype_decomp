@@ -56,12 +56,18 @@ namespace pure3d
 				void Unknown10722C80(float dt);
 				void Unknown10724600();
 
-				unsigned char unknown40[0x9C - 0x40];
+				char* unknown40;  // +0x40: bytes the effect writes
+				unsigned char unknown44[0x50 - 0x44];
+				char* unknown50;  // +0x50: bytes the effect writes
+				unsigned char unknown54[0x60 - 0x54];
+				unsigned int unknown60;  // +0x60: how many bytes
+				unsigned char unknown64[0x9C - 0x64];
 				bool unknown9C;  // +0x9C
 				bool unknown9D;  // +0x9D
 				bool unknown9E;  // +0x9E
 				bool unknown9F;  // +0x9F
 				unsigned int unknownA0;  // +0xA0: frames left to consume
+				int unknownA4;  // +0xA4: the mode the bytes are written for
 			};
 
 			class ConsumeEffect2 : public SimpleFrameController
