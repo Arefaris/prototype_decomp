@@ -1,4 +1,5 @@
 #include <math.h>
+#include "code/engine/fight/fightbranchref.h"
 #include "code/proto/reflectedstubs.h"
 #include "code/ravenphysics/context.h"
 
@@ -150,6 +151,92 @@ namespace proto
 		sInfo.name = "proto::HunterMovementBehaviour";
 		sInfo.code = "pn";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103E37D0
+	float HunterMovementBehaviour::GetJumpVerticalThreshold() const
+	{
+		return jumpVerticalThreshold;
+	}
+
+	// FUNCTION: ENGINE 0x103E37E0
+	float HunterMovementBehaviour::GetJumpHorizontalThreshold() const
+	{
+		return jumpHorizontalThreshold;
+	}
+
+	// FUNCTION: ENGINE 0x103E37F0
+	void HunterMovementBehaviour::SetJumpVerticalThreshold(float threshold)
+	{
+		jumpVerticalThreshold = threshold;
+	}
+
+	// FUNCTION: ENGINE 0x103E3810
+	void HunterMovementBehaviour::SetJumpHorizontalThreshold(float threshold)
+	{
+		jumpHorizontalThreshold = threshold;
+	}
+
+	// FUNCTION: ENGINE 0x103E3D60
+	void HunterMovementBehaviour::SetJumpToBranch(fight::Branch* branch)
+	{
+		if (branch != jumpToBranch.branch)
+		{
+			if (jumpToBranch.branch != 0)
+			{
+				jumpToBranch.branch->Unregister(&jumpToBranch);
+			}
+			jumpToBranch.branch = branch;
+			if (branch != 0)
+			{
+				branch->Register(&jumpToBranch);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x103E51E0
+	fight::Branch* HunterMovementBehaviour::GetJumpToBranch() const
+	{
+		return jumpToBranch.branch;
+	}
+
+	// FUNCTION: ENGINE 0x103E53C0
+	content::MemberList* HunterMovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<MovementBehaviour>();
+		static content::BaseClassCasterImpl<MovementBehaviour, HunterMovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ engine::GetFightBranchRefMetaType<HunterMovementBehaviour>("GameObject",
+				&HunterMovementBehaviour::GetJumpToBranch, &HunterMovementBehaviour::SetJumpToBranch, "p"), 0, "jumpToBranch" },
+			{ content::GetMemberMetaType<HunterMovementBehaviour, float, 1>(
+				&HunterMovementBehaviour::GetJumpVerticalThreshold, &HunterMovementBehaviour::SetJumpVerticalThreshold, "p"), 0, "jumpVerticalThreshold" },
+			{ content::GetMemberMetaType<HunterMovementBehaviour, float, 2>(
+				&HunterMovementBehaviour::GetJumpHorizontalThreshold, &HunterMovementBehaviour::SetJumpHorizontalThreshold, "p"), 0, "jumpHorizontalThreshold" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 3>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, minHeight), "minHeight" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 4>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, maxHeight), "maxHeight" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 5>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, width), "width" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 6>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, radius), "radius" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 7>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, maxTimeBlocked), "maxTimeBlocked" },
+			{ content::GetMemberReferenceMetaType<HunterMovementBehaviour, ravenphysics::IntersectionPropertiesLoader, 0>("pn"),
+				ENGINE_OFFSET(HunterMovementBehaviour, intersectionProperties), "intersectionProperties" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, bool, 9>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, useShortRangePathfinder), "useShortRangePathfinder" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 10>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, volumeRadius), "volumeRadius" },
+			{ content::GetMemberPrimitiveMetaType<HunterMovementBehaviour, float, 11>("p"),
+				ENGINE_OFFSET(HunterMovementBehaviour, volumeVerticalOffset), "volumeVerticalOffset" }
+		};
+		sList.members = sMembers;
+		sList.count = 12;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x103E6E10
@@ -321,3 +408,10 @@ namespace proto
 
 // Kept copies
 // FUNCTION: ENGINE 0x103DDDD0
+
+// Kept copies of this unit's member getter and setter classes (content/metatype.h)
+// FUNCTION: ENGINE 0x103E43C0
+// FUNCTION: ENGINE 0x103E43E0
+// FUNCTION: ENGINE 0x103E3A80
+// FUNCTION: ENGINE 0x103E4360
+// FUNCTION: ENGINE 0x103E4380

@@ -13,6 +13,7 @@
 #include "code/proto/behaviours/fedisplaybehaviour.h"
 #include "code/proto/behaviours/consumablebehaviour.h"
 #include "code/content/loadinventory.h"
+#include "code/engine/fight/branch.h"
 #include "code/engine/gameobject/behaviour.h"
 #include "code/content/loadinventory.h"
 #include "code/engine/fight/behaviours/fighttreebehaviour.h"
@@ -669,7 +670,32 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x5F4 - sizeof(proto::MovementBehaviour)];
+		// 0x103E3D60 / 0x103E51E0: the fight branch played when the hunter jumps (watched, so that it is released)
+		void SetJumpToBranch(fight::Branch* branch);
+		fight::Branch* GetJumpToBranch() const;
+		// 0x103E37F0 / 0x103E37D0 and 0x103E3810 / 0x103E37E0
+		void SetJumpVerticalThreshold(float threshold);
+		float GetJumpVerticalThreshold() const;
+		void SetJumpHorizontalThreshold(float threshold);
+		float GetJumpHorizontalThreshold() const;
+
+		unsigned char unknownC[0x110 - sizeof(proto::MovementBehaviour)];
+		fight::BranchWatch jumpToBranch;  // +0x110
+		unsigned char unknownAfterBranch[0x12C - 0x110 - sizeof(fight::BranchWatch)];
+		float jumpHorizontalThreshold;  // +0x12C
+		float jumpVerticalThreshold;  // +0x130
+		unsigned char unknown134[0x5B8 - 0x134];
+		float minHeight;  // +0x5B8
+		float maxHeight;  // +0x5BC
+		float width;  // +0x5C0
+		float radius;  // +0x5C4
+		float maxTimeBlocked;  // +0x5C8
+		unsigned char unknown5CC[0x5DB - 0x5CC];
+		bool useShortRangePathfinder;  // +0x5DB
+		unsigned char unknown5DC[0x5E8 - 0x5DC];
+		float volumeRadius;  // +0x5E8
+		float volumeVerticalOffset;  // +0x5EC
+		ravenphysics::IntersectionPropertiesLoader* intersectionProperties;  // +0x5F0
 	};
 
 
