@@ -116944,3 +116944,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?GetPhysicsObject@engine@@YAPAVPhysicsObject@ravenphysics@@PAVGameObject@1@@Z = 0x108AB590 ; function size:0x47 | engine::GetPhysicsObject (file-local, name guess)
 ??_R0?AUPhysicsSetCollisionObjectEnabledMessage@engine@@@8 = 0x111D662C ; data | data RTTI type descriptor of engine::PhysicsSetCollisionObjectEnabledMessage
 ?ReleaseInventoryResources@engine@@YAXPAVLoadInventory@content@@@Z = 0x10861900 ; function size:0x1CB | referred to by streampackagestates.cpp (name guess)
+?Slot0@MultiTailQueue@engine@@UAEHPBUQueueMessage@2@@Z = 0x10901570 ; function size:0x7A | engine::MultiTailQueue (name guess)
+?PullSlot0@MultiTailQueue@engine@@UAEPAUQueueEntry@2@PBI@Z = 0x109015F0 ; function size:0x4C | engine::MultiTailQueue (name guess)
+?Slot2@MultiTailQueue@engine@@UAEPAUQueueEntry@2@PBIH@Z = 0x10901650 ; function size:0x5F | engine::MultiTailQueue (name guess)
+?PullSlot1@MultiTailQueue@engine@@UAEXPBI_N@Z = 0x109016B0 ; function size:0xA1 | engine::MultiTailQueue (name guess)
