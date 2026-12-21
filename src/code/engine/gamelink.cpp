@@ -326,3 +326,14 @@ namespace engine
 		gGameLinkManager = 0;
 	}
 }
+
+namespace engine
+{
+	class GameObject;
+
+	// FUNCTION: ENGINE 0x10853B30
+	// Empty in this build: the object log call writes nothing
+	void LogGameObject(GameObject* gameObject, const char* text)
+	{
+	}
+}
