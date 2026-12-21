@@ -91,6 +91,71 @@ namespace proto
 	{
 	}
 
+	// FUNCTION: ENGINE 0x103E3830
+	content::ClassInfo* HunterMovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "proto::HunterMovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103E6E10
+	content::ClassInfo* HydraMovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "proto::HydraMovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103E76D0
+	content::MemberList* HydraMovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<MovementBehaviour>();
+		static content::BaseClassCasterImpl<MovementBehaviour, HydraMovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 0>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxTimeInPosition), "maxTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, minTimeInPosition), "minTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 2>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTimeInPosition), "weightTimeInPosition" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 3>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightHysteresis), "weightHysteresis" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 4>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightDistance), "weightDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 5>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, preferredDistance), "preferredDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 6>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxDistance), "maxDistance" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 7>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxReach), "maxReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 8>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTargetInReach), "weightTargetInReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 9>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightOtherEnemyInReach), "weightOtherEnemyInReach" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 10>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxReachThrow), "maxReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 11>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightTargetInReachThrow), "weightTargetInReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 12>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightOtherEnemyInReachThrow), "weightOtherEnemyInReachThrow" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 13>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, maxDistComingOutAttack), "maxDistComingOutAttack" },
+			{ content::GetMemberPrimitiveMetaType<HydraMovementBehaviour, float, 14>("p"),
+				ENGINE_OFFSET(HydraMovementBehaviour, weightComingOutAttackTarget), "weightComingOutAttackTarget" }
+		};
+		sList.members = sMembers;
+		sList.count = 15;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x103FC290
 	content::ClassInfo* TankMovementBehaviour::GetClassInfo()
 	{
