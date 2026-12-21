@@ -156,6 +156,37 @@ namespace proto
 		return &sList;
 	}
 
+	// FUNCTION: ENGINE 0x103EC090
+	content::ClassInfo* MovementBehaviour::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "MovementBehaviour";
+		sInfo.code = "pn";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x103ECBD0
+	content::MemberList* MovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<engine::Behaviour>();
+		static content::BaseClassCasterImpl<engine::Behaviour, MovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, float, 0>("p"),
+				ENGINE_OFFSET(MovementBehaviour, speed), "speed" },
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(MovementBehaviour, brakingDistance), "brakingDistance" },
+			{ content::GetMemberPrimitiveMetaType<MovementBehaviour, bool, 0>("p"),
+				ENGINE_OFFSET(MovementBehaviour, softRestriction), "softRestriction" }
+		};
+		sList.members = sMembers;
+		sList.count = 3;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x103FC290
 	content::ClassInfo* TankMovementBehaviour::GetClassInfo()
 	{
@@ -203,3 +234,32 @@ namespace proto
 // FUNCTION: ENGINE 0x103DA740
 // FUNCTION: ENGINE 0x103E71E0
 // FUNCTION: ENGINE 0x103FC4C0
+// FUNCTION: ENGINE 0x103D7F80
+// FUNCTION: ENGINE 0x103E7310
+// FUNCTION: ENGINE 0x103E7350
+// FUNCTION: ENGINE 0x103E7390
+// FUNCTION: ENGINE 0x103E73D0
+// FUNCTION: ENGINE 0x103E7410
+// FUNCTION: ENGINE 0x103E7450
+// FUNCTION: ENGINE 0x103E7490
+// FUNCTION: ENGINE 0x103E74D0
+// FUNCTION: ENGINE 0x103E7510
+// FUNCTION: ENGINE 0x103E7550
+// FUNCTION: ENGINE 0x103E7590
+// FUNCTION: ENGINE 0x103E75D0
+// FUNCTION: ENGINE 0x103E7610
+// FUNCTION: ENGINE 0x103E7650
+// FUNCTION: ENGINE 0x103E7690
+// FUNCTION: ENGINE 0x103FD770
+// FUNCTION: ENGINE 0x103FD7B0
+// FUNCTION: ENGINE 0x103FD7F0
+// FUNCTION: ENGINE 0x103FD830
+// FUNCTION: ENGINE 0x103FD870
+// FUNCTION: ENGINE 0x103FD8B0
+// FUNCTION: ENGINE 0x103FD900
+// FUNCTION: ENGINE 0x103FD960
+// FUNCTION: ENGINE 0x103D79A0
+// FUNCTION: ENGINE 0x103EC6D0
+// FUNCTION: ENGINE 0x103ECB10
+// FUNCTION: ENGINE 0x103ECB50
+// FUNCTION: ENGINE 0x103ECB90

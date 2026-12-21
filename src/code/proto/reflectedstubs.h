@@ -281,6 +281,14 @@ namespace proto
 	class MovementBehaviour : public engine::Behaviour
 	{
 	public:
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		unsigned char unknownC[0x2C - sizeof(engine::Behaviour)];
+		float speed;  // +0x2C
+		float brakingDistance;
+		unsigned char unknown34[0xFA - 0x34];
+		bool softRestriction;  // +0xFA
 	};
 
 	class FlyingBehaviour : public proto::MovementBehaviour
