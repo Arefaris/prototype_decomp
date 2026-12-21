@@ -109,6 +109,11 @@ namespace proto
 		virtual void SetAmmoProfile(AmmoProfileBase* profile);
 		// 0x1046BCF0: stops the missile (name guess)
 		void Stop();
+		// 0x104699A0 (names unknown): takes the missile's target (the flag is false in Slot2) and 0x10467FA0 asks the
+		// owner for the attachment state; 0x10468090 copies the record at +0xF0 into the message (names unknown)
+		void Unknown104699A0(bool flag);
+		void Unknown10467FA0();
+		void Unknown10468090(engine::Message* message);
 		// vftable slot 14 (0x1046C1C0) / 15 (0x1046C540) / 16 (0x1046C780) / 17 (0x10468C80), left to the engine
 		virtual void Slot14(float dt);
 		virtual void Slot15();

@@ -523,6 +523,14 @@ namespace pure3d
 		unknown10 = value;
 	}
 
+	// FUNCTION: ENGINE 0x10715EF0
+	void ShadowRenderManager::Setup(int newMode, int unknown)
+	{
+		unknown4 = unknown;
+		GetShadowMapSize(newMode, &width, &height, (int)shadowMap, unknown);
+		Unknown10715D90(width, height);
+	}
+
 	// FUNCTION: ENGINE 0x10715F50
 	void ShadowRenderManager::Unknown10715F50(int unknown)
 	{

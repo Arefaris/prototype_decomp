@@ -9,6 +9,29 @@ namespace proto
 		{
 			fight::Property** gInZoneConditionProperties;  // 0x11256200
 
+			// FUNCTION: ENGINE 0x1027DD00
+			bool InZoneCondition::Evaluate(int a, int b, int c, int d)
+			{
+				if (c == 0)
+				{
+					return false;
+				}
+				math::Vector position = *(math::Vector*)((char*)c + 0x40);
+				switch (zoneType)
+				{
+				case 0:
+					return gCityManager->IsInsideZone(&position, 0);
+				case 1:
+					return gCityManager->IsInsideZone(&position, 1);
+				default:
+					if (gCityManager->IsInsideZone(&position, 2))
+					{
+						return false;
+					}
+					return true;
+				}
+			}
+
 			// FUNCTION: ENGINE 0x1027DDB0
 			bool InZoneCondition::SetZoneType(int newValue)
 			{

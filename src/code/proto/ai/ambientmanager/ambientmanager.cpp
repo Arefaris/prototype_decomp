@@ -1,10 +1,13 @@
 // proto::AmbientManager: see the header. The file name and the names are guesses.
 #include "code/core/heap.h"
 #include "code/engine/frontend/frontend.h"
+#include "code/engine/gameobject/gameobject.h"
 #include "code/engine/system/enginememory.h"
 #include "code/math/vector.h"
 #include "code/proto/ai/ambientmanager/ambientmanager.h"
 #include "code/proto/ai/ambientmanager/parkedcarcloudmanager.h"
+#include "code/proto/ai/ambientmanager/behaviours/vehiclebehaviourambient.h"
+#include "code/proto/navarea.h"
 
 namespace math
 {
@@ -14,6 +17,11 @@ namespace math
 
 namespace proto
 {
+	extern core::Name<core::CaseSensitiveKey> gPedBehaviour;  // 0x11256298
+
+	// The list a vehicle is in: begin, end and the end of the room (the record the vehicle keeps at +0xB0)
+	typedef container::ArrayDynamicHeap<VehicleBehaviourAmbient*> VehicleRecord;
+
 	// 0x11267760
 	AmbientManager* gAmbientManager;
 
@@ -253,6 +261,30 @@ namespace proto
 		unknown603 = ignore;
 	}
 
+	// FUNCTION: ENGINE 0x104138E0
+	// NONMATCHING: the handle lookup and the bool result come out in another order (90.9 %)
+#ifdef NONMATCHING
+	bool AmbientManager::Unknown104138E0(engine::GameObjectHandle handle)
+	{
+		engine::GameObject* object = handle.Get();
+		engine::BaseAttribute* attribute = object->FindAttribute(gPedBehaviour);
+		if (attribute != 0)
+		{
+			if ((char*)attribute + 4 != 0)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x10409990
+	void AmbientManager::AddVehicleSpawner(AmbientSpawner* spawner)
+	{
+		unknownE4.Unknown10427210(spawner);
+	}
+
 	// FUNCTION: ENGINE 0x104099A0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
 #ifdef NONMATCHING
@@ -262,11 +294,53 @@ namespace proto
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x104099B0
+	void AmbientManager::AddPedestrianSpawner(AmbientSpawner* spawner)
+	{
+		unknown170.Unknown10427210(spawner);
+	}
+
 	// FUNCTION: ENGINE 0x104099C0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
 #ifdef NONMATCHING
 	void AmbientManager::PedestrianSpawnerReady(AmbientSpawner* spawner)
 	{
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x104120F0
+	// NONMATCHING: the list tail after the find: the engine reloads the list end from memory after the decrement (84.4 %)
+#ifdef NONMATCHING
+	void AmbientManager::RemoveVehicle(VehicleBehaviourAmbient* vehicle)
+	{
+		AmbientElement4C* item = unknown240.begin;
+		while (item != unknown240.end && item->a != (unsigned int)vehicle)
+		{
+			item++;
+		}
+		if (item != unknown240.end)
+		{
+			if (vehicle->unknown74 != 0)
+			{
+				vehicle->unknown74->RemoveVehicle(vehicle);
+			}
+			unknown240.EraseFast(item);
+			return;
+		}
+		VehicleRecord* record = (VehicleRecord*)vehicle->unknownB0;
+		if (record == 0 || record->begin == record->end)
+		{
+			return;
+		}
+		VehicleBehaviourAmbient** element = record->begin;
+		while (element != record->end && *element != vehicle)
+		{
+			element++;
+		}
+		if (element != record->end)
+		{
+			record->EraseFast(element);
+		}
 	}
 #endif
 

@@ -43,6 +43,8 @@ namespace pure3d
 		int LendShadowMapHeap();
 		// 0x10716900: takes the shadow map memory back and makes the map again
 		void ReclaimShadowMapHeap();
+		// 0x10715D90 (the name is a guess): takes the size of the shadow map the manager is set up for
+		void Unknown10715D90(int width, int height);
 		// 0x10715EF0: sets the manager up for a mode (the second argument is the manager's word at +4; name guess)
 		void Setup(int newMode, int unknown);
 		// 0x10715900 / 0x10715920: the word at +0x20 (the render parameters follow it)

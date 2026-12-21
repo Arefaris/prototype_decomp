@@ -1,5 +1,6 @@
 #include "code/proto/behaviours/discardedfirearmbehaviour.h"
 #include "code/core/refptr.h"
+#include "code/engine/attributemessage.h"
 
 namespace content
 {
@@ -23,6 +24,14 @@ namespace content
 
 namespace proto
 {
+	extern core::Name<core::CaseSensitiveKey> gDrawableHandleAttributeName;  // 0x112834D0
+
+	// The message of type 0xF that changes the owner of the firearm (id 0 carries the new owner; name guess)
+	struct OwnerMessage : public engine::Message
+	{
+		engine::GameObjectHandle owner;
+	};
+
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
@@ -48,6 +57,37 @@ namespace proto
 	DiscardedFirearmBehaviour::~DiscardedFirearmBehaviour()
 	{
 		core::SafeRelease(ammoProfileOnAttach);
+	}
+
+	// FUNCTION: ENGINE 0x10465950
+	void DiscardedFirearmBehaviour::Slot1()
+	{
+		SetUpBindings();
+	}
+
+	// FUNCTION: ENGINE 0x10465960
+	void DiscardedFirearmBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 1:
+			if (static_cast<engine::AttributeUpdatedMessage*>(message)->name == gDrawableHandleAttributeName)
+			{
+				SetUpBindings();
+			}
+			break;
+		case 0xf:
+			switch ((unsigned short)message->id)
+			{
+			case 0:
+				Unknown10465500(static_cast<OwnerMessage*>(message)->owner.Get());
+				break;
+			case 1:
+				Unknown10465620();
+				break;
+			}
+			break;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x104657C0

@@ -1,4 +1,5 @@
 // Fight items of the scenario group: StateChangeCondition, CurrentStateCondition (unit 0x101DA5C0 - 0x101DABA0; no assert path, the file name is a guess).
+#include "code/engine/scenario/scriptowner.h"
 #include "code/proto/fightitems/scenario/scenario_statecondition.h"
 
 namespace proto
@@ -8,6 +9,31 @@ namespace proto
 		namespace scenario
 		{
 			fight::Property** gStateChangeConditionProperties;  // 0x11254DC4
+
+			// The scenario message of a state change event (id 0x30): the branch it changes to, after the handles
+			struct StateChangeEvent : public engine::ScenarioMessage
+			{
+				fight::Branch* branch;
+			};
+
+			// FUNCTION: ENGINE 0x101D7710
+			// NONMATCHING: the owner test and the message test come out in another order (44 %)
+#ifdef NONMATCHING
+			bool StateChangeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::ScriptOwner* owner = (engine::ScriptOwner*)c;
+				if (owner == 0 || !owner->IsNode())
+				{
+					return false;
+				}
+				engine::ScenarioMessage* part = owner->GetPart();
+				if (part->id != 0x30)
+				{
+					return false;
+				}
+				return static_cast<StateChangeEvent*>(part)->branch == state.GetBranch();
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x101DA5C0
 			fight::BranchHolder* StateChangeCondition::SetState()

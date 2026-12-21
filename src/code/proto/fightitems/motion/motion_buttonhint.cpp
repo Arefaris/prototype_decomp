@@ -3,6 +3,7 @@
 #include "code/proto/fightitems/motion/motionmessages.h"
 #include "code/proto/fightitems/motion/motionactionmessages.h"
 #include <new>
+#include "code/engine/controller/characterintentioninputmap.h"
 
 namespace proto
 {
@@ -334,6 +335,18 @@ namespace proto
 			// FUNCTION: ENGINE 0x100A0490
 			ButtonHintShowAction::~ButtonHintShowAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x1009FF10
+			const fight::EnumEntry* ButtonHintShowTrack::GetButtonEntry(int index)
+			{
+				return (const fight::EnumEntry*)(engine::CharacterIntentionInputMap::GetButtonNames() + index);
+			}
+
+			// FUNCTION: ENGINE 0x1009FF30
+			int ButtonHintShowTrack::GetButtonCount()
+			{
+				return engine::CharacterIntentionInputMap::GetButtonCount();
 			}
 
 			// FUNCTION: ENGINE 0x100A0A00

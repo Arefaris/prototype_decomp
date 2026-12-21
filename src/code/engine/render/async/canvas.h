@@ -12,11 +12,17 @@ namespace engine
 {
 	namespace render
 	{
+		class FadeHelper;
+
 		class Canvas
 		{
 		public:
 			unsigned char unknown0[0xC];
 			pure3d::ParameterHandlerTypeless* parameters;  // +0xC
+			unsigned char unknown10[0x2C - 0x10];
+			// The two fades of the letterbox (FadeHelper objects; names guessed)
+			FadeHelper* unknown2C;  // +0x2C
+			FadeHelper* unknown30;  // +0x30
 			// The members the game thread queues
 			void Unknown108BCA00(bool value);
 			void Unknown108BCA10(float a, bool b, float c, bool d, float e, bool f, bool g);

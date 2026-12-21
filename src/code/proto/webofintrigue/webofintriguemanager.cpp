@@ -24,6 +24,12 @@ namespace engine
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x105613F0
+	void WebOfIntrigueManager::Node::Slot3(int unused)
+	{
+		gWebOfIntrigueManager->Unknown10560610(this);
+	}
+
 	// FUNCTION: ENGINE 0x1055C810
 	// NONMATCHING: the engine's scheduling of the member stores and of the constants differs (54 %)
 #ifdef NONMATCHING

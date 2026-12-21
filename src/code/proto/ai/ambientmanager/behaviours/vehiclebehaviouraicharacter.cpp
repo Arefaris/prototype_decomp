@@ -57,6 +57,40 @@ namespace proto
 		Listen(0x26, true);
 	}
 
+	// The answers of the queries: a byte at +0xC (id 0x3B) or the address of the path at +0xC (id 0x3F)
+	struct AICharacterStateQuery : public engine::Message
+	{
+		unsigned char state;
+	};
+
+	struct AICharacterPathQuery : public engine::Message
+	{
+		PathRing* path;
+	};
+
+	// FUNCTION: ENGINE 0x10444F80
+	void VehicleBehaviourAICharacter::OnMessage(engine::Message* message)
+	{
+		if (message->type == 0x26)
+		{
+			switch ((unsigned short)message->id)
+			{
+			case 0x3a:
+				Unknown10444D70(message);
+				break;
+			case 0x3b:
+				static_cast<AICharacterStateQuery*>(message)->state = halted;
+				break;
+			case 0x3f:
+				if (halted)
+				{
+					static_cast<AICharacterPathQuery*>(message)->path = &path88;
+				}
+				break;
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x104443A0
 	content::MemberList* VehicleBehaviourAICharacter::GetMembers()
 	{

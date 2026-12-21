@@ -122,6 +122,11 @@ namespace proto
 		sList.count = 5;
 		return &sList;
 	}
+	// FUNCTION: ENGINE 0x1047B070
+	void NPCType::Slot3(int unused)
+	{
+		gAmbientManager->Unknown104124B0(this);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

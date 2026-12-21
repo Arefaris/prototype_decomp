@@ -1,4 +1,5 @@
 // Fight items of the scenario group: Event_MotionStateCondition (unit 0x101D8CE0 - 0x101D9540; no assert path, the file name is a guess).
+#include "code/engine/scenario/scriptowner.h"
 #include "code/proto/fightitems/scenario/scenario_motionstate.h"
 
 namespace proto
@@ -8,6 +9,32 @@ namespace proto
 		namespace scenario
 		{
 			fight::Property** gEvent_MotionStateConditionProperties;  // 0x11254DAC
+
+			// The scenario message of the motion state event (id 0x3E): the state is the word after the handles
+			struct MotionStateEvent : public engine::ScenarioMessage
+			{
+				int motionState;
+			};
+
+			// FUNCTION: ENGINE 0x101D5F90
+			// NONMATCHING: the state is loaded before the owner's id is compared, the engine loads it after (68 %)
+#ifdef NONMATCHING
+			bool Event_MotionStateCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::ScriptOwner* owner = (engine::ScriptOwner*)c;
+				if (owner == 0 || (unsigned int)owner->value + 0xFFFFFFFFu > 0xFFFEu)
+				{
+					return false;
+				}
+				engine::ScenarioMessage* part = owner->GetPart();
+				if (part->id != 0x3e)
+				{
+					return false;
+				}
+				int state = static_cast<MotionStateEvent*>(part)->motionState;
+				return state == motionState;
+			}
+#endif
 
 			// FUNCTION: ENGINE 0x101D91F0
 			bool Event_MotionStateCondition::SetMotionState(int newValue)
