@@ -87,12 +87,15 @@ namespace pure3d
 	// The 0x20 bytes in front of the data of an animation in the manager's memory (names guessed)
 	struct AnimationDataHeader
 	{
-		unsigned char unknown0[8];
+		// The ring the header is in (the sentinel is gAnimationRingEnd)
+		AnimationDataHeader* mPrevious;
+		AnimationDataHeader* mNext;
 		int pool;
 		unsigned char unknownC[4];
 		// How many animations use the data
 		int users;
-		unsigned char unknown14[4];
+		// The animation the data belongs to
+		Animation* owner;
 		// The stream that decompresses the data (null when it is ready)
 		compress::Stream* stream;
 		unsigned char unknown1C[4];
@@ -107,8 +110,22 @@ namespace pure3d
 		void Link(AnimationDataHeader* header);
 		// 0x106E7330: takes the header out of the ring of the pool
 		void Unlink(AnimationDataHeader* header);
+		// 0x106E72D0: frees the header's block (name unknown)
+		void Unknown106E72D0(AnimationDataHeader* header);
 
-		unsigned char unknown0[0x2C];
+		int unknown0;
+		int unknown4;
+		int unknown8;
+		int unknownC;
+		int unknown10;
+		// How many headers are in use, and the most there were
+		unsigned int mUsed;
+		unsigned int mMostUsed;
+		unsigned char unknown1C[4];
+		// The first and last of the free headers and the first of the ones in use
+		AnimationDataHeader* mFreeFirst;
+		AnimationDataHeader* mFreeLast;
+		AnimationDataHeader* mUsedFirst;
 	};
 
 	// The manager of the animation memory (the global at 0x1127EDDC)
@@ -120,7 +137,7 @@ namespace pure3d
 		// 0x106E77B0: a user lets go of the data
 		void Release(void* data);
 		// 0x106E9180: brings the data of the animation in (name guess)
-		void* Load(Animation* animation);
+		void Load(Animation* animation);
 
 		// 0x106E76C0: marks the data as used (with the manager's lock held)
 		void Touch(void* data);
@@ -128,6 +145,10 @@ namespace pure3d
 		void FreeData(void* data);
 		// 0x106E7720: takes the header of the data out of the manager and frees it (name unknown)
 		void Unknown106E7720(AnimationDataHeader* header);
+		// 0x106E7640: lets go of the decompressor of a stream (name unknown)
+		void Unknown106E7640(compress::Stream* stream);
+		// 0x106E8C00: makes the data of an animation and answers the start of its block (name unknown)
+		int Unknown106E8C00(Animation* animation);
 
 		unsigned char unknown0[0x10];
 		// The lock of the manager (a critical section)
