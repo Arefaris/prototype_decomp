@@ -1898,6 +1898,19 @@ namespace mgraph
 
 namespace mgraph
 {
+	template<class P> Switch<P>::Channel::Channel() :
+		selected(0)
+	{
+	}
+	template<class P> void Switch<P>::SetNumChannels(unsigned int newCount)
+	{
+		channels.Resize(newCount, Channel());
+		Node::SetNumChannels(newCount);
+	}
+	template<class P> void Switch<P>::Slot16(EvaluationFrame* frame)
+	{
+		channels[frame->channel].Evaluate(this, frame);
+	}
 	template<class P> Switch<P>::Switch(Graph* newGraph, const om::ClassName& newName) :
 		Node(CachedNodeType<Switch>(), newGraph, newName, 3, 1),
 		numCases(0)
@@ -1940,4 +1953,88 @@ namespace mgraph
 	template mgraph::Switch<mgraph::Packet<Vector> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B53440
 	template mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B52AE0
+	template void mgraph::Switch<mgraph::Packet<bool> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B52AC0
+	template void mgraph::Switch<mgraph::Packet<bool> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B45930
+	template void mgraph::Switch<mgraph::Packet<unsigned int> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B45910
+	template void mgraph::Switch<mgraph::Packet<unsigned int> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B45DF0
+	template void mgraph::Switch<mgraph::Packet<unsigned __int64> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B45DD0
+	template void mgraph::Switch<mgraph::Packet<unsigned __int64> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B46300
+	template void mgraph::Switch<mgraph::Packet<String> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B462E0
+	template void mgraph::Switch<mgraph::Packet<String> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B47000
+	template void mgraph::Switch<mgraph::Packet<Complex> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B46FE0
+	template void mgraph::Switch<mgraph::Packet<Complex> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B52F50
+	template void mgraph::Switch<mgraph::Packet<float> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B52F30
+	template void mgraph::Switch<mgraph::Packet<float> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B533D0
+	template void mgraph::Switch<mgraph::Packet<Vector> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B533B0
+	template void mgraph::Switch<mgraph::Packet<Vector> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B53850
+	template void mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::SetNumChannels(unsigned int);
+	// FUNCTION: ENGINE 0x10B53830
+	template void mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B456D0
+	template mgraph::Switch<mgraph::Packet<unsigned int> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B45B90
+	template mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B460A0
+	template mgraph::Switch<mgraph::Packet<String> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B46DA0
+	template mgraph::Switch<mgraph::Packet<Complex> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B52880
+	template mgraph::Switch<mgraph::Packet<bool> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B52CF0
+	template mgraph::Switch<mgraph::Packet<float> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B53170
+	template mgraph::Switch<mgraph::Packet<Vector> >::Channel::Channel();
+	// FUNCTION: ENGINE 0x10B535F0
+	template mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel::Channel();
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B45770
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<unsigned int> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<unsigned int> >::Channel*, mgraph::Switch<mgraph::Packet<unsigned int> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B45830
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<unsigned int> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<unsigned int> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B45C30
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel*, mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B45CF0
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B46140
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<String> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<String> >::Channel*, mgraph::Switch<mgraph::Packet<String> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B46200
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<String> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<String> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B46E40
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<Complex> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<Complex> >::Channel*, mgraph::Switch<mgraph::Packet<Complex> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B46F00
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<Complex> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<Complex> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B52920
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<bool> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<bool> >::Channel*, mgraph::Switch<mgraph::Packet<bool> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B529E0
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<bool> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<bool> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B52D90
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<float> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<float> >::Channel*, mgraph::Switch<mgraph::Packet<float> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B52E50
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<float> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<float> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B53210
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<Vector> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<Vector> >::Channel*, mgraph::Switch<mgraph::Packet<Vector> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B532D0
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<Vector> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<Vector> >::Channel const&);
+	// FUNCTION: ENGINE 0x10B53690
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel*, mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel const*, unsigned short);
+	// FUNCTION: ENGINE 0x10B53750
+	template void DynamicArray<mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel const&);
 }

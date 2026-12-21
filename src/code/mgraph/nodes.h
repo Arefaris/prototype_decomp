@@ -538,8 +538,16 @@ namespace mgraph
 
 		void SetNumCases(unsigned int count);
 
+		// What the node keeps for each channel: the case it put out last
+		struct Channel
+		{
+			Channel();
+			void Evaluate(Switch* node, EvaluationFrame* frame);
+			unsigned int selected;
+		};
+
 		unsigned int numCases;  // 0x50
-		om::DynamicArray<AbstractInputPinBase*, unsigned short> cases;  // 0x54
+		om::DynamicArray<Channel, unsigned short> channels;  // 0x54
 	};
 	template<class P> const char* Switch<P>::AllocationTag()
 	{
