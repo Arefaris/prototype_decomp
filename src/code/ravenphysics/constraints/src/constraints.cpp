@@ -636,3 +636,134 @@ template class VectorMemberGetSetter<ravenphysics::ConstraintInsideOfCone>;
 // FUNCTION: ENGINE 0x1066AD30
 // FUNCTION: ENGINE 0x10069C10
 // FUNCTION: ENGINE 0x1065E410
+
+namespace ravenphysics
+{
+	// The handle a factory of hinge.cpp answers, from the new constraint's own (one copy for each class; the second argument is the
+	// class's kind and is not used by the copies; names unknown)
+	// FUNCTION: ENGINE 0x1065A370
+	CollisionHandle Unknown1065A370(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A3E0
+	CollisionHandle Unknown1065A3E0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A450
+	CollisionHandle Unknown1065A450(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A4C0
+	CollisionHandle Unknown1065A4C0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A530
+	CollisionHandle Unknown1065A530(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A5A0
+	CollisionHandle Unknown1065A5A0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A610
+	CollisionHandle Unknown1065A610(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A680
+	CollisionHandle Unknown1065A680(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A6F0
+	CollisionHandle Unknown1065A6F0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A760
+	CollisionHandle Unknown1065A760(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A7D0
+	CollisionHandle Unknown1065A7D0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A840
+	CollisionHandle Unknown1065A840(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A8B0
+	CollisionHandle Unknown1065A8B0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A920
+	CollisionHandle Unknown1065A920(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065A990
+	CollisionHandle Unknown1065A990(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065AA00
+	CollisionHandle Unknown1065AA00(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065AA70
+	CollisionHandle Unknown1065AA70(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065AAE0
+	CollisionHandle Unknown1065AAE0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065AB50
+	CollisionHandle Unknown1065AB50(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065ABC0
+	CollisionHandle Unknown1065ABC0(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+
+	// FUNCTION: ENGINE 0x1065AC30
+	CollisionHandle Unknown1065AC30(const CollisionHandle& handle, int kind)
+	{
+		return handle;
+	}
+}
