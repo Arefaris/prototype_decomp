@@ -12,6 +12,22 @@
 
 namespace music
 {
+	// FUNCTION: ENGINE 0x105D2A60
+	inline CueEvent::CueEvent()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D2A80
+	inline CueEvent::~CueEvent()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D2D10
+	inline void CueEvent::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEvent), __alignof(CueEvent));
+	}
+
 	// FUNCTION: ENGINE 0x105EDE60
 	inline CueEventMoveCell::CueEventMoveCell()
 	{

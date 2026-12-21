@@ -24,19 +24,20 @@ namespace music
 	{
 	public:
 		// Inlined by the derived classes (the engine's own copies are 0x105D2880 and 0x105D2A60)
-		CueEvent()
-		{
-		}
-		virtual ~CueEvent()
-		{
-		}
+		CueEvent();
+		virtual ~CueEvent();
 		// Slots 1 and 2 (0x105D28B0 / 0x105D28D0): read and write the event through its description
 		virtual bool Read(om::BinaryStream* stream);
 		virtual bool Write(om::BinaryOutput* output);
 		// Slots 3 and 4 (0x105D2900 / 0x105D28F0): the description of the event's class, none here
 		virtual om::MetaClassBase* GetMetaClassForWrite();
 		virtual om::MetaClassBase* GetMetaClassForRead();
-		OM_ALLOCATION(CueEvent);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(CueEvent::AllocationTag(), sizeof(CueEvent), __alignof(CueEvent));
+		}
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		int unknown4;
 	};
