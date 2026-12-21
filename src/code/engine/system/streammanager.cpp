@@ -737,10 +737,4 @@ namespace engine
 		}
 	}
 #endif
-
-	// FUNCTION: ENGINE 0x1082BF40
-	void Unknown1082BF40()
-	{
-		gStreamManager->transitionPriority = 0xFFFF;
-	}
 }

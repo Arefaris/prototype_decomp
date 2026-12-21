@@ -74,18 +74,6 @@ namespace proto
 		engine::gGameDatabase->SetString(gUnlockKeysName, 0, "", 0);
 	}
 
-	// FUNCTION: ENGINE 0x10587B70
-	void FREventManager::Unknown10587B70()
-	{
-		engine::gGameDatabase->AddObserver(gLevelNameKey, this, 0, 0);
-	}
-
-	// FUNCTION: ENGINE 0x10587B90
-	void FREventManager::Unknown10587B90()
-	{
-		engine::gGameDatabase->RemoveObserver(gLevelNameKey, this);
-	}
-
 	// FUNCTION: ENGINE 0x10588770
 	FREvent* FREventManager::GetSelectedEvent()
 	{
