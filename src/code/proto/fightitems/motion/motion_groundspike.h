@@ -436,7 +436,10 @@ namespace proto
 				float unknown30;  // +0x30
 				float unknown34;  // +0x34
 				int unknown38;  // +0x38
-				unsigned char unknown3C[0x4];
+				int unknown3C;  // +0x3C
+
+				// 0x100CFC80 (not reconstructed; name guess)
+				void Unknown100CFC80();
 			};
 
 			// What the cluster action reads of the event it runs for (the owner of a reaction event: a kind in 0x21000 - 0x21005)

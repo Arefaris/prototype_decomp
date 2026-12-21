@@ -1,5 +1,6 @@
 // Fight items of the vehicle group: AvoidObstaclesTrack (unit 0x10276170 - 0x1027A6F0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/vehicle/vehicle_avoidobstacles.h"
+#include "code/proto/fightitems/ai/aihelpers.h"
 
 namespace proto
 {
@@ -8,6 +9,15 @@ namespace proto
 		namespace vehicle
 		{
 			fight::Property** gAvoidObstaclesTrackProperties;  // 0x1125618C
+
+			// FUNCTION: ENGINE 0x10276330
+			void AvoidObstaclesAction::Slot6()
+			{
+				if (unknown40)
+				{
+					gAISystem->strafeRunTokens->Unknown10381DB0();
+				}
+			}
 
 			// FUNCTION: ENGINE 0x1027A1F0
 			bool AvoidObstaclesTrack::SetTimeBegin(float newValue)

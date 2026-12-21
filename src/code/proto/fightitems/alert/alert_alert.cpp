@@ -2512,6 +2512,17 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1026A430
+			bool StartStrikeTeamMeterAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x1026D080
 			fight::Action* StartStrikeTeamMeterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
@@ -2643,6 +2654,17 @@ namespace proto
 			// FUNCTION: ENGINE 0x1026A480
 			StopStrikeTeamMeterAction::~StopStrikeTeamMeterAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x1026A4B0
+			bool StopStrikeTeamMeterAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x1026D0D0

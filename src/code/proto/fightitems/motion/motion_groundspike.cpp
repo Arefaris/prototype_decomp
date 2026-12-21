@@ -1,5 +1,6 @@
 // Fight items of the motion group: GroundSpikeParentConditionGroupCondition, GroundSpikeTestStateCondition, GroundSpikeClusterDescendTrack, GroundSpikeConfigureAutoOffshootsTrack, GroundSpikeSpawnClusterTrack, GroundSpikeAnimateClusterRadiiTrack, GroundSpikeSpawnOffshootTrack (unit 0x101753C0 - 0x10177EA0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_groundspike.h"
+#include "code/math/random.h"
 #include "code/proto/fightitems/motion/motionmessages3.h"
 
 namespace proto
@@ -957,6 +958,37 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new GroundSpikeSpawnOffshootAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100D09A0
+			bool GroundSpikeSpawnOffshootAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0 || target.Get() == 0)
+				{
+					return false;
+				}
+				int high = link.Get()->numMax;
+				int low = link.Get()->numMin;
+				unknown3C = math::gRandom->Range(low, high);
+				float end = link.Get()->timeEnd;
+				float duration = end - link.Get()->GetTimeBegin();
+				int count = unknown3C;
+				unknown2C = count > 1 ? duration / (count - 1) : 1.0f;
+				unknown30 = value;
+				Unknown100CFC80();
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x100D0A80
+			bool GroundSpikeSpawnOffshootAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				unknown30 += value;
+				Unknown100CFC80();
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x100D0620

@@ -3,6 +3,7 @@
 #define PROTO_FIGHTITEMS_MOTION_EFFECTCONSUME_H
 
 #include "code/engine/fight/bitfieldproperty.h"
+#include "code/engine/render/async/drawable.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
 
@@ -101,7 +102,7 @@ namespace proto
 				virtual void Slot6();
 
 				engine::GameObjectHandle target;  // +0x1C
-				int unknown20;  // +0x20
+				engine::render::Drawable unknown20;  // +0x20
 				core::Link<EffectConsumeTrack> link;  // +0x24
 
 			public:
