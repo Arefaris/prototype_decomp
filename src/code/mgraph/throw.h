@@ -9,6 +9,22 @@
 #include "code/mgraph/nodes.h"
 #include "code/mgraph/pins.h"
 
+// The packet arrays' element release is defined in throw.cpp
+namespace om
+{
+	template<> void DynamicArray<mgraph::Packet<String>,unsigned short>::DestroyElements(mgraph::Packet<String>* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<float,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<float,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<bool,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<bool,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<unsigned int,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<String,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<String,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<Vector,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<Vector,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::DestroyElements(mgraph::Packet<mgraph::EnvelopeData>* elements, unsigned short count);
+	template<> void DynamicArray<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >,unsigned short>::DestroyElements(mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >* elements, unsigned short count);
+}
+
 namespace mgraph
 {
 	template<class P> class Catch;
@@ -29,6 +45,36 @@ namespace mgraph
 			cache = FindNodeType(typeid(N));
 		}
 		return cache;
+	}
+
+	// Takes the packets out of a throw node's channels: without the virtual call, in place for the plain packets; the packets that
+	// hold arrays are taken out by the array (the engine does not expand that)
+	template<class P> __forceinline void DestroyPackets(om::DynamicArray<P, unsigned short>& channels)
+	{
+		P* element = channels.data;
+		if (channels.size > 0)
+		{
+			unsigned int remaining = channels.size;
+			do
+			{
+				element->P::~P();
+				element++;
+				remaining--;
+			}
+			while (remaining != 0);
+		}
+	}
+	template<class E> __forceinline void DestroyPackets(om::DynamicArray<Packet<om::DynamicArray<E, unsigned short> >, unsigned short>& channels)
+	{
+		channels.DestroyElements(channels.data, channels.size);
+	}
+	__forceinline void DestroyPackets(om::DynamicArray<Packet<om::String>, unsigned short>& channels)
+	{
+		channels.DestroyElements(channels.data, channels.size);
+	}
+	__forceinline void DestroyPackets(om::DynamicArray<Packet<EnvelopeData>, unsigned short>& channels)
+	{
+		channels.DestroyElements(channels.data, channels.size);
 	}
 
 	template<class P> class __declspec(align(8)) Throw : public Node
@@ -113,18 +159,7 @@ namespace mgraph
 			catchNode->throwNode = 0;
 		}
 		ChannelArray& channels = GetChannels();
-		P* element = channels.data;
-		if (channels.size > 0)
-		{
-			unsigned int remaining = channels.size;
-			do
-			{
-				element->P::~P();
-				element++;
-				remaining--;
-			}
-			while (remaining != 0);
-		}
+		DestroyPackets(channels);
 		channels.ReleaseElements(channels.data, channels.capacity);
 	}
 
@@ -191,36 +226,25 @@ namespace mgraph
 			target->Assign(throwNode->GetChannels()[frame->channel], frame->id, reinterpret_cast<om::Allocator*>(frame->unknown18));
 		}
 	}
-	// Left to the engine: the constructors and the channel resizing of these classes do not match yet (their symbols are mapped)
-	template<> Throw<Packet<EnvelopeData > >::Throw(Graph* newGraph, const om::ClassName& newName);
+	// Left to the engine: these instances do not match yet (their symbols are mapped)
 	template<> Catch<Packet<om::DynamicArray<bool,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
-	template<> Catch<Packet<om::DynamicArray<float,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
 	template<> Catch<Packet<om::DynamicArray<unsigned int,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
 	template<> Catch<Packet<om::DynamicArray<unsigned __int64,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
 	template<> Catch<Packet<om::DynamicArray<om::Vector,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
-	template<> Catch<Packet<om::DynamicArray<TriggerData,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
+	template<> Catch<Packet<om::DynamicArray<mgraph::TriggerData,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
 	template<> Catch<Packet<om::DynamicArray<om::Complex,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
-	template<> Catch<Packet<EnvelopeData > >::Catch(Graph* newGraph, const om::ClassName& newName);
-	template<> Catch<Packet<om::DynamicArray<EnvelopeData,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
-	template<> Throw<Packet<om::String > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<float,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<EnvelopeData,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<bool,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<unsigned int,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<unsigned __int64,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<om::String,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<om::Vector,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<TriggerData,unsigned short> > >::~Throw();
-	template<> Throw<Packet<om::DynamicArray<om::Complex,unsigned short> > >::~Throw();
-	template<> void Throw<Packet<om::DynamicArray<bool,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<float,unsigned short> > >::SetNumChannels(unsigned int newCount);
-	template<> void Throw<Packet<om::DynamicArray<EnvelopeData,unsigned short> > >::SetNumChannels(unsigned int newCount);
+	template<> void Throw<Packet<om::DynamicArray<bool,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<unsigned int,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<unsigned __int64,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<om::Vector,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<mgraph::TriggerData,unsigned short> > >::SetNumChannels(unsigned int newCount);
 	template<> void Throw<Packet<om::DynamicArray<om::Complex,unsigned short> > >::SetNumChannels(unsigned int newCount);
-	template<> void Throw<Packet<mgraph::EnvelopeData > >::SetNumChannels(unsigned int newCount);
+	template<> Throw<Packet<mgraph::EnvelopeData> >::Throw(Graph* newGraph, const om::ClassName& newName);
+	template<> Catch<Packet<mgraph::EnvelopeData> >::Catch(Graph* newGraph, const om::ClassName& newName);
+	template<> Catch<Packet<om::DynamicArray<mgraph::EnvelopeData,unsigned short> > >::Catch(Graph* newGraph, const om::ClassName& newName);
+	template<> void Throw<Packet<mgraph::EnvelopeData> >::SetNumChannels(unsigned int newCount);
+	template<> void Throw<Packet<om::DynamicArray<mgraph::EnvelopeData,unsigned short> > >::SetNumChannels(unsigned int newCount);
 }
 
 #endif
