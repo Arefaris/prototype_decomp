@@ -642,7 +642,24 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x618 - sizeof(proto::FlyingBehaviour)];
+		// 0x103DDCC0 / 0x103DDCE0: the angle as degrees
+		float GetMinAngleToOrient() const;
+		void SetMinAngleToOrient(float degrees);
+
+		unsigned char unknown530[0x535 - sizeof(proto::FlyingBehaviour)];
+		bool canOrientBeforeMoving;  // +0x535
+		unsigned char unknown536[0x5D8 - 0x536];
+		float lookAheadDistance;  // +0x5D8
+		float avoidObstaclesLookAhead;  // +0x5DC
+		float defaultTurnFactor;  // +0x5E0
+		float recoverTurnFactorAcceleration;  // +0x5E4
+		float sprintTurnAccelerationScale;  // +0x5E8
+		float heightMovementScale;  // +0x5EC
+		bool dragBrake;  // +0x5F0
+		bool avoidObstacles;  // +0x5F1
+		float maxMotionAngle;  // +0x5F4
+		float minAngleToOrientCos;  // +0x5F8
+		unsigned char unknownTail[0x618 - 0x5FC];
 	};
 
 	class HunterMovementBehaviour : public proto::MovementBehaviour

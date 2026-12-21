@@ -1,3 +1,4 @@
+#include <math.h>
 #include "code/proto/reflectedstubs.h"
 #include "code/ravenphysics/context.h"
 
@@ -89,6 +90,56 @@ namespace proto
 	// FUNCTION: ENGINE 0x103DB290
 	void Unknown103DB290()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x103DDCC0
+	float HelicopterMovementBehaviour::GetMinAngleToOrient() const
+	{
+		return acosf(minAngleToOrientCos) * 57.295776f;
+	}
+
+	// FUNCTION: ENGINE 0x103DDCE0
+	void HelicopterMovementBehaviour::SetMinAngleToOrient(float degrees)
+	{
+		minAngleToOrientCos = cosf(degrees * 0.017453292f);
+	}
+
+	// FUNCTION: ENGINE 0x103E0990
+	content::MemberList* HelicopterMovementBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<FlyingBehaviour>();
+		static content::BaseClassCasterImpl<FlyingBehaviour, HelicopterMovementBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, bool, 0>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, canOrientBeforeMoving), "canOrientBeforeMoving" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 1>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, lookAheadDistance), "lookAheadDistance" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 2>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, avoidObstaclesLookAhead), "avoidObstaclesLookAhead" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 3>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, defaultTurnFactor), "defaultTurnFactor" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 4>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, recoverTurnFactorAcceleration), "recoverTurnFactorAcceleration" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 5>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, sprintTurnAccelerationScale), "sprintTurnAccelerationScale" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 6>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, heightMovementScale), "heightMovementScale" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, bool, 7>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, dragBrake), "dragBrake" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, bool, 8>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, avoidObstacles), "avoidObstacles" },
+			{ content::GetMemberPrimitiveMetaType<HelicopterMovementBehaviour, float, 9>("p"),
+				ENGINE_OFFSET(HelicopterMovementBehaviour, maxMotionAngle), "maxMotionAngle" },
+			{ content::GetMemberMetaType<HelicopterMovementBehaviour, float>(
+				&HelicopterMovementBehaviour::GetMinAngleToOrient, &HelicopterMovementBehaviour::SetMinAngleToOrient, "p"),
+				0, "minAngleToOrient" }
+		};
+		sList.members = sMembers;
+		sList.count = 11;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x103E3830
@@ -263,3 +314,10 @@ namespace proto
 // FUNCTION: ENGINE 0x103ECB10
 // FUNCTION: ENGINE 0x103ECB50
 // FUNCTION: ENGINE 0x103ECB90
+
+// Kept copies of this unit's member getter and setter classes (content/metatype.h)
+// FUNCTION: ENGINE 0x103DF1C0
+// FUNCTION: ENGINE 0x103DF1E0
+
+// Kept copies
+// FUNCTION: ENGINE 0x103DDDD0
