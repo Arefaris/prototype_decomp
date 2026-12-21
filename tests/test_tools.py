@@ -26,6 +26,7 @@ import coff  # noqa: E402
 import datacheck  # noqa: E402
 import llmdecomp  # noqa: E402
 import objcmp  # noqa: E402
+import reloccheck  # noqa: E402
 import relink  # noqa: E402
 import simindex  # noqa: E402
 import worklist  # noqa: E402
@@ -850,6 +851,47 @@ class AutoClusterTest(unittest.TestCase):
 		self.assertEqual(candidates[0x10001000]["retType"], "void")
 		self.assertEqual(candidates[0x10001010]["retType"], "int")
 		self.assertEqual(candidates[0x10001010]["body"], "{ return 0; }")
+
+
+class RelocCheckTest(unittest.TestCase):
+	class FakeCoff:
+		def __init__(self, relocs):
+			self._relocs = relocs
+
+		def relocations(self, symbol):
+			return self._relocs
+
+	def testRelocatedOffsetsAreTheWordsInsideTheFunction(self):
+		relocated = [0x1000, 0x1004, 0x1010, 0x2000]
+		self.assertEqual(reloccheck.relocatedOffsets(relocated, 0x1000, 0x12), {0, 4, 0x10})
+		self.assertEqual(reloccheck.relocatedOffsets(relocated, 0x1005, 0x10), {0xB})
+		self.assertEqual(reloccheck.relocatedOffsets(relocated, 0x1100, 0x10), set())
+
+	def testOurOffsetsKeepDir32Only(self):
+		# REL32 (a call) is relative and never appears in the base relocation table
+		coff = self.FakeCoff([(1, "?f@@YAXXZ", 0x14), (6, "?g@@3HA", 0x06), (0x40, "?h@@3HA", 0x06)])
+		self.assertEqual(reloccheck.ourOffsets(coff, "?x@@YAXXZ", 0x20), {6})
+
+	def testProblemsReportBothDirections(self):
+		image = bytearray(0x40)
+		image[0x11:0x15] = (0x10D902E5).to_bytes(4, "little")
+		# `mov eax, 0x10D902E5; ret` of ours is a literal, the engine relocates the word
+		found = reloccheck.problems(self.FakeCoff([]), "?f@@YAHXZ", 0x10010, 6, image, 0x10000, [0x10011])
+		self.assertEqual(len(found), 1)
+		self.assertEqual(found[0][0], 1)
+		self.assertIn("hard-coded address", found[0][1])
+		# ours points at a symbol where the engine holds a value
+		found = reloccheck.problems(self.FakeCoff([(4, "??_7X@@6B@", 0x06)]), "??0X@@QAE@XZ", 0x10010, 9,
+			image, 0x10000, [])
+		self.assertEqual(len(found), 1)
+		self.assertIn("??_7X@@6B@", found[0][1])
+		self.assertIn("not an address", found[0][1])
+		# both sides relocate the same word: nothing to report
+		self.assertEqual(reloccheck.problems(self.FakeCoff([(1, "?g@@3HA", 0x06)]), "?f@@YAHXZ", 0x10010, 6,
+			image, 0x10000, [0x10011]), [])
+		# a call is relative on both sides
+		self.assertEqual(reloccheck.problems(self.FakeCoff([(1, "?g@@YAXXZ", 0x14)]), "?f@@YAXXZ", 0x10010, 5,
+			image, 0x10000, []), [])
 
 
 if __name__ == "__main__":
