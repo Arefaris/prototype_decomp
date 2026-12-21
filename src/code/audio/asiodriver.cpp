@@ -1,6 +1,7 @@
 // The audio renderer driver of the ASIO devices (0x10AB91D0 - 0x10ABA600): the slots of the driver class that follow
 // the buffers and the thread the device calls back on.
 #include "code/audio/drivers.h"
+#include "code/om/allocator.h"
 
 // The kernel32 import, declared like the SDK does; the relinker's import libraries name the slot without the decoration
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -23,6 +24,25 @@ namespace audio
 	const char* AsioRendererDriver::Slot1()
 	{
 		return &unknownStatic;
+	}
+
+	// FUNCTION: ENGINE 0x10AB9570
+	const char* AsioRendererDriver::AllocationTag()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AB9800
+	void* AsioRendererDriver::operator new(size_t)
+	{
+		return om::Allocate(AllocationTag(), sizeof(AsioRendererDriver), __alignof(AsioRendererDriver));
+	}
+
+	// FUNCTION: ENGINE 0x10AB99A0
+	AsioRendererDriverModel::AsioRendererDriverModel() :
+		RendererDriverModel(om::String::Wrap("Steinberg ASIO")),
+		unknown10(0)
+	{
 	}
 
 	// FUNCTION: ENGINE 0x10AB9340
@@ -62,5 +82,88 @@ namespace audio
 	void AsioRendererDriver::SetNumberOfChannels(unsigned int newNumberOfChannels)
 	{
 		RendererDriver::SetNumberOfChannels(outputChannels);
+	}
+
+	// FUNCTION: ENGINE 0x10AB9B00
+	void AsioRendererDriver::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(AsioRendererDriver), __alignof(AsioRendererDriver));
+	}
+
+	// FUNCTION: ENGINE 0x10AB9170
+	void* Unknown10AB9170(unsigned int size)
+	{
+		return om::AllocateTracked("asio allocation", size, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10AB96C0
+	void __stdcall Unknown10AB96C0(void* memory, unsigned int count)
+	{
+		om::Release(memory, count * 4, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10AB97A0
+	void __stdcall Unknown10AB97A0(void* memory, unsigned int count)
+	{
+		om::Release(memory, count * 12, 4);
+	}
+
+	// FUNCTION: ENGINE 0x10AB9660
+	void __stdcall Unknown10AB9660(void** destination, unsigned int count, void* const& value)
+	{
+		for (unsigned int i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) void*(value);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10AB9690
+	void __stdcall Unknown10AB9690(void** destination, void** source, unsigned int count)
+	{
+		for (unsigned int i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) void*(source[i]);
+			}
+		}
+	}
+
+	// The pair a driver is handed to (the ctor and the release of its array, names guessed)
+	struct Unknown10AB91A0
+	{
+		Unknown10AB91A0(RendererDriver* newDriver);
+
+		RendererDriver* driver;  // 0
+		unsigned int userData;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10AB91A0
+	Unknown10AB91A0::Unknown10AB91A0(RendererDriver* newDriver)
+	{
+		driver = newDriver;
+		userData = newDriver->GetUserData();
+		if (userData != 0)
+		{
+			driver->ClearUserData();
+		}
+	}
+
+	struct Unknown10AB9890
+	{
+		void ReleaseArray();
+
+		void* data;  // 0
+		unsigned int unknown4;
+		unsigned int count;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x10AB9890
+	void Unknown10AB9890::ReleaseArray()
+	{
+		om::Release(data, count * 4, 4);
 	}
 }

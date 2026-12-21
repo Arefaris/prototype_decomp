@@ -307,6 +307,9 @@ namespace audio
 		virtual void SetNumberOfChannels(unsigned int newNumberOfChannels);
 		// 0x10AB9360: the device changed its sample rate (a callback of the device library)
 		static void __cdecl SampleRateDidChange(double newSampleRate);
+		static void* operator new(size_t size);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		// 0x11327690 (name guessed): the driver the device calls back
 		static AsioRendererDriver* current;
@@ -327,6 +330,30 @@ namespace audio
 		double deviceSampleRate;  // 0xE8
 		char unknownF0[8];
 		unsigned long threadId;  // 0xF8
+	};
+
+	// The model of the ASIO drivers (RTTI: audio::AsioRendererDriverModel)
+	class AsioRendererDriverModel : public RendererDriverModel
+	{
+	public:
+		// 0x10AB99A0
+		AsioRendererDriverModel();
+		virtual void CreateDriver(RenderDriverModelHarness* harness);
+		virtual void Slot1();
+
+		void* unknown10;  // 0x10
+	};
+
+	// The model of the DirectSound drivers (RTTI: audio::DirectSoundRendererDriverModel)
+	class DirectSoundRendererDriverModel : public RendererDriverModel
+	{
+	public:
+		// 0x10ABF6F0
+		DirectSoundRendererDriverModel();
+		virtual void CreateDriver(RenderDriverModelHarness* harness);
+		virtual void Slot1();
+
+		void* unknown10;  // 0x10
 	};
 
 	// The driver of the kernel streaming devices (names of the accessors guessed)
@@ -388,6 +415,8 @@ namespace audio
 		class Thread : public om::Thread
 		{
 		public:
+			// 0x10ABD030
+			explicit Thread(DirectSoundRendererDriverImpl* newDriver);
 			virtual void Run();
 
 			DirectSoundRendererDriverImpl* driver;  // 0xCC
