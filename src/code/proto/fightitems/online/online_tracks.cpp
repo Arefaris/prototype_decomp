@@ -1,5 +1,6 @@
 // Fight items of the online group: OnlineFlagPlayerDeathTrack, OnlineSetPairingVolumeStateTrack, OnlineSetRespawnStateTrack, OnlineSyncLocalWorldCellStreamingTrack (unit 0x10267A90 - 0x102689E0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/online/online_tracks.h"
+#include "code/proto/fightitems/online/online_conditions.h"
 
 namespace proto
 {
@@ -377,6 +378,22 @@ namespace proto
 			}
 
 
+			// FUNCTION: ENGINE 0x10265B40
+			OnlineSetRespawnStateAction::~OnlineSetRespawnStateAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10265FA0
+			OnlineSetRespawnStateAction::OnlineSetRespawnStateAction(OnlineSetRespawnStateTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack)
+			{
+				target = FindPlayerHandle(newTarget, link.Get()->GetPlayer());
+			}
+
+			// FUNCTION: ENGINE 0x10265760
+			OnlineSyncLocalWorldCellStreamingAction::~OnlineSyncLocalWorldCellStreamingAction()
+			{
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<OnlineFlagPlayerDeathTrack>;
 			template class fight::TrackFactoryTemplate<OnlineFlagPlayerDeathTrack>;
@@ -478,3 +495,5 @@ namespace proto
 // FUNCTION: ENGINE 0x10268940
 // FUNCTION: ENGINE 0x10268990
 // FUNCTION: ENGINE 0x10266180
+// FUNCTION: ENGINE 0x10266030
+// FUNCTION: ENGINE 0x10265910

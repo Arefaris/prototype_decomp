@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/scenario/scenariodata.h"
+#include "code/proto/fightitems/scenario/scenario_statemachinestart.h"
 
 namespace proto
 {
@@ -55,8 +56,12 @@ namespace proto
 			public:
 				// 0x101D7E80
 				StateMachineStopAction(StateMachineStopTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner);
+				// 0x101D7D40
+				virtual ~StateMachineStopAction();
 
-				unsigned char unknown1C[0x14];  // +0x1C
+				core::Link<StateMachineStopTrack> link;  // +0x1C
+				core::IRefCount* ownerRef;                // +0x28
+				core::IRefCount* listenerRef;             // +0x2C
 			};
 
 			extern fight::Property** gStateMachineStopTrackProperties;

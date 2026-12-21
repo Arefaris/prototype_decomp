@@ -8,6 +8,7 @@
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 #include "code/proto/fightitems/online/onlinedata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -102,6 +103,10 @@ namespace proto
 				// The members the properties write
 				bool SetPlayer(int newValue);
 				bool SetState(int newValue);
+				int GetPlayer() const
+				{
+					return player;
+				}
 
 				// The property list, built once and freed again
 				static void RegisterProperties();
@@ -171,9 +176,11 @@ namespace proto
 			public:
 				// 0x10265FA0
 				OnlineSetRespawnStateAction(OnlineSetRespawnStateTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x10265B40
+				virtual ~OnlineSetRespawnStateAction();
 
 				core::Link<OnlineSetRespawnStateTrack> link;  // +0x1C
-				unsigned char unknown28[0x4];
+				engine::GameObjectHandle target;  // +0x28
 			};
 
 			// RTTI: proto::fightitems::online::OnlineSyncLocalWorldCellStreamingAction (0x2C bytes; base fight::Action)
@@ -182,6 +189,8 @@ namespace proto
 			public:
 				// 0x10265BC0
 				explicit OnlineSyncLocalWorldCellStreamingAction(engine::GameObjectHandle newTarget);
+				// 0x10265760
+				virtual ~OnlineSyncLocalWorldCellStreamingAction();
 
 				engine::GameObjectHandle target;  // +0x1C
 				unsigned int unknown20;  // +0x20

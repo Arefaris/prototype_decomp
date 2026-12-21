@@ -8,6 +8,7 @@
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 #include "code/proto/fightitems/playback/playbackdata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -177,9 +178,13 @@ namespace proto
 			class ManageLifetimeAction : public fight::Action
 			{
 			public:
-				ManageLifetimeAction(ManageLifetimeTrack* track, engine::GameObjectHandle target);
+				// 0x1025B200
+				ManageLifetimeAction(ManageLifetimeTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x10259CD0
+				virtual ~ManageLifetimeAction();
 
-				unsigned char unknown1C[0x10];
+				core::Link<ManageLifetimeTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
 			};
 
 			// ---- actions end

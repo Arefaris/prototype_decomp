@@ -1132,6 +1132,14 @@ namespace proto
 				// Getters of the members (the engine keeps their copies)
 				bool GetUseLocalSpace() const;
 				int GetGrabbingPlayer() const;
+				int GrabbingPlayerInline() const
+				{
+					return grabbingPlayer;
+				}
+				int GrabbedPlayerInline() const
+				{
+					return grabbedPlayer;
+				}
 				int GetGrabbedPlayer() const;
 				int GetActionOnEnd() const;
 				const fight::Name& GetGrabSlot() const;
@@ -1621,8 +1629,12 @@ namespace proto
 			public:
 				// 0x100C8750
 				GrabPlayerAction(GrabPlayerTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x100C6560
+				virtual ~GrabPlayerAction();
 
-				unsigned char unknown1C[0x14];
+				core::Link<GrabPlayerTrack> link;  // +0x1C
+				engine::GameObjectHandle grabbingObject;  // +0x28
+				engine::GameObjectHandle grabbedObject;  // +0x2C
 			};
 
 			// RTTI: proto::fightitems::motion::GrabSlotDetachThrowAction (0x78 bytes); its constructor stays the engine's
