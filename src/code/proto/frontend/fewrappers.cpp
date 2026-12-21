@@ -681,15 +681,21 @@ namespace proto
 	public:
 		// 0x104AB820: the step of the screen for the value (name guess)
 		void Unknown104AB820(bool value);
+		// 0x104AB600: the screen's step that starts the pause menu's sounds (name unknown)
+		void Unknown104AB600();
 		// 0x104AB640: the screen's step for its mode (name unknown)
 		void Unknown104AB640();
 		// 0x104ABC60: the screen's step that brings the pause menu's sounds back (name unknown)
 		void Unknown104ABC60();
+		// 0x104AAF60 (371 bytes): the screen's step for the mode it is set to (name unknown)
+		void Unknown104AAF60(int mode);
 		// 0x104AB660 (322 bytes) and 0x104AB550 (name unknown): the screen's step for its state and its step for the sounds
 		void Unknown104AB660();
 		void Unknown104AB550();
 
-		unsigned char unknown0[0xB];
+		unsigned char unknown0[4];
+		int unknown4;  // +4: the mode the screen is in (name guess)
+		unsigned char unknown8[3];
 		bool unknownB;  // +0xB: the flag Unknown104ABC60 sets (name guess)
 	};
 
@@ -733,6 +739,34 @@ namespace engine
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x104AB600
+	void HudScreen::Unknown104AB600()
+	{
+		GetPauseMenuState()->Unknown1049BAF0();
+		unknownB = true;
+		if (unknown4 == 3)
+		{
+			Unknown104AAF60(4);
+		}
+		else
+		{
+			Unknown104AAF60(10);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x104AB640
+	void HudScreen::Unknown104AB640()
+	{
+		if (unknown4 == 3)
+		{
+			Unknown104AAF60(4);
+		}
+		else
+		{
+			Unknown104AAF60(1);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x104ABC60
 	void HudScreen::Unknown104ABC60()
 	{
