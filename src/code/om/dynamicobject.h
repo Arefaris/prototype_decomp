@@ -41,10 +41,7 @@ namespace om
 		static void Create();
 		static void Destroy();
 		// 0x105C15C0 / 0x105C1220 / 0x105C1290
-		static void* operator new(size_t)
-		{
-			return Allocate(AllocationTag(), sizeof(PropertyFactories), __alignof(PropertyFactories));
-		}
+		static void* operator new(size_t);
 		static void operator delete(void* memory)
 		{
 			Release(memory, sizeof(PropertyFactories), __alignof(PropertyFactories));

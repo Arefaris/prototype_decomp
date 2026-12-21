@@ -11,6 +11,12 @@ namespace om
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x105C15C0
+	inline void* PropertyFactories::operator new(size_t)
+	{
+		return Allocate(AllocationTag(), sizeof(PropertyFactories), __alignof(PropertyFactories));
+	}
+
 	// FUNCTION: ENGINE 0x105C1660
 	void PropertyFactories::Create()
 	{
