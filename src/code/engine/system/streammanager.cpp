@@ -2,12 +2,15 @@
 #include "code/engine/system/streammanager.h"
 
 #include "code/core/heap.h"
+#include "code/engine/system/streamdriverbehaviour.h"
 #include "code/engine/fight/trackfactory.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/system/streampackage.h"
 #include "code/engine/system/streamtrigger.h"
 #include "code/engine/system/tagset.h"
 #include "code/math/vector.h"
+#include "code/proto/render/midgroundmanager.h"
+#include "code/pure3d/context.h"
 #include <new>
 
 namespace engine
@@ -36,6 +39,12 @@ namespace engine
 			manager->unknown114 = 2;
 			break;
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1082BF40
+	void Unknown1082BF40()
+	{
+		gStreamManager->transitionPriority = 0xFFFF;
 	}
 
 	// FUNCTION: ENGINE 0x1082BEE0
@@ -666,6 +675,16 @@ namespace proto
 		group->Create(0, false);
 		engine::gStreamManager->slotGroups.PushBack(group);
 		return group;
+	}
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1082E3F0
+	void RegisterSlotGroup(StreamSlotGroup* group)
+	{
+		gStreamManager->slotGroupMap->Insert(((pure3d::ContextName*)&group->name)->GetHash(),
+			(engine::render::Drawable*)group);
 	}
 }
 

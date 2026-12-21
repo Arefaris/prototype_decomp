@@ -860,6 +860,9 @@ namespace pure3d
 		void SetBit(int bit, bool on);
 		// 0x10433DA0 (another unit's copy)
 		bool Test(int bit);
+		// 0x102CC2A0 / 0x102CC2C0: set / clear the bit in the word (name guess)
+		void Unknown102CC2A0(int bit);
+		void Unknown102CC2C0(int bit);
 
 		int bits;
 	};

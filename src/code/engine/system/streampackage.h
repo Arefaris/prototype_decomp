@@ -22,6 +22,11 @@ namespace fight
 	class TrackRegistry;
 }
 
+namespace proto
+{
+	class MidgroundMap;
+}
+
 namespace engine
 {
 	class StreamPackage;
@@ -259,7 +264,9 @@ namespace engine
 		container::ArrayDynamicStatic<StreamPackage*, StreamAllocator> activePackages;  // +0xC8
 		// The slot heap handles that are free (AllocateSlotHandle takes the last, FreeSlotHandle puts one back)
 		container::ArrayDynamicStatic<int, StreamAllocator> freeSlotHandles;  // +0xD8
-		unsigned char unknownE8[0xF0 - 0xE8];
+		// The map the slot groups are registered in under the hash of their name (name guess)
+		proto::MidgroundMap* slotGroupMap;  // +0xE8
+		unsigned char unknownEC[4];        // +0xEC
 		// The packages that are known (Register adds one, 0x1082D080)
 		container::ArrayDynamicStatic<StreamPackage*, StreamAllocator> knownPackages;
 		unsigned char unknown100[4];

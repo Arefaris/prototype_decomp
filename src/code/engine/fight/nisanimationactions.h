@@ -28,6 +28,9 @@ namespace engine
 	public:
 		// 0x108A7450: takes a sequence node
 		void Unknown108A7450(fight::Branch* node);
+
+		unsigned char unknown0[0xB8];
+		fight::Branch* sequence;  // +0xB8: the branch of the sequence the handler runs (name guess)
 	};
 
 	// 0x108A8210: the inventory of an owner that is a game object (null for any other owner)

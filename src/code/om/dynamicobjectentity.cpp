@@ -134,6 +134,16 @@ namespace om
 
 namespace om
 {
+	// FUNCTION: ENGINE 0x105C1F10
+	void StopContent()
+	{
+		EntityTypeBase* type = FindEntityType(typeid(om::DynamicObjectEntity));
+		if (type != 0)
+		{
+			delete type;
+		}
+	}
+
 	// FUNCTION: ENGINE 0x105C2000
 	template MetaClassBase* GetCachedClass<om::DynamicObjectEntity>();
 

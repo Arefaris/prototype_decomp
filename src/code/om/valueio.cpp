@@ -1113,6 +1113,35 @@ namespace om
 		new TextNode(text, number);
 	}
 
+	// FUNCTION: ENGINE 0x105B84A0
+	// EQUIVALENT: the same operations in the same order; the compiler gives the digits pointer and the number's high
+	// half the registers the other way round (87.4 %)
+	bool ReadText(const TextValue* text, unsigned __int64* value)
+	{
+		TextValue* node = text->children.First();
+		if (node == 0)
+		{
+			return false;
+		}
+		const char* digits = node->text.data;
+		unsigned __int64 number = 0;
+		if (digits != gEmptyStringData && *digits != 0)
+		{
+			do
+			{
+				char character = *digits;
+				if (character < '0' || character > '9')
+				{
+					return false;
+				}
+				number = number * 10 + (character - '0');
+				++digits;
+			} while (*digits != 0);
+		}
+		*value = number;
+		return true;
+	}
+
 #ifdef NONMATCHING
 	// 0x105B7B90: reverses the bytes of a value (the start in ecx, the size in eax)
 	static void ReverseBytes(int size, char* data)

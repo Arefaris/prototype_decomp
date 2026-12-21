@@ -24,6 +24,12 @@ namespace mgraph
 		engine::gTreeHeadObject11.Erase(node);
 	}
 
+	// FUNCTION: ENGINE 0x10AD31E0
+	void RegisterPinDataType(PinDataTypeBase* dataType)
+	{
+		engine::gTreeHeadObject11.InsertPinDataTypeKey(dataType);
+	}
+
 	// FUNCTION: ENGINE 0x10AD2F00
 	// NONMATCHING: shrink-wrap: the engine saves ebx, esi and edi before the first lookup, ours behind the first test (63.3 %)
 #ifdef NONMATCHING
