@@ -61,7 +61,7 @@ namespace proto
 		return unknown7C;
 	}
 
-<	// FUNCTION: ENGINE 0x103512E0
+	// FUNCTION: ENGINE 0x103512E0
 	void Unknown103512E0()
 	{
 	}
@@ -70,9 +70,5 @@ namespace proto
 	bool ChaseCamera::Slot4()
 	{
 		return unknownD1;
-	}
-}
-unknownD1;
->>>>>>> oc/part3
 	}
 }
