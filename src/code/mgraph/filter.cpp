@@ -41,6 +41,23 @@ namespace mgraph
 	void Unknown10B708F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10B70880
+	int Unknown10B70880()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B70890
+	void Unknown10B70890()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B708E0
+	int Unknown10B708E0()
+	{
+		return 0;
+	}
 }
 
 using namespace om;

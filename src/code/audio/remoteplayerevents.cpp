@@ -59,3 +59,9 @@ template class audio::RemotePlayerEvent_Param1<const om::DynamicArray<om::Name<o
 // FUNCTION: ENGINE 0x104A5750
 // FUNCTION: ENGINE 0x104A5780
 // FUNCTION: ENGINE 0x104A57B0
+
+
+// FUNCTION: ENGINE 0x104A2D00
+void Unknown104A2D00()
+{
+}

@@ -66,3 +66,10 @@ SurfaceDefinition::~SurfaceDefinition()
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x10911550
+
+
+// FUNCTION: ENGINE 0x10911650
+int Unknown10911650()
+{
+	return 4;
+}

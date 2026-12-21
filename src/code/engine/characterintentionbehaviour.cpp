@@ -60,6 +60,11 @@ namespace engine
 	void Unknown1091C700()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1091C850
+	void Unknown1091C850()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

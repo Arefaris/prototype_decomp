@@ -36,3 +36,9 @@ template void engine::LuaScriptManager::RegisterMethod<proto::AchievementsManage
 // FUNCTION: ENGINE 0x10594980
 // FUNCTION: ENGINE 0x10594DA0
 // FUNCTION: ENGINE 0x10594E00
+
+
+// FUNCTION: ENGINE 0x10594860
+void Unknown10594860()
+{
+}

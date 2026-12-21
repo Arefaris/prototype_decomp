@@ -121,6 +121,16 @@ namespace proto
 	WeaponConfigurationBehaviour::~WeaponConfigurationBehaviour()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104756F0
+	void Unknown104756F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10475A00
+	void Unknown10475A00()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

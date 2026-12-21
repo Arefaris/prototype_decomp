@@ -274,6 +274,11 @@ namespace pure3d
 			vertex.PushBack(sorted[i].light);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10717AF0
+	void Unknown10717AF0()
+	{
+	}
 }
 
 // The sort of the selected vertex lights is the toolchain's <algorithm> for LightDistance*; the unit keeps every instance of

@@ -815,6 +815,11 @@ namespace engine
 	void Unknown107FB010()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107FB350
+	void Unknown107FB350()
+	{
+	}
 }
 
 namespace engine

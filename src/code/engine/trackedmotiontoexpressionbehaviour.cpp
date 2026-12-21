@@ -48,6 +48,11 @@ namespace engine
 	void Unknown1092A5F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1092A730
+	void Unknown1092A730()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

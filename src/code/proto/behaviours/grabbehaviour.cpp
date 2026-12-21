@@ -370,6 +370,16 @@ namespace proto
 	void Unknown102C6B70()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102C76A0
+	void Unknown102C76A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102C82E0
+	void Unknown102C82E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

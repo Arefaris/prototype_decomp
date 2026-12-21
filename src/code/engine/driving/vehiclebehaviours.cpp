@@ -124,6 +124,11 @@ namespace engine
 		{
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1091D680
+	void Unknown1091D680()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

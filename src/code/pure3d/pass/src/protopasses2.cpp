@@ -639,6 +639,11 @@ namespace pure3d
 	void Unknown10771E90()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10770400
+	void Unknown10770400()
+	{
+	}
 }
 
 // ---- the instances of the parameter handlers ----

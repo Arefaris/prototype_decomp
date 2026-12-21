@@ -99,6 +99,11 @@ namespace proto
 		sList.count = 20;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102C3740
+	void Unknown102C3740()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

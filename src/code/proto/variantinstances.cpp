@@ -165,3 +165,27 @@ template ValueVariant& ValueVariant::operator=<bool>(const bool&);
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x100F8350
+
+
+// FUNCTION: ENGINE 0x1037BEC0
+void Unknown1037BEC0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037BF50
+void Unknown1037BF50()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037EB60
+void Unknown1037EB60()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037FD60
+void Unknown1037FD60()
+{
+}

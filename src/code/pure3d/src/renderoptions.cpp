@@ -199,6 +199,16 @@ namespace pure3d
 	void Unknown1074E060()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1074E070
+	void Unknown1074E070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074E120
+	void Unknown1074E120()
+	{
+	}
 }
 
 // ---- the instances of the parameter handler ----

@@ -79,3 +79,9 @@ template void engine::LuaScriptManager::RegisterMethod<proto::SaveGameManager, v
 // FUNCTION: ENGINE 0x10484EB0
 // FUNCTION: ENGINE 0x10484F40
 // FUNCTION: ENGINE 0x10484FA0
+
+
+// FUNCTION: ENGINE 0x10483500
+void Unknown10483500()
+{
+}

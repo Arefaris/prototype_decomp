@@ -113,6 +113,11 @@ namespace proto
 		*(math::Vector*)((char*)message + 0xC) = *reinterpret_cast<math::Vector*>((char*)this + 0x9c);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1006AA00
+	void Unknown1006AA00()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

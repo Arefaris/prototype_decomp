@@ -146,3 +146,15 @@ template void engine::LuaScriptManager::RegisterMethod<proto::UnlockablesManager
 // FUNCTION: ENGINE 0x1057C9B0
 // FUNCTION: ENGINE 0x1057CA20
 // FUNCTION: ENGINE 0x1057CA80
+
+
+// FUNCTION: ENGINE 0x1057B290
+void Unknown1057B290()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1057BAF0
+void Unknown1057BAF0()
+{
+}

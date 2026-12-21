@@ -93,3 +93,9 @@ void GMemory::FreeAligned(void* block)
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10959480
 // FUNCTION: ENGINE 0x109600F0
+
+
+// FUNCTION: ENGINE 0x109594D0
+void Unknown109594D0()
+{
+}

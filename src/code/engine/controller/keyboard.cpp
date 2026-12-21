@@ -52,6 +52,11 @@ namespace engine
 		}
 #endif
 	}
+
+	// FUNCTION: ENGINE 0x108A1F50
+	void Unknown108A1F50()
+	{
+	}
 }
 
 typedef engine::controller::KeyMap KeyMapType;

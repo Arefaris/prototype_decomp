@@ -378,6 +378,31 @@ namespace proto
 	{
 		DisguiseConfig config;
 	}
+
+	// FUNCTION: ENGINE 0x103D14C0
+	void Unknown103D14C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103D1540
+	void Unknown103D1540()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103D15D0
+	void Unknown103D15D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103D1650
+	void Unknown103D1650()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103D16D0
+	void Unknown103D16D0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -23,6 +23,11 @@ namespace proto
 	void Unknown102B4290()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102B2390
+	void Unknown102B2390()
+	{
+	}
 }
 
 namespace proto

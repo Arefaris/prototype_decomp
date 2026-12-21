@@ -132,6 +132,16 @@ namespace pure3d
 	void Unknown107B26D0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107ADA50
+	void Unknown107ADA50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107AEA40
+	void Unknown107AEA40()
+	{
+	}
 }
 
 
