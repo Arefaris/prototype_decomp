@@ -49,6 +49,23 @@ namespace engine
 	}
 #endif
 
+	// 0x108A5B00: other unit's (the engine's own copy), writes the time stamp of the day into a 32 byte buffer
+	void __stdcall FormatTimeStamp(char* buffer);
+
+	// FUNCTION: ENGINE 0x108A5E70
+	bool GameDBStorage::SlotA(int a)
+	{
+		if (timestampSubject != 0)
+		{
+			char buffer[0x20] = {};
+			FormatTimeStamp(buffer);
+			core::Name<core::CaseSensitiveKey> name("OLS_Profile_TimeStamp", true);
+			gGameDatabase->SetString(name, a, buffer, 0);
+			return true;
+		}
+		return false;
+	}
+
 	// FUNCTION: ENGINE 0x108A5EF0
 	void GameDBStorage::ObserveTimestamp()
 	{
