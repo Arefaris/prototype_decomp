@@ -62,6 +62,42 @@ namespace engine
 			list.end = list.begin;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10849830
+	int Unknown10849830()
+	{
+		return 12288;
+	}
+
+	// FUNCTION: ENGINE 0x10849910
+	void Unknown10849910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10849920
+	void Unknown10849920()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10849930
+	void Unknown10849930()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1084A2E0
+	void Unknown1084A2E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1084A2F0
+	void Unknown1084A2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1084A300
+	void Unknown1084A300()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

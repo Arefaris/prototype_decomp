@@ -145,6 +145,61 @@ namespace proto
 	void Unknown1040BBF0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102EF840
+	void Unknown102EF840()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102EF8C0
+	void Unknown102EF8C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102EFA00
+	void Unknown102EFA00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102EFA10
+	void Unknown102EFA10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102EFD60
+	void Unknown102EFD60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F00E0
+	void Unknown102F00E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F0960
+	void Unknown102F0960()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BAD0
+	void Unknown1040BAD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040C210
+	void Unknown1040C210()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10410C80
+	void Unknown10410C80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10410D00
+	void Unknown10410D00()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

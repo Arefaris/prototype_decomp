@@ -330,6 +330,63 @@ namespace engine
 		}
 		return Add(localized, type, speaker, duration);
 	}
+
+	// FUNCTION: ENGINE 0x10878730
+	void Unknown10878730()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108788B0
+	void Unknown108788B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108772A0
+	const char* Unknown108772A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108772B0
+	const char* Unknown108772B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108772C0
+	const char* Unknown108772C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108788C0
+	const char* Unknown108788C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108788F0
+	const char* Unknown108788F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10878900
+	const char* Unknown10878900()
+	{
+		return "";
+	}
+
+
+	// FUNCTION: ENGINE 0x10878980
+	void Unknown10878980()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A7F0
+	void Unknown10D8A7F0()
+	{
+	}
 }
 
 namespace engine

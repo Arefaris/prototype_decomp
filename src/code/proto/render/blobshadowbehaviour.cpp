@@ -89,6 +89,33 @@ namespace proto
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102E0280
+	int Unknown102E0280()
+	{
+		return 17;
+	}
+
+	// FUNCTION: ENGINE 0x102E06F0
+	int Unknown102E06F0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x102E0D90
+	void Unknown102E0D90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E0DF0
+	void Unknown102E0DF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E0E00
+	void Unknown102E0E00()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

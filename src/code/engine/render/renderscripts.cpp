@@ -144,6 +144,41 @@ namespace engine
 			manager->RegisterCFunction("debugdraw_GetLayers", ScriptDebugDrawGetLayers);
 			manager->ClearOwner();
 		}
+
+		// FUNCTION: ENGINE 0x10853200
+		int Unknown10853200()
+		{
+			return 0;
+		}
+
+		// FUNCTION: ENGINE 0x108531F0
+		const char* Unknown108531F0()
+		{
+			return "";
+		}
+
+		// FUNCTION: ENGINE 0x10853210
+		const char* Unknown10853210()
+		{
+			return "";
+		}
+
+
+		// FUNCTION: ENGINE 0x10853220
+		void Unknown10853220()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10853230
+		void Unknown10853230()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10853240
+		bool Unknown10853240()
+		{
+			return false;
+		}
 	}
 }
 

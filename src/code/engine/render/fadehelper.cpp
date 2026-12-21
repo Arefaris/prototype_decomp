@@ -163,6 +163,38 @@ namespace engine
 				}
 			}
 		}
+
+		// FUNCTION: ENGINE 0x108FD960
+		void Unknown108FD960()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108FD970
+		void Unknown108FD970()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108FD980
+		void Unknown108FD980()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108FD9A0
+		void Unknown108FD9A0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108FD9B0
+		int Unknown108FD9B0()
+		{
+			return 0;
+		}
+
+		// FUNCTION: ENGINE 0x108FD9C0
+		int Unknown108FD9C0()
+		{
+			return 2;
+		}
 	}
 }
 

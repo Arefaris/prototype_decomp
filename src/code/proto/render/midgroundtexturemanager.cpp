@@ -123,6 +123,36 @@ namespace proto
 		manager->Unregister(this);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x104D7440
+	void Unknown104D7440()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104D7450
+	void Unknown104D7450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104D7650
+	void Unknown104D7650()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104D84F0
+	void Unknown104D84F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10567650
+	void Unknown10567650()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10567660
+	void Unknown10567660()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x10567920

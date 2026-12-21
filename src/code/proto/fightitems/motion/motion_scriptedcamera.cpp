@@ -451,6 +451,32 @@ namespace proto
 			{
 				return *(int*)((char*)this + 0x0);
 			}
+
+			// FUNCTION: ENGINE 0x1035EFF0
+			bool Unknown1035EFF0()
+			{
+				return false;
+			}
+
+			// FUNCTION: ENGINE 0x1035F000
+			void Unknown1035F000()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1035F0C0
+			void Unknown1035F0C0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1035F180
+			void Unknown1035F180()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1035F190
+			void Unknown1035F190()
+			{
+			}
 		}
 	}
 }

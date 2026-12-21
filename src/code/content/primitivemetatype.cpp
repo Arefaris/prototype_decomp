@@ -10,6 +10,56 @@ namespace content
 	template class PrimitiveMetaTypeImpl<int>;
 	template class PrimitiveMetaTypeImpl<unsigned int>;
 	template class PrimitiveMetaTypeImpl<bool>;
+
+	// FUNCTION: ENGINE 0x10060E60
+	bool Unknown10060E60()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10060E70
+	float Unknown10060E70()
+	{
+		return 0.0f;
+	}
+
+	// FUNCTION: ENGINE 0x10065080
+	int Unknown10065080()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1007A900
+	void Unknown1007A900()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007A910
+	void Unknown1007A910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007A970
+	void Unknown1007A970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007A980
+	void Unknown1007A980()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007A9C0
+	int Unknown1007A9C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1007A9D0
+	int Unknown1007A9D0()
+	{
+		return 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

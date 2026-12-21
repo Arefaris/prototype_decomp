@@ -50,6 +50,56 @@ namespace proto
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102DEDB0
+	void Unknown102DEDB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEE30
+	void Unknown102DEE30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEEB0
+	void Unknown102DEEB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEEE0
+	void Unknown102DEEE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEEF0
+	void Unknown102DEEF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEF00
+	void Unknown102DEF00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DEFA0
+	void Unknown102DEFA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DF5A0
+	void Unknown102DF5A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DF6D0
+	void Unknown102DF6D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DF6E0
+	void Unknown102DF6E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

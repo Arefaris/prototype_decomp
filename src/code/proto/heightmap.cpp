@@ -403,6 +403,26 @@ namespace proto
 		return true;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10395BF0
+	void Unknown10395BF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10395C00
+	void Unknown10395C00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10395C30
+	void Unknown10395C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10396170
+	void Unknown10396170()
+	{
+	}
 }
 
 

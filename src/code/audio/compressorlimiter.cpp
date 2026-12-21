@@ -221,6 +221,38 @@ namespace audio
 			command->unknownA4 = unknown44;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x105C5420
+	void Unknown105C5420()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C54D0
+	const char* Unknown105C54D0()
+	{
+		return "";
+	}
+
+
+	// FUNCTION: ENGINE 0x105C5DB0
+	void Unknown105C5DB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5DD0
+	void Unknown105C5DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5E40
+	void Unknown105C5E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C5F00
+	void Unknown105C5F00()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x105C4010

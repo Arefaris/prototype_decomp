@@ -180,6 +180,60 @@ namespace audio
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x105C6D30
+	void Unknown105C6D30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105C6D50
+	const char* Unknown105C6D50()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C6D60
+	const char* Unknown105C6D60()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C6DE0
+	const char* Unknown105C6DE0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C6E80
+	const char* Unknown105C6E80()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C6F80
+	const char* Unknown105C6F80()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105C6F90
+	const char* Unknown105C6F90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAE370
+	const char* Unknown10AAE370()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAF630
+	const char* Unknown10AAF630()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

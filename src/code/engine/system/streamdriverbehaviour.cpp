@@ -314,6 +314,41 @@ namespace engine
 		UpdateStreamTransition(&wanted, &current, &transitioning, restricted);
 		last = found;
 	}
+
+	// FUNCTION: ENGINE 0x10899A40
+	void Unknown10899A40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899BD0
+	void Unknown10899BD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899C40
+	void Unknown10899C40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899C70
+	void Unknown10899C70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899CB0
+	void Unknown10899CB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899CC0
+	void Unknown10899CC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10899CD0
+	void Unknown10899CD0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

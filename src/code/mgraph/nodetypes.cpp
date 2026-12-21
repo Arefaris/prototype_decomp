@@ -2977,6 +2977,42 @@ namespace mgraph
 	template void mgraph::NodeType<mgraph::ListEntry<mgraph::EnvelopeData> >::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B52680
 	template void mgraph::NodeType<mgraph::Switch<mgraph::Packet<mgraph::EnvelopeData> > >::RegisterDerived(mgraph::NodeTypeBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B05F20
+	const char* Unknown10B05F20()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0AA10
+	const char* Unknown10B0AA10()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0B1A0
+	const char* Unknown10B0B1A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B528D0
+	const char* Unknown10B528D0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B52D40
+	const char* Unknown10B52D40()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B531C0
+	const char* Unknown10B531C0()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

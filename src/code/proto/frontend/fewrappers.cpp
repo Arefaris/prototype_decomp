@@ -746,6 +746,45 @@ namespace engine
 	void Unknown104AC140()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104B1400
+	bool Unknown104B1400()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104B14A0
+	void Unknown104B14A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104B14F0
+	void Unknown104B14F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104B1520
+	void Unknown104B1520()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104C7AE0
+	void Unknown104C7AE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104C7890
+	const char* Unknown104C7890()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x104C78A0
+	const char* Unknown104C78A0()
+	{
+		return "";
+	}
+
 }
 
 namespace proto

@@ -74,6 +74,41 @@ namespace ravenphysics
 		return count;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x106D7840
+	void Unknown106D7840()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7850
+	void Unknown106D7850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7860
+	void Unknown106D7860()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7870
+	void Unknown106D7870()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7AD0
+	void Unknown106D7AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7AE0
+	void Unknown106D7AE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106D7AF0
+	void Unknown106D7AF0()
+	{
+	}
 }
 
 // The unit's instances of StackAllocator::AllocArray

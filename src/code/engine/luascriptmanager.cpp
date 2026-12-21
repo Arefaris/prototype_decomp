@@ -2946,6 +2946,37 @@ namespace engine
 	{
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x10367200
+	void Unknown10367200()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10367220
+	int Unknown10367220()
+	{
+		return 1;
+	}
+
+	// FUNCTION: ENGINE 0x10367230
+	void Unknown10367230()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10367570
+	void Unknown10367570()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10367580
+	void Unknown10367580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10480840
+	void Unknown10480840()
+	{
+	}
 }
 
 template class Function0<const char*>;

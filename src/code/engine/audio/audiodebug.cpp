@@ -42,4 +42,42 @@ namespace engine
 	void Unknown108956F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10895580
+	int Unknown10895580()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10895590
+	void Unknown10895590()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10895630
+	void Unknown10895630()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10895640
+	void Unknown10895640()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10895750
+	void Unknown10895750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10895770
+	const char* Unknown10895770()
+	{
+		return "";
+	}
+
+
+	// FUNCTION: ENGINE 0x108957C0
+	void Unknown108957C0()
+	{
+	}
 }

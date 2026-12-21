@@ -987,6 +987,52 @@ namespace proto
 		engine::scenario::SortListers();
 	}
 
+	// FUNCTION: ENGINE 0x10346B20
+	bool Unknown10346B20()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10347D10
+	void Unknown10347D10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10347D90
+	void Unknown10347D90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10347DC0
+	void Unknown10347DC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10348CA0
+	void Unknown10348CA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103CACA0
+	void Unknown103CACA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103F8B50
+	int Unknown103F8B50()
+	{
+		return 20;
+	}
+
+	// FUNCTION: ENGINE 0x103F8C00
+	void Unknown103F8C00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103F8C10
+	void Unknown103F8C10()
+	{
+	}
 }
 
 namespace engine

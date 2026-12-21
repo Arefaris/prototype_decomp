@@ -63,4 +63,38 @@ namespace audio
 	{
 		RendererDriver::SetNumberOfChannels(outputChannels);
 	}
+
+	// FUNCTION: ENGINE 0x10AB93E0
+	void Unknown10AB93E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB9470
+	void Unknown10AB9470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB9510
+	void Unknown10AB9510()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB9570
+	const char* Unknown10AB9570()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AB97C0
+	const char* Unknown10AB97C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AB97D0
+	const char* Unknown10AB97D0()
+	{
+		return "";
+	}
+
 }

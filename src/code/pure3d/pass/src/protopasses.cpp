@@ -761,6 +761,31 @@ namespace pure3d
 			context->scene = context->views[0].scene;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x107678B0
+	void Unknown107678B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076BE70
+	void Unknown1076BE70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076BE80
+	void Unknown1076BE80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076BE90
+	void Unknown1076BE90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076C640
+	void Unknown1076C640()
+	{
+	}
 }
 
 namespace pure3d

@@ -342,6 +342,38 @@ namespace proto
 	void Unknown10590960()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105853C0
+	void Unknown105853C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10585430
+	void Unknown10585430()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10586010
+	void Unknown10586010()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10591120
+	void Unknown10591120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10590790
+	const char* Unknown10590790()
+	{
+		return "";
+	}
+
+
+	// FUNCTION: ENGINE 0x10591E50
+	void Unknown10591E50()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

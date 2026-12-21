@@ -104,3 +104,78 @@ void Unknown109594D0()
 // FUNCTION: ENGINE 0x10965830
 void GDebugAllocator::Unknown1C()
 {}
+
+
+// FUNCTION: ENGINE 0x10963210
+void Unknown10963210()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10963B70
+float Unknown10963B70()
+{
+	return 0.0f;
+}
+
+
+// FUNCTION: ENGINE 0x10963B80
+float Unknown10963B80()
+{
+	return 0.0f;
+}
+
+
+// FUNCTION: ENGINE 0x10963D90
+void Unknown10963D90()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10963E00
+void Unknown10963E00()
+{
+}
+
+
+// FUNCTION: ENGINE 0x109649C0
+void Unknown109649C0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x109649D0
+void Unknown109649D0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x109649F0
+void Unknown109649F0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x109656A0
+void Unknown109656A0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10966CE0
+void Unknown10966CE0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10967F30
+void Unknown10967F30()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10968AD0
+int Unknown10968AD0()
+{
+	return 0;
+}

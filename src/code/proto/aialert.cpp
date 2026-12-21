@@ -40,4 +40,34 @@ namespace content
 		*values = sAiAlertValues;
 		*count = proto::AIALERT_COUNT;
 	}
+
+	// FUNCTION: ENGINE 0x10360D20
+	void Unknown10360D20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10360D30
+	void Unknown10360D30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10360D40
+	void Unknown10360D40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10360D50
+	void Unknown10360D50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10360D80
+	void Unknown10360D80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10360D90
+	void Unknown10360D90()
+	{
+	}
 }
