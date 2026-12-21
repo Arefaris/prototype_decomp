@@ -55,6 +55,11 @@ SKIPPED_PATTERNS = ("zero_ctor",)
 RTTI_SIZE_RE = r"RTTI:\s*{name}\s*\([0-9]+ vftable slots?, 0x(?P<size>[0-9A-Fa-f]+) bytes\)"
 FIELD_RE = re.compile(r"\*\((?P<type>[A-Za-z_][A-Za-z0-9_ ]*\*?)\*\)\(\(char\*\)this \+ (?P<offset>0x[0-9A-Fa-f]+)\)")
 WIDTHS = {"char": 1, "signed char": 1, "unsigned char": 1, "short": 2, "unsigned short": 2}
+# "Sequencer* effect;  // +0x34": the offsets our own reconstruction of a class records
+FIELD_DECL_RE = re.compile(r"^\s*(?P<decl>[A-Za-z_][^;=]*?)\s+(?P<name>[A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]*\])?\s*;"
+	r"\s*//\s*\+0x(?P<offset>[0-9A-Fa-f]+)", re.M)
+DECL_WIDTHS = {"bool": 1, "char": 1, "signed char": 1, "unsigned char": 1, "short": 2, "unsigned short": 2,
+	"int": 4, "unsigned int": 4, "unsigned": 4, "long": 4, "unsigned long": 4, "float": 4}
 
 
 def classOfAddress(address, namesByAddr, cache):
@@ -87,10 +92,92 @@ def unitLocalClass(address, unitAddrs, namesByAddr, cache, maxGap):
 	if classBelow is None or classAbove is None:
 		return None, "a neighbour in the unit is a free function"
 	if classBelow != classAbove:
-		return None, "the neighbours in the unit are methods of different classes"
+		return None, ("the neighbours in the unit are methods of different classes", classBelow, classAbove, gap)
 	if "<" in classBelow:
 		return None, "the neighbours' class is a template instantiation"
 	return classBelow, gap
+
+
+def declaredFields(text, openIndex, closeIndex):
+	"""{offset: width} of the fields our reconstruction of that class records (width None when the type is a class)."""
+	fields = {}
+	for match in FIELD_DECL_RE.finditer(text, openIndex, closeIndex):
+		declaration = " ".join(match.group("decl").split())
+		if declaration.startswith(("virtual", "static", "typedef", "friend", "return")):
+			continue
+		width = 4 if declaration.endswith("*") else DECL_WIDTHS.get(declaration.replace("const ", "").strip())
+		fields[int(match.group("offset"), 16)] = width
+	return fields
+
+
+def fieldAccesses(body):
+	"""[(offset, width)] the body reads or writes on `this`."""
+	return [(int(m.group("offset"), 16), WIDTHS.get(m.group("type").strip(), 4)) for m in FIELD_RE.finditer(body)]
+
+
+def touchedOffsets(classes, ctx, namesByAddr, annotated, cache):
+	"""{class: {(offset, width)}} the already matched methods of each class touch in the original's own code."""
+	import autosynth
+	from capstone import Cs, CS_ARCH_X86, CS_MODE_32
+	wanted = set(classes)
+	methods = collections.defaultdict(list)
+	for address in annotated:
+		qualified = classOfAddress(address, namesByAddr, cache)
+		if qualified in wanted:
+			methods[qualified].append(address)
+	disassembler = Cs(CS_ARCH_X86, CS_MODE_32)
+	result = {}
+	for qualified, addresses in methods.items():
+		offsets = set()
+		for address in addresses:
+			size = ctx.sizes.get(address, 0)
+			start = address - ctx.base
+			if size <= 0 or size > 8192 or not (0 <= start <= len(ctx.image) - size):
+				continue
+			instructions = list(disassembler.disasm(bytes(ctx.image[start:start + size]), address))
+			for offset, width, isFloat, kind in autosynth.extractFieldAccesses(instructions):
+				offsets.add((offset, width))
+		result[qualified] = offsets
+	return result
+
+
+def classEvidence(accesses, fields, classSize, touched):
+	"""What a class says about the fields a body touches.
+
+	"excluded": the access is past the end of the class, so it cannot be this one. "declared": our reconstruction
+	records a field of that width exactly there. "conflict": it records a field there of ANOTHER width.
+	"seen": the class's own matched methods touch that offset and width. "silent": the class has field knowledge
+	(declared fields, or methods that touch fields) and none of it covers this offset. "unknown": we know nothing
+	about its fields, which is not evidence of absence."""
+	if classSize is not None and any(offset + width > classSize for offset, width in accesses):
+		return "excluded"
+	if fields and all(offset in fields and fields[offset] in (None, width) for offset, width in accesses):
+		return "declared"
+	if fields and all(offset in fields for offset, width in accesses):
+		return "conflict"
+	if touched and all((offset, width) in touched for offset, width in accesses):
+		return "seen"
+	if fields or touched:
+		return "silent"
+	return "unknown"
+
+
+def decideBoundary(evidence):
+	"""The one class of a pair the evidence picks, with the reason, or (None, None).
+
+	Real evidence on BOTH sides is the bar: one class must record the field, the other must be ruled out. "The
+	other class says nothing" is not evidence, which is why a lone positive decides nothing (an access at +0x0
+	would otherwise "decide" every pair)."""
+	for qualified, verdict in evidence.items():
+		others = [v for q, v in evidence.items() if q != qualified]
+		if len(others) != 1:
+			continue
+		other = others[0]
+		if verdict == "declared" and other in ("excluded", "conflict"):
+			return qualified, "our reconstruction declares that field and the other class cannot hold it"
+		if verdict == "seen" and other == "excluded":
+			return qualified, "its own matched methods touch that field and the other class is too small"
+	return None, None
 
 
 def classBodyEnd(text, openIndex):
@@ -230,6 +317,31 @@ def plan(args, ctx, namesByAddr, sources):
 	cache = {}
 	declarations = {}
 	byUnit = collections.defaultdict(list)
+	boundary = []
+
+	def profile(qualified):
+		"""((path, open, close), {offset: width}, classSize) of a class, or (None, reason, None)."""
+		if qualified not in declarations:
+			where, reason = findDeclaration(qualified, sources)
+			if where is None:
+				declarations[qualified] = (None, reason, None)
+			else:
+				text = sources[where[0]]
+				declarations[qualified] = (where, declaredFields(text, where[1], where[2]),
+					classSizeFrom(text, qualified))
+		return declarations[qualified]
+
+	def place(address, item, unit, qualified, note):
+		where, fields, classSize = profile(qualified)
+		if where is None:
+			skipped[fields] += 1
+			return False
+		if fieldProblems(item["body"], classSize):
+			skipped["the body reads past the end of that class"] += 1
+			return False
+		byUnit[unit].append({**item, "class": qualified, "header": where[0], "closeIndex": where[2],
+			"classSize": classSize, "note": note, "name": f"Unknown{address:08X}"})
+		return True
 
 	unitAddrs = {unit: sorted(set(addrs)) for unit, addrs in perUnit.items()}
 	for address, item in sorted(candidates.items()):
@@ -249,22 +361,52 @@ def plan(args, ctx, namesByAddr, sources):
 			skipped["size disagrees with symbols.txt"] += 1
 			continue
 		qualified, info = unitLocalClass(address, unitAddrs.get(unit, []), namesByAddr, cache, args.max_gap)
-		if qualified is None:
-			skipped[info] += 1
+		if qualified is not None:
+			place(address, item, unit, qualified, "the class is the one its unit's neighbours have")
 			continue
-		if qualified not in declarations:
-			declarations[qualified] = findDeclaration(qualified, sources)
-		where, reason = declarations[qualified]
-		if where is None:
-			skipped[reason] += 1
+		if isinstance(info, tuple):
+			if args.boundary:
+				boundary.append((address, item, unit, info[1], info[2]))
+			else:
+				skipped[info[0]] += 1
 			continue
-		classSize = classSizeFrom(sources[where[0]], qualified)
-		beyond = fieldProblems(item["body"], classSize)
-		if beyond:
-			skipped["the body reads past the end of that class"] += 1
-			continue
-		byUnit[unit].append({**item, "class": qualified, "gap": info, "header": where[0], "closeIndex": where[2],
-			"classSize": classSize, "name": f"Unknown{address:08X}"})
+		skipped[info] += 1
+
+	if boundary:
+		# The function sits between two classes of the unit. The fields it touches decide, but only when both
+		# sides say something: one class records the field, the other is ruled out. Such functions come in runs
+		# between the same two classes; a run whose decided members agree carries the rest of the run with it.
+		classes = {qualified for _, _, _, below, above in boundary for qualified in (below, above)}
+		touched = touchedOffsets(classes, ctx, namesByAddr, annotated, cache)
+		runs = collections.defaultdict(list)
+		for address, item, unit, below, above in boundary:
+			runs[(unit, below, above)].append((address, item))
+		for (unit, below, above), members in runs.items():
+			decisions = {}
+			for address, item in members:
+				accesses = fieldAccesses(item["body"])
+				if not accesses:
+					continue
+				evidence = {}
+				for qualified in (below, above):
+					where, fields, classSize = profile(qualified)
+					evidence[qualified] = classEvidence(accesses, fields if where else None, classSize,
+						touched.get(qualified, set()))
+				chosen, reason = decideBoundary(evidence)
+				if chosen is not None:
+					decisions[address] = (chosen, reason)
+			agreed = {chosen for chosen, _ in decisions.values()}
+			if len(agreed) != 1:
+				skipped["between two classes of the unit and the fields decide neither" if not agreed
+					else "between two classes of the unit and its own functions disagree"] += len(members)
+				continue
+			qualified = agreed.pop()
+			for address, item in members:
+				if address in decisions:
+					place(address, item, unit, qualified, f"between two classes of the unit, {decisions[address][1]}")
+				else:
+					place(address, item, unit, qualified,
+						"between two classes of the unit, in a run of them its decided members place")
 
 	units = sorted(byUnit.items(), key=lambda kv: -len(kv[1]))
 	if args.units > 0:
@@ -359,8 +501,7 @@ def appendSymbols(accepted, version):
 	lines = []
 	for item in sorted(accepted, key=lambda i: i["address"]):
 		lines.append(f"{item['symbol']} = 0x{item['address']:08X} ; function size:0x{item['size']:X} | "
-			f"{item['class']}::{item['name']} ({item['pattern']}: the class is the one its unit's neighbours"
-			" have, the method name is a guess)")
+			f"{item['class']}::{item['name']} ({item['pattern']}: {item['note']}, the method name is a guess)")
 	path = ROOT / "config" / version / "symbols.txt"
 	text = path.read_text(encoding="utf-8")
 	if text and not text.endswith("\n"):
@@ -381,6 +522,8 @@ def main():
 	parser.add_argument("--only-unit", default="")
 	parser.add_argument("--workers", type=int, default=6)
 	parser.add_argument("--out-dir", default=str(ROOT / "local" / "scratch" / "automethod"))
+	parser.add_argument("--boundary", action="store_true",
+		help="also place functions between two classes of the unit, when the fields they touch decide which")
 	parser.add_argument("--plan-only", action="store_true", help="print what would be placed and stop")
 	parser.add_argument("--apply", action="store_true")
 	args = parser.parse_args()

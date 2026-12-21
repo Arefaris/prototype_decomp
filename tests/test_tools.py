@@ -987,6 +987,43 @@ class AutoMethodTest(unittest.TestCase):
 		# no size recorded: nothing to check against
 		self.assertEqual(automethod.fieldProblems("{ return *(int*)((char*)this + 0x40); }", None), [])
 
+	def testDeclaredFieldsReadsTheOffsetComments(self):
+		body = ("class A\n{\n\tengine::TrackWatch watch;  // +0x1C\n\tSequencer* effect;  // +0x34\n"
+			"\tfloat duration;  // +0x38\n\tbool fired;  // +0x54\n\tvirtual void Slot1();  // +0x00\n};\n")
+		fields = automethod.declaredFields(body, 0, len(body))
+		self.assertEqual(fields, {0x1C: None, 0x34: 4, 0x38: 4, 0x54: 1})
+
+	def testClassEvidenceTellsSilenceFromIgnorance(self):
+		accesses = [(0x38, 4)]
+		self.assertEqual(automethod.classEvidence([(0x60, 4)], {0x38: 4}, 0x40, set()), "excluded")
+		self.assertEqual(automethod.classEvidence(accesses, {0x38: 4}, 0x40, set()), "declared")
+		self.assertEqual(automethod.classEvidence(accesses, {0x38: 1}, 0x40, set()), "conflict")
+		self.assertEqual(automethod.classEvidence(accesses, {}, None, {(0x38, 4)}), "seen")
+		# the class has field knowledge and none of it covers the offset
+		self.assertEqual(automethod.classEvidence(accesses, {0x10: 4}, None, set()), "silent")
+		# nothing is known about its fields: not evidence of absence
+		self.assertEqual(automethod.classEvidence(accesses, {}, None, set()), "unknown")
+		self.assertEqual(automethod.classEvidence(accesses, None, None, set()), "unknown")
+
+	def testDecideBoundaryNeedsEvidenceOnBothSides(self):
+		# one class records the field, the other cannot hold it
+		chosen, reason = automethod.decideBoundary({"A": "declared", "B": "excluded"})
+		self.assertEqual(chosen, "A")
+		self.assertIn("declares that field", reason)
+		self.assertEqual(automethod.decideBoundary({"A": "seen", "B": "excluded"})[0], "A")
+		self.assertEqual(automethod.decideBoundary({"A": "declared", "B": "conflict"})[0], "A")
+		# a lone positive decides nothing: silence or ignorance on the other side is not evidence
+		self.assertEqual(automethod.decideBoundary({"A": "declared", "B": "unknown"})[0], None)
+		self.assertEqual(automethod.decideBoundary({"A": "declared", "B": "silent"})[0], None)
+		self.assertEqual(automethod.decideBoundary({"A": "seen", "B": "silent"})[0], None)
+		self.assertEqual(automethod.decideBoundary({"A": "declared", "B": "declared"})[0], None)
+		self.assertEqual(automethod.decideBoundary({"A": "excluded", "B": "excluded"})[0], None)
+
+	def testFieldAccessesReadsOffsetsAndWidths(self):
+		self.assertEqual(automethod.fieldAccesses("{ return *(int*)((char*)this + 0x10); }"), [(0x10, 4)])
+		self.assertEqual(automethod.fieldAccesses("{ return *(unsigned char*)((char*)this + 0x31); }"), [(0x31, 1)])
+		self.assertEqual(automethod.fieldAccesses("{}"), [])
+
 	def testLoadCandidatesParsesMethodProbesAndSkipsConstructors(self):
 		report = {"results": [
 			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "field_get_32",
