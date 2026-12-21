@@ -407,3 +407,12 @@ namespace proto
 // The dynamic initialisers and atexit stubs of the unit's globals:
 // FUNCTION: ENGINE 0x10D65D90
 // FUNCTION: ENGINE 0x10D864D0
+
+// FUNCTION: ENGINE 0x1059B1A0
+// NONMATCHING: the popup close goes through FrontEndHud / PopupController types whose layouts are not recovered
+#ifdef NONMATCHING
+void proto::SmartHintManager::HideShown()
+{
+	// if shown.state == 2 and shown.kind == 1: AdvanceShown(); then close the passive pop-up of the head-up display
+}
+#endif

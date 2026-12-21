@@ -1905,3 +1905,13 @@ template void core::SafeRelease<pure3d::AnimationMemoryBlock>(pure3d::AnimationM
 
 // FUNCTION: ENGINE 0x106E8220
 template void core::SafeRelease<pure3d::ChannelLoader>(pure3d::ChannelLoader*& object);
+
+// FUNCTION: ENGINE 0x106E77E0
+// NONMATCHING: tail jump to the helper at 0x106E7720 (no name known); the block header sits 0x20 bytes before the data
+#ifdef NONMATCHING
+void pure3d::AnimationMemoryManager::FreeData(void* data)
+{
+	char* header = (char*)data - 0x20;
+	// the helper at 0x106E7720 is entered with this in ecx and the header on the stack (not reconstructed)
+}
+#endif
