@@ -142,35 +142,6 @@ namespace core
 
 namespace content
 {
-	struct Unknown105FCE80
-	{
-		Unknown105FCE80& operator=(const Unknown105FCE80& other);
-
-		unsigned int first;  // 0
-		unsigned int second;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x105FCE80
-	Unknown105FCE80& Unknown105FCE80::operator=(const Unknown105FCE80& other)
-	{
-		first = other.first;
-		second = other.second;
-		return *this;
-	}
-
-	struct Unknown105FCEA0
-	{
-		void SetHash(const char* text);
-
-		unsigned __int64 hash;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x105FCEA0
-	void Unknown105FCEA0::SetHash(const char* text)
-	{
-		hash = core::Hash64NoCase(text, 0);
-	}
-
 	// FUNCTION: ENGINE 0x105FCF90
 	core::Name<core::CaseSensitiveKey>& __stdcall Unknown105FCF90(core::Name<core::CaseSensitiveKey>* target, const core::Name<core::CaseSensitiveKey>& other)
 	{

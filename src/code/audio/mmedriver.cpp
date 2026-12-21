@@ -412,49 +412,6 @@ namespace audio
 		om::Release(memory, 0x1D8, 4);
 	}
 
-	struct Unknown10AB77F0
-	{
-		Unknown10AB77F0(RendererDriver* newDriver);
-
-		RendererDriver* driver;  // 0
-		unsigned int userData;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x10AB77F0
-	Unknown10AB77F0::Unknown10AB77F0(RendererDriver* newDriver)
-	{
-		driver = newDriver;
-		userData = newDriver->GetUserData();
-		if (userData != 0)
-		{
-			driver->ClearUserData();
-		}
-	}
-
-	struct Unknown10AB7820Target
-	{
-		virtual void Slot0();
-		virtual void Slot1();
-		virtual void Slot2();
-		virtual void Slot3(void* argument);
-	};
-
-	struct Unknown10AB7820
-	{
-		void Unknown10AB7820Method();
-
-		Unknown10AB7820Target* target;  // 0
-		void* argument;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x10AB7820
-	void Unknown10AB7820::Unknown10AB7820Method()
-	{
-		if (argument != 0)
-		{
-			target->Slot3(argument);
-		}
-	}
 }
 
 namespace om

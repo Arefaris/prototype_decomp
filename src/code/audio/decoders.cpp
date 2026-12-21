@@ -189,51 +189,6 @@ namespace audio
 		return false;
 	}
 
-	// The tracked buffer of the mixer (0x105C6770 / 0x105C6FE0) and the releases around it (names guessed)
-	struct Unknown105C6770
-	{
-		Unknown105C6770(const char* tag, unsigned int newSize, unsigned int newAlignment);
-		void Unknown105C6770Method(const char* tag, unsigned int newSize, unsigned int newAlignment);
-
-		void* data;  // 0
-		unsigned int size;  // 4
-		unsigned int alignment;  // 8
-	};
-
-	// FUNCTION: ENGINE 0x105C6770
-	void Unknown105C6770::Unknown105C6770Method(const char* tag, unsigned int newSize, unsigned int newAlignment)
-	{
-		om::ReleaseTracked(data);
-		size = newSize;
-		alignment = newAlignment;
-		data = om::Allocate(tag, newSize, newAlignment);}
-
-	// FUNCTION: ENGINE 0x105C6FE0
-	Unknown105C6770::Unknown105C6770(const char* tag, unsigned int newSize, unsigned int newAlignment)
-	{
-		data = 0;
-		size = 0;
-		alignment = 0;
-		om::ReleaseTracked(data);
-		size = newSize;
-		alignment = newAlignment;
-		data = om::Allocate(tag, newSize, newAlignment);}
-
-	struct Unknown105C6750
-	{
-		void ReleaseFields();
-
-		void* data;  // 0
-		unsigned int size;  // 4
-		unsigned int alignment;  // 8
-	};
-
-	// FUNCTION: ENGINE 0x105C6750
-	void Unknown105C6750::ReleaseFields()
-	{
-		om::Release(data, size, alignment);
-	}
-
 	// FUNCTION: ENGINE 0x105C67C0
 	void Unknown105C67C0(void* memory)
 	{
@@ -352,41 +307,6 @@ namespace audio
 		return 0;
 	}
 
-	struct Unknown105C69E0
-	{
-		void Unknown105C69E0Method(unsigned int unused);
-
-		char unknown0[0x84];
-		char criticalSection[8];  // 0x84
-	};
-
-	// FUNCTION: ENGINE 0x105C69E0
-	void Unknown105C69E0::Unknown105C69E0Method(unsigned int)
-	{
-		core::CriticalSectionLeave(criticalSection);
-	}
-
-	struct Unknown105C6C40
-	{
-		om::Stream* SetValue(om::Stream* newValue);
-
-		om::Stream* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x105C6C40
-	om::Stream* Unknown105C6C40::SetValue(om::Stream* newValue)
-	{
-		if (value != newValue)
-		{
-			if (value != 0)
-			{
-				delete value;
-			}
-			value = newValue;
-		}
-		return value;
-	}
-
 	// FUNCTION: ENGINE 0x105C6E80
 	const char* Unknown105C6E80()
 	{
@@ -435,40 +355,6 @@ namespace audio
 		return om::Allocate(Unknown105C6F90(), 0x40, 4);
 	}
 
-	struct Unknown105C73E0 : om::TreeHead
-	{
-		void* FirstObject();
-
-		unsigned int unknown0;  // 0x10 (the tree head is described in string.h's tree unit)
-	};
-
-	// FUNCTION: ENGINE 0x105C73E0
-	void* Unknown105C73E0::FirstObject()
-	{
-		om::TreeNode* node = First();
-		if (node != 0)
-		{
-			return static_cast<char*>(static_cast<void*>(node)) - 0x10;
-		}
-		return 0;
-	}
-
-	struct Unknown105C7440 : om::TreeHead
-	{
-		void* FirstObject();
-	};
-
-	// FUNCTION: ENGINE 0x105C7440
-	void* Unknown105C7440::FirstObject()
-	{
-		om::TreeNode* node = First();
-		if (node != 0)
-		{
-			return static_cast<char*>(static_cast<void*>(node)) - 0x60;
-		}
-		return 0;
-	}
-
 	// FUNCTION: ENGINE 0x105C7F10
 	int Unknown105C7F10(int* refCount)
 	{
@@ -479,36 +365,6 @@ namespace audio
 	void Unknown105C8490(void* memory)
 	{
 		om::Release(memory, 0x34, 4);
-	}
-
-	struct Unknown105C8520
-	{
-		Unknown105C8520* Unknown105C8520Method(void* newValue);
-		Unknown105C8520* Unknown105C8520Method(void** other);
-
-		void* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x105C8520
-	Unknown105C8520* Unknown105C8520::Unknown105C8520Method(void* newValue)
-	{
-		value = newValue;
-		if (newValue != 0)
-		{
-			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
-		}
-		return this;
-	}
-
-	// FUNCTION: ENGINE 0x105C8540
-	Unknown105C8520* Unknown105C8520::Unknown105C8520Method(void** other)
-	{
-		value = *other;
-		if (value != 0)
-		{
-			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(value) + 4)));
-		}
-		return this;
 	}
 
 	struct Unknown105C70D0Node
@@ -547,109 +403,11 @@ namespace audio
 		om::Release(memory, 0x38, 4);
 	}
 
-	struct Unknown105C8A90
-	{
-		Unknown105C8A90* Unknown105C8A90Method(void** other);
-
-		void* value;  // 0
-		void* unknown4;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x105C8A90
-	Unknown105C8A90* Unknown105C8A90::Unknown105C8A90Method(void** other)
-	{
-		value = *other;
-		if (value != 0)
-		{
-			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(value) + 4)));
-		}
-		unknown4 = 0;
-		return this;
-	}
-
-	struct Unknown105C8F80
-	{
-		Unknown105C8F80();
-
-		unsigned int unknown0[16];
-	};
-
-	// FUNCTION: ENGINE 0x105C8F80
-	Unknown105C8F80::Unknown105C8F80()
-	{
-		for (int i = 0; i < 16; i++)
-		{
-			unknown0[i] = 0;
-		}
-	}
-
-	struct Unknown10AADDC0
-	{
-		Unknown10AADDC0();
-
-		unsigned int unknown0;
-		unsigned int unknown4;
-	};
-
-	// FUNCTION: ENGINE 0x10AADDC0
-	Unknown10AADDC0::Unknown10AADDC0()
-	{
-		unknown0 = 0;
-		unknown4 = 0;
-	}
-
 	struct Unknown10AADE10Node
 	{
 		Unknown10AADE10Node* next;  // 0
 		Unknown10AADE10Node* prev;  // 4
 	};
-
-	struct Unknown10AADE60
-	{
-		void* Unknown10AADE60Method(void* value);
-
-		char unknown0[4];
-	};
-
-	// FUNCTION: ENGINE 0x10AADE60
-	void* Unknown10AADE60::Unknown10AADE60Method(void* value)
-	{
-		Unknown10AADE10Node* node = value != 0 ? reinterpret_cast<Unknown10AADE10Node*>(static_cast<char*>(value) + 4) : 0;
-		Unknown10AADE10Node* next = node->next;
-		if (next != 0)
-		{
-			return reinterpret_cast<char*>(next) - 4;
-		}
-		return 0;
-	}
-
-	struct Unknown10AADE10
-	{
-		void Append(Unknown10AADE10Node* value);
-
-		Unknown10AADE10Node* first;  // 0
-		Unknown10AADE10Node* last;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x10AADE10
-	void Unknown10AADE10::Append(Unknown10AADE10Node* value)
-	{
-		Unknown10AADE10Node* node = value != 0 ? reinterpret_cast<Unknown10AADE10Node*>(reinterpret_cast<char*>(value) + 4) : 0;
-		if (first == 0)
-		{
-			first = node;
-			node->prev = 0;
-			last = node;
-			node->next = 0;
-		}
-		else
-		{
-			last->next = node;
-			node->prev = last;
-			last = node;
-			node->next = 0;
-		}
-	}
 
 	extern Unknown10AADE10Node* gUnknown11327604;  // 0x11327604
 	extern Unknown10AADE10Node* gUnknown11327608;  // 0x11327608
@@ -696,44 +454,6 @@ namespace audio
 		}
 	}
 
-	// The holder and setter of a decoder (names guessed)
-	struct Unknown10AAE830
-	{
-		void ReleaseValue();
-
-		FileDecoder* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x10AAE830
-	void Unknown10AAE830::ReleaseValue()
-	{
-		if (value != 0)
-		{
-			delete value;
-		}
-	}
-
-	struct Unknown10AAE850
-	{
-		FileDecoder* SetValue(FileDecoder* newValue);
-
-		FileDecoder* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x10AAE850
-	FileDecoder* Unknown10AAE850::SetValue(FileDecoder* newValue)
-	{
-		if (value != newValue)
-		{
-			if (value != 0)
-			{
-				delete value;
-			}
-			value = newValue;
-		}
-		return value;
-	}
-
 	// FUNCTION: ENGINE 0x10AAE8E0
 	unsigned int Unknown10AAE8E0(unsigned int size, unsigned int align)
 	{
@@ -768,24 +488,6 @@ namespace audio
 		om::Release(memory, 0x74, 4);
 	}
 
-	struct Unknown10AAF0F0
-	{
-		Unknown10AAF0F0* Unknown10AAF0F0Method(void* newValue);
-
-		void* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x10AAF0F0
-	Unknown10AAF0F0* Unknown10AAF0F0::Unknown10AAF0F0Method(void* newValue)
-	{
-		value = newValue;
-		if (newValue != 0)
-		{
-			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
-		}
-		return this;
-	}
-
 	// FUNCTION: ENGINE 0x10AAF220
 	void Unknown10AAF220(void* memory)
 	{
@@ -808,21 +510,6 @@ namespace audio
 	void Unknown10AAFD90(void* memory)
 	{
 		om::Release(memory, 0x20, 4);
-	}
-
-	struct Unknown10AAF550
-	{
-		Unknown10AAF550* TakeValue(void** other);
-
-		void* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x10AAF550
-	Unknown10AAF550* Unknown10AAF550::TakeValue(void** other)
-	{
-		value = *other;
-		*other = 0;
-		return this;
 	}
 
 	// FUNCTION: ENGINE 0x10AAF630

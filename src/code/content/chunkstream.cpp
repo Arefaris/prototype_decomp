@@ -142,18 +142,6 @@ namespace content
 	{
 	}
 
-	struct Unknown1060B880
-	{
-		void SetText(const char* text);
-
-		char buffer[0x80];
-	};
-
-	// FUNCTION: ENGINE 0x1060B880
-	void Unknown1060B880::SetText(const char* text)
-	{
-		core::StrNCpy(buffer, text, (unsigned int)0x7F);
-	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

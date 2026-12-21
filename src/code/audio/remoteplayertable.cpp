@@ -85,27 +85,6 @@ namespace audio
 		return om::Allocate(Unknown105BAA90(), 0x24, 4);
 	}
 
-	struct Unknown105BABF0
-	{
-		Unknown105BABF0();
-
-		unsigned char flag;  // 0
-		char unknown1[3];
-		unsigned int unknown4;  // 4
-		float unknown8;  // 8
-		unsigned int time;  // 0xC
-		float unknown10;  // 0x10
-	};
-
-	// FUNCTION: ENGINE 0x105BABF0
-	Unknown105BABF0::Unknown105BABF0()
-	{
-		flag = 0;
-		unknown4 = 0;
-		unknown8 = 0.0f;
-		time = core::GetMilliseconds();
-		unknown10 = 0.0f;
-	}
 	// FUNCTION: ENGINE 0x105BABC0
 	const char* Unknown105BABC0()
 	{

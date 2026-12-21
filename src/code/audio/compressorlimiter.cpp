@@ -299,55 +299,6 @@ namespace audio
 		return om::Allocate(Unknown105C54D0(), 8, 4);
 	}
 
-	struct Unknown105C54A0Base
-	{
-		virtual ~Unknown105C54A0Base()
-		{
-		}
-	};
-
-	struct Unknown10AB54A0
-	{
-		Unknown105C54A0Base* SetValue(Unknown105C54A0Base* newValue);
-
-		Unknown105C54A0Base* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x105C54A0
-	Unknown105C54A0Base* Unknown10AB54A0::SetValue(Unknown105C54A0Base* newValue)
-	{
-		if (value != newValue)
-		{
-			if (value != 0)
-			{
-				delete value;
-			}
-			value = newValue;
-		}
-		return value;
-	}
-
-	struct Unknown10AB5500
-	{
-		void SetValue(Unknown105C54A0Base* newValue);
-
-		unsigned int unknown0[0xC];
-		Unknown105C54A0Base* value;  // 0x30
-	};
-
-	// FUNCTION: ENGINE 0x105C5500
-	void Unknown10AB5500::SetValue(Unknown105C54A0Base* newValue)
-	{
-		if (value != newValue)
-		{
-			if (value != 0)
-			{
-				delete value;
-			}
-			value = newValue;
-		}
-	}
-
 	// FUNCTION: ENGINE 0x105C5D70
 	void Unknown105C5D70(float* value, float added)
 	{

@@ -670,37 +670,6 @@ namespace om
 		return cache->WriteBinary(stream, &value);
 	}
 
-	struct Unknown105E8790
-	{
-		Unknown105E8790& operator=(const Unknown105E8790& other);
-
-		unsigned int first;  // 0
-		unsigned int second;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x105E8790
-	Unknown105E8790& Unknown105E8790::operator=(const Unknown105E8790& other)
-	{
-		first = other.first;
-		second = other.second;
-		return *this;
-	}
-
-	struct Unknown105E8820
-	{
-		Unknown105E8820& operator=(const Unknown105E8820& other);
-
-		unsigned int first;  // 0
-		unsigned int second;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x105E8820
-	Unknown105E8820& Unknown105E8820::operator=(const Unknown105E8820& other)
-	{
-		first = other.first;
-		second = other.second;
-		return *this;
-	}
 }
 
 namespace om

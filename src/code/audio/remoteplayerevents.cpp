@@ -66,21 +66,6 @@ void Unknown104A2D00()
 {
 }
 
-struct Unknown104A2D30
-{
-	Unknown104A2D30(float newFirst, float newSecond);
-
-	float first;  // 0
-	float second;  // 4
-};
-
-// FUNCTION: ENGINE 0x104A2D30
-Unknown104A2D30::Unknown104A2D30(float newFirst, float newSecond) :
-	first(newFirst),
-	second(newSecond)
-{
-}
-
 namespace audio
 {
 	// FUNCTION: ENGINE 0x104A36D0
@@ -88,30 +73,4 @@ namespace audio
 	{
 		return gEventQueue->Allocate(size);
 	}
-}
-
-struct Unknown104A39F0
-{
-	void* Get12(unsigned short index);
-
-	void* data;  // 0
-};
-
-// FUNCTION: ENGINE 0x104A39F0
-void* Unknown104A39F0::Get12(unsigned short index)
-{
-	return static_cast<char*>(data) + index * 12;
-}
-
-struct Unknown104A4560
-{
-	void* Get12(unsigned short index);
-
-	void* data;  // 0
-};
-
-// FUNCTION: ENGINE 0x104A4560
-void* Unknown104A4560::Get12(unsigned short index)
-{
-	return static_cast<char*>(data) + index * 12;
 }

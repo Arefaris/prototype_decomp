@@ -58,20 +58,6 @@ namespace audio
 		return _InterlockedAnd(value, -1);
 	}
 
-	struct Unknown10ABCF70
-	{
-		void ResetSemaphore();
-
-		char semaphore[4];
-	};
-
-	// FUNCTION: ENGINE 0x10ABCF70
-	void Unknown10ABCF70::ResetSemaphore()
-	{
-		core::SemaphoreDestroy(&semaphore);
-		core::SemaphoreCreate(&semaphore, 0);
-	}
-
 	// FUNCTION: ENGINE 0x10ABD030
 	DirectSoundRendererDriverImpl::Thread::Thread(DirectSoundRendererDriverImpl* newDriver) :
 		om::Thread("audio::DirectSoundRendererDriverImpl", &om::ThreadSettings(-1), om::gThreadEntryCallback),

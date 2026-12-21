@@ -118,39 +118,6 @@ namespace audio
 	{
 	}
 
-	struct Unknown10ABA630
-	{
-		om::String& CopyTo(om::String& destination);
-
-		char unknown0[0x14];
-		om::String name;  // 0x14
-	};
-
-	// FUNCTION: ENGINE 0x10ABA630
-	om::String& Unknown10ABA630::CopyTo(om::String& destination)
-	{
-		destination.om::String::String(name);
-		return destination;
-	}
-
-	struct Unknown10ABB850
-	{
-		void* GetField();
-
-		char unknown0[0x2C];
-		void* field;  // 0x2C
-	};
-
-	// FUNCTION: ENGINE 0x10ABB850
-	void* Unknown10ABB850::GetField()
-	{
-		if (field != 0)
-		{
-			return static_cast<char*>(field) - 0x164;
-		}
-		return 0;
-	}
-
 	struct Unknown10AB9E60Target
 	{
 		void Shutdown();

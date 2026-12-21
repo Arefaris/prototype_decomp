@@ -196,19 +196,6 @@ namespace dsp
 	{
 	}
 
-	struct Unknown105E9210
-	{
-		void Unknown105E9210Method(unsigned int* pair);
-
-		unsigned int value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x105E9210
-	void Unknown105E9210::Unknown105E9210Method(unsigned int* pair)
-	{
-		pair[0] = value & 0xFFF;
-		pair[1] = 0;
-	}
 }
 
 #ifdef NONMATCHING

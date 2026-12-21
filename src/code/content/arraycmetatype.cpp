@@ -321,27 +321,4 @@ namespace content
 		return matrix;
 	}
 
-	struct Unknown10605F10
-	{
-		Unknown10605F10& operator=(const Unknown10605F10& other);
-
-		unsigned int words[4];  // 0
-		float floats[6];  // 0x10
-	};
-
-	// FUNCTION: ENGINE 0x10605F10
-	Unknown10605F10& Unknown10605F10::operator=(const Unknown10605F10& other)
-	{
-		words[0] = other.words[0];
-		words[1] = other.words[1];
-		words[2] = other.words[2];
-		words[3] = other.words[3];
-		floats[0] = other.floats[0];
-		floats[1] = other.floats[1];
-		floats[2] = other.floats[2];
-		floats[3] = other.floats[3];
-		floats[4] = other.floats[4];
-		floats[5] = other.floats[5];
-		return *this;
-	}
 }

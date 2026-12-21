@@ -132,40 +132,6 @@ namespace audio
 		}
 	}
 
-	// The pair a driver is handed to (the ctor and the release of its array, names guessed)
-	struct Unknown10AB91A0
-	{
-		Unknown10AB91A0(RendererDriver* newDriver);
-
-		RendererDriver* driver;  // 0
-		unsigned int userData;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x10AB91A0
-	Unknown10AB91A0::Unknown10AB91A0(RendererDriver* newDriver)
-	{
-		driver = newDriver;
-		userData = newDriver->GetUserData();
-		if (userData != 0)
-		{
-			driver->ClearUserData();
-		}
-	}
-
-	struct Unknown10AB9890
-	{
-		void ReleaseArray();
-
-		void* data;  // 0
-		unsigned int unknown4;
-		unsigned int count;  // 8
-	};
-
-	// FUNCTION: ENGINE 0x10AB9890
-	void Unknown10AB9890::ReleaseArray()
-	{
-		om::Release(data, count * 4, 4);
-	}
 	// FUNCTION: ENGINE 0x10AB93E0
 	void Unknown10AB93E0()
 	{

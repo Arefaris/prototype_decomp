@@ -109,46 +109,6 @@ namespace content
 	}
 #endif
 
-	struct Unknown10606BB0
-	{
-		Unknown10606BB0();
-
-		unsigned int unknown0;  // 0
-		unsigned int unknown4;  // 4
-		unsigned int unknown8;  // 8
-		unsigned int unknownC;  // 0xC
-		unsigned int unknown10;  // 0x10
-		unsigned int unknown14;  // 0x14
-		unsigned int unknown18;  // 0x18
-		unsigned int unknown1C;  // 0x1C
-		unsigned int unknown20;  // 0x20
-		unsigned int unknown24;  // 0x24
-		unsigned char unknown28;  // 0x28
-		unsigned int unknown2C;  // 0x2C
-		unsigned int unknown30;  // 0x30
-		unsigned int unknown34;  // 0x34
-		unsigned int unknown38;  // 0x38
-	};
-
-	// FUNCTION: ENGINE 0x10606BB0
-	Unknown10606BB0::Unknown10606BB0()
-	{
-		unknown0 = 0x10;
-		unknown4 = 0x80;
-		unknown8 = 0x20;
-		unknownC = 0x10000;
-		unknown10 = 0;
-		unknown14 = 0;
-		unknown18 = 0;
-		unknown1C = 0;
-		unknown20 = 0x80;
-		unknown24 = 0x80;
-		unknown28 = 0;
-		unknown2C = 0;
-		unknown30 = 0;
-		unknown34 = 0;
-		unknown38 = 0;
-	}
 	// FUNCTION: ENGINE 0x106456C0
 	void Unknown106456C0()
 	{

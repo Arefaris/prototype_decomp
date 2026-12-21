@@ -939,87 +939,6 @@ namespace om
 		return cache;
 	}
 
-	struct Unknown10ABB4F0Node
-	{
-		Unknown10ABB4F0Node* next;  // 0
-		Unknown10ABB4F0Node* prev;  // 4
-	};
-
-	struct Unknown10ABB4F0
-	{
-		void Append164(void* value);
-		void Append34(void* value);
-		void* Get164(void* value);
-		void* Get34(void* value);
-
-		Unknown10ABB4F0Node* first;  // 0
-		Unknown10ABB4F0Node* last;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x10ABB4F0
-	void Unknown10ABB4F0::Append164(void* value)
-	{
-		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x164) : 0;
-		if (first == 0)
-		{
-			first = node;
-			node->prev = 0;
-			last = node;
-			node->next = 0;
-		}
-		else
-		{
-			last->next = node;
-			node->prev = last;
-			last = node;
-			node->next = 0;
-		}
-	}
-
-	// FUNCTION: ENGINE 0x10ABB580
-	void Unknown10ABB4F0::Append34(void* value)
-	{
-		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x34) : 0;
-		if (first == 0)
-		{
-			first = node;
-			node->prev = 0;
-			last = node;
-			node->next = 0;
-		}
-		else
-		{
-			last->next = node;
-			node->prev = last;
-			last = node;
-			node->next = 0;
-		}
-	}
-
-	// FUNCTION: ENGINE 0x10ABB550
-	void* Unknown10ABB4F0::Get164(void* value)
-	{
-		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x164) : 0;
-		Unknown10ABB4F0Node* next = node->next;
-		if (next != 0)
-		{
-			return reinterpret_cast<char*>(next) - 0x164;
-		}
-		return 0;
-	}
-
-	// FUNCTION: ENGINE 0x10ABB5D0
-	void* Unknown10ABB4F0::Get34(void* value)
-	{
-		Unknown10ABB4F0Node* node = value != 0 ? reinterpret_cast<Unknown10ABB4F0Node*>(static_cast<char*>(value) + 0x34) : 0;
-		Unknown10ABB4F0Node* next = node->next;
-		if (next != 0)
-		{
-			return reinterpret_cast<char*>(next) - 0x34;
-		}
-		return 0;
-	}
-
 	// FUNCTION: ENGINE 0x10ABB5F0
 	bool Unknown10ABB5F0(const unsigned int* first, const unsigned int* second)
 	{
@@ -1028,36 +947,6 @@ namespace om
 			return false;
 		}
 		return true;
-	}
-
-	struct Unknown10ABBF80
-	{
-		Unknown10ABBF80* Unknown10ABBF80Method(void* newValue);
-		Unknown10ABBF80* Unknown10ABC020Method(void* newValue);
-
-		void* value;  // 0
-	};
-
-	// FUNCTION: ENGINE 0x10ABBF80
-	Unknown10ABBF80* Unknown10ABBF80::Unknown10ABBF80Method(void* newValue)
-	{
-		value = newValue;
-		if (newValue != 0)
-		{
-			ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
-		}
-		return this;
-	}
-
-	// FUNCTION: ENGINE 0x10ABC020
-	Unknown10ABBF80* Unknown10ABBF80::Unknown10ABC020Method(void* newValue)
-	{
-		value = newValue;
-		if (newValue != 0)
-		{
-			ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
-		}
-		return this;
 	}
 
 	// FUNCTION: ENGINE 0x10ABC140

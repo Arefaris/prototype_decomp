@@ -75,29 +75,4 @@ namespace content
 		return memory;
 	}
 
-	struct Unknown105FE780Base
-	{
-		virtual void Slot0();
-		virtual void Slot1();
-		virtual ~Unknown105FE780Base();
-	};
-
-	struct Unknown105FE780 : Unknown105FE780Base
-	{
-		void ReleaseUnknown();
-
-		long refCount;  // 4
-	};
-
-	// FUNCTION: ENGINE 0x105FE780
-	void Unknown105FE780::ReleaseUnknown()
-	{
-		long remaining = _InterlockedDecrement(&refCount);
-		if (remaining == 0)
-		{
-			_InterlockedExchange(&refCount, 0x8000000);
-			delete this;
-		}
-	}
-
 }
