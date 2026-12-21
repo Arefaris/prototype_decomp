@@ -6,6 +6,18 @@
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
 
+namespace engine
+{
+	// 0x100B9080: the edge unit's copy of AssignRefCounted
+	void AssignRefCountedEdgeCopy(core::IRefCount** slot, core::IRefCount* value);
+}
+
+namespace core
+{
+	// 0x100B90C0: the edge unit's copy of SafeReleaseRef
+	void SafeReleaseRefEdgeCopy(IRefCount** object);
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -194,9 +206,13 @@ namespace proto
 			public:
 				// 0x100B9DD0
 				EdgeSynchronizeAction(EdgeSynchronizeTrack* newTrack, core::IRefCount* newOwner);
+				// 0x100B9610
+				virtual ~EdgeSynchronizeAction();
 
 				core::Link<EdgeSynchronizeTrack> link;  // +0x1C
-				unsigned char unknown28[0x14];  // +0x28
+				core::IRefCount* record;  // +0x28
+				choreo::Driver* driver;  // +0x2C
+				math::Vector unknown30;  // +0x30
 			};
 
 			// RTTI: proto::fightitems::motion::EdgeDetectAction (0x3C bytes; base fight::Action)
@@ -205,9 +221,11 @@ namespace proto
 			public:
 				// 0x100B9830
 				EdgeDetectAction(EdgeDetectTrack* newTrack, fight::Track* newListener, core::IRefCount* newEffect, engine::GameObjectHandle newTarget);
+				// 0x100B95B0
+				virtual ~EdgeDetectAction();
 
 				core::Link<EdgeDetectTrack> link;  // +0x1C
-				core::Link<fight::Track> listener;  // +0x28
+				fight::BranchWatch listener;  // +0x28
 				core::IRefCount* effect;  // +0x34
 				engine::GameObjectHandle target;  // +0x38
 			};

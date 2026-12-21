@@ -99,6 +99,28 @@ namespace proto
 			template class fight::PropertyBranch<StateMachineTransitionTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineTransitionTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineTransitionTrack>;
+			// FUNCTION: ENGINE 0x101D8080
+			StateMachineTransitionAction::~StateMachineTransitionAction()
+			{
+				core::SafeReleaseRef(ownerRef);
+				core::SafeReleaseRefStateMachineCopy(&listenerRef);
+			}
+
+			// FUNCTION: ENGINE 0x101D8140
+			StateMachineTransitionAction::StateMachineTransitionAction(StateMachineTransitionTrack* newTrack, core::IRefCount* newEffect, fight::Track* newListener, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), effect(newEffect), ownerRef(0), listenerRef(0)
+			{
+				engine::AssignRefCounted(&ownerRef, newOwner);
+				engine::AssignRefCountedStateMachineCopy(&listenerRef, reinterpret_cast<core::IRefCount*>(newListener));
+			}
+
+			// FUNCTION: ENGINE 0x101D8530
+			fight::Action* StateMachineTransitionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new StateMachineTransitionAction(this, effect, listener, owner);
+			}
+
+
 		}
 	}
 }
@@ -115,3 +137,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101DB9D0
 // FUNCTION: ENGINE 0x101DBA00
 // FUNCTION: ENGINE 0x101DBA20
+// FUNCTION: ENGINE 0x101D81F0

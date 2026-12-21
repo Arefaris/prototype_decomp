@@ -686,6 +686,24 @@ namespace proto
 			// 0x1011A9C0
 			void RegisterSupportingLimbTestSurfaceNormalAngleFactories(fight::TrackRegistry* registry);
 
+			// RTTI: proto::fightitems::motion::SupportingLimbSetActiveAction (9 vftable slots, 0x30 bytes)
+			class SupportingLimbSetActiveAction : public fight::Action
+			{
+			public:
+				// 0x1011D5B0
+				SupportingLimbSetActiveAction(SupportingLimbSetActiveTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent);
+				// 0x1011C200
+				virtual ~SupportingLimbSetActiveAction();
+
+				// vftable slot 5 (0x1011D670)
+				virtual bool Slot5(int arg, float value);
+
+				core::Link<SupportingLimbSetActiveTrack> link;  // +0x1C
+				engine::GameObjectHandle target;                // +0x28
+				core::IRefCount* eventRecord;                   // +0x2C
+			};
+
+
 			// ---- actions end
 		}
 	}

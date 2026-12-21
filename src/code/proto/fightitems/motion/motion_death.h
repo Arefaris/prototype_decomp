@@ -90,6 +90,26 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::DeathOnEndAction (9 vftable slots, 0x24 bytes)
+			class DeathOnEndAction : public fight::Action
+			{
+			public:
+				// 0x100B0050
+				explicit DeathOnEndAction(engine::GameObjectHandle newTarget);
+				// 0x100AFE70
+				virtual ~DeathOnEndAction();
+
+				// vftable slot 6 (0x100B00E0)
+				virtual void Slot6();
+
+				engine::GameObjectHandle target;      // +0x1C
+				engine::GameObjectHandle originator;  // +0x20
+			};
+
+			// 0x100AFD50: the object that dealt the damage to another one (name guess)
+			void GetDamageOriginator(engine::GameObject* object, engine::GameObjectHandle& originator);
+
+
 			// ---- actions end
 		}
 	}

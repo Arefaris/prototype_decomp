@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -80,6 +81,23 @@ namespace proto
 			extern fight::Property** gBloodSplatterTrackProperties;
 			fight::TrackFactory* CreateBloodSplatterTrackFactory(const char* name);
 			void RegisterBloodSplatterTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			// RTTI: proto::fightitems::motion::BloodSplatterAction (9 vftable slots, 0x2C bytes)
+			class BloodSplatterAction : public fight::Action
+			{
+			public:
+				// 0x1009D520
+				BloodSplatterAction(BloodSplatterTrack* newTrack, core::IRefCount* newTarget);
+				// 0x1009D3A0
+				virtual ~BloodSplatterAction();
+
+				// vftable slot 7 (0x1009DA50)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<BloodSplatterTrack> link;  // +0x1C
+				core::IRefCount* target;  // +0x28
+			};
+
 
 		}
 	}

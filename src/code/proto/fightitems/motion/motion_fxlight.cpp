@@ -583,6 +583,16 @@ namespace proto
 				return new FXLight_PointAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C1490
+			FXLight_PointAction::~FXLight_PointAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100C1560
+			FXLight_PointAction::FXLight_PointAction(FXLight_PointTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), unknown2C(-1)
+			{
+			}
+
 			// ---- actions end
 		}
 	}
@@ -623,3 +633,4 @@ namespace proto
 // FUNCTION: ENGINE 0x10163AF0
 // FUNCTION: ENGINE 0x10163B20
 // FUNCTION: ENGINE 0x10163B50
+// FUNCTION: ENGINE 0x100C15E0

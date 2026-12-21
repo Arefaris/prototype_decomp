@@ -138,6 +138,21 @@ namespace proto
 			{
 				return (void*)((char*)this + 0x50);
 			}
+			// FUNCTION: ENGINE 0x101D7D40
+			StateMachineStopAction::~StateMachineStopAction()
+			{
+				core::SafeReleaseRef(ownerRef);
+				core::SafeReleaseRefStateMachineCopy(&listenerRef);
+			}
+
+			// FUNCTION: ENGINE 0x101D7E80
+			StateMachineStopAction::StateMachineStopAction(StateMachineStopTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), ownerRef(0), listenerRef(0)
+			{
+				engine::AssignRefCounted(&ownerRef, newOwner);
+				engine::AssignRefCountedStateMachineCopy(&listenerRef, reinterpret_cast<core::IRefCount*>(newListener));
+			}
+
 		}
 	}
 }
@@ -152,3 +167,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101DB590
 // FUNCTION: ENGINE 0x101DB5C0
 // FUNCTION: ENGINE 0x101DB5E0
+// FUNCTION: ENGINE 0x101D7F20

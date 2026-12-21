@@ -253,6 +253,23 @@ namespace proto
 			template class fight::PropertyName<BloodSplatterTrack>;
 			template class fight::TrackFactoryTemplate<BloodSplatterTrack>;
 			template class fight::TrackFactoryCasterTemplate<BloodSplatterTrack>;
+			// FUNCTION: ENGINE 0x1009D520
+			BloodSplatterAction::BloodSplatterAction(BloodSplatterTrack* newTrack, core::IRefCount* newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1009D3A0
+			BloodSplatterAction::~BloodSplatterAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1009D690
+			fight::Action* BloodSplatterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new BloodSplatterAction(this, owner);
+			}
+
+
 		}
 	}
 }
@@ -269,3 +286,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101448B0
 // FUNCTION: ENGINE 0x101448E0
 // FUNCTION: ENGINE 0x10144900
+// FUNCTION: ENGINE 0x1009D5A0

@@ -6,6 +6,18 @@
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
 
+namespace engine
+{
+	// 0x100B3070: the devastator unit's copy of AssignRefCounted
+	void AssignRefCountedDevastatorCopy(core::IRefCount** slot, core::IRefCount* value);
+}
+
+namespace core
+{
+	// 0x100B30B0: the devastator unit's copy of SafeReleaseRef
+	void SafeReleaseRefDevastatorCopy(IRefCount** object);
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -468,27 +480,41 @@ namespace proto
 			class DevastatorTargetExecuteAction : public fight::Action
 			{
 			public:
+				// 0x100B5080
 				DevastatorTargetExecuteAction(DevastatorTargetExecuteTrack* track, core::IRefCount* owner);
+				// 0x100B3E90
+				virtual ~DevastatorTargetExecuteAction();
 
-				unsigned char unknown1C[0x14];
+				core::Link<DevastatorTargetExecuteTrack> link;  // +0x1C
+				core::IRefCount* record;  // +0x28
+				float unknown2C;  // +0x2C
 			};
 
 			// The action of DevastatorTargetHitTrack (0x30 bytes; the constructor 0x100B5270, name guess)
 			class DevastatorTargetHitAction : public fight::Action
 			{
 			public:
+				// 0x100B5270
 				DevastatorTargetHitAction(DevastatorTargetHitTrack* track, core::IRefCount* owner);
+				// 0x100B3EF0
+				virtual ~DevastatorTargetHitAction();
 
-				unsigned char unknown1C[0x14];
+				core::Link<DevastatorTargetHitTrack> link;  // +0x1C
+				core::IRefCount* record;  // +0x28
+				float unknown2C;  // +0x2C
 			};
 
 			// The action of DevastatorTargetGroundSpikeTrack (0x2C bytes; the constructor 0x100B5750, name guess)
 			class DevastatorTargetGroundSpikeAction : public fight::Action
 			{
 			public:
+				// 0x100B5750
 				DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner);
+				// 0x100B3F50
+				virtual ~DevastatorTargetGroundSpikeAction();
 
-				unsigned char unknown1C[0x10];
+				core::Link<DevastatorTargetGroundSpikeTrack> link;  // +0x1C
+				core::IRefCount* record;  // +0x28
 			};
 
 			// The action of DevastatorTrack (0xA0 bytes; the constructor 0x100B5E10, name guess)
@@ -504,9 +530,15 @@ namespace proto
 			class TendrilDevastatorAction : public fight::Action
 			{
 			public:
+				// 0x100B4DF0
 				TendrilDevastatorAction(TendrilDevastatorTrack* track, engine::GameObjectHandle target);
+				// 0x100B3D50
+				virtual ~TendrilDevastatorAction();
 
-				unsigned char unknown1C[0x5C];
+				core::Link<TendrilDevastatorTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				int unknown2C;  // +0x2C
+				fight::Sequencer sequencer;  // +0x30
 			};
 
 			// ---- actions end

@@ -9,6 +9,7 @@
 #include "code/engine/physics/setintersectionpropertiesmessage.h"
 #include "code/engine/physics/getintersectionpropertiesmessage.h"
 #include "code/proto/fightitems/motion/motionattachmentmessage.h"
+#include "code/proto/fightitems/online/online_conditions.h"
 
 // FUNCTION: ENGINE 0x100C4B90
 engine::GameObjectHandle engine::GetAttachmentParent(engine::GameObject* object)
@@ -4403,6 +4404,22 @@ namespace proto
 				return new GrabSlotExecuteUsingChildAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C6560
+			GrabPlayerAction::~GrabPlayerAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100C8750
+			GrabPlayerAction::GrabPlayerAction(GrabPlayerTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x600), link(newTrack)
+			{
+				grabbingObject = online::FindPlayerHandle(newTarget, link.Get()->GrabbingPlayerInline());
+				grabbedObject = online::FindPlayerHandle(newTarget, link.Get()->GrabbedPlayerInline());
+				if (link.Get()->grabbingPlayer == link.Get()->grabbedPlayer)
+				{
+					grabbedObject = engine::GameObjectHandle();
+				}
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<GrabSlotUpdateAttachmentWithRestoreTrack>;
 			template class fight::PropertyNameList<GrabSlotUpdateAttachmentWithRestoreTrack>;
@@ -5194,3 +5211,4 @@ template proto::fightitems::motion::ReactionHitGrabTrack* core::Link<proto::figh
 // FUNCTION: ENGINE 0x1007E5F0
 // FUNCTION: ENGINE 0x1006A8E0
 // FUNCTION: ENGINE 0x100C21C0
+// FUNCTION: ENGINE 0x100C8830

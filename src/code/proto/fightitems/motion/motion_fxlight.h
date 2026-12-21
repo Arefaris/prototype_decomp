@@ -146,8 +146,12 @@ namespace proto
 			public:
 				// 0x100C1560
 				FXLight_PointAction(FXLight_PointTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x100C1490
+				virtual ~FXLight_PointAction();
 
-				unsigned char unknown1C[0x14];
+				core::Link<FXLight_PointTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				int unknown2C;  // +0x2C
 			};
 
 			// ---- actions end

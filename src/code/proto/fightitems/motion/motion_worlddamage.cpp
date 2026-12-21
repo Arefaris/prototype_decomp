@@ -709,6 +709,49 @@ namespace proto
 	{
 		namespace motion
 		{
+			// FUNCTION: ENGINE 0x10502720
+			WorldDamageAction::WorldDamageAction(WorldDamageTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10502220
+			WorldDamageAction::~WorldDamageAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10502D00
+			fight::Action* WorldDamageTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				if (owner == 0)
+				{
+					return 0;
+				}
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new WorldDamageAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x10502DA0
+			WorldConeDamageAction::WorldConeDamageAction(WorldConeDamageTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10502630
+			WorldConeDamageAction::~WorldConeDamageAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x105035F0
+			fight::Action* WorldConeDamageTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				if (owner == 0)
+				{
+					return 0;
+				}
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new WorldConeDamageAction(this, handle);
+			}
+
+
 		}
 	}
 }
@@ -813,3 +856,5 @@ namespace proto
 // FUNCTION: ENGINE 0x10510870
 // FUNCTION: ENGINE 0x105108C0
 // FUNCTION: ENGINE 0x10510910
+// FUNCTION: ENGINE 0x105027A0
+// FUNCTION: ENGINE 0x10502E20

@@ -540,6 +540,16 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10259CD0
+			ManageLifetimeAction::~ManageLifetimeAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1025B200
+			ManageLifetimeAction::ManageLifetimeAction(ManageLifetimeTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
+			{
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<SpawnObjectTrack>;
 			template class fight::PropertyNameList<SpawnObjectTrack>;
@@ -607,3 +617,4 @@ namespace proto
 // FUNCTION: ENGINE 0x1025E020
 // FUNCTION: ENGINE 0x1025E040
 // FUNCTION: ENGINE 0x1025E090
+// FUNCTION: ENGINE 0x1025B280

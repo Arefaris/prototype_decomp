@@ -370,7 +370,7 @@ namespace proto
 			{
 			public:
 				// 0x1009B320
-				FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newReactionRecord);
+				FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, core::IRefCount* newOwner);
 				virtual ~FlyingAutoTargetAction();
 
 				// vftable slot 5 (0x1009B430): begin
@@ -386,6 +386,56 @@ namespace proto
 				choreo::RootDriver* driver;               // +0x30
 				engine::GameObjectHandle currentTarget;   // +0x34 (stored target handle)
 				math::Vector stickPoint;                  // +0x38 (his position in the target's frame, stickToTarget)
+			};
+
+			// RTTI: proto::fightitems::motion::AutoTargetAction (9 vftable slots, 0x48 bytes)
+			class AutoTargetAction : public fight::Action
+			{
+			public:
+				// 0x1009A180
+				AutoTargetAction(AutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner);
+				// 0x10099A50
+				virtual ~AutoTargetAction();
+
+				// vftable slot 5 (0x1009A260)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10099AA0)
+				virtual void Slot6();
+				// vftable slot 7 (0x1009A530)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<AutoTargetTrack> link;  // +0x1C
+				engine::GameObjectHandle target;   // +0x28
+				core::IRefCount* reactionRecord;   // +0x2C
+				choreo::RootDriver* driver;        // +0x30
+				math::Vector unknown34;                 // +0x34
+				bool unknown40;                    // +0x40
+				engine::GameObjectHandle currentTarget;  // +0x42
+				bool unknown46;                    // +0x46
+			};
+
+			// RTTI: proto::fightitems::motion::PedestrianAutoTargetAction (9 vftable slots, 0x44 bytes)
+			class PedestrianAutoTargetAction : public fight::Action
+			{
+			public:
+				// 0x1009C330
+				PedestrianAutoTargetAction(PedestrianAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner);
+				// 0x10099E80
+				virtual ~PedestrianAutoTargetAction();
+
+				// vftable slot 5 (0x1009C400)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10099ED0)
+				virtual void Slot6();
+				// vftable slot 7 (0x1009C500)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<PedestrianAutoTargetTrack> link;  // +0x1C
+				engine::GameObjectHandle target;             // +0x28
+				core::IRefCount* reactionRecord;             // +0x2C
+				choreo::RootDriver* driver;                  // +0x30
+				math::Vector unknown34;                 // +0x34
+				engine::GameObjectHandle currentTarget;      // +0x40
 			};
 
 			// ---- actions end

@@ -2,6 +2,36 @@
 #include "code/proto/fightitems/scenario/scenario_statemachinestart.h"
 #include <new>
 
+namespace engine
+{
+	// FUNCTION: ENGINE 0x101D78D0
+	void AssignRefCountedStateMachineCopy(core::IRefCount** slot, core::IRefCount* value)
+	{
+		if (value != 0)
+		{
+			value->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = value;
+	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x101D7910
+	void SafeReleaseRefStateMachineCopy(IRefCount** object)
+	{
+		if (*object != 0)
+		{
+			(*object)->Release();
+			*object = 0;
+		}
+	}
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -141,6 +171,28 @@ namespace proto
 			template class fight::PropertyBranch<StateMachineStartTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineStartTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineStartTrack>;
+			// FUNCTION: ENGINE 0x101D79D0
+			StateMachineStartAction::~StateMachineStartAction()
+			{
+				core::SafeReleaseRefStateMachineCopy(&listenerRef);
+				core::SafeReleaseRef(ownerRef);
+			}
+
+			// FUNCTION: ENGINE 0x101D7A90
+			StateMachineStartAction::StateMachineStartAction(StateMachineStartTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), ownerRef(0), listenerRef(0)
+			{
+				engine::AssignRefCounted(&ownerRef, newOwner);
+				engine::AssignRefCountedStateMachineCopy(&listenerRef, reinterpret_cast<core::IRefCount*>(newListener));
+			}
+
+			// FUNCTION: ENGINE 0x101D7BF0
+			fight::Action* StateMachineStartTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new StateMachineStartAction(this, listener, owner);
+			}
+
+
 		}
 	}
 }
@@ -162,3 +214,4 @@ namespace proto
 // FUNCTION: ENGINE 0x101DB200
 // FUNCTION: ENGINE 0x101DB230
 // FUNCTION: ENGINE 0x101DB250
+// FUNCTION: ENGINE 0x101D7B30

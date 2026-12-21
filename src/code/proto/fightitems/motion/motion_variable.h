@@ -517,6 +517,26 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 			};
 
+			// RTTI: proto::fightitems::motion::VariableIntTemporarySetAction (9 vftable slots, 0x30 bytes)
+			class VariableIntTemporarySetAction : public fight::Action
+			{
+			public:
+				// 0x10129390
+				VariableIntTemporarySetAction(VariableIntTemporarySetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* effect, fight::Track* listener);
+				// 0x10128A60
+				virtual ~VariableIntTemporarySetAction();
+
+				// vftable slot 5 (0x10129440)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10129620)
+				virtual void Slot6();
+
+				core::Link<VariableIntTemporarySetTrack> link;  // +0x1C
+				engine::GameObjectHandle target;                // +0x28
+				engine::GameObjectHandle variableObject;        // +0x2C
+			};
+
+
 			// ---- actions end
 		}
 	}

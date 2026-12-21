@@ -1079,22 +1079,28 @@ namespace proto
 				}
 			}
 
-			// DRAFT: ENGINE 0x1009B320
-			// NONMATCHING: typed from the Ghidra listing of the constructor's fields (not assembled yet). The action
-			// keeps the target track link, the branch's reaction-hit record, the owning character, the root driver, the
-			// stored target handle (+0x34) and his remembered point in the target's frame (+0x38, stickToTarget).
-#ifdef NONMATCHING
-			FlyingAutoTargetAction::FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newReactionRecord)
-				: fight::Action(0xE00), link(newTrack), reactionRecord(newReactionRecord), target(newTarget), driver(0), currentTarget(), stickPoint()
+			// FUNCTION: ENGINE 0x1009B320
+			FlyingAutoTargetAction::FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), reactionRecord(0), driver(0), stickPoint(0.0f, 0.0f, 0.0f)
 			{
+				engine::AssignRefCountedCopy3(&reactionRecord, AsHitEventOwner(newOwner));
+				target = engine::GetObjectHandle(newOwner);
 			}
 
+			// FUNCTION: ENGINE 0x10099D90
 			FlyingAutoTargetAction::~FlyingAutoTargetAction()
 			{
 				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
 				core::SafeReleaseRefCopy3(&reactionRecord);
 			}
 
+			// FUNCTION: ENGINE 0x1009CBF0
+			fight::Action* FlyingAutoTargetTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new FlyingAutoTargetAction(this, owner);
+			}
+
+#ifdef NONMATCHING
 			// DRAFT: ENGINE 0x1009B430
 			// NONMATCHING: Ghidra decompilation of begin, typed by hand (not assembled yet). Creates and installs the root
 			// driver "flyingAutoTarget"; seeds currentTarget from the character's auto target (useExistingAutoTarget,
@@ -1189,6 +1195,48 @@ namespace proto
 				return true;
 			}
 #endif
+
+			// FUNCTION: ENGINE 0x1009A180
+			AutoTargetAction::AutoTargetAction(AutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), target(newTarget), reactionRecord(0), driver(0), unknown34(0.0f, 0.0f, 0.0f), unknown40(false), unknown46(false)
+			{
+				engine::AssignRefCounted(&reactionRecord, newOwner);
+			}
+
+			// FUNCTION: ENGINE 0x10099A50
+			AutoTargetAction::~AutoTargetAction()
+			{
+				core::SafeReleaseRef(reactionRecord);
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+			}
+
+			// FUNCTION: ENGINE 0x1009C940
+			fight::Action* AutoTargetTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new AutoTargetAction(this, handle, owner);
+			}
+
+			// FUNCTION: ENGINE 0x1009C330
+			PedestrianAutoTargetAction::PedestrianAutoTargetAction(PedestrianAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner)
+				: fight::Action(0xE00), link(newTrack), target(newTarget), reactionRecord(0), driver(0), unknown34(0.0f, 0.0f, 0.0f)
+			{
+				engine::AssignRefCounted(&reactionRecord, newOwner);
+			}
+
+			// FUNCTION: ENGINE 0x10099E80
+			PedestrianAutoTargetAction::~PedestrianAutoTargetAction()
+			{
+				core::SafeReleaseRef(reactionRecord);
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+			}
+
+			// FUNCTION: ENGINE 0x1009CC30
+			fight::Action* PedestrianAutoTargetTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new PedestrianAutoTargetAction(this, handle, owner);
+			}
 
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<AutoTargetTrack>;
@@ -1394,3 +1442,6 @@ namespace proto
 // FUNCTION: ENGINE 0x1006A700
 // FUNCTION: ENGINE 0x10D81A80
 // FUNCTION: ENGINE 0x10D81A90
+// FUNCTION: ENGINE 0x1009B400
+// FUNCTION: ENGINE 0x1009A230
+// FUNCTION: ENGINE 0x1009C3D0

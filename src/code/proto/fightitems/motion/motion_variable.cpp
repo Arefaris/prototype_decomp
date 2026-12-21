@@ -1074,6 +1074,25 @@ namespace proto
 				return false;
 			}
 
+			// FUNCTION: ENGINE 0x10129390
+			VariableIntTemporarySetAction::VariableIntTemporarySetAction(VariableIntTemporarySetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* effect, fight::Track* listener)
+				: fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10128A60
+			VariableIntTemporarySetAction::~VariableIntTemporarySetAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10129860
+			fight::Action* VariableIntTemporarySetTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new VariableIntTemporarySetAction(this, handle, effect, listener);
+			}
+
+
 			// ---- actions end
 			template class fight::PropertyName<VariableNameCompareCondition>;
 			template class fight::PropertyEnumConstList<VariableNameCompareCondition>;
@@ -1366,3 +1385,4 @@ namespace proto
 // FUNCTION: ENGINE 0x10095550
 // FUNCTION: ENGINE 0x100B3360
 // FUNCTION: ENGINE 0x10110C90
+// FUNCTION: ENGINE 0x10129410

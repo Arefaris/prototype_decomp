@@ -8,6 +8,7 @@
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 #include "code/proto/fightitems/render/renderdata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -89,8 +90,14 @@ namespace proto
 			public:
 				// 0x102615E0
 				TimeOfDayBlendAction(TimeOfDayBlendTrack* newTrack);
+				// 0x10261540
+				virtual ~TimeOfDayBlendAction();
 
-				unsigned char unknown1C[0x1C];
+				core::Link<TimeOfDayBlendTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				int unknown2C;  // +0x2C
+				int unknown30;  // +0x30
+				float unknown34;  // +0x34
 			};
 
 			// ---- actions end

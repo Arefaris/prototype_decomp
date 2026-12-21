@@ -239,6 +239,16 @@ namespace proto
 				return new TimeOfDayBlendAction(this);
 			}
 
+			// FUNCTION: ENGINE 0x10261540
+			TimeOfDayBlendAction::~TimeOfDayBlendAction()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x102615E0
+			TimeOfDayBlendAction::TimeOfDayBlendAction(TimeOfDayBlendTrack* newTrack) : fight::Action(0xE00), link(newTrack), unknown2C(4), unknown30(0), unknown34(0.0f)
+			{
+			}
+
 			// ---- actions end
 			template class fight::PropertyName<TimeOfDayBlendTrack>;
 			template class fight::PropertyFloatConstRange<TimeOfDayBlendTrack>;
@@ -291,3 +301,4 @@ namespace proto
 // FUNCTION: ENGINE 0x10264DA0
 // FUNCTION: ENGINE 0x10264DD0
 // FUNCTION: ENGINE 0x10264DF0
+// FUNCTION: ENGINE 0x10261660
