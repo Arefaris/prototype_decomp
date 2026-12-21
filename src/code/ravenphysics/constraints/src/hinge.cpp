@@ -425,3 +425,9 @@ template class VectorMemberGetSetter<ravenphysics::ConstraintHinge>;
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x1066B2E0
+
+namespace content
+{
+	// FUNCTION: ENGINE 0x1065BC40
+	template ClassMetaType* GetClassMetaType<ravenphysics::Constraint>();
+}

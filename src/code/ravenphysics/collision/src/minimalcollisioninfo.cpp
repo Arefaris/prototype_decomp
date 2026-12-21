@@ -7,6 +7,7 @@
 #include "code/core/heap.h"
 #include <new>
 #include "code/core/refptr.h"
+#include "code/container/arraydynamicallocatornew.h"
 
 namespace ravenphysics
 {
@@ -187,6 +188,42 @@ namespace ravenphysics
 	IntersectionProperties* IntersectionPropertiesEntry::GetProperties()
 	{
 		return &properties;
+	}
+
+	// FUNCTION: ENGINE 0x10653640
+	content::ClassInfo* IntersectionPropertiesLoader::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "ravenphysics::IntersectionPropertiesLoader";
+		sInfo.code = "pr";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10653680
+	content::ClassInfo* ColliderTypeNames::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "ravenphysics::ColliderTypeNames";
+		sInfo.code = "pr";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10653DE0
+	content::MemberList* ColliderTypeNames::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetArrayDynamicMetaType<ColliderTypeNames,
+				container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew> >(
+				content::GetNameMetaType<ColliderTypeNames>(true, true, "pr"), "pr"),
+				content::MemberOffset(&((ColliderTypeNames*)0)->names, (int)&((ColliderTypeNames*)0)->names), "names" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x106536D0
@@ -542,4 +579,17 @@ namespace ravenphysics
 			handle->value = 0xffffffff;
 		}
 	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x10653800
+	template void RefAssign<ravenphysics::ColliderTypeNames>(ravenphysics::ColliderTypeNames*&, ravenphysics::ColliderTypeNames*);
+}
+
+namespace ravenphysics
+{
+	// Kept copy: the compiler's vector deleting destructor of IntersectionPropertiesEntry (delete[] in
+	// ClearIntersectionPropertyRegistry); its annotation stands without a definition
+	// FUNCTION: ENGINE 0x10653AC0
 }

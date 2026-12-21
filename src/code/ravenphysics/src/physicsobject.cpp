@@ -930,3 +930,17 @@ namespace ravenphysics
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x10661510
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x1065FD30
+	template void RefAssign<ravenphysics::JointSet>(ravenphysics::JointSet*&, ravenphysics::JointSet*);
+	// FUNCTION: ENGINE 0x1065FD60
+	template void SafeRelease<ravenphysics::JointSet>(ravenphysics::JointSet*&);
+}
+
+namespace ravenphysics
+{
+	// Kept copy: the compiler's scalar deleting destructor of PhysicsLink; its annotation stands without a definition
+	// FUNCTION: ENGINE 0x10661020
+}
