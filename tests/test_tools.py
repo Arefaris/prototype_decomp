@@ -978,6 +978,10 @@ class AutoMethodTest(unittest.TestCase):
 		header = "// RTTI: engine::VariableSimRate (3 vftable slots, 0x10 bytes)\nclass VariableSimRate\n{\n};\n"
 		self.assertEqual(automethod.classSizeFrom(header, "engine::VariableSimRate"), 0x10)
 		self.assertIsNone(automethod.classSizeFrom(header, "engine::Other"))
+		sizeHeader = "// RTTI: engine::animation::ExpressionAnimationAction (9 vftable slots, size 0x2C)\n"
+		self.assertEqual(automethod.classSizeFrom(sizeHeader, "engine::animation::ExpressionAnimationAction"), 0x2C)
+		bytesHeader = "// RTTI: engine::animation::ExpressionAnimationAction (9 vftable slots, 0x2C bytes)\n"
+		self.assertEqual(automethod.classSizeFrom(bytesHeader, "engine::animation::ExpressionAnimationAction"), 0x2C)
 		# a word at +0x14 cannot be a field of a class of 0x10 bytes: the class is the wrong one
 		self.assertEqual(len(automethod.fieldProblems("{ return *(int*)((char*)this + 0x14); }", 0x10)), 1)
 		self.assertEqual(len(automethod.fieldProblems("{ return *(int*)((char*)this + 0x10); }", 0x10)), 1)
@@ -998,6 +1002,10 @@ class AutoMethodTest(unittest.TestCase):
 		self.assertEqual(automethod.classEvidence([(0x60, 4)], {0x38: 4}, 0x40, set()), "excluded")
 		self.assertEqual(automethod.classEvidence(accesses, {0x38: 4}, 0x40, set()), "declared")
 		self.assertEqual(automethod.classEvidence(accesses, {0x38: 1}, 0x40, set()), "conflict")
+		# composite/struct fields (width None) are neither a primitive match nor a width conflict
+		self.assertEqual(automethod.classEvidence([(0x1C, 4)], {0x1C: None}, 0x2C, set()), "silent")
+		self.assertEqual(automethod.classEvidence([(0x1C, 4), (0x20, 4)], {0x1C: None, 0x20: 4}, 0x2C, set()), "silent")
+		self.assertEqual(automethod.classEvidence([(0x1C, 4), (0x20, 4)], {0x1C: None, 0x20: 1}, 0x2C, set()), "silent")
 		self.assertEqual(automethod.classEvidence(accesses, {}, None, {(0x38, 4)}), "seen")
 		# the class has field knowledge and none of it covers the offset
 		self.assertEqual(automethod.classEvidence(accesses, {0x10: 4}, None, set()), "silent")
@@ -1048,6 +1056,67 @@ class AutoMethodTest(unittest.TestCase):
 		self.assertEqual(sorted(candidates), [0x10001000, 0x10001010])
 		self.assertEqual(candidates[0x10001010]["params"], "int a0")
 		self.assertEqual(candidates[0x10001000]["retType"], "int")
+
+	def testLoadVftableSlotsFollowsThunksAndFiltersOutOfRange(self):
+		import struct
+		from unittest import mock
+		base = 0x10000000
+		image = bytearray(0x200)
+		# Slot 0 -> direct function at 0x10000100
+		struct.pack_into("<I", image, 0x40, base + 0x100)
+		# Slot 1 -> jmp rel32 thunk at 0x10000080 jumping to 0x10000120
+		struct.pack_into("<I", image, 0x44, base + 0x80)
+		image[0x80] = 0xE9
+		struct.pack_into("<i", image, 0x81, 0x120 - (0x80 + 5))
+		# Slot 2 -> null pointer (ignored)
+		struct.pack_into("<I", image, 0x48, 0)
+		with tempfile.TemporaryDirectory() as directory:
+			root = pathlib.Path(directory)
+			cfg = root / "config" / "TESTVER"
+			cfg.mkdir(parents=True)
+			(cfg / "rtti.tsv").write_text(
+				"vftable\tslots\toffset\tclass\tbases\n"
+				f"0x{base + 0x40:08X}\t3\t0\tfoo::Bar\t\n"
+				f"0x{base + 0x500:08X}\t2\t0\tfoo::OutOfRange\t\n",
+				encoding="utf-8",
+			)
+			with mock.patch.object(automethod, "ROOT", root):
+				slots = automethod.loadVftableSlots(image, base, "TESTVER")
+		self.assertEqual(slots, {base + 0x100, base + 0x120})
+
+	def testPlanSkipsVftableSlots(self):
+		import struct
+		import types
+		from unittest import mock
+		base = 0x10000000
+		image = bytearray(0x200)
+		struct.pack_into("<I", image, 0x40, base + 0x100)
+		report = {"results": [
+			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "const_zero",
+				"address": f"0x{base + 0x100:08X}", "size": 3,
+				"body": "struct __AutoProbe\n{\n\tbool Probe();\n};\n\nbool __AutoProbe::Probe()\n{ return false; }"},
+		]}
+		with tempfile.TemporaryDirectory() as directory:
+			root = pathlib.Path(directory)
+			cfg = root / "config" / "TESTVER"
+			cfg.mkdir(parents=True)
+			(cfg / "rtti.tsv").write_text(
+				f"vftable\tslots\toffset\tclass\tbases\n0x{base + 0x40:08X}\t1\t0\tfoo::Bar\t\n",
+				encoding="utf-8",
+			)
+			reportPath = root / "report.json"
+			reportPath.write_text(json.dumps(report), encoding="utf-8")
+			args = types.SimpleNamespace(
+				version="TESTVER", report=str(reportPath), worklist="unused",
+				max_gap=0x200, limit=0, units=0, only_unit="", boundary=False,
+			)
+			ctx = types.SimpleNamespace(image=image, base=base, sizes={})
+			with mock.patch.object(automethod, "ROOT", root), \
+				mock.patch.object(automethod.autocluster, "loadOwners", return_value={}), \
+				mock.patch.object(automethod.autocluster, "annotatedAddresses", return_value=(set(), {})):
+				units, skipped = automethod.plan(args, ctx, {}, {})
+		self.assertEqual(units, [])
+		self.assertEqual(skipped["virtual method (sits in an RTTI vftable)"], 1)
 
 
 if __name__ == "__main__":

@@ -30,9 +30,11 @@ import argparse
 import bisect
 import collections
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import csv
 import json
 import pathlib
 import re
+import struct
 import sys
 import time
 
@@ -51,8 +53,8 @@ PROBE_RE = re.compile(
 )
 CLASS_RE = r"(?<![A-Za-z0-9_:])(?:class|struct)\s+{name}\b\s*(?::[^;{{]*)?\{{"
 SKIPPED_PATTERNS = ("zero_ctor",)
-# "// RTTI: engine::VariableSimRate (3 vftable slots, 0x10 bytes)", the size our own reconstruction recorded
-RTTI_SIZE_RE = r"RTTI:\s*{name}\s*\([0-9]+ vftable slots?, 0x(?P<size>[0-9A-Fa-f]+) bytes\)"
+# "// RTTI: engine::VariableSimRate (3 vftable slots, 0x10 bytes)" or "(9 vftable slots, size 0x2C)"
+RTTI_SIZE_RE = r"RTTI:\s*{name}\s*\([^)]*?(?:size\s+0x(?P<size1>[0-9A-Fa-f]+)|0x(?P<size2>[0-9A-Fa-f]+)\s+bytes)\)"
 FIELD_RE = re.compile(r"\*\((?P<type>[A-Za-z_][A-Za-z0-9_ ]*\*?)\*\)\(\(char\*\)this \+ (?P<offset>0x[0-9A-Fa-f]+)\)")
 WIDTHS = {"char": 1, "signed char": 1, "unsigned char": 1, "short": 2, "unsigned short": 2}
 # "Sequencer* effect;  // +0x34": the offsets our own reconstruction of a class records
@@ -151,9 +153,10 @@ def classEvidence(accesses, fields, classSize, touched):
 	about its fields, which is not evidence of absence."""
 	if classSize is not None and any(offset + width > classSize for offset, width in accesses):
 		return "excluded"
-	if fields and all(offset in fields and fields[offset] in (None, width) for offset, width in accesses):
+	if fields and all(fields.get(offset) == width for offset, width in accesses):
 		return "declared"
-	if fields and all(offset in fields for offset, width in accesses):
+	if fields and all(offset in fields and fields[offset] is not None for offset, width in accesses) and any(
+		fields[offset] != width for offset, width in accesses):
 		return "conflict"
 	if touched and all((offset, width) in touched for offset, width in accesses):
 		return "seen"
@@ -238,7 +241,27 @@ def findDeclaration(qualified, sources):
 def classSizeFrom(text, qualified):
 	"""The size our RTTI comment records for a class, or None."""
 	match = re.search(RTTI_SIZE_RE.format(name=re.escape(qualified)), text)
-	return int(match.group("size"), 16) if match else None
+	return int(match.group("size1") or match.group("size2"), 16) if match else None
+
+
+def loadVftableSlots(image, base, version="PROTOPC_2025"):
+	"""Set of function addresses referenced by any RTTI vftable slot in config/<version>/rtti.tsv."""
+	path = ROOT / "config" / version / "rtti.tsv"
+	if not path.exists() or image is None or base is None:
+		return set()
+	slots = set()
+	with path.open(encoding="utf-8", newline="") as handle:
+		for row in csv.DictReader(handle, delimiter="\t"):
+			table = int(row["vftable"], 16)
+			count = int(row["slots"])
+			for idx in range(count):
+				at = table + 4 * idx - base
+				if not (0 <= at <= len(image) - 4):
+					continue
+				target = struct.unpack_from("<I", image, at)[0]
+				if target:
+					slots.add(objcmp.followThunks(image, base, target))
+	return slots
 
 
 def fieldProblems(body, classSize):
@@ -313,6 +336,8 @@ def plan(args, ctx, namesByAddr, sources):
 	candidates = loadCandidates(args.report)
 	owners = autocluster.loadOwners(args.worklist, {"bracketed"})
 	annotated, perUnit = autocluster.annotatedAddresses()
+	vftSlots = (loadVftableSlots(ctx.image, ctx.base, args.version)
+		if hasattr(ctx, "image") and hasattr(ctx, "base") else set())
 	skipped = collections.Counter()
 	cache = {}
 	declarations = {}
@@ -350,6 +375,9 @@ def plan(args, ctx, namesByAddr, sources):
 			continue
 		if address in annotated or address in namesByAddr:
 			skipped["already annotated or named"] += 1
+			continue
+		if address in vftSlots:
+			skipped["virtual method (sits in an RTTI vftable)"] += 1
 			continue
 		if address not in owners:
 			skipped["no bracketed owner unit"] += 1
