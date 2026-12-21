@@ -116431,3 +116431,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??1ShootAction@playback@fightitems@proto@@UAE@XZ = 0x10258100 ; function size:0x30 | proto::fightitems::playback::ShootAction destructor
 ??_GShootAction@playback@fightitems@proto@@UAEPAXI@Z = 0x102583E0 ; function size:0x1E | proto::fightitems::playback::ShootAction scalar deleting destructor vftable slot 2
 ??_R0?AVShootAction@playback@fightitems@proto@@@8 = 0x1105EEE8 ; data | data RTTI type descriptor of ShootAction
+?Remove@?$LinkList@VShootTrack@playback@fightitems@proto@@@core@@QAEXPAU?$Link@VShootTrack@playback@fightitems@proto@@@2@@Z = 0x10095300 ; function size:0x51 | core::LinkList<ShootTrack>::Remove (the engine's shared copy)
