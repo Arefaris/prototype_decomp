@@ -90,6 +90,46 @@ namespace audio
 	}
 #endif
 
+	// Pointer tests of the driver list (names guessed from their uses)
+	// FUNCTION: ENGINE 0x105D12A0
+	bool IsNotNull(const void* pointer)
+	{
+		return pointer != 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D12B0
+	bool IsNull(const void* pointer)
+	{
+		return pointer == 0;
+	}
+
+	// The harness the renderer hands its drivers: the address 4 bytes into the implementation (0 without one)
+	inline unsigned int HarnessOf(RendererImpl* impl)
+	{
+		return impl != 0 ? reinterpret_cast<unsigned int>(reinterpret_cast<char*>(impl) + 4) : 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D1420
+	void Renderer::SetDriver(RendererDriver* driver)
+	{
+		if (!IsNotNull(driver))
+		{
+			return;
+		}
+		RendererImpl* impl = *reinterpret_cast<RendererImpl**>(this);
+		if (driver == impl->driver)
+		{
+			return;
+		}
+		impl->driver->ClearUserData();
+		impl = *reinterpret_cast<RendererImpl**>(this);
+		impl->driver = driver;
+		if (driver != 0)
+		{
+			driver->SetUserData(HarnessOf(*reinterpret_cast<RendererImpl**>(this)));
+		}
+	}
+
 	// The driver's tree node sits at +0x6C of the driver (the list runs over the nodes)
 	// FUNCTION: ENGINE 0x105D1D10
 	RendererDriver* Renderer::GetFirstDriver()
