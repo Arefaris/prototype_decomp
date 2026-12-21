@@ -1,6 +1,8 @@
 // The reverberation effect of the mixer (0x105C3940 - 0x105C4A30).
 #include "code/audio/reverb.h"
 #include "code/audio/dtask.h"
+#include "code/om/refcount.h"
+#include "code/om/tree.h"
 #include <math.h>
 #include <memory.h>
 
@@ -495,23 +497,6 @@ namespace audio
 	{
 	}
 
-	// FUNCTION: ENGINE 0x105BC290
-	void Unknown105BC290()
-	{
-	}
-
-	// FUNCTION: ENGINE 0x105BB600
-	const char* Unknown105BB600()
-	{
-		return "";
-	}
-
-	// FUNCTION: ENGINE 0x105BB610
-	const char* Unknown105BB610()
-	{
-		return "";
-	}
-
 	// FUNCTION: ENGINE 0x105BB470
 	void Unknown105BB470(void* memory)
 	{
@@ -548,10 +533,22 @@ namespace audio
 		return *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x480 + index * 0x484);
 	}
 
+	// FUNCTION: ENGINE 0x105BB600
+	const char* Unknown105BB600()
+	{
+		return "";
+	}
+
 	// FUNCTION: ENGINE 0x105BB890
 	void* Unknown105BB890()
 	{
 		return om::Allocate(Unknown105BB600(), 0x14020, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BB610
+	const char* Unknown105BB610()
+	{
+		return "";
 	}
 
 	// FUNCTION: ENGINE 0x105BB8B0
@@ -680,6 +677,10 @@ namespace audio
 			om::ThreadSafeRefCount::AddRef(static_cast<int*>(static_cast<void*>(static_cast<char*>(newValue) + 4)));
 		}
 		return this;
+	}
+	// FUNCTION: ENGINE 0x105BC290
+	void Unknown105BC290()
+	{
 	}
 
 }

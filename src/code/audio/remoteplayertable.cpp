@@ -1,6 +1,7 @@
 // The remote players of the audio library (0x105BA920 - 0x105BB0F0): the table that names them and the events that free
 // them.
 #include "code/audio/remoteplayerevent.h"
+#include "code/core/time.h"
 
 namespace audio
 {
@@ -41,17 +42,6 @@ namespace audio
 	{
 		return *(unsigned short*)((char*)this + 0x4);
 	}
-	// FUNCTION: ENGINE 0x105BAA90
-	const char* Unknown105BAA90()
-	{
-		return "";
-	}
-
-	// FUNCTION: ENGINE 0x105BABC0
-	const char* Unknown105BABC0()
-	{
-		return "";
-	}
 
 	// FUNCTION: ENGINE 0x105BA8B0
 	void Unknown105BA8B0(void* memory)
@@ -83,6 +73,12 @@ namespace audio
 		gEventQueue->Free(memory, 0xA0);
 	}
 
+	// FUNCTION: ENGINE 0x105BAA90
+	const char* Unknown105BAA90()
+	{
+		return "";
+	}
+
 	// FUNCTION: ENGINE 0x105BABD0
 	void* Unknown105BABD0()
 	{
@@ -109,6 +105,11 @@ namespace audio
 		unknown8 = 0.0f;
 		time = core::GetMilliseconds();
 		unknown10 = 0.0f;
+	}
+	// FUNCTION: ENGINE 0x105BABC0
+	const char* Unknown105BABC0()
+	{
+		return "";
 	}
 
 }
