@@ -524,9 +524,22 @@ namespace mgraph
 	{
 		return "";
 	}
+	// The switch node: puts out the case input the selector "#" names (member names guessed)
 	template<class P> class __declspec(align(8)) Switch : public Node
 	{
-		MGRAPH_NODE_BODY(Switch, Node, 0x60);
+	public:
+		Switch(Graph* newGraph, const om::ClassName& newName);
+		virtual ~Switch()
+		{
+		}
+		virtual void SetNumChannels(unsigned int newCount);
+		virtual void Slot16(EvaluationFrame* frame);
+		OM_ALLOCATION(Switch);
+
+		void SetNumCases(unsigned int count);
+
+		unsigned int numCases;  // 0x50
+		om::DynamicArray<AbstractInputPinBase*, unsigned short> cases;  // 0x54
 	};
 	template<class P> const char* Switch<P>::AllocationTag()
 	{

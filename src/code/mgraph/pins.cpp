@@ -1898,6 +1898,18 @@ namespace mgraph
 
 namespace mgraph
 {
+	template<class P> Switch<P>::Switch(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<Switch>(), newGraph, newName, 3, 1),
+		numCases(0)
+	{
+		new InputPin<Packet<unsigned int> >(this, &MGRAPH_NAME("#"), 0, 0, Packet<unsigned int>());
+		new OutputPin<P>(this, &MGRAPH_NAME("output"), 0, P());
+		SetNumCases(2);
+	}
+}
+
+namespace mgraph
+{
 	using namespace om;
 
 	// FUNCTION: ENGINE 0x10B4B5C0
@@ -1912,4 +1924,20 @@ namespace mgraph
 	template mgraph::Operator2<mgraph::NotEqual<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B4AF60
 	template mgraph::Operator2<mgraph::GreaterThan<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B526D0
+	template mgraph::Switch<mgraph::Packet<bool> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B45530
+	template mgraph::Switch<mgraph::Packet<unsigned int> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B459F0
+	template mgraph::Switch<mgraph::Packet<unsigned __int64> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B45EE0
+	template mgraph::Switch<mgraph::Packet<String> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B46BF0
+	template mgraph::Switch<mgraph::Packet<Complex> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B52B50
+	template mgraph::Switch<mgraph::Packet<float> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B52FC0
+	template mgraph::Switch<mgraph::Packet<Vector> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B53440
+	template mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Switch(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 }
