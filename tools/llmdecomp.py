@@ -53,7 +53,11 @@ import unitcheck  # noqa: E402
 SCRATCH_DIR = ROOT / "local" / "scratch"
 DRAFTS_DIR = SCRATCH_DIR / "llmdecomp_drafts"
 SCOREBOARD_PATH = SCRATCH_DIR / "llmdecomp_scoreboard.json"
+LIVE_LOG_PATH = SCRATCH_DIR / "llmdecomp_live.log"
 OPENCODE_CWD = SCRATCH_DIR / "opencode_cwd"
+
+_LIVE_LOCK = threading.Lock()
+_LIVE_FH = None
 
 PROVIDER_DEFAULTS = {
 	"opencode": {
@@ -308,13 +312,49 @@ def parseChatResponse(data, wire="openai"):
 	return msg.get("content", "") if isinstance(msg, dict) else ""
 
 
+def _openLiveLog(path):
+	global _LIVE_FH
+	logPath = pathlib.Path(path)
+	logPath.parent.mkdir(parents=True, exist_ok=True)
+	with _LIVE_LOCK:
+		if _LIVE_FH is not None:
+			try:
+				_LIVE_FH.close()
+			except OSError:
+				pass
+		_LIVE_FH = logPath.open("w", encoding="utf-8", errors="replace", buffering=1)
+
+
+def _closeLiveLog():
+	global _LIVE_FH
+	with _LIVE_LOCK:
+		if _LIVE_FH is not None:
+			try:
+				_LIVE_FH.close()
+			except OSError:
+				pass
+			_LIVE_FH = None
+
+
+def _logRaw(text):
+	if not text:
+		return
+	with _LIVE_LOCK:
+		sys.stdout.write(text)
+		sys.stdout.flush()
+		if _LIVE_FH is not None:
+			_LIVE_FH.write(text)
+			_LIVE_FH.flush()
+
+
 def _log(msg):
 	stamp = time.strftime("%H:%M:%S")
-	print(f"[{stamp}] {msg}", flush=True)
+	_logRaw(f"[{stamp}] {msg}\n")
 
 
-def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, title="", angleHint=""):
-	"""Run one stateless `opencode run --standalone --archived --auto --format json` turn."""
+def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, title="", angleHint="",
+                     streamLive=True, showThinking=True, candLabel=""):
+	"""Run one stateless `opencode run --standalone --archived --auto --format json` turn, streaming thinking/text live."""
 	baseCmd = findOpenCodeCmd()
 	if not baseCmd:
 		return None, "opencode CLI not found on PATH"
@@ -332,6 +372,8 @@ def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, ti
 		"run", "--standalone", "--archived", "--auto",
 		"--log-level", "error", "-m", model, "--format", "json",
 	]
+	if showThinking:
+		cmd.append("--thinking")
 	if title:
 		cmd.extend(["--title", title])
 
@@ -361,12 +403,51 @@ def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, ti
 
 	errThread = threading.Thread(target=drainStderr, daemon=True)
 	errThread.start()
-	outLines = []
+	tag = candLabel or title or model
+	textChunks = []
+	errEvents = []
+	inThinking = False
+	streamedAny = False
+	lastChunk = ""
 	try:
 		proc.stdin.write(fullPrompt)
 		proc.stdin.close()
-		for line in proc.stdout:
-			outLines.append(line)
+		for rawLine in proc.stdout:
+			line = rawLine.strip()
+			if not line:
+				continue
+			try:
+				ev = json.loads(line)
+			except json.JSONDecodeError:
+				continue
+			if not isinstance(ev, dict):
+				continue
+			evType = ev.get("type")
+			part = ev.get("part") or {}
+			pType = (part.get("type") if isinstance(part, dict) else None) or evType
+			if evType == "error" or pType == "error":
+				errObj = ev.get("error") or (part.get("error") if isinstance(part, dict) else None) or ev
+				errEvents.append(json.dumps(errObj, ensure_ascii=False)[:300])
+			elif pType in ("reasoning", "thinking"):
+				txt = (part.get("text") if isinstance(part, dict) else None) or ev.get("text") or ""
+				if txt and streamLive:
+					if not inThinking:
+						_logRaw(f"\n[{tag} thinking]\n")
+						inThinking = True
+					_logRaw(txt)
+					streamedAny = True
+					lastChunk = txt
+			elif evType == "text" or pType == "text":
+				txt = (part.get("text") if isinstance(part, dict) else None) or ev.get("text") or ""
+				if txt:
+					if inThinking and streamLive:
+						_logRaw(f"\n[/{tag} thinking]\n")
+						inThinking = False
+					textChunks.append(txt)
+					if streamLive:
+						_logRaw(txt)
+						streamedAny = True
+						lastChunk = txt
 		proc.wait()
 		errThread.join(timeout=5)
 	except OSError as exc:
@@ -374,9 +455,15 @@ def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, ti
 	finally:
 		timer.cancel()
 
+	if streamLive:
+		if inThinking:
+			_logRaw(f"\n[/{tag} thinking]\n")
+		elif streamedAny and not lastChunk.endswith("\n"):
+			_logRaw("\n")
+
 	if timedOut[0]:
 		return None, f"opencode CLI timed out after {timeout}s ({model})"
-	text, errEvents, _ = parseOpenCodeStream(outLines)
+	text = "".join(textChunks)
 	stderrText = "".join(stderrChunks).strip()
 	if proc.returncode != 0 or errEvents:
 		msg = (" | ".join(errEvents) or stderrText or f"exit code {proc.returncode}")[:320]
@@ -386,10 +473,13 @@ def opencodeGenerate(prompt, model="opencode-go/muse-ember-1.1", timeout=180, ti
 
 def llmGenerate(prompt, model="opencode-go/muse-ember-1.1", temperature=0.35, url="",
                 timeout=180, numPredict=1024, numCtx=8192, wire="opencode", apiKey="",
-                title="", angleHint=""):
+                title="", angleHint="", streamLive=True, candLabel=""):
 	"""Send a chat-completion request via OpenCode CLI, OpenAI-compatible HTTP API, or Ollama."""
 	if wire == "opencode":
-		return opencodeGenerate(prompt, model=model, timeout=timeout, title=title, angleHint=angleHint)
+		return opencodeGenerate(
+			prompt, model=model, timeout=timeout, title=title, angleHint=angleHint,
+			streamLive=streamLive, showThinking=streamLive, candLabel=candLabel,
+		)
 	messages = [
 		{"role": "system", "content": SYSTEM_PROMPT},
 		{"role": "user", "content": prompt},
@@ -503,7 +593,7 @@ def _extractFileContext(text, info, maxChars=1200):
 
 def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-ember-1.1", bestOfN=2, rounds=2,
                   parallelLlm=2, workers=8, permuteThreshold=75.0, permuteBudget=40,
-                  saveDraftMin=50.0, url="", timeout=180, wire="opencode", apiKey=""):
+                  saveDraftMin=50.0, url="", timeout=180, wire="opencode", apiKey="", streamLive=True):
 	t0 = time.time()
 	text = sourcePath.read_text(encoding="utf-8", errors="replace")
 	info = autopermute.extractFunction(text, address)
@@ -571,7 +661,14 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 		}
 		seenBodies = {initBody}
 		evals = 1
-		counter = 10
+		slotLock = threading.Lock()
+		slotCounter = [10]
+
+		def nextSlot():
+			with slotLock:
+				slotCounter[0] += 1
+				return slotCounter[0]
+
 		temps = [0.15, 0.35, 0.55, 0.75]
 		roundsRun = 0
 		lastCompileErr = d0.get("stderr", "")
@@ -592,6 +689,7 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 					llmPool.submit(
 						llmGenerate, prompt, model, temps[i % len(temps)], url, timeout, 1024, 8192, wire, apiKey,
 						f"decomp-0x{address:08X}-r{r}c{i + 1}", ANGLE_HINTS[i % len(ANGLE_HINTS)],
+						streamLive, f"r{r} c{i + 1}",
 					): i + 1
 					for i in range(bestOfN)
 				}
@@ -617,8 +715,7 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 						continue
 					_log(f"  [r{r} c{candIdx}] reply {len(reply)} chars ({dt:.1f}s) -> compiling...")
 					seenBodies.add(candBody)
-					counter += 1
-					cpuFuts.append((candIdx, candBody, cpuPool.submit(ctx.compileAndScoreDetailed, renderTrial(candBody), cflags, address, tempDir, counter)))
+					cpuFuts.append((candIdx, candBody, cpuPool.submit(ctx.compileAndScoreDetailed, renderTrial(candBody), cflags, address, tempDir, nextSlot())))
 				if not cpuFuts and llmErrors and evals == 1:
 					break
 
@@ -636,8 +733,7 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 					_log(f"  [r{r} c{candIdx}] {d['bytePct']:5.1f}% ({d['codeLen']}B vs {origSize}B) hints={hintsStr}")
 					if d["matched"]:
 						if usedFragment:
-							counter += 1
-							dv = ctx.compileAndScoreDetailed(renderFull(candBody), cflags, address, tempDir, counter)
+							dv = ctx.compileAndScoreDetailed(renderFull(candBody), cflags, address, tempDir, nextSlot())
 							if not dv["matched"]:
 								d = dv
 						if d["matched"]:
@@ -665,9 +761,8 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 							for pl in [l for l in d["diff"].splitlines() if l.strip()][:8]:
 								_log(f"    | {pl}")
 					if permuteBudget > 0 and d["bytePct"] >= permuteThreshold:
-						pRes = _polishWithPermuter(ctx, sourcePath, text, info, candBody, cflags, address, activePrefix, activeSuffix, fullPrefix, fullSuffix, usedFragment, permuteBudget, workers, tempDir, counter)
+						pRes = _polishWithPermuter(ctx, sourcePath, text, info, candBody, cflags, address, activePrefix, activeSuffix, fullPrefix, fullSuffix, usedFragment, permuteBudget, workers, tempDir, nextSlot)
 						evals += pRes["evals"]
-						counter += pRes["evals"] + 5
 						_log(f"  [r{r} c{candIdx} permute] ran {pRes['evals']} evals -> {pRes['bytePct']:5.1f}%")
 						if pRes["matched"]:
 							res = {
@@ -702,17 +797,16 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 		return res
 
 
-def _polishWithPermuter(ctx, sourcePath, text, info, seedBody, cflags, address, activePrefix, activeSuffix, fullPrefix, fullSuffix, usedFragment, budget, workers, tempDir, baseCounter):
+def _polishWithPermuter(ctx, sourcePath, text, info, seedBody, cflags, address, activePrefix, activeSuffix, fullPrefix, fullSuffix, usedFragment, budget, workers, tempDir, nextSlot):
 	import random
 	rng = random.Random(address & 0xFFFF)
 	bestBody = seedBody
 	evals = 0
-	counter = baseCounter
-	dCur = ctx.compileAndScoreDetailed(activePrefix + seedBody + activeSuffix, cflags, address, tempDir, counter)
+	dCur = ctx.compileAndScoreDetailed(activePrefix + seedBody + activeSuffix, cflags, address, tempDir, nextSlot())
 	evals += 1
 	bestFit, bestPct, bestDiff, bestHints = dCur["fitness"], dCur["bytePct"], dCur["diff"], dCur["hints"]
 	if dCur["matched"]:
-		if not usedFragment or ctx.compileAndScoreDetailed(fullPrefix + seedBody + fullSuffix, cflags, address, tempDir, counter + 1)["matched"]:
+		if not usedFragment or ctx.compileAndScoreDetailed(fullPrefix + seedBody + fullSuffix, cflags, address, tempDir, nextSlot())["matched"]:
 			return {"matched": True, "fitness": 100.0, "bytePct": 100.0, "body": seedBody, "diff": "", "hints": set(), "evals": evals}
 	muts = autopermute.generateMutations(bestBody, rng, maxCandidates=budget, hints=bestHints)
 	if not muts:
@@ -720,15 +814,13 @@ def _polishWithPermuter(ctx, sourcePath, text, info, seedBody, cflags, address, 
 	with ThreadPoolExecutor(max_workers=max(workers, 1)) as pool:
 		futs = []
 		for _, candBody in muts[:budget]:
-			counter += 1
-			futs.append((candBody, pool.submit(ctx.compileAndScoreDetailed, activePrefix + candBody + activeSuffix, cflags, address, tempDir, counter)))
+			futs.append((candBody, pool.submit(ctx.compileAndScoreDetailed, activePrefix + candBody + activeSuffix, cflags, address, tempDir, nextSlot())))
 		for candBody, fut in futs:
 			d = fut.result()
 			evals += 1
 			if d["matched"]:
 				if usedFragment:
-					counter += 1
-					if not ctx.compileAndScoreDetailed(fullPrefix + candBody + fullSuffix, cflags, address, tempDir, counter)["matched"]:
+					if not ctx.compileAndScoreDetailed(fullPrefix + candBody + fullSuffix, cflags, address, tempDir, nextSlot())["matched"]:
 						continue
 				return {"matched": True, "fitness": 100.0, "bytePct": 100.0, "body": candBody, "diff": "", "hints": set(), "evals": evals}
 			if d["fitness"] > bestFit:
@@ -769,6 +861,8 @@ def main():
 	parser.add_argument("--limit-funcs", type=int, default=10)
 	parser.add_argument("--sweep-twins", action="store_true")
 	parser.add_argument("--min-sim", type=float, default=0.88)
+	parser.add_argument("--no-stream", action="store_true", help="disable live streaming of model thinking/reply")
+	parser.add_argument("--log-file", default=str(LIVE_LOG_PATH), help="path for live tee log")
 	args = parser.parse_args()
 
 	if args.sweep_twins:
@@ -787,77 +881,82 @@ def main():
 	if wire == "openai" and not apiKey:
 		sys.exit(f"Missing API key: set environment variable {apiKeyEnv} for --provider {args.provider}")
 
-	ctx = autopermute.Context(args.version)
-	simIdx = _loadOptionalSimIndex()
-	if simIdx is not None:
-		print(f"Loaded simindex ({len(simIdx.meta)} matched RAG functions)")
-	else:
-		print("simindex not found (RAG disabled); build with: python tools/simindex.py --build")
+	streamLive = not args.no_stream
+	_openLiveLog(args.log_file)
+	try:
+		ctx = autopermute.Context(args.version)
+		simIdx = _loadOptionalSimIndex()
+		if simIdx is not None:
+			_log(f"Loaded simindex ({len(simIdx.meta)} matched RAG functions)")
+		else:
+			_log("simindex not found (RAG disabled); build with: python tools/simindex.py --build")
 
-	if args.sweep_equivalent:
-		objRoot = ROOT / "build" / args.version / "obj"
-		targets = []
-		for src in sorted((ROOT / "src").rglob("*.cpp")):
-			if not src.exists() or (src.name.startswith("ap_") and src.parent.name.startswith("tmp")):
-				continue
-			try:
-				ann = [(a, st) for a, st in unitcheck.annotations(src) if st == "equivalent"]
-			except OSError:
-				continue
-			if not ann:
-				continue
-			objPath = objRoot / src.relative_to(ROOT / "src").with_suffix(".obj")
-			if not objPath.exists():
-				continue
-			for a, _ in ann:
-				d = ctx.scoreObjectDetailed(objPath, a)
-				if d["fitness"] >= 0 and not d["matched"] and args.min_pct <= d["bytePct"] <= args.max_pct and d["origSize"] <= args.max_size:
-					targets.append((d["bytePct"], d["origSize"], src, a))
-		targets.sort(key=lambda item: (-item[0], item[1]))
-		selected = targets[:args.limit_funcs] if args.limit_funcs > 0 else targets
-		print(f"Sweeping {len(selected)}/{len(targets)} EQUIVALENT functions (provider={args.provider}, model={model}, N={args.best_of_n}, rounds={args.rounds})")
-		matched = improved = stuck = 0
-		for i, (pct, sz, src, a) in enumerate(selected, 1):
-			res = solveFunction(
-				ctx, simIdx, src, a, model=model, bestOfN=args.best_of_n, rounds=args.rounds,
-				parallelLlm=args.parallel_llm, workers=args.workers, permuteThreshold=args.permute_threshold,
-				permuteBudget=args.permute_budget, saveDraftMin=args.save_draft_min, url=url, timeout=args.timeout,
-				wire=wire, apiKey=apiKey,
-			)
-			rel = src.relative_to(ROOT).as_posix()
-			print(f"  [{i}/{len(selected)}] {res['status']:10s} 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> {res['bestPct']:5.1f}% ({res['evals']} evals, {res['elapsed']:.1f}s)  {rel}", flush=True)
-			if res["status"] in ("matched", "already_100"):
-				matched += 1
-				if args.apply:
-					autopermute.applyPromotion(res)
-			elif res["status"] == "improved":
-				improved += 1
-				if args.apply_drafts and res["bestPct"] > res["startPct"] + 1.0:
-					info = res["info"]
-					text = res["text"]
-					updated = text[:info["bodyOpen"]] + res["bestBody"] + text[info["bodyClose"] + 1:]
-					src.write_text(updated, encoding="utf-8", newline="\n")
-			else:
-				stuck += 1
-		print(f"\nSummary: matched={matched}, improved={improved}, stuck={stuck}. Scoreboard: {SCOREBOARD_PATH}")
-		return
+		if args.sweep_equivalent:
+			objRoot = ROOT / "build" / args.version / "obj"
+			targets = []
+			for src in sorted((ROOT / "src").rglob("*.cpp")):
+				if not src.exists() or (src.name.startswith("ap_") and src.parent.name.startswith("tmp")):
+					continue
+				try:
+					ann = [(a, st) for a, st in unitcheck.annotations(src) if st == "equivalent"]
+				except OSError:
+					continue
+				if not ann:
+					continue
+				objPath = objRoot / src.relative_to(ROOT / "src").with_suffix(".obj")
+				if not objPath.exists():
+					continue
+				for a, _ in ann:
+					d = ctx.scoreObjectDetailed(objPath, a)
+					if d["fitness"] >= 0 and not d["matched"] and args.min_pct <= d["bytePct"] <= args.max_pct and d["origSize"] <= args.max_size:
+						targets.append((d["bytePct"], d["origSize"], src, a))
+			targets.sort(key=lambda item: (-item[0], item[1]))
+			selected = targets[:args.limit_funcs] if args.limit_funcs > 0 else targets
+			_log(f"Sweeping {len(selected)}/{len(targets)} EQUIVALENT functions (provider={args.provider}, model={model}, N={args.best_of_n}, rounds={args.rounds}, log={args.log_file})")
+			matched = improved = stuck = 0
+			for i, (pct, sz, src, a) in enumerate(selected, 1):
+				res = solveFunction(
+					ctx, simIdx, src, a, model=model, bestOfN=args.best_of_n, rounds=args.rounds,
+					parallelLlm=args.parallel_llm, workers=args.workers, permuteThreshold=args.permute_threshold,
+					permuteBudget=args.permute_budget, saveDraftMin=args.save_draft_min, url=url, timeout=args.timeout,
+					wire=wire, apiKey=apiKey, streamLive=streamLive,
+				)
+				rel = src.relative_to(ROOT).as_posix()
+				_log(f"  [{i}/{len(selected)}] {res['status']:10s} 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> {res['bestPct']:5.1f}% ({res['evals']} evals, {res['elapsed']:.1f}s)  {rel}")
+				if res["status"] in ("matched", "already_100"):
+					matched += 1
+					if args.apply:
+						autopermute.applyPromotion(res)
+				elif res["status"] == "improved":
+					improved += 1
+					if args.apply_drafts and res["bestPct"] > res["startPct"] + 1.0:
+						info = res["info"]
+						text = res["text"]
+						updated = text[:info["bodyOpen"]] + res["bestBody"] + text[info["bodyClose"] + 1:]
+						src.write_text(updated, encoding="utf-8", newline="\n")
+				else:
+					stuck += 1
+			_log(f"Summary: matched={matched}, improved={improved}, stuck={stuck}. Scoreboard: {SCOREBOARD_PATH}")
+			return
 
-	if not args.source or not args.address:
-		parser.error("provide SOURCE.cpp ADDRESS, --sweep-equivalent, or --sweep-twins")
-	srcPath = pathlib.Path(args.source).resolve()
-	addr = int(args.address, 16)
-	res = solveFunction(
-		ctx, simIdx, srcPath, addr, model=model, bestOfN=args.best_of_n, rounds=args.rounds,
-		parallelLlm=args.parallel_llm, workers=args.workers, permuteThreshold=args.permute_threshold,
-		permuteBudget=args.permute_budget, saveDraftMin=args.save_draft_min, url=url, timeout=args.timeout,
-		wire=wire, apiKey=apiKey,
-	)
-	print(f"{res['status']}: 0x{addr:08X} {res['startPct']:.1f}% -> {res['bestPct']:.1f}% ({res['evals']} evals, {res['elapsed']:.1f}s)")
-	if res["status"] in ("matched", "already_100") and args.apply:
-		autopermute.applyPromotion(res)
-		print(f"Promoted 100.0% match in {srcPath}")
-	elif res["bestPct"] >= args.save_draft_min and res["status"] not in ("matched", "already_100"):
-		print(f"Saved partial draft to {DRAFTS_DIR / f'0x{addr:08X}.cpp'}")
+		if not args.source or not args.address:
+			parser.error("provide SOURCE.cpp ADDRESS, --sweep-equivalent, or --sweep-twins")
+		srcPath = pathlib.Path(args.source).resolve()
+		addr = int(args.address, 16)
+		res = solveFunction(
+			ctx, simIdx, srcPath, addr, model=model, bestOfN=args.best_of_n, rounds=args.rounds,
+			parallelLlm=args.parallel_llm, workers=args.workers, permuteThreshold=args.permute_threshold,
+			permuteBudget=args.permute_budget, saveDraftMin=args.save_draft_min, url=url, timeout=args.timeout,
+			wire=wire, apiKey=apiKey, streamLive=streamLive,
+		)
+		_log(f"{res['status']}: 0x{addr:08X} {res['startPct']:.1f}% -> {res['bestPct']:.1f}% ({res['evals']} evals, {res['elapsed']:.1f}s)")
+		if res["status"] in ("matched", "already_100") and args.apply:
+			autopermute.applyPromotion(res)
+			_log(f"Promoted 100.0% match in {srcPath}")
+		elif res["bestPct"] >= args.save_draft_min and res["status"] not in ("matched", "already_100"):
+			_log(f"Saved partial draft to {DRAFTS_DIR / f'0x{addr:08X}.cpp'}")
+	finally:
+		_closeLiveLog()
 
 
 if __name__ == "__main__":
