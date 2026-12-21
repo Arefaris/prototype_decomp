@@ -44,6 +44,12 @@ namespace mgraph
 	{
 	}
 
+	// FUNCTION: ENGINE 0x105B9390
+	void Patch::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(Patch), __alignof(Patch));
+	}
+
 	// FUNCTION: ENGINE 0x105B9380
 	Patch::~Patch()
 	{
@@ -257,4 +263,13 @@ namespace om
 	template EntityType<mgraph::Patch>::~EntityType();
 	// FUNCTION: ENGINE 0x105BA4F0
 	template void EntityType<mgraph::Patch>::Register(const char*, int);
+}
+
+namespace audio
+{
+	// FUNCTION: ENGINE 0x105B9B80
+	void ReleaseMixTypes()
+	{
+		delete om::FindEntityType(typeid(mgraph::Patch));
+	}
 }

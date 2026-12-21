@@ -24,12 +24,8 @@ namespace om
 	{
 	public:
 		// 0x105C1370 / 0x105C1390
-		PropertyFactories()
-		{
-		}
-		~PropertyFactories()
-		{
-		}
+		PropertyFactories();
+		~PropertyFactories();
 		// 0x105BA0A0: the factory registered under the name, null when there is none
 		FactoryBase<DynamicPropertyBase>* Find(const ClassName& name);
 		// Makes the factory of the properties of a class and enters it under the key (the engine has a copy for each class;
@@ -41,10 +37,7 @@ namespace om
 		static void Create();
 		static void Destroy();
 		// 0x105C15C0 / 0x105C1220 / 0x105C1290
-		static void* operator new(size_t)
-		{
-			return Allocate(AllocationTag(), sizeof(PropertyFactories), __alignof(PropertyFactories));
-		}
+		static void* operator new(size_t);
 		static void operator delete(void* memory)
 		{
 			Release(memory, sizeof(PropertyFactories), __alignof(PropertyFactories));

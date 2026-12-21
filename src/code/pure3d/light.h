@@ -97,6 +97,8 @@ namespace pure3d
 		bool Unknown10756230();
 		// 0x10758A90: takes the region of the visibility client the light is registered with
 		void SetClient(visibility::Client* client);
+		// 0x1075A730: builds the client of the light's region and slot into the argument (name guess)
+		void Unknown1075A730(visibility::Client* client);
 		// 0x10758EA0 / 0x10758F50 / 0x10758ED0: the textures at +0x134 / +0x138 and the shadow parameters
 		void SetUnknown12C(Texture* texture, float value);
 		void SetUnknown138(Texture* texture);

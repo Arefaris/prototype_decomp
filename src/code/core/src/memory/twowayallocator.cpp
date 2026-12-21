@@ -239,6 +239,11 @@ namespace core
 		}
 	}
 
+	// FUNCTION: ENGINE 0x106458E0
+	inline IMemoryLinearAllocator::IMemoryLinearAllocator()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10645910
 	MemoryTwoWayAllocator::~MemoryTwoWayAllocator()
 	{
@@ -346,6 +351,11 @@ namespace core
 		high = end;
 		lowCount = 0;
 		highCount = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10645B90
+	inline IMemoryTwoWayAllocator::IMemoryTwoWayAllocator()
+	{
 	}
 
 	// FUNCTION: ENGINE 0x10645BC0

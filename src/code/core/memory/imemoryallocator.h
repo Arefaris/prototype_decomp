@@ -45,12 +45,14 @@ namespace core
 	// core::IMemoryLinearAllocator (vftable 0x10E472CC, 19 slots): one more, Reset
 	struct IMemoryLinearAllocator : IMemoryAllocator
 	{
+		IMemoryLinearAllocator();
 		virtual void Reset() = 0;
 	};
 
 	// core::IMemoryTwoWayAllocator (vftable 0x10E47384, 22 slots): the two-ended arena
 	struct IMemoryTwoWayAllocator : IMemoryLinearAllocator
 	{
+		IMemoryTwoWayAllocator();
 		virtual void SetDirection(int direction) = 0;
 		virtual int GetDirection() = 0;
 		virtual void ResetSide(int side) = 0;

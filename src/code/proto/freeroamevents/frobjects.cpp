@@ -1,4 +1,5 @@
 #include "code/proto/freeroamevents/frobjects.h"
+#include "code/proto/freeroamevents/freventmanager.h"
 
 #include "code/engine/controller/inputsystem.h"
 #include "code/engine/gameobject/gameobject.h"
@@ -353,3 +354,20 @@ namespace proto
 
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D5FF30
+
+namespace proto
+{
+	// The slots the stream manager does not hold for the scenario (0x105905E0, name unknown)
+	unsigned int Unknown105905E0();
+
+	// FUNCTION: ENGINE 0x105910F0
+	int PackageSlotPool::GetNumFree()
+	{
+		int free = Unknown105905E0() - ((end - begin) >> 4);
+		if (free < 0)
+		{
+			return 0;
+		}
+		return free;
+	}
+}

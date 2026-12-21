@@ -48,12 +48,8 @@ namespace engine
 	{
 	public:
 		// 0x10833820 (out of line only in the engine's copy; the derived constructor inlines it)
-		SyncObjectFactory(unsigned char newId) : id(newId)
-		{
-		}
-		virtual ~SyncObjectFactory()
-		{
-		}
+		SyncObjectFactory(unsigned char newId);
+		virtual ~SyncObjectFactory();
 		// The object a message is about
 		virtual SyncObject* GetObject(const SyncMessage* message) = 0;
 		virtual void Update() = 0;

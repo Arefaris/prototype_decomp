@@ -180,6 +180,11 @@ namespace core
 		pool->Free(timer);
 	}
 
+	// FUNCTION: ENGINE 0x1063CA50
+	inline ITimer::ITimer()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1063CA60
 	void* Timer::operator new(unsigned int size, TimerList* list)
 	{
@@ -449,6 +454,11 @@ namespace core
 		{
 			timers[i] = 0;
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1063CF10
+	inline ITimerList::ITimerList()
+	{
 	}
 
 	// FUNCTION: ENGINE 0x1063D140

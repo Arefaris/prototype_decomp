@@ -1,9 +1,13 @@
 #include "code/engine/ragdolllodbehaviour.h"
 #include "code/engine/physics/ragdollmessages.h"
 #include "code/engine/reflectedclasses.h"
+#include "code/ravenphysics/context.h"
 
 namespace engine
 {
+	// The collision objects of the handle are emptied (defined in render/decals.cpp)
+	void ResetObjectCollisions(ravenphysics::ObjectHandle handle);
+
 #define ENGINE_OFFSET(type, member) 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
 	// FUNCTION: ENGINE 0x10924FA0
@@ -39,6 +43,12 @@ namespace engine
 		sInfo.name = "engine::RagdollLODBehaviour";
 		sInfo.code = "p";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10925260
+	void RagdollLODBehaviour::Unknown10925260()
+	{
+		ResetObjectCollisions(*(ravenphysics::ObjectHandle*)&unknown18);
 	}
 
 	// FUNCTION: ENGINE 0x10926350

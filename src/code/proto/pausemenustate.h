@@ -13,6 +13,10 @@ namespace proto
 		void Unknown1049B8A0(bool poisoned);
 		// 0x1049BA60: plays the sound of a pop-up that stays open
 		void Unknown1049BA60();
+		// 0x1049B450, 0x1049B490, 0x1049BAF0: mix the duck and the textbox (or fade-to-black) sound events
+		void Unknown1049B450();
+		void Unknown1049B490();
+		void Unknown1049BAF0();
 	};
 
 	// 0x1049B3D0

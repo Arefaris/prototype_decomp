@@ -738,3 +738,12 @@ namespace engine
 	}
 #endif
 }
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1082C910
+	// Empty in this build
+	void go_DumpPackageInfo()
+	{
+	}
+}

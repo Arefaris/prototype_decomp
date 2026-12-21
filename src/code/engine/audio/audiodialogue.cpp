@@ -6,6 +6,7 @@
 #include "code/om/dynamicarray.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/string.h"
+#include "code/om/tree.h"
 
 #pragma warning(disable: 4661)
 
@@ -148,6 +149,16 @@ namespace engine
 	const char* AudioDialogueSubtitleLoader::AllocationTag()
 	{
 		return "";
+	}
+
+	// The subtitle tree of the statics unit (dialoguenames.cpp)
+	extern om::TreeHead gTreeHeadObject7;
+
+	// FUNCTION: ENGINE 0x10858A50
+	bool AudioDialogueSubtitle::IsReady()
+	{
+		gTreeHeadObject7.Erase(this != 0 ? (om::TreeNode*)&unknown18 : 0);
+		return true;
 	}
 
 	// FUNCTION: ENGINE 0x10856650

@@ -32,6 +32,7 @@ namespace engine
 		unknown6C = false;
 	}
 
+	// FUNCTION: ENGINE 0x10836820
 	// 0x10836820 (the body of the deleting destructor 0x10837370)
 	ISimulationDriver::~ISimulationDriver()
 	{

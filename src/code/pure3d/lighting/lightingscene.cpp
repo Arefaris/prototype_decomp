@@ -26,6 +26,38 @@ namespace pure3d
 		return found != list->end;
 	}
 
+	// FUNCTION: ENGINE 0x10756500
+	bool LightingScene::RemoveLight(Light* light)
+	{
+		bool isUnbounded = light->unknown214 == 0xFFFF;
+		LightArray* list = isUnbounded ? &unbounded : &bounded;
+		Light** found = list->begin;
+		for (; found != list->end; found++)
+		{
+			if (*found == light)
+			{
+				goto erase;
+			}
+		}
+		return false;
+	erase:
+		list->end--;
+		if (found < list->end)
+		{
+			*found = *list->end;
+		}
+		if (!isUnbounded)
+		{
+			visibility::Client client;
+			light->Unknown1075A730(&client);
+			client.Unregister();
+			client.Clear();
+			light->SetClient(&client);
+		}
+		light->Release();
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x10756AA0
 	// EQUIVALENT: the engine's copy loop is unrolled four times (the members loaded once for the unrolled part);
 	// our compiler keeps the plain loop for every form tried
@@ -59,6 +91,26 @@ namespace pure3d
 		CollectUnboundedLights(out);
 		int count = 0;
 		for (Light** i = bounded.begin; i != bounded.end; i++)
+		{
+			Light* light = *i;
+			if (light->GetUnknown158())
+			{
+				if (out->end == out->capacity)
+				{
+					return out->end - out->begin;
+				}
+				out->PushBack(light);
+				count++;
+			}
+		}
+		return count;
+	}
+
+	// FUNCTION: ENGINE 0x107565C0
+	int LightingScene::CollectUnboundedLights(LightList* out)
+	{
+		int count = 0;
+		for (Light** i = unbounded.begin; i != unbounded.end; i++)
 		{
 			Light* light = *i;
 			if (light->GetUnknown158())
