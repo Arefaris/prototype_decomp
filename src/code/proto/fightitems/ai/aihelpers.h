@@ -76,9 +76,26 @@ namespace proto
 		void Unknown10384460(const math::Vector* position, float time, bool targets);
 		void Unknown103844F0(const math::Vector* position, float time);
 
+		// 0x10384C30: whether the request of a kind is the one in force for the target (name guess)
+		bool Unknown10384C30(engine::GameObjectHandle requester, engine::GameObject* target, int kind, float time);
+
+		// A token held by an object for a time
+		struct Token
+		{
+			engine::GameObjectHandle holder;
+			float time;
+		};
+
 		unsigned char unknown0[4];
-		PlayerRequest requests[64];  // +0x4; the kinds of requests follow one another from the number of the player
-		unsigned char unknown704[0x19F4 - 0x704];
+		PlayerRequest requests[45];  // +0x4; the kinds of requests follow one another from the number of the player
+		unsigned char unknown4F0[0x504 - 0x4F0];
+		Token tokens[1];  // +0x504
+		unsigned char unknown50C[0x18F4 - 0x50C];
+		engine::GameObjectHandle releaseHandles[30];  // +0x18F4
+		engine::GameObjectHandle* releaseEnd;  // +0x196C
+		unsigned char unknown1970[0x19B0 - 0x1970];
+		float playerTimes[2];  // +0x19B0: a time for each player (two assumed)
+		unsigned char unknown19B8[0x19F4 - 0x19B8];
 		bool unknown19F4;
 	};
 

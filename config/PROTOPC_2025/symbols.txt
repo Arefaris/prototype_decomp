@@ -116041,3 +116041,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??$CopyRangeEnd@VEdge@proto@@@container@@YAPAVEdge@proto@@PAV12@00@Z = 0x1056CA20 ; function size:0x64 | container::CopyRangeEnd<proto::Edge>
 ??$CopyRangeEnd@VArea@proto@@@container@@YAPAVArea@proto@@PAV12@00@Z = 0x1056E4F0 ; function size:0x32 | container::CopyRangeEnd<proto::Area>
 ??$Destroy@VEdge@proto@@@container@@YAXPAVEdge@proto@@0@Z = 0x1056DAC0 ; function size:0x2D | container::Destroy<proto::Edge>
+?Unknown10384C30@StrafeRunTokens@proto@@QAE_NVGameObjectHandle@engine@@PAVGameObject@4@HM@Z = 0x10384C30 ; function size:0xC9 | proto::StrafeRunTokens::Unknown10384C30 (name unknown)
