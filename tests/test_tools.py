@@ -19,6 +19,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 import autokept  # noqa: E402
 import autoclone  # noqa: E402
 import autocluster  # noqa: E402
+import automethod  # noqa: E402
 import autoname  # noqa: E402
 import autopermute  # noqa: E402
 import autosynth  # noqa: E402
@@ -892,6 +893,124 @@ class RelocCheckTest(unittest.TestCase):
 		# a call is relative on both sides
 		self.assertEqual(reloccheck.problems(self.FakeCoff([(1, "?g@@YAXXZ", 0x14)]), "?f@@YAXXZ", 0x10010, 5,
 			image, 0x10000, []), [])
+
+
+class AutoMethodTest(unittest.TestCase):
+	HEADER = (
+		"namespace proto\n"
+		"{\n"
+		"\tnamespace motion\n"
+		"\t{\n"
+		"\t\t// RTTI: proto::motion::ThrowAction\n"
+		"\t\tclass ThrowAction : public fight::Action\n"
+		"\t\t{\n"
+		"\t\tpublic:\n"
+		"\t\t\tvirtual void Run();\n"
+		"\n"
+		"\t\t\tint priority;  // +0x40\n"
+		"\t\t};\n"
+		"\t}\n"
+		"}\n"
+	)
+
+	def testNamespaceSpansFindTheNestedChain(self):
+		spans = automethod.namespaceSpans(self.HEADER, ["proto", "motion"])
+		self.assertEqual(len(spans), 1)
+		start, end = spans[0]
+		self.assertIn("class ThrowAction", self.HEADER[start:end])
+		self.assertEqual(automethod.namespaceSpans(self.HEADER, ["proto", "fightitems"]), [])
+
+	def testFindDeclarationNeedsTheRightNamespace(self):
+		sources = {"a.h": self.HEADER}
+		where, reason = automethod.findDeclaration("proto::motion::ThrowAction", sources)
+		self.assertEqual(reason, "")
+		path, openIndex, closeIndex = where
+		self.assertEqual(path, "a.h")
+		self.assertEqual(self.HEADER[openIndex], "{")
+		self.assertEqual(self.HEADER[closeIndex], "}")
+		# the same class name under another namespace is not it
+		where, reason = automethod.findDeclaration("audio::motion::ThrowAction", sources)
+		self.assertIsNone(where)
+		# two declarations are no declaration
+		where, reason = automethod.findDeclaration("proto::motion::ThrowAction", {"a.h": self.HEADER, "b.h": self.HEADER})
+		self.assertIsNone(where)
+		self.assertIn("2 times", reason)
+
+	def testClassBodyEndSkipsNestedBracesAndLiterals(self):
+		text = "struct X\n{\n\tvoid f() { if (0) { } }\n\tconst char* s = \"}\";\n};\n"
+		openIndex = text.index("{")
+		closeIndex = automethod.classBodyEnd(text, openIndex)
+		self.assertEqual(text[closeIndex:closeIndex + 2], "};")
+
+	def testInsertDeclarationKeepsTheClosingBraceIndented(self):
+		where, _ = automethod.findDeclaration("proto::motion::ThrowAction", {"a.h": self.HEADER})
+		updated = automethod.insertDeclaration(self.HEADER, where[2], ["int Unknown10001000();"])
+		self.assertIn("\n\t\tpublic:\n\t\t\tint Unknown10001000();\n\t\t};", updated)
+		self.assertEqual(updated.count("{"), updated.count("}"))
+
+	def testDefinitionBlockIsQualifiedAndAllman(self):
+		block = automethod.definitionBlock(0x10001000, "int", "ThrowAction", "Unknown10001000", "",
+			"{ return *(int*)((char*)this + 0x40); }", 2)
+		self.assertEqual(block.splitlines(), [
+			"\t\t// FUNCTION: ENGINE 0x10001000",
+			"\t\tint ThrowAction::Unknown10001000()",
+			"\t\t{",
+			"\t\t\treturn *(int*)((char*)this + 0x40);",
+			"\t\t}",
+		])
+
+	def testUnitLocalClassNeedsTheSameClassOnBothSides(self):
+		names = {
+			0x1000: ["?Run@ThrowAction@motion@proto@@UAEXXZ"],
+			0x1030: ["?Stop@ThrowAction@motion@proto@@QAEXXZ"],
+			0x1060: ["?Go@OtherAction@motion@proto@@QAEXXZ"],
+			0x1090: ["?Free@@YAXXZ"],
+		}
+		addrs = sorted(names)
+		cache = {}
+		self.assertEqual(automethod.unitLocalClass(0x1010, addrs, names, cache, 0x200)[0], "proto::motion::ThrowAction")
+		self.assertIsNone(automethod.unitLocalClass(0x1040, addrs, names, cache, 0x200)[0])
+		self.assertIsNone(automethod.unitLocalClass(0x1070, addrs, names, cache, 0x200)[0])
+		self.assertIsNone(automethod.unitLocalClass(0x1010, addrs, names, cache, 0x8)[0])
+		self.assertIsNone(automethod.unitLocalClass(0x900, addrs, names, cache, 0x200)[0])
+
+	def testFieldProblemsRejectAnAccessPastTheClass(self):
+		header = "// RTTI: engine::VariableSimRate (3 vftable slots, 0x10 bytes)\nclass VariableSimRate\n{\n};\n"
+		self.assertEqual(automethod.classSizeFrom(header, "engine::VariableSimRate"), 0x10)
+		self.assertIsNone(automethod.classSizeFrom(header, "engine::Other"))
+		# a word at +0x14 cannot be a field of a class of 0x10 bytes: the class is the wrong one
+		self.assertEqual(len(automethod.fieldProblems("{ return *(int*)((char*)this + 0x14); }", 0x10)), 1)
+		self.assertEqual(len(automethod.fieldProblems("{ return *(int*)((char*)this + 0x10); }", 0x10)), 1)
+		# the width counts: one byte at +0x31 fits a class of 0x34 bytes
+		self.assertEqual(automethod.fieldProblems("{ return *(unsigned char*)((char*)this + 0x31); }", 0x34), [])
+		self.assertEqual(automethod.fieldProblems("{ return *(int*)((char*)this + 0xC); }", 0x10), [])
+		# no size recorded: nothing to check against
+		self.assertEqual(automethod.fieldProblems("{ return *(int*)((char*)this + 0x40); }", None), [])
+
+	def testLoadCandidatesParsesMethodProbesAndSkipsConstructors(self):
+		report = {"results": [
+			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "field_get_32",
+				"address": "0x10001000", "size": 4,
+				"body": "struct __AutoProbe\n{\n\tint Probe();\n};\n\nint __AutoProbe::Probe()\n"
+					"{ return *(int*)((char*)this + 0x10); }"},
+			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "field_set",
+				"address": "0x10001010", "size": 7,
+				"body": "struct __AutoProbe\n{\n\tvoid Probe(int a0);\n};\n\nvoid __AutoProbe::Probe(int a0)\n"
+					"{ *(int*)((char*)this + 0x20) = a0; }"},
+			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "zero_ctor",
+				"address": "0x10001020", "size": 9,
+				"body": "struct __AutoProbe\n{\n\t__AutoProbe* Probe();\n};\n\n__AutoProbe* __AutoProbe::Probe()\n"
+					"{ return this; }"},
+			{"status": "exact_bytes_100", "callingConv": "__cdecl", "pattern": "empty_void",
+				"address": "0x10001030", "size": 1, "body": "void __cdecl AutoProbe()\n{}"},
+		]}
+		with tempfile.TemporaryDirectory() as directory:
+			path = pathlib.Path(directory) / "report.json"
+			path.write_text(json.dumps(report), encoding="utf-8")
+			candidates = automethod.loadCandidates(path)
+		self.assertEqual(sorted(candidates), [0x10001000, 0x10001010])
+		self.assertEqual(candidates[0x10001010]["params"], "int a0")
+		self.assertEqual(candidates[0x10001000]["retType"], "int")
 
 
 if __name__ == "__main__":
