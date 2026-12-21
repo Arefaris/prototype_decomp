@@ -17,6 +17,11 @@ namespace engine
 	{
 		extern const float gZero;
 	}
+
+	// FUNCTION: ENGINE 0x1005D610
+	void Unknown1005D610()
+	{
+	}
 }
 
 namespace engine
@@ -431,6 +436,89 @@ namespace proto
 	// FUNCTION: ENGINE 0x103A5750
 	void Unknown103A5750()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x103A4CD0
+	void Unknown103A4CD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7740
+	void Unknown103B7740()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7760
+	void Unknown103B7760()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7770
+	void Unknown103B7770()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B77A0
+	void Unknown103B77A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B77C0
+	void Unknown103B77C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B77E0
+	void Unknown103B77E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7800
+	void Unknown103B7800()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7820
+	void Unknown103B7820()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B7850
+	void Unknown103B7850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B78D0
+	int Unknown103B78D0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x103B78E0
+	void Unknown103B78E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B78F0
+	void Unknown103B78F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103BA180
+	void Unknown103BA180()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B9260
+	const char* Unknown103B9260()
+	{
+		return "Unknown";
+	}
+
+	// FUNCTION: ENGINE 0x103B9270
+	const char* Unknown103B9270()
+	{
+		return "Unknown";
 	}
 }
 

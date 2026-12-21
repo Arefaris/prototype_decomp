@@ -178,6 +178,205 @@ namespace om
 	void Unknown10A9C020()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10A9CAB0
+	int Unknown10A9CAB0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CAC0
+	void Unknown10A9CAC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CAD0
+	int Unknown10A9CAD0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CAE0
+	void Unknown10A9CAE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CAF0
+	int Unknown10A9CAF0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB00
+	void Unknown10A9CB00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB10
+	int Unknown10A9CB10()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB20
+	void Unknown10A9CB20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB30
+	int Unknown10A9CB30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB40
+	void Unknown10A9CB40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB50
+	int Unknown10A9CB50()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB60
+	void Unknown10A9CB60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB70
+	int Unknown10A9CB70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB80
+	void Unknown10A9CB80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CB90
+	int Unknown10A9CB90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBA0
+	void Unknown10A9CBA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBB0
+	int Unknown10A9CBB0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBC0
+	void Unknown10A9CBC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBD0
+	void Unknown10A9CBD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBE0
+	int Unknown10A9CBE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CBF0
+	void Unknown10A9CBF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC00
+	int Unknown10A9CC00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC10
+	void Unknown10A9CC10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC20
+	void Unknown10A9CC20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC30
+	int Unknown10A9CC30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC40
+	void Unknown10A9CC40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC50
+	int Unknown10A9CC50()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC60
+	void Unknown10A9CC60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC70
+	int Unknown10A9CC70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC80
+	void Unknown10A9CC80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9CC90
+	int Unknown10A9CC90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9CCA0
+	void Unknown10A9CCA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9D1A0
+	const char* Unknown10A9D1A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10A9D1C0
+	const char* Unknown10A9D1C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10A9D1E0
+	const char* Unknown10A9D1E0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10A9D1F0
+	const char* Unknown10A9D1F0()
+	{
+		return "";
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

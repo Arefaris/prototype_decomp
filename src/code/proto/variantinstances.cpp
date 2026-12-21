@@ -189,3 +189,103 @@ void Unknown1037EB60()
 void Unknown1037FD60()
 {
 }
+
+
+// FUNCTION: ENGINE 0x103679C0
+void Unknown103679C0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367A20
+void Unknown10367A20()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367A30
+void Unknown10367A30()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367A40
+void Unknown10367A40()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367C20
+int Unknown10367C20()
+{
+	return 20;
+}
+
+
+// FUNCTION: ENGINE 0x1037BE30
+void Unknown1037BE30()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037BFA0
+void Unknown1037BFA0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037BFB0
+void Unknown1037BFB0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037BFC0
+void Unknown1037BFC0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037BFF0
+void Unknown1037BFF0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037C000
+void Unknown1037C000()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037C010
+void Unknown1037C010()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10382010
+int Unknown10382010()
+{
+	return 50;
+}
+
+
+// FUNCTION: ENGINE 0x10382080
+int Unknown10382080()
+{
+	return 5;
+}
+
+
+// FUNCTION: ENGINE 0x103820F0
+int Unknown103820F0()
+{
+	return 50;
+}
+
+
+// FUNCTION: ENGINE 0x1038AE30
+void Unknown1038AE30()
+{
+}

@@ -226,6 +226,61 @@ namespace proto
 	void Unknown10398B30()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10398960
+	void Unknown10398960()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EAF0
+	void Unknown1039EAF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EE00
+	void Unknown1039EE00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EE90
+	void Unknown1039EE90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EF10
+	void Unknown1039EF10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EF40
+	void Unknown1039EF40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EF50
+	void Unknown1039EF50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EF60
+	void Unknown1039EF60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1039EFF0
+	void Unknown1039EFF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103A0AB0
+	void Unknown103A0AB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103A0AC0
+	void Unknown103A0AC0()
+	{
+	}
 }
 
 template class container::ArrayDynamic<proto::FlyingPathPoint, container::AllocatorNew>;

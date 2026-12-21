@@ -6929,6 +6929,173 @@ namespace om
 	void Unknown10ADC090()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10AC8A40
+	int Unknown10AC8A40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC8A60
+	int Unknown10AC8A60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2A0
+	void Unknown10ACE2A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2B0
+	void Unknown10ACE2B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2C0
+	void Unknown10ACE2C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2D0
+	void Unknown10ACE2D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2E0
+	void Unknown10ACE2E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACE2F0
+	void Unknown10ACE2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD1D00
+	void Unknown10AD1D00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB25A0
+	const char* Unknown10AB25A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC34C0
+	const char* Unknown10AC34C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC37C0
+	const char* Unknown10AC37C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AC8BE0
+	const char* Unknown10AC8BE0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE350
+	const char* Unknown10ACE350()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE360
+	const char* Unknown10ACE360()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE370
+	const char* Unknown10ACE370()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE380
+	const char* Unknown10ACE380()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE390
+	const char* Unknown10ACE390()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10ACE3A0
+	const char* Unknown10ACE3A0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD1D50
+	const char* Unknown10AD1D50()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD5000
+	const char* Unknown10AD5000()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD5010
+	const char* Unknown10AD5010()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD80B0
+	const char* Unknown10AD80B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD97C0
+	const char* Unknown10AD97C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD98F0
+	const char* Unknown10AD98F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD9960
+	const char* Unknown10AD9960()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AD9A90
+	const char* Unknown10AD9A90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AF07C0
+	const char* Unknown10AF07C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AF0BA0
+	const char* Unknown10AF0BA0()
+	{
+		return "";
+	}
 }
 
 namespace mgraph
