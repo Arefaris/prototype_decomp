@@ -116312,3 +116312,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_R0?AV?$Closure0@VOnlineSettings@engine@@I@@@8 = 0x111C62F8 ; data | data RTTI type descriptor of Closure0<engine::OnlineSettings,unsigned int>
 ??_7?$Method0@VOnlineSettings@engine@@I@@6B@ = 0x10E6EF28 ; data size:0x4 | Method0<engine::OnlineSettings,unsigned int>::vftable
 ??_7?$Closure0@VOnlineSettings@engine@@I@@6B@ = 0x10E6EF30 ; data size:0x4 | Closure0<engine::OnlineSettings,unsigned int>::vftable
+??0?$Attribute@VGenericScriptValue@engine@@@engine@@QAE@XZ = 0x10483510 ; function size:0x67 | referred to by attributecreators.cpp (name guess)
