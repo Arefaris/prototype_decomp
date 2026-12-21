@@ -1,0 +1,734 @@
+// The objects of the script of the Scaleform GFx library inside the engine DLL (class names from the RTTI; method and
+// member names are guesses, most slots go by their offset in the vftable).
+#ifndef GFX_GASOBJECT_H
+#define GFX_GASOBJECT_H
+
+#include "code/gfx/gfxascharacter.h"
+
+// A string of the script, counted by whoever keeps it
+struct GASStringNode
+{
+	const char* mData;        // 0x00
+	unsigned char unknown04[0x0C - 0x04];
+	int mRefCount;            // 0x0C
+};
+
+// What the script's strings are made with
+struct GASStringContext
+{
+	void* mUnknown00;
+};
+
+class GASEnvironment
+{
+public:
+	unsigned char unknown00[0x78];
+	GASStringContext mContext; // 0x78
+};
+
+// What a function of the script is called with
+class GASFnCall
+{
+public:
+	unsigned char unknown00[0x18];
+	GASEnvironment* mEnvironment; // 0x18
+};
+
+// A value of the script
+#pragma pack(push, 4)
+class GASValue
+{
+public:
+	enum Type
+	{
+		Undefined = 0,
+		Boolean = 2,
+		Number = 3,
+		String = 5
+	};
+
+	// 0x10A271C0 / 0x10A26650
+	double ToNumber(GASEnvironment* environment) const;
+	bool ToBool(GASEnvironment* environment) const;
+
+	GASValue()
+	{
+		mType = Undefined;
+	}
+	GASValue(bool value)
+	{
+		mType = Boolean;
+		mBool = value;
+	}
+	GASValue(double value)
+	{
+		mNumber = value;
+		mType = Number;
+	}
+	GASValue(GASStringNode* value)
+	{
+		value->mRefCount++;
+		mType = String;
+		mString = value;
+	}
+
+	unsigned char mType; // 0x00
+	union
+	{
+		bool mBool;
+		double mNumber;
+		GASStringNode* mString;
+	};
+};
+#pragma pack(pop)
+
+class GASObject;
+class GASFunctionObject;
+
+// A function of the script and the frame it was made in
+class GASFunctionRef
+{
+public:
+	// 0x10A23690 / 0x10A23B40
+	GASFunctionRef(GASFunctionObject* function, void* localFrame);
+	GASFunctionRef(const GASFunctionRef& source, void* localFrame);
+
+	GASFunctionObject* mFunction;
+	void* mLocalFrame;
+	unsigned char mFlags;
+};
+
+// The base of the script's objects (vftables 0x10E90DDC and 0x10E90D84, six and twenty one slots)
+class GASObject : public GRefCountBase<GASObject>, public GASObjectInterface
+{
+public:
+	GASObject(GASEnvironment* environment);
+
+	// slots 1 - 5 of the first table
+	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
+	virtual GASValue GetValue();
+	virtual bool Value0C(void* argument0, void* argument1);
+	virtual int Value10();
+	virtual int Value14();
+
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object14(void* argument0, void* argument1, void* argument2);
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object1C(void* argument0, void* argument1, void* argument2);
+	virtual bool Object20(void* argument0, void* argument1, void* argument2);
+	virtual bool Object24(void* argument0, void* argument1, void* argument2);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual bool Object34(void* argument0, void* argument1);
+	virtual GASFunctionRef Object38(GASEnvironment* environment);
+	virtual bool Object48(void* argument0, void* argument1, void* argument2);
+	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object50(void* argument0, void* argument1);
+
+	unsigned char unknown1C[0x30 - 0x1C];
+};
+
+// A function of the script (vftables 0x10E95394 and 0x10E9533C)
+class GASFunctionObject : public GASObject
+{
+public:
+	// slots 6 - 13 of the first table
+	virtual void* GetEnvironment(const GASFnCall& fn, void* argument1) const = 0;
+	virtual void Invoke(const GASFnCall& fn, void* localFrame, const char* methodName) const = 0;
+	virtual bool IsNull() const = 0;
+	virtual bool IsEqual(const GASFunctionObject& other) const = 0;
+	virtual bool IsCFunction() const;
+	virtual bool IsAsFunction() const;
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual int GetRegisterCount() const = 0;
+
+	virtual int GetObjectType() const;
+	virtual GASFunctionRef Object30();
+};
+
+// A function written in C++ (vftables 0x10E9542C and 0x10E953D4)
+class GASCFunctionObject : public GASFunctionObject
+{
+public:
+	typedef void (__cdecl* Function)(const GASFnCall& fn);
+
+	virtual void* GetEnvironment(const GASFnCall& fn, void* argument1) const;
+	virtual void Invoke(const GASFnCall& fn, void* localFrame, const char* methodName) const;
+	virtual bool IsNull() const;
+	virtual bool IsEqual(const GASFunctionObject& other) const;
+	virtual bool IsCFunction() const;
+	virtual int GetRegisterCount() const;
+
+	Function mFunction; // 0x30
+};
+
+// A function written in ActionScript (vftables 0x10E954E4 and 0x10E9548C)
+class GASAsFunctionObject : public GASFunctionObject
+{
+public:
+	virtual void* GetEnvironment(const GASFnCall& fn, void* argument1) const;
+	virtual void Invoke(const GASFnCall& fn, void* localFrame, const char* methodName) const;
+	virtual bool IsNull() const;
+	virtual bool IsEqual(const GASFunctionObject& other) const;
+	virtual bool IsAsFunction() const;
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual int GetRegisterCount() const;
+
+	unsigned char unknown30[0x58 - 0x30];
+	int mRegisterCount; // 0x58
+};
+
+// What the script reaches its base class by (vftables 0x10E920A4 and 0x10E9204C)
+class GASSuperObject : public GASObject
+{
+public:
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object14(void* argument0, void* argument1, void* argument2);
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object1C(void* argument0, void* argument1, void* argument2);
+	virtual bool Object20(void* argument0, void* argument1, void* argument2);
+	virtual bool Object24(void* argument0, void* argument1, void* argument2);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual GASFunctionRef Object38(GASEnvironment* environment);
+	virtual bool Object3C();
+
+	GASObject* mSuperProto;       // 0x30
+	unsigned char unknown34[0x3C - 0x34];
+	GASFunctionRef mConstructor;  // 0x3C
+};
+
+// (RTTI: GASTextFieldObject)
+class GASTextFieldObject : public GASObject
+{
+public:
+	GASTextFieldObject(GASEnvironment* environment);
+	virtual int Value14();
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x3C - 0x30];
+};
+
+// (RTTI: GASMovieClipObject)
+class GASMovieClipObject : public GASObject
+{
+public:
+	GASMovieClipObject(GASEnvironment* environment);
+	virtual int Value14();
+	virtual int GetObjectType() const;
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object34(void* argument0, void* argument1);
+
+	unsigned char unknown30[0x3C - 0x30];
+};
+
+// (RTTI: GASButtonObject)
+class GASButtonObject : public GASObject
+{
+public:
+	GASButtonObject(GASEnvironment* environment);
+	virtual int Value14();
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x38 - 0x30];
+};
+
+// (RTTI: GASTextFormatObject)
+class GASTextFormatObject : public GASObject
+{
+public:
+	GASTextFormatObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+
+	unsigned char unknown30[0x88 - 0x30];
+};
+
+// (RTTI: GASAsBroadcaster)
+class GASAsBroadcaster : public GASObject
+{
+public:
+	GASAsBroadcaster(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x3C - 0x30];
+};
+
+// (RTTI: GASBitmapData)
+class GASBitmapData : public GASObject
+{
+public:
+	GASBitmapData(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+};
+
+// (RTTI: GASRectangleObject)
+class GASRectangleObject : public GASObject
+{
+public:
+	GASRectangleObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+};
+
+// (RTTI: GASNumberObject)
+class GASNumberObject : public GASObject
+{
+public:
+	GASNumberObject(GASEnvironment* environment);
+	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
+	virtual GASValue GetValue();
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+
+	double mNumber;          // 0x30
+	unsigned char unknown38[0x40 - 0x38];
+};
+
+// (RTTI: GASStringObject)
+class GASStringObject : public GASObject
+{
+public:
+	GASStringObject(GASEnvironment* environment);
+	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
+	virtual GASValue GetValue();
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+
+	GASStringNode* mString;  // 0x30
+};
+
+// (RTTI: GASArrayObject)
+class GASArrayObject : public GASObject
+{
+public:
+	GASArrayObject(GASEnvironment* environment);
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object20(void* argument0, void* argument1, void* argument2);
+	virtual bool Object24(void* argument0, void* argument1, void* argument2);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+
+	unsigned char unknown30[0x48 - 0x30];
+};
+
+// (RTTI: GASBooleanObject)
+class GASBooleanObject : public GASObject
+{
+public:
+	GASBooleanObject(GASEnvironment* environment);
+	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
+	virtual GASValue GetValue();
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+
+	bool mValue;             // 0x30
+};
+
+// (RTTI: GASSoundObject)
+class GASSoundObject : public GASObject
+{
+public:
+	GASSoundObject(GASEnvironment* environment);
+
+	unsigned char unknown30[0x38 - 0x30];
+};
+
+// (RTTI: GASColorObject)
+class GASColorObject : public GASObject
+{
+public:
+	GASColorObject(GASEnvironment* environment, void* prototype);
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x38 - 0x30];
+};
+
+// (RTTI: GASMovieClipLoader)
+class GASMovieClipLoader : public GASObject
+{
+public:
+	GASMovieClipLoader(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x34 - 0x30];
+};
+
+// (RTTI: GASLoadVarsObject)
+class GASLoadVarsObject : public GASObject
+{
+public:
+	GASLoadVarsObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+
+	unsigned char unknown30[0x40 - 0x30];
+};
+
+// (RTTI: GASStageObject)
+class GASStageObject : public GASObject
+{
+public:
+	GASStageObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+
+};
+
+// (RTTI: GASSelection)
+class GASSelection : public GASObject
+{
+public:
+	GASSelection(GASEnvironment* environment);
+
+};
+
+// (RTTI: GASMouse)
+class GASMouse : public GASObject
+{
+public:
+	GASMouse(GASEnvironment* environment);
+
+};
+
+// (RTTI: GASDate)
+class GASDate : public GASObject
+{
+public:
+	GASDate(GASEnvironment* environment);
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
+	virtual int GetObjectType() const;
+
+	unsigned char unknown30[0x60 - 0x30];
+};
+
+// (RTTI: GASTransformObject)
+class GASTransformObject : public GASObject
+{
+public:
+	GASTransformObject(GASEnvironment* environment, void* prototype);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+	unsigned char unknown30[0x48 - 0x30];
+};
+
+// (RTTI: GASMatrixObject)
+class GASMatrixObject : public GASObject
+{
+public:
+	GASMatrixObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+
+};
+
+// (RTTI: GASPointObject)
+class GASPointObject : public GASObject
+{
+public:
+	GASPointObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+};
+
+// (RTTI: GASColorTransformObject)
+class GASColorTransformObject : public GASObject
+{
+public:
+	GASColorTransformObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+	unsigned char unknown30[0x50 - 0x30];
+};
+
+// (RTTI: GASExternalInterface)
+class GASExternalInterface : public GASObject
+{
+public:
+	GASExternalInterface(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+
+};
+
+// (RTTI: GASKeyAsObject)
+class GASKeyAsObject : public GASObject
+{
+public:
+	GASKeyAsObject(GASEnvironment* environment);
+	virtual int GetObjectType() const;
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+};
+
+// (RTTI: GASGlobalObject)
+class GASGlobalObject : public GASObject
+{
+public:
+	GASGlobalObject(GASEnvironment* environment);
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+
+};
+
+// (RTTI: GASTextFieldCtorFunction)
+class GASTextFieldCtorFunction : public GASCFunctionObject
+{
+public:
+	GASTextFieldCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASMovieClipCtorFunction)
+class GASMovieClipCtorFunction : public GASCFunctionObject
+{
+public:
+	GASMovieClipCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASButtonCtorFunction)
+class GASButtonCtorFunction : public GASCFunctionObject
+{
+public:
+	GASButtonCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASObjectCtorFunction)
+class GASObjectCtorFunction : public GASCFunctionObject
+{
+public:
+	GASObjectCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASTextFormatCtorFunction)
+class GASTextFormatCtorFunction : public GASCFunctionObject
+{
+public:
+	GASTextFormatCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASAsBroadcasterCtorFunction)
+class GASAsBroadcasterCtorFunction : public GASCFunctionObject
+{
+public:
+	GASAsBroadcasterCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASBitmapDataCtorFunction)
+class GASBitmapDataCtorFunction : public GASCFunctionObject
+{
+public:
+	GASBitmapDataCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASRectangleCtorFunction)
+class GASRectangleCtorFunction : public GASCFunctionObject
+{
+public:
+	GASRectangleCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASNumberCtorFunction)
+class GASNumberCtorFunction : public GASCFunctionObject
+{
+public:
+	GASNumberCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASStringCtorFunction)
+class GASStringCtorFunction : public GASCFunctionObject
+{
+public:
+	GASStringCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASArrayCtorFunction)
+class GASArrayCtorFunction : public GASCFunctionObject
+{
+public:
+	GASArrayCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASBooleanCtorFunction)
+class GASBooleanCtorFunction : public GASCFunctionObject
+{
+public:
+	GASBooleanCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASSoundCtorFunction)
+class GASSoundCtorFunction : public GASCFunctionObject
+{
+public:
+	GASSoundCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASColorCtorFunction)
+class GASColorCtorFunction : public GASCFunctionObject
+{
+public:
+	GASColorCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASMovieClipLoaderCtorFunction)
+class GASMovieClipLoaderCtorFunction : public GASCFunctionObject
+{
+public:
+	GASMovieClipLoaderCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASLoadVarsLoaderCtorFunction)
+class GASLoadVarsLoaderCtorFunction : public GASCFunctionObject
+{
+public:
+	GASLoadVarsLoaderCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASStageCtorFunction)
+class GASStageCtorFunction : public GASCFunctionObject
+{
+public:
+	GASStageCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+};
+
+// (RTTI: GASSelectionCtorFunction)
+class GASSelectionCtorFunction : public GASCFunctionObject
+{
+public:
+	GASSelectionCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+};
+
+// (RTTI: GASMouseCtorFunction)
+class GASMouseCtorFunction : public GASCFunctionObject
+{
+public:
+	GASMouseCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+};
+
+// (RTTI: GASDateCtorFunction)
+class GASDateCtorFunction : public GASCFunctionObject
+{
+public:
+	GASDateCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASTransformCtorFunction)
+class GASTransformCtorFunction : public GASCFunctionObject
+{
+public:
+	GASTransformCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASMatrixCtorFunction)
+class GASMatrixCtorFunction : public GASCFunctionObject
+{
+public:
+	GASMatrixCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASPointCtorFunction)
+class GASPointCtorFunction : public GASCFunctionObject
+{
+public:
+	GASPointCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASColorTransformCtorFunction)
+class GASColorTransformCtorFunction : public GASCFunctionObject
+{
+public:
+	GASColorTransformCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// (RTTI: GASCapabilitiesCtorFunction)
+class GASCapabilitiesCtorFunction : public GASCFunctionObject
+{
+public:
+	GASCapabilitiesCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+};
+
+// (RTTI: GASExternalInterfaceCtorFunction)
+class GASExternalInterfaceCtorFunction : public GASCFunctionObject
+{
+public:
+	GASExternalInterfaceCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+};
+
+// (RTTI: GASFunctionCtorFunction)
+class GASFunctionCtorFunction : public GASCFunctionObject
+{
+public:
+	GASFunctionCtorFunction();
+	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
+};
+
+// The object a class of the script hands to its instances
+template<class T, class E>
+class GASPrototype : public T
+{
+public:
+	virtual bool Value0C(void* argument0, void* argument1);
+	virtual bool Object10(E* environment, void* name, void* value)
+	{
+		return this->Object2C(&environment->mContext, name, value);
+	}
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual bool Object40()
+	{
+		return true;
+	}
+	virtual void Object44(int argument0, int argument1, int argument2);
+};
+
+#endif

@@ -1,8 +1,8 @@
 // The script side of the characters of the Scaleform GFx library inside the engine DLL (see gfxascharacter.h).
-#include "code/gfx/gfxascharacter.h"
+#include "code/gfx/gasobject.h"
 
 // FUNCTION: ENGINE 0x109B8990
-int GASObjectInterface::Object04(int argument)
+const char* GASObjectInterface::GetTextValue(GASEnvironment* environment) const
 {
 	return 0;
 }
@@ -205,6 +205,36 @@ void GFxASCharacter::Unknown9C(int argument)
 unsigned char GFxASCharacter::UnknownA0() const
 {
 	return mUnknown8E;
+}
+
+// FUNCTION: ENGINE 0x10A34460
+GASFunctionRef GASObjectInterface::Object30()
+{
+	return GASFunctionRef(0, 0);
+}
+
+// FUNCTION: ENGINE 0x10A34FD0
+int GASObjectInterface::GetObjectType() const
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A34FE0
+bool GASObjectInterface::Object48(void* argument0, void* argument1, void* argument2)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A34FF0
+bool GASObjectInterface::Object4C(void* argument0, void* argument1, void* argument2, void* argument3)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A35000
+bool GASObjectInterface::Object50(void* argument0, void* argument1)
+{
+	return false;
 }
 
 // FUNCTION: ENGINE 0x10A0BBE0

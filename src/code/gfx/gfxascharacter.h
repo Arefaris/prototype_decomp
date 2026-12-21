@@ -5,6 +5,11 @@
 
 #include "code/gfx/gfxcharacter.h"
 
+class GASValue;
+class GASEnvironment;
+class GASFunctionRef;
+struct GASStringContext;
+
 // The part of a character that the script sees as an object (vftable 0x10E950CC, twenty one slots)
 class GASObjectInterface
 {
@@ -12,27 +17,27 @@ public:
 	virtual ~GASObjectInterface()
 	{
 	}
-	virtual int Object04(int argument);
+	virtual const char* GetTextValue(GASEnvironment* environment) const;
 	virtual int GetObjectType() const;
-	virtual bool Object0C(int argument0, int argument1, int argument2);
-	virtual bool Object10(int argument0, int argument1, int argument2);
-	virtual void Object14();
-	virtual void Object18();
-	virtual void Object1C();
-	virtual void Object20();
-	virtual void Object24();
-	virtual void Object28();
-	virtual void Object2C();
-	virtual void Object30();
-	virtual void Object34();
-	virtual void Object38();
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object14(void* argument0, void* argument1, void* argument2);
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object1C(void* argument0, void* argument1, void* argument2);
+	virtual bool Object20(void* argument0, void* argument1, void* argument2);
+	virtual bool Object24(void* argument0, void* argument1, void* argument2);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual GASFunctionRef Object30();
+	virtual bool Object34(void* argument0, void* argument1);
+	virtual GASFunctionRef Object38(GASEnvironment* environment);
 	// slots 15 - 17
 	virtual bool Object3C();
 	virtual bool Object40();
 	virtual void Object44(int argument0, int argument1, int argument2);
-	virtual void Object48();
-	virtual void Object4C();
-	virtual void Object50();
+	virtual bool Object48(void* argument0, void* argument1, void* argument2);
+	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object50(void* argument0, void* argument1);
 
 	int mUnknown04; // 0x04
 	int mUnknown08;
