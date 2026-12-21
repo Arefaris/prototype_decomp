@@ -7175,6 +7175,7 @@ _luaL_checkinteger = 0x1063A140 ; function size:0x3D | luaL_checkinteger (Lua 5.
 ?GetSaveManager@proto@@YAPAVSaveManager@1@XZ = 0x1047F920 ; function size:0x6 | proto::GetSaveManager (name guess)
 ?gUnlockKeysName@proto@@3V?$Name@UCaseSensitiveKey@core@@@core@@A = 0x1126E4B8 ; data size:0x8 | proto::gUnlockKeysName (name guess)
 ?GetNumFree@PackageSlotPool@proto@@QAEHXZ = 0x105910F0 ; function size:0x22 | proto::PackageSlotPool::GetNumFree (name guess)
+?Unknown105905E0@proto@@YAIXZ = 0x105905E0 ; function size:0x25 | proto::Unknown105905E0 (name unknown)
 ?FindInfo@FREventManager@proto@@QAEPAVFREventInfo@2@HH@Z = 0x10587C80 ; function size:0x25 | proto::FREventManager::FindInfo (name guess)
 ?GetString@FREventInfo@proto@@QAEPBDH@Z = 0x10585CF0 ; function size:0xF4 | proto::FREventInfo::GetString (name guess)
 ?GetEPAward@FREventInfo@proto@@QAEHXZ = 0x10585CB0 ; function size:0xF | proto::FREventInfo::GetEPAward (name guess)

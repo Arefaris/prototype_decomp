@@ -147,7 +147,10 @@ namespace proto
 		// 0x10592DC0
 		void Unknown10592DC0();
 
-		unsigned char unknown0[0xa0];
+		unsigned char unknown0[0xc];
+		int begin;  // +0xC: the pool's first slot entry (name guess)
+		int end;  // +0x10: the pool's end (name guess)
+		unsigned char unknown14[0xa0 - 0x14];
 	};
 
 	// The part of the manager at +0x120 (0x40 bytes) that is told to reset when free roam ends
