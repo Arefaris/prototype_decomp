@@ -19,6 +19,21 @@ namespace mgraph
 {
 	using namespace om;
 
+	// FUNCTION: ENGINE 0x10B49B80
+	template<> CommutativeMath<FloatAdd>::CommutativeMath(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<CommutativeMath>(), newGraph, newName, 1, 1)
+	{
+		new OutputPin<Packet<float> >(this, &MGRAPH_NAME("o"), 0, Packet<float>());
+		new InputPin<Packet<float> >(this, &MGRAPH_NAME("i"), 1, 0, Packet<float>());
+	}
+	// FUNCTION: ENGINE 0x10B49FD0
+	template<> CommutativeMath<FloatMultiply>::CommutativeMath(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<CommutativeMath>(), newGraph, newName, 1, 1)
+	{
+		new OutputPin<Packet<float> >(this, &MGRAPH_NAME("o"), 0, Packet<float>());
+		new InputPin<Packet<float> >(this, &MGRAPH_NAME("i"), 1, 0, Packet<float>());
+	}
+
 	// FUNCTION: ENGINE 0x10B4AE90
 	bool IsPresent(const FrameEntry<float>* entry)
 	{
