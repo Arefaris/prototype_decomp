@@ -108725,6 +108725,7 @@ _sObjectiveText = 0x1126CCE8 ; data size:0x400 | proto mission objectives: the t
 ?Request1@StorageManager@engine@@YAXHHHH@Z = 0x10874340 ; function size:0x37 | engine::StorageManager::Request1 with an int flag (the engine's callers pass raw ints; name guess)
 ?Request3@StorageManager@engine@@YAXH@Z = 0x10874380 ; function size:0x1B | engine::StorageManager::Request3 (name guess)
 ?Request4@StorageManager@engine@@YAXHH@Z = 0x108743A0 ; function size:0x25 | engine::StorageManager::Request4 (name guess)
+?Request6@StorageManager@engine@@YAXHH_N@Z = 0x108743D0 ; function size:0x2F | engine::StorageManager::Request6 (name guess)
 ?Request6@StorageManager@engine@@YAXHHH@Z = 0x108743D0 ; function size:0x2F | engine::StorageManager::Request6 (name guess)
 ?Request5@StorageManager@engine@@YAXHH@Z = 0x10874400 ; function size:0x25 | engine::StorageManager::Request5 (name guess)
 ?Request7@StorageManager@engine@@YAXH@Z = 0x10874430 ; function size:0x1B | engine::StorageManager::Request7 (name guess)

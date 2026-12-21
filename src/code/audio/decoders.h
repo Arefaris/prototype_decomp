@@ -33,7 +33,7 @@ namespace audio
 		unsigned int unknown0[3];
 		// The decoders by their extension (0x105C8360 enters one, 0x105C7DB0 takes it out)
 		om::TreeHead decoders;  // +0xC
-		unsigned int unknown20[0x8];
+		unsigned int unknown20[0x20];
 	};
 	extern FileManager* gFileManager;
 
