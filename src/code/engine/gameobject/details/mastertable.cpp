@@ -1,5 +1,6 @@
 #include "code/core/debug.h"
 #include "code/engine/gameobject/details/mastertable.h"
+#include "code/engine/gameobject/gameobjectmessages.h"
 
 #define MASTERTABLE_FILE "..\\..\\..\\code\\engine\\gameobject\\details\\mastertable.cpp"
 
@@ -199,6 +200,12 @@ namespace engine
 	// FUNCTION: ENGINE 0x107E21C0
 	void Unknown107E21C0()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x107E2920
+	core::Name<core::CaseSensitiveKey>* CharacterIntention::GetStateName()
+	{
+		return &stateName;
 	}
 
 	// FUNCTION: ENGINE 0x107E2B20

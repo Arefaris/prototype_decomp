@@ -1,6 +1,7 @@
 // The constructors of the online services' messages the engine kept as functions of their own (the callers build the
 // messages inline). The file name is a guess.
 #include "code/engine/online/ols.h"
+#include "code/engine/online/olsgame.h"
 
 namespace engine
 {
@@ -117,6 +118,14 @@ namespace engine
 	void OLSGameMessage::Unknown10887D60(unsigned char a0)
 	{
 		*(unsigned char*)((char*)this + 0x38) = a0;
+	}
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x108881B0
+	OLSGame::OLSGame(int newState) : settingCount(0), settings(0), unknown14(0), flags(0), unknown1C(false), state(newState)
+	{
 	}
 }
 
