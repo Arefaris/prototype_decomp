@@ -76,7 +76,7 @@ namespace audio
 	}
 
 	// FUNCTION: ENGINE 0x10AAE550
-	RadicalAdpcmFileDecoder::~RadicalAdpcmFileDecoder()
+	inline RadicalAdpcmFileDecoder::~RadicalAdpcmFileDecoder()
 	{
 	}
 
@@ -87,7 +87,7 @@ namespace audio
 	}
 
 	// FUNCTION: ENGINE 0x10AAF520
-	WavFileDecoder::~WavFileDecoder()
+	inline WavFileDecoder::~WavFileDecoder()
 	{
 	}
 
@@ -98,7 +98,7 @@ namespace audio
 	}
 
 	// FUNCTION: ENGINE 0x10AAFF70
-	P3dFileDecoder::~P3dFileDecoder()
+	inline P3dFileDecoder::~P3dFileDecoder()
 	{
 	}
 

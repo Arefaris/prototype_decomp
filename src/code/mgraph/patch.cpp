@@ -45,7 +45,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x105B9390
-	void Patch::operator delete(void* memory)
+	inline void Patch::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(Patch), __alignof(Patch));
 	}

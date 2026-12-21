@@ -38,7 +38,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC3910
-	void AddPreEvaluateCommandEvent::operator delete(void* memory)
+	inline void AddPreEvaluateCommandEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(AddPreEvaluateCommandEvent), __alignof(AddPreEvaluateCommandEvent));
 	}
@@ -67,7 +67,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC39A0
-	void AddPostEvaluateCommandEvent::operator delete(void* memory)
+	inline void AddPostEvaluateCommandEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(AddPostEvaluateCommandEvent), __alignof(AddPostEvaluateCommandEvent));
 	}
@@ -96,7 +96,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC3A30
-	void RemovePreEvaluateCommandEvent::operator delete(void* memory)
+	inline void RemovePreEvaluateCommandEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(RemovePreEvaluateCommandEvent), __alignof(RemovePreEvaluateCommandEvent));
 	}
@@ -125,7 +125,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC3AC0
-	void RemovePostEvaluateCommandEvent::operator delete(void* memory)
+	inline void RemovePostEvaluateCommandEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(RemovePostEvaluateCommandEvent), __alignof(RemovePostEvaluateCommandEvent));
 	}
@@ -237,7 +237,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC6380
-	void AddGraphToContextEvent::operator delete(void* memory)
+	inline void AddGraphToContextEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(AddGraphToContextEvent), __alignof(AddGraphToContextEvent));
 	}
@@ -289,7 +289,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC64A0
-	void RemoveGraphFromContextEvent::operator delete(void* memory)
+	inline void RemoveGraphFromContextEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(RemoveGraphFromContextEvent), __alignof(RemoveGraphFromContextEvent));
 	}
@@ -318,7 +318,7 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC6540
-	void SetChannelEnabledEvent::operator delete(void* memory)
+	inline void SetChannelEnabledEvent::operator delete(void* memory)
 	{
 		om::Release(memory, sizeof(SetChannelEnabledEvent), __alignof(SetChannelEnabledEvent));
 	}
