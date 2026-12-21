@@ -70,6 +70,12 @@ namespace core
 	{
 	}
 
+	// FUNCTION: ENGINE 0x10644630
+	inline CrashHandlerBase::CrashHandlerBase()
+		: next(0)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10644640
 	bool CrashHandlerBase::OnCrash(void* context)
 	{

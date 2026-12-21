@@ -73,10 +73,7 @@ namespace core
 	class CrashHandlerBase : public ICrashHandler
 	{
 	public:
-		CrashHandlerBase()
-			: next(0)
-		{
-		}
+		CrashHandlerBase();
 		virtual bool OnCrash(void* context);
 
 		ICrashHandler* next;
