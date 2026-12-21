@@ -1,4 +1,5 @@
 // The cell player's enumeration of states, reflected as an om meta enumeration (a template instance of the om library).
+#include "code/math/vector.h"
 #include "code/mgraph/patch.h"
 #include "code/music/cell.h"
 #include "code/music/cellplayer.h"
@@ -230,9 +231,43 @@ namespace music
 		return *(int*)((char*)this + 0x0);
 	}
 
+	// FUNCTION: ENGINE 0x105F9A90
+	math::Vector Unknown105F9A90(const math::Vector& a, const math::Vector& b)
+	{
+		return math::Vector(a.x - b.x, a.y - b.y, a.z - b.z);
+	}
+
+	// FUNCTION: ENGINE 0x105F9AD0
+	math::Vector Unknown105F9AD0(const math::Vector& a, const math::Vector& b)
+	{
+		return math::Vector(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+	}
+
+	// FUNCTION: ENGINE 0x105F9B40
+	float Unknown105F9B40(const math::Vector& a, const math::Vector& b)
+	{
+		return a.Dot(b);
+	}
+
+	// FUNCTION: ENGINE 0x105F9B60
+	math::Vector Unknown105F9B60(const math::Vector& v, float s)
+	{
+		math::Vector result;
+		result.z = 0.0f;
+		result.y = v.y * s;
+		result.x = v.z * s;
+		return result;
+	}
+
 	// FUNCTION: ENGINE 0x105F9BC0
 	void Unknown105F9BC0()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x105F9D20
+	float Unknown105F9D20(const math::Vector& v)
+	{
+		return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
 	}
 }
 
@@ -446,3 +481,7 @@ namespace music
 // FUNCTION: ENGINE 0x105E3000
 // FUNCTION: ENGINE 0x105E3100
 // FUNCTION: ENGINE 0x105E38C0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x105E2EE0
+// FUNCTION: ENGINE 0x105E31A0

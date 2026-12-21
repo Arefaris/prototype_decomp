@@ -301,3 +301,8 @@ namespace pure3d
 		AddSampler(kind, InputName(name, 1), value);
 	}
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10612200
+// FUNCTION: ENGINE 0x10612C00
+// FUNCTION: ENGINE 0x10612D20

@@ -1826,3 +1826,4 @@ template class content::LoadInventory::DynamicCaster<pure3d::Entity>;
 // FUNCTION: ENGINE 0x10738D90
 // FUNCTION: ENGINE 0x10736590
 // FUNCTION: ENGINE 0x10737D10
+// FUNCTION: ENGINE 0x10738320
