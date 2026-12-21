@@ -819,8 +819,6 @@ namespace mgraph
 	template DynamicArray<String,unsigned short> const* mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::GetChannelValue(unsigned int);
 	// FUNCTION: ENGINE 0x10B3D1E0
 	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >::Slot15(unsigned int);
-	// FUNCTION: ENGINE 0x10B3D2C0
-	template mgraph::PropertyPropertyDelegate<mgraph::Packet<DynamicArray<String,unsigned short> > >::~PropertyPropertyDelegate();
 	// FUNCTION: ENGINE 0x10B3D2D0
 	template DynamicArray<String,unsigned short> mgraph::PropertyPropertyDelegate<mgraph::Packet<DynamicArray<String,unsigned short> > >::Get();
 	// FUNCTION: ENGINE 0x10B3D5E0
