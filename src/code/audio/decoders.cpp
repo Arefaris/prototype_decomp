@@ -910,12 +910,13 @@ namespace audio
 	{
 		return om::Allocate(AllocationTag(), sizeof(WavDataDecoder), __alignof(WavDataDecoder));
 	}
-}
-
 	// FUNCTION: ENGINE 0x105C6D30
 	void Unknown105C6D30()
 	{
 	}
+
+}
+
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10AAE4A0

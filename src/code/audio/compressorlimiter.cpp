@@ -353,16 +353,6 @@ namespace audio
 	{
 		*value += added;
 	}
-}
-
-// FUNCTION: ENGINE 0x105C4010
-// EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register; 50.0 %)
-template dtask::CopyCommand* dtask::AllocateCommand<dtask::CopyCommand>();
-
-// FUNCTION: ENGINE 0x105C4E20
-// EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register)
-template dtask::CompressorLimiterCommand* dtask::AllocateCommand<dtask::CompressorLimiterCommand>();
-
 	// FUNCTION: ENGINE 0x105C5420
 	void Unknown105C5420()
 	{
@@ -387,7 +377,16 @@ template dtask::CompressorLimiterCommand* dtask::AllocateCommand<dtask::Compress
 	void Unknown105C5F00()
 	{
 	}
+
 }
+
+// FUNCTION: ENGINE 0x105C4010
+// EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register; 50.0 %)
+template dtask::CopyCommand* dtask::AllocateCommand<dtask::CopyCommand>();
+
+// FUNCTION: ENGINE 0x105C4E20
+// EQUIVALENT: register allocation (the engine keeps the old end of the queue in a second register)
+template dtask::CompressorLimiterCommand* dtask::AllocateCommand<dtask::CompressorLimiterCommand>();
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x105C4AE0
