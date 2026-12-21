@@ -44,3 +44,6 @@ namespace om
 		new EntityType<music::Cue>("Cue", sizeof(music::Cue), __alignof(music::Cue), 2);
 	}
 }
+
+// Kept copies of the scalar deleting destructors the compiler makes for the classes of this unit (their
+// annotations stand without a definition)

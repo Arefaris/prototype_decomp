@@ -32,3 +32,6 @@ namespace om
 	// FUNCTION: ENGINE 0x105DD9C0
 	template MetaClassBase* GetCachedClass<music::Cue>();
 }
+
+// Kept copies of the scalar deleting destructors the compiler makes for the classes of this unit (their
+// annotations stand without a definition)
