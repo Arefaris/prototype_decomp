@@ -3,6 +3,7 @@
 #include "code/content/metafactory.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/system/enginememory.h"
+#include "code/engine/gameobject/genericscriptvalue.h"
 #include <new>
 
 namespace pure3d
@@ -95,7 +96,14 @@ namespace content
 		return 0;
 	}
 
+	// FUNCTION: ENGINE 0x108E0C10
+	template<> void* MetaInstanceCreatorImpl<engine::Attribute<engine::GenericScriptValue>, 1>::Create()
+	{
+		return new engine::Attribute<engine::GenericScriptValue>;
+	}
+
 	// The creators are made with their vftables here too
+	template MetaInstanceCreatorImpl<engine::Attribute<engine::GenericScriptValue>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::Attribute<bool>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::ConstAttribute<bool>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::Attribute<int>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
