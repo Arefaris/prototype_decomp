@@ -95,11 +95,8 @@ namespace core
 			}
 		}
 
-		// An atomic read of the count (0x106425D0 is the DirectInput unit's copy)
-		long GetCount()
-		{
-			return _InterlockedAnd(&count, -1);
-		}
+		// An atomic read of the count (0x106425D0, defined in the DirectInput unit)
+		long GetCount();
 
 		// volatile: the stores around the constructor's count = 0 stay (the RefCount vftable store, eax clearing)
 		volatile long count;
