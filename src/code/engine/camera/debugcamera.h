@@ -13,6 +13,9 @@ namespace engine
 		class DebugCamera : public Camera
 		{
 		public:
+			// vftable slot 5: the kind of camera (1 here)
+			virtual int GetType();
+
 			// 0x10897780: reads the input of the camera's player
 			void ReadInput();
 			// 0x1084DE30: the value at 0x94 (3: the camera follows no object)

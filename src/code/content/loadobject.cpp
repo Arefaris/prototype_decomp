@@ -44,4 +44,26 @@ namespace content
 			delete this;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10076660
+	void LoadObject::Slot3(int unused)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10076670
+	bool LoadObject::IsReady()
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10076820
+	bool MetaLoadObject::Slot5()
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10076830
+	void MetaLoadObject::SetName(const ObjectName& name)
+	{
+	}
 }

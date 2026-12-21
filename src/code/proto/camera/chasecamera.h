@@ -11,6 +11,9 @@ namespace proto
 	class ChaseCamera : public GameCamera
 	{
 	public:
+		// vftable slot 4: the flag at 0xD1 (name guessed)
+		virtual bool Slot4();
+
 		// 0x1033A3D0 (name guess)
 		bool Unknown1033A3D0();
 		// 0x10341FF0 (name guess)
@@ -28,6 +31,9 @@ namespace proto
 		float GetFieldOfView();
 		// 0x1033FDB0: turns the camera to face along a direction over the time
 		void ResetFacing3D(const math::Vector* direction, float time);
+
+		unsigned char unknownD0;
+		bool unknownD1;  // +0xD1: read by slot 4
 	};
 }
 

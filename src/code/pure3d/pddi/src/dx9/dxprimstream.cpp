@@ -2,6 +2,7 @@
 // guessed, no assert path survives).
 #include <new>
 
+#include "code/pure3d/pddi/dx9/dxcontext.h"
 #include "code/pure3d/pddi/dx9/dxprimstream.h"
 
 namespace pure3d
@@ -31,6 +32,12 @@ namespace pure3d
 		}
 		current = buffers[slot];
 		unknown140 = 0;
+	}
+
+	// FUNCTION: ENGINE 0x1062A760
+	dxTechniques* dxShader::GetTechniques()
+	{
+		return (dxTechniques*)shaderTemplate;
 	}
 }
 

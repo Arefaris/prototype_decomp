@@ -23,6 +23,11 @@ namespace om
 	template<> bool DynamicProperty<bool>::ReadBinary(BinaryStream*);
 	template<> bool DynamicProperty<bool>::WriteBinary(BinaryStream*);
 
+	// FUNCTION: ENGINE 0x10A9E890
+	template const type_info* Factory<DynamicPropertyBase, DynamicProperty<bool> >::GetType();
+	// FUNCTION: ENGINE 0x10A9E820
+	template const type_info* Factory<DynamicPropertyBase, DynamicProperty<float> >::GetType();
+
 	// The properties of these two types start from zero when a factory makes them (the default constructors below are only
 	// expanded into the factories)
 	template<> inline DynamicProperty<float>::DynamicProperty() :
@@ -1633,4 +1638,5 @@ namespace engine
 		y = value;
 		z = 0.0f;
 	}
+
 }

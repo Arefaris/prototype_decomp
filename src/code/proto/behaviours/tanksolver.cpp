@@ -1635,6 +1635,15 @@ template class container::ArrayDynamic<proto::AlignedAxleConstraint, container::
 // FUNCTION: ENGINE 0x10302B60
 // FUNCTION: ENGINE 0x10305FE0
 // FUNCTION: ENGINE 0x10306130
+namespace proto
+{
+	// FUNCTION: ENGINE 0x102F8070
+	bool TankSolverProperties::Slot5()
+	{
+		return true;
+	}
+}
+
 // FUNCTION: ENGINE 0x10306160
 // FUNCTION: ENGINE 0x103061A0
 // FUNCTION: ENGINE 0x103061F0

@@ -67,6 +67,9 @@ namespace proto
 	class VehicleWheelList : public content::MetaLoadObject
 	{
 	public:
+		// vftable slot 5: true (name inherited from MetaLoadObject)
+		virtual bool Slot5();
+
 		// The wheels that share one suspension (0x14 bytes)
 		class LateralWheelGroup
 		{

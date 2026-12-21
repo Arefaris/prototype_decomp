@@ -82,6 +82,12 @@ namespace engine
 			return unknown94;
 		}
 
+		// FUNCTION: ENGINE 0x10896450
+		int DebugCamera::GetType()
+		{
+			return 1;
+		}
+
 		// FUNCTION: ENGINE 0x1084FFE0
 		void Cinematographer::SetHandle(HandleBase newHandle)
 		{

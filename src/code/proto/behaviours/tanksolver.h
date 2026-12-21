@@ -119,6 +119,9 @@ namespace proto
 	class TankSolverProperties : public content::MetaLoadObject
 	{
 	public:
+		// vftable slot 5: true (name inherited from MetaLoadObject)
+		virtual bool Slot5();
+
 		// The solver's camera (0x10 bytes)
 		struct CameraParams
 		{

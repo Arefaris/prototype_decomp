@@ -1,5 +1,6 @@
 // proto::GameCamera (RTTI name; base engine::camera::Camera): the base of the game's cameras. Its own vftable slots are
 // small (0x10351120 - 0x10351790; no assert path, the file name is a guess).
+#include "code/proto/camera/chasecamera.h"
 #include "code/proto/camera/framercam.h"
 #include "code/proto/camera/vehiclecamera.h"
 
@@ -58,5 +59,11 @@ namespace proto
 	bool FramerCam::Slot4()
 	{
 		return unknown7C;
+	}
+
+	// FUNCTION: ENGINE 0x10338FB0
+	bool ChaseCamera::Slot4()
+	{
+		return unknownD1;
 	}
 }

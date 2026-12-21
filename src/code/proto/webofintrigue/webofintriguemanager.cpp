@@ -311,8 +311,13 @@ namespace proto
 		engine::gGameDatabase->ReleaseSubject(engine::gWoi);
 	}
 
+	// FUNCTION: ENGINE 0x1055B8E0
+	void WebOfIntrigueManager::OnDBSlot0(int unused, int unused2)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1055B8F0
-	void WebOfIntrigueManager::ClearSubject(int unused, int unused2)
+	void WebOfIntrigueManager::OnDBSlot1(int unused, int unused2)
 	{
 		subject = 0;
 	}
