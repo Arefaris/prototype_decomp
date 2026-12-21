@@ -24,12 +24,8 @@ namespace om
 	{
 	public:
 		// 0x105C1370 / 0x105C1390
-		PropertyFactories()
-		{
-		}
-		~PropertyFactories()
-		{
-		}
+		PropertyFactories();
+		~PropertyFactories();
 		// 0x105BA0A0: the factory registered under the name, null when there is none
 		FactoryBase<DynamicPropertyBase>* Find(const ClassName& name);
 		// Makes the factory of the properties of a class and enters it under the key (the engine has a copy for each class;
