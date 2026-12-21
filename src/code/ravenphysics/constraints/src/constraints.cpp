@@ -459,6 +459,30 @@ namespace ravenphysics
 	}
 }
 
+// The lazily built reflection types of the constraint classes, kept as out-of-line instances
+// FUNCTION: ENGINE 0x1065D470
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintUniversalJoint>();
+// FUNCTION: ENGINE 0x1065D650
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintFixDistance>();
+// FUNCTION: ENGINE 0x1065D6F0
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintFixDistanceAlongAxis>();
+// FUNCTION: ENGINE 0x1065D790
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintRigidJoint>();
+// FUNCTION: ENGINE 0x1065DAB0
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintLinearVelocity>();
+// FUNCTION: ENGINE 0x1065DB50
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintAngularFriction>();
+// FUNCTION: ENGINE 0x1065DC90
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintSpring>();
+// FUNCTION: ENGINE 0x1065DE70
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintPoweredConstraint>();
+// FUNCTION: ENGINE 0x1065DF10
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintPoweredLinearConstraint>();
+// FUNCTION: ENGINE 0x1065DFB0
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintDeformableOrientation>();
+// FUNCTION: ENGINE 0x1065E050
+template content::ClassMetaType* content::GetClassMetaType<ravenphysics::ConstraintDeformableFixDistanceAlongAxis>();
+
 // The getter / setter helpers of the cone's reflection, kept as out-of-line instances
 template class PrimitiveMemberGetSetter<ravenphysics::ConstraintInsideOfCone, float>;
 template class VectorMemberGetSetter<ravenphysics::ConstraintInsideOfCone>;
