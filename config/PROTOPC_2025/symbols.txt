@@ -116162,3 +116162,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??$CachedNodeType@VMinMaxDistance@mgraph@@@mgraph@@YAPAVNodeTypeBase@0@XZ = 0x10B73C30 ; function size:0x1C | class mgraph::NodeTypeBase * __cdecl mgraph::CachedNodeType<class mgraph::MinMaxDistance>(void) (name guess)
 ??$CachedNodeType@VSmoother@mgraph@@@mgraph@@YAPAVNodeTypeBase@0@XZ = 0x10B75B00 ; function size:0x1C | class mgraph::NodeTypeBase * __cdecl mgraph::CachedNodeType<class mgraph::Smoother>(void) (name guess)
 ??$CachedNodeType@VSystemNode@mgraph@@@mgraph@@YAPAVNodeTypeBase@0@XZ = 0x10B77050 ; function size:0x1C | class mgraph::NodeTypeBase * __cdecl mgraph::CachedNodeType<class mgraph::SystemNode>(void) (name guess)
+?Append@?$DynamicArray@_NG@om@@QAEAA_NXZ = 0x10AE7F80 ; function size:0x7B | public: bool & __thiscall om::DynamicArray<bool,unsigned short>::Append(void) (name guess)
