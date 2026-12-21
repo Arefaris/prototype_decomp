@@ -819,6 +819,24 @@ namespace choreo
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10959180
+	void Unknown10959180(Puppet** begin, Puppet** end)
+	{
+		for (Puppet** it = begin; it < end; it++)
+		{
+			(*it)->UpdatePose();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x109591B0
+	void Unknown109591B0(Puppet** begin, Puppet** end)
+	{
+		for (Puppet** it = begin; it < end; it++)
+		{
+			(*it)->ReleaseRemoved();
+		}
+	}
+
 	// FUNCTION: ENGINE 0x109591E0
 	void UpdatePuppetsSerial(float dt, Puppet** begin, Puppet** end)
 	{
