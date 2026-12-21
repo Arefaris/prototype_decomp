@@ -58,15 +58,15 @@ namespace music
 	class CueEventSetCurrentCuePlayer : public CueEventDerived<CueEventSetCurrentCuePlayer>
 	{
 	public:
-		CueEventSetCurrentCuePlayer()
-		{
-		}
+		CueEventSetCurrentCuePlayer();
 		// 0x105D30B0 / 0x105D30F0
 		CueEventSetCurrentCuePlayer(const om::ClassName& newPlayer);
 		virtual ~CueEventSetCurrentCuePlayer();
 		const om::ClassName& GetCuePlayerName() const;
 		void SetCuePlayerName(const om::ClassName& newPlayer);
-		OM_ALLOCATION(CueEventSetCurrentCuePlayer);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName player;  // 8
 	};
@@ -74,9 +74,7 @@ namespace music
 	class CueEventSetCurrentCell : public CueEventDerived<CueEventSetCurrentCell>
 	{
 	public:
-		CueEventSetCurrentCell()
-		{
-		}
+		CueEventSetCurrentCell();
 		// 0x105D3180 / 0x105D31C0
 		CueEventSetCurrentCell(unsigned int newFirst, unsigned int newSecond);
 		virtual ~CueEventSetCurrentCell();
@@ -85,7 +83,9 @@ namespace music
 		// 0x105D2A90 / 0x105D2AA0
 		void SetFirst(const unsigned int& newFirst);
 		void SetSecond(const unsigned int& newSecond);
-		OM_ALLOCATION(CueEventSetCurrentCell);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		unsigned int first;  // 8
 		unsigned int second;  // 0xC
@@ -94,15 +94,15 @@ namespace music
 	class CueEventSetCurrentCue : public CueEventDerived<CueEventSetCurrentCue>
 	{
 	public:
-		CueEventSetCurrentCue()
-		{
-		}
+		CueEventSetCurrentCue();
 		// 0x105D5550 / 0x105D5590
 		CueEventSetCurrentCue(const om::ClassName& newCue);
 		virtual ~CueEventSetCurrentCue();
 		const om::ClassName& GetCueName() const;
 		void SetCueName(const om::ClassName& newCue);
-		OM_ALLOCATION(CueEventSetCurrentCue);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName cue;  // 8
 	};
@@ -110,15 +110,15 @@ namespace music
 	class CueEventSync : public CueEventDerived<CueEventSync>
 	{
 	public:
-		CueEventSync()
-		{
-		}
+		CueEventSync();
 		// 0x105D5640 / 0x105D5680
 		CueEventSync(const CueEventSetCurrentCue& event);
 		virtual ~CueEventSync();
 		unsigned __int64 GetBarrierAsUint64() const;
 		void SetBarrierAsUint64(unsigned __int64 newBarrier);
-		OM_ALLOCATION(CueEventSync);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName cue;  // 8
 	};
@@ -127,17 +127,15 @@ namespace music
 	class CueEventNewCuePlayer : public CueEventDerived<CueEventNewCuePlayer>
 	{
 	public:
-		CueEventNewCuePlayer()
-		{
-		}
-		virtual ~CueEventNewCuePlayer()
-		{
-		}
+		CueEventNewCuePlayer();
+		virtual ~CueEventNewCuePlayer();
 		const om::ClassName& GetCuePlayerName() const;
 		void SetCuePlayerName(const om::ClassName& newCuePlayerName);
 		const om::ClassName& GetCueName() const;
 		void SetCueName(const om::ClassName& newCueName);
-		OM_ALLOCATION(CueEventNewCuePlayer);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName cuePlayerName;  // 8
 		om::ClassName cueName;  // 0x10
@@ -146,15 +144,13 @@ namespace music
 	class CueEventDestroyCuePlayer : public CueEventDerived<CueEventDestroyCuePlayer>
 	{
 	public:
-		CueEventDestroyCuePlayer()
-		{
-		}
-		virtual ~CueEventDestroyCuePlayer()
-		{
-		}
+		CueEventDestroyCuePlayer();
+		virtual ~CueEventDestroyCuePlayer();
 		const om::ClassName& GetCuePlayerName() const;
 		void SetCuePlayerName(const om::ClassName& newCuePlayerName);
-		OM_ALLOCATION(CueEventDestroyCuePlayer);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName cuePlayerName;  // 8
 	};
@@ -162,15 +158,13 @@ namespace music
 	class CueEventSetPartName : public CueEventDerived<CueEventSetPartName>
 	{
 	public:
-		CueEventSetPartName()
-		{
-		}
-		virtual ~CueEventSetPartName()
-		{
-		}
+		CueEventSetPartName();
+		virtual ~CueEventSetPartName();
 		const om::ClassName& GetPartName() const;
 		void SetPartName(const om::ClassName& newPartName);
-		OM_ALLOCATION(CueEventSetPartName);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName partName;  // 8
 	};
@@ -178,15 +172,13 @@ namespace music
 	class CueEventSetLayerName : public CueEventDerived<CueEventSetLayerName>
 	{
 	public:
-		CueEventSetLayerName()
-		{
-		}
-		virtual ~CueEventSetLayerName()
-		{
-		}
+		CueEventSetLayerName();
+		virtual ~CueEventSetLayerName();
 		const om::ClassName& GetLayerName() const;
 		void SetLayerName(const om::ClassName& newLayerName);
-		OM_ALLOCATION(CueEventSetLayerName);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName layerName;  // 8
 	};
@@ -194,17 +186,15 @@ namespace music
 	class CueEventMoveCell : public CueEventDerived<CueEventMoveCell>
 	{
 	public:
-		CueEventMoveCell()
-		{
-		}
-		virtual ~CueEventMoveCell()
-		{
-		}
+		CueEventMoveCell();
+		virtual ~CueEventMoveCell();
 		const unsigned int& GetDestinationPartIndex() const;
 		void SetDestinationPartIndex(const unsigned int& newDestinationPartIndex);
 		const unsigned int& GetDestinationLayerIndex() const;
 		void SetDestinationLayerIndex(const unsigned int& newDestinationLayerIndex);
-		OM_ALLOCATION(CueEventMoveCell);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		unsigned int destinationPartIndex;  // 8
 		unsigned int destinationLayerIndex;  // 0xC
@@ -213,17 +203,15 @@ namespace music
 	class CueEventMovePart : public CueEventDerived<CueEventMovePart>
 	{
 	public:
-		CueEventMovePart()
-		{
-		}
-		virtual ~CueEventMovePart()
-		{
-		}
+		CueEventMovePart();
+		virtual ~CueEventMovePart();
 		const unsigned int& GetDestinationPartIndex() const;
 		void SetDestinationPartIndex(const unsigned int& newDestinationPartIndex);
 		const unsigned int& GetSourcePartIndex() const;
 		void SetSourcePartIndex(const unsigned int& newSourcePartIndex);
-		OM_ALLOCATION(CueEventMovePart);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		unsigned int destinationPartIndex;  // 8
 		unsigned int sourcePartIndex;  // 0xC
@@ -232,14 +220,10 @@ namespace music
 	class CueEventCellPlayerState : public CueEventDerived<CueEventCellPlayerState>
 	{
 	public:
-		CueEventCellPlayerState()
-		{
-		}
+		CueEventCellPlayerState();
 		// 0x105EBF50: takes the state of a player
 		CueEventCellPlayerState(const CellPlayer& player);
-		virtual ~CueEventCellPlayerState()
-		{
-		}
+		virtual ~CueEventCellPlayerState();
 		const CellPlayer::State& GetState() const;
 		void SetState(const CellPlayer::State& newState);
 		OM_ALLOCATION(CueEventCellPlayerState);
@@ -250,17 +234,15 @@ namespace music
 	class CueEventSetCellType : public CueEventDerived<CueEventSetCellType>
 	{
 	public:
-		CueEventSetCellType()
-		{
-		}
-		virtual ~CueEventSetCellType()
-		{
-		}
+		CueEventSetCellType();
+		virtual ~CueEventSetCellType();
 		const om::ClassName& GetCellTypeName() const;
 		void SetCellTypeName(const om::ClassName& newCellTypeName);
 		const om::ClassName& GetCellInstanceName() const;
 		void SetCellInstanceName(const om::ClassName& newCellInstanceName);
-		OM_ALLOCATION(CueEventSetCellType);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName cellTypeName;  // 8
 		om::ClassName cellInstanceName;  // 0x10
@@ -269,17 +251,18 @@ namespace music
 	class CueEventSetBPM : public CueEventDerived<CueEventSetBPM>
 	{
 	public:
-		CueEventSetBPM()
-		{
-		}
+		CueEventSetBPM();
 		// 0x105EBFA0
 		CueEventSetBPM(float newBPM);
-		virtual ~CueEventSetBPM()
-		{
-		}
+		virtual ~CueEventSetBPM();
 		const float& GetBPM() const;
 		void SetBPM(const float& newBPM);
-		OM_ALLOCATION(CueEventSetBPM);
+		static void* operator new(size_t);
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(CueEventSetBPM), __alignof(CueEventSetBPM));
+		}
+		static const char* AllocationTag();
 
 		float bpm;  // 8
 	};
@@ -287,18 +270,18 @@ namespace music
 	class CueEventCommand : public CueEventDerived<CueEventCommand>
 	{
 	public:
-		CueEventCommand() :
-			name()
-		{
-		}
-		virtual ~CueEventCommand()
-		{
-		}
+		CueEventCommand();
+		virtual ~CueEventCommand();
 		const om::ClassName& GetName() const;
 		void SetName(const om::ClassName& newName);
 		const unsigned int& GetEventType() const;
 		void SetEventType(const unsigned int& newEventType);
-		OM_ALLOCATION(CueEventCommand);
+		static void* operator new(size_t)
+		{
+			return om::Allocate(CueEventCommand::AllocationTag(), sizeof(CueEventCommand), __alignof(CueEventCommand));
+		}
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName name;  // 8
 		unsigned int eventType;  // 0x10
@@ -312,14 +295,14 @@ namespace music
 		}
 		// 0x105EBFF0: the fade is a fade out when the kind is 1
 		CueEventSetFade(Fade newFade, int newKind);
-		virtual ~CueEventSetFade()
-		{
-		}
+		virtual ~CueEventSetFade();
 		const Fade& GetFade() const;
 		void SetFade(const Fade& newFade);
 		const om::Bool32& GetIsFadeOut() const;
 		void SetIsFadeOut(const om::Bool32& newIsFadeOut);
-		OM_ALLOCATION(CueEventSetFade);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		Fade fade;  // 8
 		om::Bool32 isFadeOut;  // 0x30
@@ -330,10 +313,7 @@ namespace music
 	class CueEventCueState : public CueEventDerived<CueEventCueState>
 	{
 	public:
-		CueEventCueState() :
-			cue(0)
-		{
-		}
+		CueEventCueState();
 		// 0x105F7980: an event about a cue
 		explicit CueEventCueState(Cue* newCue);
 		virtual ~CueEventCueState()
@@ -351,7 +331,12 @@ namespace music
 		// Slots 1 and 2 (0x105F5FB0 / 0x105F1960)
 		virtual bool Read(om::BinaryStream* stream);
 		virtual bool Write(om::BinaryOutput* output);
-		OM_ALLOCATION(CueEventCueState);
+		static void* operator new(size_t);
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(CueEventCueState), __alignof(CueEventCueState));
+		}
+		static const char* AllocationTag();
 
 		Cue* cue;  // 8
 	};
@@ -359,17 +344,14 @@ namespace music
 	class CueEventCellState : public CueEventDerived<CueEventCellState>
 	{
 	public:
-		CueEventCellState() :
-			cell(0)
-		{
-		}
-		virtual ~CueEventCellState()
-		{
-		}
+		CueEventCellState();
+		virtual ~CueEventCellState();
 		// Slots 1 and 2 (0x105F6820 / 0x105F68A0)
 		virtual bool Read(om::BinaryStream* stream);
 		virtual bool Write(om::BinaryOutput* output);
-		OM_ALLOCATION(CueEventCellState);
+		static void* operator new(size_t);
+		static void operator delete(void* memory);
+		static const char* AllocationTag();
 
 		om::ClassName unknown8;
 		Cell* cell;  // 0x10

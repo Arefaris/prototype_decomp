@@ -12,6 +12,323 @@
 
 namespace music
 {
+	// FUNCTION: ENGINE 0x105EDE60
+	inline CueEventMoveCell::CueEventMoveCell()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDCB0
+	inline CueEventMoveCell::~CueEventMoveCell()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDE40
+	inline void* CueEventMoveCell::operator new(size_t)
+	{
+		return om::Allocate(CueEventMoveCell::AllocationTag(), sizeof(CueEventMoveCell), __alignof(CueEventMoveCell));
+	}
+
+	// FUNCTION: ENGINE 0x105D2A30
+	inline void CueEventMoveCell::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventMoveCell), __alignof(CueEventMoveCell));
+	}
+
+	// FUNCTION: ENGINE 0x105EDBD0
+	inline CueEventSetCurrentCuePlayer::CueEventSetCurrentCuePlayer()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D3090
+	inline void* CueEventSetCurrentCuePlayer::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetCurrentCuePlayer::AllocationTag(), sizeof(CueEventSetCurrentCuePlayer), __alignof(CueEventSetCurrentCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105D30D0
+	inline void CueEventSetCurrentCuePlayer::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetCurrentCuePlayer), __alignof(CueEventSetCurrentCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105EDE30
+	inline CueEventSetCurrentCell::CueEventSetCurrentCell()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D3160
+	inline void* CueEventSetCurrentCell::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetCurrentCell::AllocationTag(), sizeof(CueEventSetCurrentCell), __alignof(CueEventSetCurrentCell));
+	}
+
+	// FUNCTION: ENGINE 0x105D31A0
+	inline void CueEventSetCurrentCell::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetCurrentCell), __alignof(CueEventSetCurrentCell));
+	}
+
+	// FUNCTION: ENGINE 0x105EDC10
+	inline CueEventSetCurrentCue::CueEventSetCurrentCue()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5530
+	inline void* CueEventSetCurrentCue::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetCurrentCue::AllocationTag(), sizeof(CueEventSetCurrentCue), __alignof(CueEventSetCurrentCue));
+	}
+
+	// FUNCTION: ENGINE 0x105D5570
+	inline void CueEventSetCurrentCue::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetCurrentCue), __alignof(CueEventSetCurrentCue));
+	}
+
+	// FUNCTION: ENGINE 0x105F7820
+	inline CueEventCueState::CueEventCueState() :
+		cue(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5600
+	inline void* CueEventCueState::operator new(size_t)
+	{
+		return om::Allocate(CueEventCueState::AllocationTag(), sizeof(CueEventCueState), __alignof(CueEventCueState));
+	}
+
+	// FUNCTION: ENGINE 0x105EE3A0
+	inline CueEventSync::CueEventSync()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5620
+	inline void* CueEventSync::operator new(size_t)
+	{
+		return om::Allocate(CueEventSync::AllocationTag(), sizeof(CueEventSync), __alignof(CueEventSync));
+	}
+
+	// FUNCTION: ENGINE 0x105D5660
+	inline void CueEventSync::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSync), __alignof(CueEventSync));
+	}
+
+	// FUNCTION: ENGINE 0x105EE330
+	inline CueEventSetFade::~CueEventSetFade()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE3C0
+	inline void* CueEventSetFade::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetFade::AllocationTag(), sizeof(CueEventSetFade), __alignof(CueEventSetFade));
+	}
+
+	// FUNCTION: ENGINE 0x105EC020
+	inline void CueEventSetFade::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetFade), __alignof(CueEventSetFade));
+	}
+
+	// FUNCTION: ENGINE 0x105F18B0
+	inline CueEventNewCuePlayer::CueEventNewCuePlayer()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EC4A0
+	inline CueEventNewCuePlayer::~CueEventNewCuePlayer()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDA20
+	inline void* CueEventNewCuePlayer::operator new(size_t)
+	{
+		return om::Allocate(CueEventNewCuePlayer::AllocationTag(), sizeof(CueEventNewCuePlayer), __alignof(CueEventNewCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105EE070
+	inline void CueEventNewCuePlayer::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventNewCuePlayer), __alignof(CueEventNewCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105EDB00
+	inline CueEventDestroyCuePlayer::CueEventDestroyCuePlayer()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EC860
+	inline CueEventDestroyCuePlayer::~CueEventDestroyCuePlayer()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDAE0
+	inline void* CueEventDestroyCuePlayer::operator new(size_t)
+	{
+		return om::Allocate(CueEventDestroyCuePlayer::AllocationTag(), sizeof(CueEventDestroyCuePlayer), __alignof(CueEventDestroyCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105EDB20
+	inline void CueEventDestroyCuePlayer::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventDestroyCuePlayer), __alignof(CueEventDestroyCuePlayer));
+	}
+
+	// FUNCTION: ENGINE 0x105EDC70
+	inline CueEventSetPartName::CueEventSetPartName()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EC920
+	inline CueEventSetPartName::~CueEventSetPartName()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDC50
+	inline void* CueEventSetPartName::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetPartName::AllocationTag(), sizeof(CueEventSetPartName), __alignof(CueEventSetPartName));
+	}
+
+	// FUNCTION: ENGINE 0x105EDC90
+	inline void CueEventSetPartName::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetPartName), __alignof(CueEventSetPartName));
+	}
+
+	// FUNCTION: ENGINE 0x105EDD60
+	inline CueEventSetLayerName::CueEventSetLayerName()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDB40
+	inline CueEventSetLayerName::~CueEventSetLayerName()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDD40
+	inline void* CueEventSetLayerName::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetLayerName::AllocationTag(), sizeof(CueEventSetLayerName), __alignof(CueEventSetLayerName));
+	}
+
+	// FUNCTION: ENGINE 0x105EDD80
+	inline void CueEventSetLayerName::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetLayerName), __alignof(CueEventSetLayerName));
+	}
+
+	// FUNCTION: ENGINE 0x105EDF20
+	inline CueEventMovePart::CueEventMovePart()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDDA0
+	inline CueEventMovePart::~CueEventMovePart()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDF00
+	inline void* CueEventMovePart::operator new(size_t)
+	{
+		return om::Allocate(CueEventMovePart::AllocationTag(), sizeof(CueEventMovePart), __alignof(CueEventMovePart));
+	}
+
+	// FUNCTION: ENGINE 0x105EDE70
+	inline void CueEventMovePart::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventMovePart), __alignof(CueEventMovePart));
+	}
+
+	// FUNCTION: ENGINE 0x105EE050
+	inline CueEventSetCellType::CueEventSetCellType()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDF50
+	inline CueEventSetCellType::~CueEventSetCellType()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE030
+	inline void* CueEventSetCellType::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetCellType::AllocationTag(), sizeof(CueEventSetCellType), __alignof(CueEventSetCellType));
+	}
+
+	// FUNCTION: ENGINE 0x105EE1F0
+	inline void CueEventSetCellType::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventSetCellType), __alignof(CueEventSetCellType));
+	}
+
+	// FUNCTION: ENGINE 0x105EE160
+	inline CueEventSetBPM::CueEventSetBPM()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE090
+	inline CueEventSetBPM::~CueEventSetBPM()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE140
+	inline void* CueEventSetBPM::operator new(size_t)
+	{
+		return om::Allocate(CueEventSetBPM::AllocationTag(), sizeof(CueEventSetBPM), __alignof(CueEventSetBPM));
+	}
+
+	// FUNCTION: ENGINE 0x105EE1D0
+	inline CueEventCommand::CueEventCommand() :
+		name()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE210
+	inline CueEventCommand::~CueEventCommand()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE310
+	inline void CueEventCommand::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventCommand), __alignof(CueEventCommand));
+	}
+
+	// FUNCTION: ENGINE 0x105EE2F0
+	inline CueEventCellState::CueEventCellState() :
+		cell(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F18F0
+	inline CueEventCellState::~CueEventCellState()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EE2D0
+	inline void* CueEventCellState::operator new(size_t)
+	{
+		return om::Allocate(CueEventCellState::AllocationTag(), sizeof(CueEventCellState), __alignof(CueEventCellState));
+	}
+
+	// FUNCTION: ENGINE 0x105F18D0
+	inline void CueEventCellState::operator delete(void* memory)
+	{
+		om::Release(memory, sizeof(CueEventCellState), __alignof(CueEventCellState));
+	}
+
+	// FUNCTION: ENGINE 0x105EDFC0
+	inline CueEventCellPlayerState::CueEventCellPlayerState()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EDE90
+	inline CueEventCellPlayerState::~CueEventCellPlayerState()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x105D28B0
 	bool CueEvent::Read(om::BinaryStream* stream)
 	{
