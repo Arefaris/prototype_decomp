@@ -14,6 +14,11 @@
 
 namespace om
 {
+	// FUNCTION: ENGINE 0x105CCAE0
+	void DelegateMetaPropertyBase::SetObject(void* newObject)
+	{
+	}
+
 
 	// FUNCTION: ENGINE 0x1032BB10
 	template MetaMethod1Base<void, const Name<CaseSensitive64BitKey>&>* MetaProperty<const Name<CaseSensitive64BitKey>&>::GetSetter();

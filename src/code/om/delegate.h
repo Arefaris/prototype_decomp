@@ -42,9 +42,8 @@ namespace om
 	class DelegateMetaPropertyBase
 	{
 	public:
-		virtual void SetObject(void* newObject)
-		{
-		}
+		// 0x105CCAE0
+		virtual void SetObject(void* newObject);
 
 		int unknown4;
 		int unknown8;
