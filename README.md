@@ -16,7 +16,7 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 
 ```text
 Code       ██████████░░░░░░░░░░░░░░░░░░░░  32.797 %
-Functions  █████████████████░░░░░░░░░░░░░  57.605 %  (80847 / 140347)
+Functions  █████████████████░░░░░░░░░░░░░  57.606 %  (80848 / 140347)
   audio      1127 functions matched, 41,922 bytes
   choreo      636 functions matched, 34,616 bytes
   compress     47 functions matched, 1,518 bytes
@@ -24,7 +24,7 @@ Functions  █████████████████░░░░░░
   content     537 functions matched, 26,409 bytes
   core       1811 functions matched, 85,486 bytes
   crypto       72 functions matched, 21,170 bytes
-  engine    17629 functions matched, 713,073 bytes
+  engine    17630 functions matched, 713,090 bytes
   gfx         114 functions matched, 2,629 bytes
   lua         597 functions matched, 59,347 bytes
   math        210 functions matched, 25,807 bytes

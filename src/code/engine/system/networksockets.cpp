@@ -990,7 +990,7 @@ namespace engine
 		{
 			if (description != 0)
 			{
-				*description = (const wchar_t*)0x10E8B4DC;
+				*description = L"Connected to network";
 			}
 			return 0;
 		}
