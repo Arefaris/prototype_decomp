@@ -4551,6 +4551,42 @@ namespace proto
 			{
 				return (void*)((char*)this + 0x34);
 			}
+
+			// FUNCTION: ENGINE 0x100C4630
+			void* ReactionHitGrabTrack::Unknown100C4630()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x100C4640
+			unsigned char ReactionHitGrabTrack::Unknown100C4640()
+			{
+				return *(unsigned char*)((char*)this + 0x20);
+			}
+
+			// FUNCTION: ENGINE 0x100C4650
+			void* ReactionHitGrabTrack::Unknown100C4650()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x100C4660
+			void* ReactionHitGrabTrack::Unknown100C4660()
+			{
+				return (void*)((char*)this + 0x20);
+			}
+
+			// FUNCTION: ENGINE 0x100C4670
+			void* ReactionHitGrabTrack::Unknown100C4670()
+			{
+				return (void*)((char*)this + 0x18);
+			}
+
+			// FUNCTION: ENGINE 0x100C4680
+			unsigned char ReactionHitGrabTrack::Unknown100C4680()
+			{
+				return *(unsigned char*)((char*)this + 0x2C);
+			}
 		}
 	}
 }

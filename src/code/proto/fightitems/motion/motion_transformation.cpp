@@ -1517,6 +1517,12 @@ namespace proto
 			template class fight::PropertyFloatConstRange<TransformFadeTrack>;
 			template class fight::TrackFactoryTemplate<TransformFadeTrack>;
 			template class fight::TrackFactoryCasterTemplate<TransformFadeTrack>;
+
+			// FUNCTION: ENGINE 0x101212F0
+			unsigned char TransformationSlotActiveCondition::Unknown101212F0()
+			{
+				return *(unsigned char*)((char*)this + 0x18);
+			}
 		}
 	}
 }

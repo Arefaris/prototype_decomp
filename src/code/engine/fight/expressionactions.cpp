@@ -436,6 +436,42 @@ namespace engine
 		{
 			return *(int*)((char*)this + 0x0);
 		}
+
+		// FUNCTION: ENGINE 0x108F4BA0
+		void* ExpressionAnimationAction::Unknown108F4BA0()
+		{
+			return (void*)((char*)this + 0x10);
+		}
+
+		// FUNCTION: ENGINE 0x108F4BB0
+		float ExpressionAnimationAction::Unknown108F4BB0()
+		{
+			return *(float*)((char*)this + 0x20);
+		}
+
+		// FUNCTION: ENGINE 0x108F4BC0
+		float ExpressionAnimationAction::Unknown108F4BC0()
+		{
+			return *(float*)((char*)this + 0x1C);
+		}
+
+		// FUNCTION: ENGINE 0x108F4BD0
+		float ExpressionAnimationAction::Unknown108F4BD0()
+		{
+			return *(float*)((char*)this + 0x24);
+		}
+
+		// FUNCTION: ENGINE 0x108F4BE0
+		float ExpressionAnimationAction::Unknown108F4BE0()
+		{
+			return *(float*)((char*)this + 0x18);
+		}
+
+		// FUNCTION: ENGINE 0x108F4BF0
+		int ExpressionAnimationAction::Unknown108F4BF0()
+		{
+			return *(int*)((char*)this + 0x30);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108F64F0

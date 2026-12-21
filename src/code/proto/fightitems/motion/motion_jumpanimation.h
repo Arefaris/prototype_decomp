@@ -97,6 +97,16 @@ namespace proto
 				float Unknown100DFFD0();
 				float Unknown100DFFE0();
 				float Unknown100DFFF0();
+
+			public:
+				unsigned char Unknown100E0050();
+				unsigned char Unknown100E0060();
+				unsigned char Unknown100E0070();
+				void* Unknown100E0080();
+				int Unknown100E0090();
+				float Unknown100E00A0();
+				float Unknown100E00B0();
+				void* Unknown100E00C0();
 			};
 
 			extern fight::Property** gJumpAnimationTrackProperties;

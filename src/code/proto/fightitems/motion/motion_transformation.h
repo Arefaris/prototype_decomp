@@ -46,6 +46,9 @@ namespace proto
 					fight::Name slotName;  // +0x10
 					bool isActive;  // +0x18
 					unsigned char unknown19[0x7];
+
+			public:
+				unsigned char Unknown101212F0();
 			};
 
 			extern fight::Property** gTransformationSlotActiveConditionProperties;

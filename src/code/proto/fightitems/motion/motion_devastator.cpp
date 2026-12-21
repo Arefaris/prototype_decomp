@@ -1504,6 +1504,18 @@ namespace proto
 			void Unknown100B3110()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100B2CA0
+			int DevastatorTargetHitTrack::Unknown100B2CA0()
+			{
+				return *(int*)((char*)this + 0x28);
+			}
+
+			// FUNCTION: ENGINE 0x100B2CB0
+			int DevastatorTargetHitTrack::Unknown100B2CB0()
+			{
+				return *(int*)((char*)this + 0x2C);
+			}
 		}
 	}
 }

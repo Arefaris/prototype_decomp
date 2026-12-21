@@ -278,6 +278,12 @@ namespace proto
 					float timeEnd;  // +0x48
 					float velocityCap;  // +0x4C
 					int priority;  // +0x50
+
+			public:
+				void* Unknown100AD820();
+				float Unknown100AD830();
+				int Unknown100AD860();
+				void* Unknown100AD900();
 			};
 
 			extern fight::Property** gCrowdTestTrackProperties;

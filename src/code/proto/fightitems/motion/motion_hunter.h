@@ -166,6 +166,9 @@ namespace proto
 
 			public:
 				void* Unknown100D68E0();
+
+			public:
+				float Unknown100D67D0();
 			};
 
 			extern fight::Property** gHunterShortRangeLocoTrackProperties;

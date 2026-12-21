@@ -642,6 +642,14 @@ namespace proto
 					int object;  // +0x60
 					bool reverseAttachment;  // +0x64
 					unsigned char unknown65[0x3];
+
+			public:
+				void* Unknown100C4630();
+				unsigned char Unknown100C4640();
+				void* Unknown100C4650();
+				void* Unknown100C4660();
+				void* Unknown100C4670();
+				unsigned char Unknown100C4680();
 			};
 
 			extern fight::Property** gReactionHitGrabTrackProperties;

@@ -437,6 +437,10 @@ namespace proto
 					bool useAttackTimeBegin;  // +0x30
 					bool useAttackTimeEnd;  // +0x31
 					unsigned char unknown32[0x2];
+
+			public:
+				int Unknown100B2CA0();
+				int Unknown100B2CB0();
 			};
 
 			extern fight::Property** gDevastatorTargetHitTrackProperties;

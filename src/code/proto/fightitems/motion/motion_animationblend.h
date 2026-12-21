@@ -246,6 +246,9 @@ namespace proto
 				float Unknown1013D860();
 				float Unknown1013D870();
 				bool Unknown1013D880();
+
+			public:
+				int Unknown10094AA0();
 			};
 
 			extern fight::Property** gAnimationBlendVerticalAimTrackProperties;
@@ -743,6 +746,28 @@ namespace proto
 					int animSouthAllowedTransitions;  // +0xBC
 					int animWestAllowedTransitions;  // +0xC0
 					unsigned char unknownC4[0x4];
+
+			public:
+				float Unknown10094C00();
+				void* Unknown10094C50();
+				float Unknown10094CA0();
+				float Unknown10094CB0();
+				float Unknown10094CC0();
+				void* Unknown10094CD0();
+				void* Unknown10094CE0();
+				void* Unknown10094CF0();
+				void* Unknown10094D00();
+				void* Unknown10094D10();
+				void* Unknown10094D20();
+				void* Unknown10094D30();
+				void* Unknown10094D40();
+				void* Unknown10094D50();
+				void* Unknown10094D60();
+				void* Unknown10094D70();
+				void* Unknown10094D80();
+				void* Unknown10094D90();
+				void* Unknown10094DA0();
+				void* Unknown10094DB0();
 			};
 
 			extern fight::Property** gAnimationBlendDirectionalTrackProperties;

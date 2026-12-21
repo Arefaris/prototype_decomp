@@ -1340,6 +1340,12 @@ namespace proto
 			{
 				return (void*)((char*)this + 0x10);
 			}
+
+			// FUNCTION: ENGINE 0x100D67D0
+			float HunterShortRangeLocoTrack::Unknown100D67D0()
+			{
+				return *(float*)((char*)this + 0x64);
+			}
 		}
 	}
 }

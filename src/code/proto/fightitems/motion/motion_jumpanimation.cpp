@@ -540,6 +540,54 @@ namespace proto
 			{
 				return *(int*)((char*)this + 0x0);
 			}
+
+			// FUNCTION: ENGINE 0x100E0050
+			unsigned char JumpAnimationTrack::Unknown100E0050()
+			{
+				return *(unsigned char*)((char*)this + 0x56);
+			}
+
+			// FUNCTION: ENGINE 0x100E0060
+			unsigned char JumpAnimationTrack::Unknown100E0060()
+			{
+				return *(unsigned char*)((char*)this + 0x55);
+			}
+
+			// FUNCTION: ENGINE 0x100E0070
+			unsigned char JumpAnimationTrack::Unknown100E0070()
+			{
+				return *(unsigned char*)((char*)this + 0x54);
+			}
+
+			// FUNCTION: ENGINE 0x100E0080
+			void* JumpAnimationTrack::Unknown100E0080()
+			{
+				return (void*)((char*)this + 0x18);
+			}
+
+			// FUNCTION: ENGINE 0x100E0090
+			int JumpAnimationTrack::Unknown100E0090()
+			{
+				return *(int*)((char*)this + 0x50);
+			}
+
+			// FUNCTION: ENGINE 0x100E00A0
+			float JumpAnimationTrack::Unknown100E00A0()
+			{
+				return *(float*)((char*)this + 0x20);
+			}
+
+			// FUNCTION: ENGINE 0x100E00B0
+			float JumpAnimationTrack::Unknown100E00B0()
+			{
+				return *(float*)((char*)this + 0x24);
+			}
+
+			// FUNCTION: ENGINE 0x100E00C0
+			void* JumpAnimationTrack::Unknown100E00C0()
+			{
+				return (void*)((char*)this + 0x8);
+			}
 		}
 	}
 }

@@ -242,6 +242,18 @@ namespace proto
 			{
 				return *(int*)((char*)this + 0x0);
 			}
+
+			// FUNCTION: ENGINE 0x10116180
+			float SlowMotionAction::Unknown10116180()
+			{
+				return *(float*)((char*)this + 0xC);
+			}
+
+			// FUNCTION: ENGINE 0x10116190
+			float SlowMotionAction::Unknown10116190()
+			{
+				return *(float*)((char*)this + 0x2C);
+			}
 		}
 	}
 }

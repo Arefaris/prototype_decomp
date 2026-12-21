@@ -58,6 +58,11 @@ namespace engine
 	public:
 		int Unknown108B98D0();
 		int Unknown108B9A00();
+
+	public:
+		float Unknown108B9890();
+		void* Unknown108B98A0();
+		int Unknown108B98B0();
 	};
 
 	// RTTI: engine::EffectLODBiasAction (9 vftable slots, size 0x2C)

@@ -1159,6 +1159,30 @@ namespace proto
 			void Unknown1014FFE0()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100AD820
+			void* CrowdTestTrack::Unknown100AD820()
+			{
+				return (void*)((char*)this + 0x34);
+			}
+
+			// FUNCTION: ENGINE 0x100AD830
+			float CrowdTestTrack::Unknown100AD830()
+			{
+				return *(float*)((char*)this + 0x40);
+			}
+
+			// FUNCTION: ENGINE 0x100AD860
+			int CrowdTestTrack::Unknown100AD860()
+			{
+				return *(int*)((char*)this + 0x4C);
+			}
+
+			// FUNCTION: ENGINE 0x100AD900
+			void* CrowdTestTrack::Unknown100AD900()
+			{
+				return (void*)((char*)this + 0x230);
+			}
 		}
 	}
 }

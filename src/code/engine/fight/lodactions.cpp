@@ -153,6 +153,24 @@ namespace engine
 	{
 		return *(int*)((char*)this + 0x0);
 	}
+
+	// FUNCTION: ENGINE 0x108B9890
+	float EffectLODSwitchAction::Unknown108B9890()
+	{
+		return *(float*)((char*)this + 0x18);
+	}
+
+	// FUNCTION: ENGINE 0x108B98A0
+	void* EffectLODSwitchAction::Unknown108B98A0()
+	{
+		return (void*)((char*)this + 0x10);
+	}
+
+	// FUNCTION: ENGINE 0x108B98B0
+	int EffectLODSwitchAction::Unknown108B98B0()
+	{
+		return *(int*)((char*)this + 0x1C);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

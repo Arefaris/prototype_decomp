@@ -121,6 +121,10 @@ namespace proto
 			public:
 				int Unknown10116320();
 				int Unknown10116330();
+
+			public:
+				float Unknown10116180();
+				float Unknown10116190();
 			};
 
 			// ---- actions end

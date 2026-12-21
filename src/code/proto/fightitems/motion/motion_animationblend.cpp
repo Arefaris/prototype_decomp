@@ -2156,6 +2156,132 @@ namespace proto
 			{
 				return false;
 			}
+
+			// FUNCTION: ENGINE 0x10094AA0
+			int AnimationBlendVerticalAimTrack::Unknown10094AA0()
+			{
+				return *(int*)((char*)this + 0xA8);
+			}
+
+			// FUNCTION: ENGINE 0x10094C00
+			float AnimationBlendDirectionalTrack::Unknown10094C00()
+			{
+				return *(float*)((char*)this + 0xB4);
+			}
+
+			// FUNCTION: ENGINE 0x10094C50
+			void* AnimationBlendDirectionalTrack::Unknown10094C50()
+			{
+				return (void*)((char*)this + 0x90);
+			}
+
+			// FUNCTION: ENGINE 0x10094CA0
+			float AnimationBlendDirectionalTrack::Unknown10094CA0()
+			{
+				return *(float*)((char*)this + 0xC4);
+			}
+
+			// FUNCTION: ENGINE 0x10094CB0
+			float AnimationBlendDirectionalTrack::Unknown10094CB0()
+			{
+				return *(float*)((char*)this + 0xC0);
+			}
+
+			// FUNCTION: ENGINE 0x10094CC0
+			float AnimationBlendDirectionalTrack::Unknown10094CC0()
+			{
+				return *(float*)((char*)this + 0xBC);
+			}
+
+			// FUNCTION: ENGINE 0x10094CD0
+			void* AnimationBlendDirectionalTrack::Unknown10094CD0()
+			{
+				return (void*)((char*)this + 0x38);
+			}
+
+			// FUNCTION: ENGINE 0x10094CE0
+			void* AnimationBlendDirectionalTrack::Unknown10094CE0()
+			{
+				return (void*)((char*)this + 0x30);
+			}
+
+			// FUNCTION: ENGINE 0x10094CF0
+			void* AnimationBlendDirectionalTrack::Unknown10094CF0()
+			{
+				return (void*)((char*)this + 0x28);
+			}
+
+			// FUNCTION: ENGINE 0x10094D00
+			void* AnimationBlendDirectionalTrack::Unknown10094D00()
+			{
+				return (void*)((char*)this + 0x50);
+			}
+
+			// FUNCTION: ENGINE 0x10094D10
+			void* AnimationBlendDirectionalTrack::Unknown10094D10()
+			{
+				return (void*)((char*)this + 0x48);
+			}
+
+			// FUNCTION: ENGINE 0x10094D20
+			void* AnimationBlendDirectionalTrack::Unknown10094D20()
+			{
+				return (void*)((char*)this + 0x40);
+			}
+
+			// FUNCTION: ENGINE 0x10094D30
+			void* AnimationBlendDirectionalTrack::Unknown10094D30()
+			{
+				return (void*)((char*)this + 0x20);
+			}
+
+			// FUNCTION: ENGINE 0x10094D40
+			void* AnimationBlendDirectionalTrack::Unknown10094D40()
+			{
+				return (void*)((char*)this + 0x18);
+			}
+
+			// FUNCTION: ENGINE 0x10094D50
+			void* AnimationBlendDirectionalTrack::Unknown10094D50()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x10094D60
+			void* AnimationBlendDirectionalTrack::Unknown10094D60()
+			{
+				return (void*)((char*)this + 0x68);
+			}
+
+			// FUNCTION: ENGINE 0x10094D70
+			void* AnimationBlendDirectionalTrack::Unknown10094D70()
+			{
+				return (void*)((char*)this + 0x60);
+			}
+
+			// FUNCTION: ENGINE 0x10094D80
+			void* AnimationBlendDirectionalTrack::Unknown10094D80()
+			{
+				return (void*)((char*)this + 0x58);
+			}
+
+			// FUNCTION: ENGINE 0x10094D90
+			void* AnimationBlendDirectionalTrack::Unknown10094D90()
+			{
+				return (void*)((char*)this + 0x80);
+			}
+
+			// FUNCTION: ENGINE 0x10094DA0
+			void* AnimationBlendDirectionalTrack::Unknown10094DA0()
+			{
+				return (void*)((char*)this + 0x78);
+			}
+
+			// FUNCTION: ENGINE 0x10094DB0
+			void* AnimationBlendDirectionalTrack::Unknown10094DB0()
+			{
+				return (void*)((char*)this + 0x70);
+			}
 		}
 	}
 }
