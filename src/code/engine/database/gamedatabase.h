@@ -299,7 +299,16 @@ namespace engine
 		DBSubject** subjects;  // +0x18: the subjects by the number they were given
 		int subjectCount;  // +0x1C
 		DataCallback* callback;
-		int unknown24[16];
+		class NetConnection* connection;  // +0x24
+		class NetSession* session;  // +0x28
+		unsigned char port;  // +0x2C
+		int unknown30;
+		int capacity;  // +0x34
+		int unknown38;
+		int sendCount;  // +0x3C
+		int state;  // +0x40: 0 closed, 1 open
+		int unknown44[2];
+		int allocator[6];  // +0x4C: the net message allocator of the connection
 	};
 
 	// Told about storage operations (GameDatabase forwards the storage callbacks to it; interface name unknown)
