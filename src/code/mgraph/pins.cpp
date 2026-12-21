@@ -1,6 +1,7 @@
 // The connections between the pins of the mgraph library (0x10B0B820 - 0x10B2B000): the template instances of the
 // connection classes for the packet types, in the order the compiler emitted them (a guess: one translation unit).
 #include "code/mgraph/pins.h"
+#include "code/mgraph/throw.h"
 #include "code/mgraph/packetimpl.h"
 
 #pragma warning(disable: 4661)
@@ -1861,3 +1862,54 @@ namespace om
 // FUNCTION: ENGINE 0x10B4ED10
 // FUNCTION: ENGINE 0x10B4ED20
 // FUNCTION: ENGINE 0x10B4FB70
+
+namespace mgraph
+{
+	// The comparisons of two numbers
+	template<class Op> Operator2<Op>::Operator2(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<Operator2>(), newGraph, newName, 2, 1)
+	{
+		new InputPin<Packet<float> >(this, &MGRAPH_NAME("a"), 0, 0, Packet<float>());
+		new InputPin<Packet<float> >(this, &MGRAPH_NAME("b"), 0, 1, Packet<float>());
+		new OutputPin<Packet<bool> >(this, &MGRAPH_NAME("o"), 0, Packet<bool>());
+	}
+	// FUNCTION: ENGINE 0x10B4CA30
+	template<> UnaryMath<BoolNot>::UnaryMath(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<UnaryMath>(), newGraph, newName, 1, 1)
+	{
+		new OutputPin<Packet<bool> >(this, &MGRAPH_NAME("o"), 0, Packet<bool>());
+		new InputPin<Packet<bool> >(this, &MGRAPH_NAME("i"), 0, 0, Packet<bool>());
+	}
+	// FUNCTION: ENGINE 0x10B4A3B0
+	template<> CommutativeMath<BoolOr>::CommutativeMath(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<CommutativeMath>(), newGraph, newName, 1, 1)
+	{
+		new OutputPin<Packet<bool> >(this, &MGRAPH_NAME("o"), 0, Packet<bool>());
+		new InputPin<Packet<bool> >(this, &MGRAPH_NAME("i"), 1, 0, Packet<bool>());
+	}
+	// FUNCTION: ENGINE 0x10B4A880
+	template<> CommutativeMath<BoolAnd>::CommutativeMath(Graph* newGraph, const om::ClassName& newName) :
+		Node(CachedNodeType<CommutativeMath>(), newGraph, newName, 1, 1)
+	{
+		new OutputPin<Packet<bool> >(this, &MGRAPH_NAME("o"), 0, Packet<bool>());
+		new InputPin<Packet<bool> >(this, &MGRAPH_NAME("i"), 1, 0, Packet<bool>());
+	}
+}
+
+namespace mgraph
+{
+	using namespace om;
+
+	// FUNCTION: ENGINE 0x10B4B5C0
+	template mgraph::Operator2<mgraph::GreaterThanOrEqual<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B4B950
+	template mgraph::Operator2<mgraph::LessThanOrEqual<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B4BF80
+	template mgraph::Operator2<mgraph::LessThan<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B4C310
+	template mgraph::Operator2<mgraph::Equal<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B4C6A0
+	template mgraph::Operator2<mgraph::NotEqual<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+	// FUNCTION: ENGINE 0x10B4AF60
+	template mgraph::Operator2<mgraph::GreaterThan<float> >::Operator2(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+}
