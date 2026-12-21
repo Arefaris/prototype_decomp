@@ -96,6 +96,12 @@ namespace engine
 	{
 		return *(int*)((char*)this + 0xC);
 	}
+
+	// FUNCTION: ENGINE 0x108FECF0
+	void VariableSimRateDefault::Unknown108FECF0(int a0)
+	{
+		*(int*)((char*)this + 0xB4) = a0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

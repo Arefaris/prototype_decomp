@@ -194,6 +194,33 @@ namespace proto
 					bool sendAlert;  // +0x84
 					bool useOriginator;  // +0x85
 					unsigned char unknown86[0x2];
+
+			public:
+				void* Unknown100D3F90();
+				void* Unknown100D3FA0();
+				float Unknown100D3FB0();
+				void* Unknown100D3FC0();
+				float Unknown100D3FD0();
+				float Unknown100D3FE0();
+				int Unknown100D3FF0();
+				void* Unknown100D4000();
+				void* Unknown100D4010();
+				float Unknown100D4020();
+				void* Unknown100D4030();
+				unsigned char Unknown100D4040();
+				int Unknown100D4110();
+				int Unknown100D4120();
+				int Unknown100D4130();
+				int Unknown100D4140();
+				int Unknown100D4220();
+				int Unknown100D4280();
+				int Unknown100D42E0();
+				int Unknown100D4500();
+				int Unknown100D4510();
+				int Unknown100D4570();
+				int Unknown100D4580();
+				int Unknown100D45E0();
+				int Unknown100D45F0();
 			};
 
 			extern fight::Property** gReactionHitExecuteTrackProperties;

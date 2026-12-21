@@ -534,6 +534,24 @@ namespace proto
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10095090
+	int FightVariablesMessage::Unknown10095090()
+	{
+		return *(int*)((char*)this + 0x190);
+	}
+
+	// FUNCTION: ENGINE 0x100950B0
+	void FightVariablesMessage::Unknown100950B0(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x2D0) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x100950C0
+	void FightVariablesMessage::Unknown100950C0(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x2D1) = a0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -446,7 +446,10 @@ namespace engine
 	template class fight::ConditionFactoryTemplate<TurnInputCondition>;
 	template class fight::ConditionFactoryCasterTemplate<TurnInputCondition>;
 
-
+	// FUNCTION: ENGINE 0x10D8B4A0
+	void Unknown10D8B4A0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

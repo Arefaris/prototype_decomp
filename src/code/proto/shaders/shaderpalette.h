@@ -230,6 +230,11 @@ namespace proto
 		static content::MemberList* GetMembers();
 
 		math::Colour128 value;  // +0x10
+
+	public:
+		int Unknown100811B0();
+		int Unknown100811C0();
+		int Unknown100811D0();
 	};
 
 }

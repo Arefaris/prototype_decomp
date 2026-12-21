@@ -136,6 +136,9 @@ namespace proto
 			bool falloff;  // +0xC0
 			bool runTillInterrupted;  // +0xC1
 			unsigned char unknownC2[0x6];
+
+		public:
+			void* Unknown105088A0();
 		};
 
 		// RTTI: none (the action of FXLight_PointTrack; the name is a guess)

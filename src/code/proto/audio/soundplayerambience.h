@@ -124,6 +124,9 @@ namespace proto
 		float infectedLocalVol;  // 0xD4
 		float parkVol;  // 0xD8
 		float crowdLocalVol;  // 0xDC
+
+	public:
+		void* Unknown104A3420();
 	};
 
 	inline const char* SoundPlayerAmbience::AllocationTag()

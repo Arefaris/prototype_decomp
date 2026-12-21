@@ -65,6 +65,9 @@ namespace proto
 			bool cullOffscreen;  // +0x30
 			bool scaleByDamage;  // +0x31
 			unsigned char unknown32[0x6];
+
+		public:
+			int Unknown104FB8D0();
 		};
 
 		// RTTI: proto::HitEffectManager::DecalAction (the action half of the unit 0x104FB8A0 - 0x104FBEA0; the fight node

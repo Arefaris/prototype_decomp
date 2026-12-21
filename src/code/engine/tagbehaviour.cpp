@@ -102,6 +102,11 @@ namespace content
 	void Unknown10929AF0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D8B470
+	void Unknown10D8B470()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

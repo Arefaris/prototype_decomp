@@ -35,6 +35,16 @@ namespace proto
 				static void ClearProperties();
 
 					int event;  // +0xC
+
+			public:
+				void* Unknown1025E250();
+				void* Unknown1025E270();
+				void* Unknown1025E2A0();
+				int Unknown1025E330();
+				int Unknown1025E340();
+				int Unknown1025E3F0();
+				int Unknown1025E450();
+				int Unknown1025E5E0();
 			};
 
 			extern fight::Property** gShootingEventConditionProperties;

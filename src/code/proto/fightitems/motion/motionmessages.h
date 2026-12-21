@@ -204,6 +204,9 @@ namespace proto
 		}
 
 		int targetClass;  // +0xC
+
+	public:
+		void Unknown101097A0(int a0);
 	};
 
 	// RTTI: proto::GetTunnelingStateStateChangeMessage: the object answers the state of its tunneling (id 9)

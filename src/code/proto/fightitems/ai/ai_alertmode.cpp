@@ -260,6 +260,18 @@ namespace proto
 			template class fight::ConditionFactoryCasterTemplate<TargetFreeHeightRadiusCondition>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x101D8D30
+	int GetAlertedDisguiseMsg::Unknown101D8D30()
+	{
+		return *(int*)((char*)this + 0x18);
+	}
+
+	// FUNCTION: ENGINE 0x101D8D40
+	void* GetAlertedDisguiseMsg::Unknown101D8D40()
+	{
+		return (void*)((char*)this + 0x10);
+	}
 }
 
 namespace proto

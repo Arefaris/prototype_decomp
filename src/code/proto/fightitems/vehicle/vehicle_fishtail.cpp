@@ -373,6 +373,48 @@ namespace proto
 			void Unknown102765A0()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x102789C0
+			int FishTailTrack::Unknown102789C0()
+			{
+				return *(int*)((char*)this + 0x18);
+			}
+
+			// FUNCTION: ENGINE 0x102789D0
+			float FishTailTrack::Unknown102789D0()
+			{
+				return *(float*)((char*)this + 0x44);
+			}
+
+			// FUNCTION: ENGINE 0x102789E0
+			float FishTailTrack::Unknown102789E0()
+			{
+				return *(float*)((char*)this + 0x3C);
+			}
+
+			// FUNCTION: ENGINE 0x102789F0
+			float FishTailTrack::Unknown102789F0()
+			{
+				return *(float*)((char*)this + 0x40);
+			}
+
+			// FUNCTION: ENGINE 0x10278A00
+			float FishTailTrack::Unknown10278A00()
+			{
+				return *(float*)((char*)this + 0x34);
+			}
+
+			// FUNCTION: ENGINE 0x10278A10
+			float FishTailTrack::Unknown10278A10()
+			{
+				return *(float*)((char*)this + 0x38);
+			}
+
+			// FUNCTION: ENGINE 0x10278A20
+			float FishTailTrack::Unknown10278A20()
+			{
+				return *(float*)((char*)this + 0x18);
+			}
 		}
 	}
 }

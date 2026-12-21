@@ -332,6 +332,18 @@ namespace proto
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x104099D0
+	void AmbientManager::Unknown104099D0(int a0)
+	{
+		*(int*)((char*)this + 0x20C) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x10409CE0
+	void* AmbientManager::Unknown10409CE0()
+	{
+		return (void*)((char*)this + 0x530);
+	}
 }
 
 namespace proto

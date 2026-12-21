@@ -572,6 +572,9 @@ namespace pure3d
 		PassEntries unknown124;                // +0x124
 		// The engine's object is four bytes larger than the members known so far (the factory allocates it)
 		unsigned char unknown1AC[4];
+
+	public:
+		unsigned char Unknown1076AF80();
 	};
 }
 

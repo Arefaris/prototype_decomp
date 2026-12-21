@@ -71,6 +71,18 @@ namespace proto
 					float timeBegin;  // +0x38
 					float timeEnd;  // +0x3C
 					int priority;  // +0x40
+
+			public:
+				void* Unknown10118A40();
+				void* Unknown10118A50();
+				void* Unknown10118A60();
+				float Unknown10118A80();
+				int Unknown10118AD0();
+				int Unknown10118AE0();
+				void* Unknown10118B10();
+				int Unknown10118B50();
+				int Unknown10118E60();
+				int Unknown10118E70();
 			};
 
 			extern fight::Property** gSpecialistDodgeTrackProperties;

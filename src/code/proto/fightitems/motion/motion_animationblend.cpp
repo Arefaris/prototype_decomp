@@ -2264,6 +2264,36 @@ namespace proto
 			{
 				return (void*)((char*)this + 0x70);
 			}
+
+			// FUNCTION: ENGINE 0x10094BC0
+			void* AnimationBlendDirectionalTrack::Unknown10094BC0()
+			{
+				return (void*)((char*)this + 0x98);
+			}
+
+			// FUNCTION: ENGINE 0x10094BD0
+			float AnimationBlendDirectionalTrack::Unknown10094BD0()
+			{
+				return *(float*)((char*)this + 0xB8);
+			}
+
+			// FUNCTION: ENGINE 0x10094BE0
+			float AnimationBlendDirectionalTrack::Unknown10094BE0()
+			{
+				return *(float*)((char*)this + 0xAC);
+			}
+
+			// FUNCTION: ENGINE 0x10094BF0
+			float AnimationBlendDirectionalTrack::Unknown10094BF0()
+			{
+				return *(float*)((char*)this + 0xB0);
+			}
+
+			// FUNCTION: ENGINE 0x10094DC0
+			void* AnimationBlendDirectionalTrack::Unknown10094DC0()
+			{
+				return (void*)((char*)this + 0x88);
+			}
 		}
 	}
 }

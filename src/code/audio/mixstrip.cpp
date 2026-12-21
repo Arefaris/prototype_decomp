@@ -163,6 +163,12 @@ namespace audio
 	void Unknown105D0FF0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105CC120
+	int Mix::Unknown105CC120()
+	{
+		return *(int*)((char*)this + 0x8);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

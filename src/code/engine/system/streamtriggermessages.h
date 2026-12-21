@@ -34,6 +34,10 @@ namespace engine
 
 		unsigned int count;
 		StreamTriggerInfoEntry entries[4];
+
+	public:
+		int Unknown1027E740();
+		void* Unknown1027F1B0();
 	};
 }
 

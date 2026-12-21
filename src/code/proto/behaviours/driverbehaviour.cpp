@@ -45,6 +45,7 @@ namespace proto
 	// RTTI proto::ResetTargetClassMessage: the object is targeted as what it is again (message type 0x3B id 4)
 	struct ResetTargetClassMessage : public TargetableMessage
 	{
+		void Unknown1027E8D0(unsigned char a0);
 		ResetTargetClassMessage() : TargetableMessage(4)
 		{
 		}
@@ -220,6 +221,12 @@ namespace proto
 			owner->SendMessage(&message);
 			UpdateTargetClass();
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1027E8D0
+	void ResetTargetClassMessage::Unknown1027E8D0(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x98) = a0;
 	}
 }
 

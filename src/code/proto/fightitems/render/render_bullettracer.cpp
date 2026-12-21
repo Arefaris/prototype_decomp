@@ -426,6 +426,156 @@ namespace proto
 			template class fight::PropertyNameList<BulletTracerTrack>;
 			template class fight::TrackFactoryTemplate<BulletTracerTrack>;
 			template class fight::TrackFactoryCasterTemplate<BulletTracerTrack>;
+
+			// FUNCTION: ENGINE 0x10260880
+			int BulletTracerTrack::Unknown10260880()
+			{
+				return *(int*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x10260890
+			float BulletTracerTrack::Unknown10260890()
+			{
+				return *(float*)((char*)this + 0xC);
+			}
+
+			// FUNCTION: ENGINE 0x10260B10
+			float BulletTracerTrack::Unknown10260B10()
+			{
+				return *(float*)((char*)this + 0x90);
+			}
+
+			// FUNCTION: ENGINE 0x10260B20
+			float BulletTracerTrack::Unknown10260B20()
+			{
+				return *(float*)((char*)this + 0x60);
+			}
+
+			// FUNCTION: ENGINE 0x10260B30
+			float BulletTracerTrack::Unknown10260B30()
+			{
+				return *(float*)((char*)this + 0x5C);
+			}
+
+			// FUNCTION: ENGINE 0x10260B40
+			float BulletTracerTrack::Unknown10260B40()
+			{
+				return *(float*)((char*)this + 0x64);
+			}
+
+			// FUNCTION: ENGINE 0x10260B50
+			int BulletTracerTrack::Unknown10260B50()
+			{
+				return *(int*)((char*)this + 0x9C);
+			}
+
+			// FUNCTION: ENGINE 0x10260B60
+			void* BulletTracerTrack::Unknown10260B60()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x10260B70
+			int BulletTracerTrack::Unknown10260B70()
+			{
+				return *(int*)((char*)this + 0x98);
+			}
+
+			// FUNCTION: ENGINE 0x10260BA0
+			int BulletTracerTrack::Unknown10260BA0()
+			{
+				return *(int*)((char*)this + 0x94);
+			}
+
+			// FUNCTION: ENGINE 0x10260BD0
+			float BulletTracerTrack::Unknown10260BD0()
+			{
+				return *(float*)((char*)this + 0x84);
+			}
+
+			// FUNCTION: ENGINE 0x10260BE0
+			float BulletTracerTrack::Unknown10260BE0()
+			{
+				return *(float*)((char*)this + 0x80);
+			}
+
+			// FUNCTION: ENGINE 0x10260BF0
+			float BulletTracerTrack::Unknown10260BF0()
+			{
+				return *(float*)((char*)this + 0x74);
+			}
+
+			// FUNCTION: ENGINE 0x10260C00
+			float BulletTracerTrack::Unknown10260C00()
+			{
+				return *(float*)((char*)this + 0x70);
+			}
+
+			// FUNCTION: ENGINE 0x10260C10
+			float BulletTracerTrack::Unknown10260C10()
+			{
+				return *(float*)((char*)this + 0x7C);
+			}
+
+			// FUNCTION: ENGINE 0x10260C20
+			unsigned char BulletTracerTrack::Unknown10260C20()
+			{
+				return *(unsigned char*)((char*)this + 0xA1);
+			}
+
+			// FUNCTION: ENGINE 0x10260C50
+			float BulletTracerTrack::Unknown10260C50()
+			{
+				return *(float*)((char*)this + 0x8C);
+			}
+
+			// FUNCTION: ENGINE 0x10260C60
+			float BulletTracerTrack::Unknown10260C60()
+			{
+				return *(float*)((char*)this + 0x6C);
+			}
+
+			// FUNCTION: ENGINE 0x10260C70
+			float BulletTracerTrack::Unknown10260C70()
+			{
+				return *(float*)((char*)this + 0x68);
+			}
+
+			// FUNCTION: ENGINE 0x10260C80
+			float BulletTracerTrack::Unknown10260C80()
+			{
+				return *(float*)((char*)this + 0x78);
+			}
+
+			// FUNCTION: ENGINE 0x10260C90
+			float BulletTracerTrack::Unknown10260C90()
+			{
+				return *(float*)((char*)this + 0x88);
+			}
+
+			// FUNCTION: ENGINE 0x10260E40
+			int BulletTracerTrack::Unknown10260E40()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10260F00
+			int BulletTracerTrack::Unknown10260F00()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10261010
+			int BulletTracerTrack::Unknown10261010()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10261020
+			int BulletTracerTrack::Unknown10261020()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

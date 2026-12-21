@@ -43,6 +43,9 @@ namespace proto
 		float positionOffsetMax;  // +0x14
 		float surfaceNormalAngularVelocity;  // +0x18
 		float surfaceNormalMaxAngle;  // +0x1C
+
+	public:
+		void* Unknown100717B0();
 	};
 }
 

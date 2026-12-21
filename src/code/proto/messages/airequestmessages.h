@@ -58,6 +58,12 @@ namespace proto
 		virtual ~WorldMsg()
 		{
 		}
+
+	public:
+		void* Unknown1027EDE0();
+		int Unknown1027EDF0();
+		int Unknown1027EE00();
+		void* Unknown1027EE10();
 	};
 
 	// RTTI: proto::ProtoRenderMsg (message type 0x3D)

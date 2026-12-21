@@ -129,6 +129,10 @@ namespace proto
 
 		bool unknownC;
 		float alert;  // +0x10
+
+	public:
+		int Unknown101D8D30();
+		void* Unknown101D8D40();
 	};
 
 	// RTTI: proto::GetDisguiseActionInfoMsg: the object answers how long its disguise action has left and how many uses it has
@@ -331,6 +335,9 @@ namespace proto
 		}
 
 		float speed;  // +0xC
+
+	public:
+		int Unknown101F60F0();
 	};
 
 	// RTTI: proto::SetSpeedMovementMessage: the speed of the object
@@ -485,6 +492,13 @@ namespace proto
 		bool hasDestination;  // +0xC
 		bool unknownD;
 		math::Vector destination;  // +0x10
+
+	public:
+		int Unknown101E45A0();
+		int Unknown101E45B0();
+		int Unknown101E45C0();
+		int Unknown101E45D0();
+		int Unknown101E45E0();
 	};
 
 	// RTTI: proto::GetStuckMovementMessage: the object answers whether it is stuck

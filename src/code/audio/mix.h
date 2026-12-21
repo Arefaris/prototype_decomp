@@ -98,6 +98,9 @@ namespace audio
 		unsigned int fadeInTime;  // 0x28
 		unsigned int fadeOutTime;  // 0x2C
 		om::TreeHead stripsByName;  // 0x30
+
+	public:
+		int Unknown105CC120();
 	};
 }
 

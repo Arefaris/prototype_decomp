@@ -190,6 +190,11 @@ namespace proto
 	void Unknown102EE8E0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102EE990
+	void Unknown102EE990()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

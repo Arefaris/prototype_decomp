@@ -644,6 +644,17 @@ done:
 	void Unknown103CAAA0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x103CD470
+	void DisguiseBehaviour::Unknown103CD470(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103CD740
+	int DisguiseBehaviour::Unknown103CD740()
+	{
+		return *(int*)((char*)this + 0x40C);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -699,6 +699,156 @@ namespace proto
 			void Unknown1017ADE0()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100D3F90
+			void* ReactionHitExecuteTrack::Unknown100D3F90()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FA0
+			void* ReactionHitExecuteTrack::Unknown100D3FA0()
+			{
+				return (void*)((char*)this + 0x54);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FB0
+			float ReactionHitExecuteTrack::Unknown100D3FB0()
+			{
+				return *(float*)((char*)this + 0x20);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FC0
+			void* ReactionHitExecuteTrack::Unknown100D3FC0()
+			{
+				return (void*)((char*)this + 0x28);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FD0
+			float ReactionHitExecuteTrack::Unknown100D3FD0()
+			{
+				return *(float*)((char*)this + 0x4C);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FE0
+			float ReactionHitExecuteTrack::Unknown100D3FE0()
+			{
+				return *(float*)((char*)this + 0x50);
+			}
+
+			// FUNCTION: ENGINE 0x100D3FF0
+			int ReactionHitExecuteTrack::Unknown100D3FF0()
+			{
+				return *(int*)((char*)this + 0x60);
+			}
+
+			// FUNCTION: ENGINE 0x100D4000
+			void* ReactionHitExecuteTrack::Unknown100D4000()
+			{
+				return (void*)((char*)this + 0x58);
+			}
+
+			// FUNCTION: ENGINE 0x100D4010
+			void* ReactionHitExecuteTrack::Unknown100D4010()
+			{
+				return (void*)((char*)this + 0x70);
+			}
+
+			// FUNCTION: ENGINE 0x100D4020
+			float ReactionHitExecuteTrack::Unknown100D4020()
+			{
+				return *(float*)((char*)this + 0x7C);
+			}
+
+			// FUNCTION: ENGINE 0x100D4030
+			void* ReactionHitExecuteTrack::Unknown100D4030()
+			{
+				return (void*)((char*)this + 0x80);
+			}
+
+			// FUNCTION: ENGINE 0x100D4040
+			unsigned char ReactionHitExecuteTrack::Unknown100D4040()
+			{
+				return *(unsigned char*)((char*)this + 0x84);
+			}
+
+			// FUNCTION: ENGINE 0x100D4110
+			int ReactionHitExecuteTrack::Unknown100D4110()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4120
+			int ReactionHitExecuteTrack::Unknown100D4120()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4130
+			int ReactionHitExecuteTrack::Unknown100D4130()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4140
+			int ReactionHitExecuteTrack::Unknown100D4140()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4220
+			int ReactionHitExecuteTrack::Unknown100D4220()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4280
+			int ReactionHitExecuteTrack::Unknown100D4280()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D42E0
+			int ReactionHitExecuteTrack::Unknown100D42E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4500
+			int ReactionHitExecuteTrack::Unknown100D4500()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4510
+			int ReactionHitExecuteTrack::Unknown100D4510()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4570
+			int ReactionHitExecuteTrack::Unknown100D4570()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D4580
+			int ReactionHitExecuteTrack::Unknown100D4580()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D45E0
+			int ReactionHitExecuteTrack::Unknown100D45E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D45F0
+			int ReactionHitExecuteTrack::Unknown100D45F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

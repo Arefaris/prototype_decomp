@@ -786,6 +786,12 @@ namespace pure3d
 	void Unknown1076C640()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1076AF80
+	unsigned char ViewPass::Unknown1076AF80()
+	{
+		return *(unsigned char*)((char*)this + 0xE0);
+	}
 }
 
 namespace pure3d

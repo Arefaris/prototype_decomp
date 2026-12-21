@@ -763,6 +763,13 @@ namespace proto
 				void* Unknown10094D90();
 				void* Unknown10094DA0();
 				void* Unknown10094DB0();
+
+			public:
+				void* Unknown10094BC0();
+				float Unknown10094BD0();
+				float Unknown10094BE0();
+				float Unknown10094BF0();
+				void* Unknown10094DC0();
 			};
 
 			extern fight::Property** gAnimationBlendDirectionalTrackProperties;

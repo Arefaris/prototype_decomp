@@ -60,6 +60,17 @@ namespace engine
 		}
 
 		int user;  // +0x10
+
+	public:
+		int Unknown10886A70();
+		void Unknown10886A80(int a0);
+		void* Unknown10886A90();
+		void Unknown10886AA0(int a0);
+		void Unknown10886AB0(int a0);
+		int Unknown10886AC0();
+		int Unknown10886AD0();
+		int Unknown10886AE0();
+		int Unknown10886AF0();
 	};
 
 	struct OLSGameMessage : public OLSMessage
@@ -71,6 +82,9 @@ namespace engine
 		virtual ~OLSGameMessage()
 		{
 		}
+
+	public:
+		void Unknown10887D60(unsigned char a0);
 	};
 
 	struct OLSProfileStorageMessage : public OLSMessageWords

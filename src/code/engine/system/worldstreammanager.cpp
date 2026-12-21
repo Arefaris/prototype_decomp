@@ -91,6 +91,18 @@ namespace engine
 	void Unknown10854070()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1027E740
+	int StreamTriggerInfoMessage::Unknown1027E740()
+	{
+		return *(int*)((char*)this + 0x20);
+	}
+
+	// FUNCTION: ENGINE 0x1027F1B0
+	void* StreamTriggerInfoMessage::Unknown1027F1B0()
+	{
+		return (void*)((char*)this + 0x20);
+	}
 }
 
 namespace engine

@@ -38,6 +38,15 @@ namespace proto
 
 					float timeBegin;  // +0x10
 					float timeEnd;  // +0x14
+
+			public:
+				void* Unknown101D7F90();
+				void* Unknown101D7FB0();
+				int Unknown101D7FD0();
+				int Unknown101D8000();
+				int Unknown101D8120();
+				int Unknown101D8130();
+				void* Unknown101D8570();
 			};
 
 			// RTTI: proto::fightitems::scenario::StateMachineStopAction (0x30 bytes; base fight::Action)

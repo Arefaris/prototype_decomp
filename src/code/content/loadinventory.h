@@ -230,6 +230,9 @@ namespace content
 		bool unknown9;
 		Table* table;
 		unsigned char unknown10[0x24 - 0x10];
+
+	public:
+		void Unknown10601C40(unsigned char a0);
 	};
 
 	// The root inventory (0x11283818)

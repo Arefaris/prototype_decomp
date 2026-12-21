@@ -1015,4 +1015,10 @@ namespace pure3d
 	{
 		return -1.0f;
 	}
+
+	// FUNCTION: ENGINE 0x107562A0
+	int Light::Unknown107562A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
