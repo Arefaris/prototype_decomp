@@ -22,6 +22,7 @@ import os
 import pathlib
 import random
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -727,6 +728,85 @@ def mutateLocalInline(body):
 	return results
 
 
+def mutateSignedCasts(body):
+	"""15. Toggle signed/unsigned C-style casts and optional (unsigned int) casts in shifts/comparisons."""
+	results = []
+	swaps = [
+		(re.compile(r"\(\s*unsigned\s+int\s*\)"), "(int)", "cast_uint_to_int"),
+		(re.compile(r"\(\s*int\s*\)"), "(unsigned int)", "cast_int_to_uint"),
+		(re.compile(r"\(\s*unsigned\s+short\s*\)"), "(short)", "cast_ushort_to_short"),
+		(re.compile(r"\(\s*short\s*\)"), "(unsigned short)", "cast_short_to_ushort"),
+		(re.compile(r"\(\s*unsigned\s+char\s*\)"), "(char)", "cast_uchar_to_char"),
+		(re.compile(r"\(\s*char\s*\)"), "(unsigned char)", "cast_char_to_uchar"),
+	]
+	for pat, repl, tag in swaps:
+		for m in pat.finditer(body):
+			results.append((tag, body[:m.start()] + repl + body[m.end():]))
+	# Insert/drop (unsigned int) around right-shift operand
+	for m in re.finditer(r"(\b[A-Za-z_][A-Za-z0-9_.\->]*)\s*(>>)\s*([0-9]+|[A-Za-z_][A-Za-z0-9_]*)", body):
+		lhs, op, rhs = m.groups()
+		if m.start() >= 15 and "unsigned" in body[m.start() - 16:m.start()]:
+			continue
+		results.append(("cast_rshift_uint", body[:m.start()] + f"((unsigned int){lhs} {op} {rhs})" + body[m.end():]))
+	return results
+
+
+def mutateScopes(body):
+	"""16. Wrap a statement run in a nested `{ ... }` scope or unwrap redundant inner blocks."""
+	results = []
+	# Unwrap redundant nested `{\n ... \n}` directly inside a block
+	for bStart, bEnd in _extractBlocks(body):
+		inner = body[bStart:bEnd]
+		stmts = splitStatements(inner)
+		if len(stmts) >= 2:
+			for i in range(len(stmts) - 1):
+				if _isSimpleStmt(stmts[i]) and _isSimpleStmt(stmts[i + 1]):
+					if any(re.match(r"^\s*(?:const\s+|unsigned\s+|signed\s+)?[A-Za-z_][A-Za-z0-9_:<>]*\s*\*?\s*[A-Za-z_][A-Za-z0-9_]*\s*=", s) for s in (stmts[i], stmts[i + 1])):
+						continue
+					wrapped = list(stmts)
+					wrapped[i] = "\n\t{" + wrapped[i] + wrapped[i + 1] + "\n\t}"
+					wrapped.pop(i + 1)
+					cand = body[:bStart] + "".join(wrapped) + body[bEnd:]
+					if cand != body:
+						results.append(("wrap_scope", cand))
+						if len(results) >= 6:
+							return results
+	# Unwrap bare inner `{ ... }` preceded by `;` or `{` (not control flow)
+	for m in re.finditer(r"([;{])\s*(\{)", body):
+		openIdx = m.start(2)
+		closeIdx = findMatching(body, openIdx, "{", "}")
+		if closeIdx == -1 or closeIdx == len(body) - 1:
+			continue
+		inner = body[openIdx + 1:closeIdx]
+		if re.search(r"^\s*(?:const\s+|unsigned\s+|signed\s+)?[A-Za-z_][A-Za-z0-9_:<>]*\s*\*?\s*[A-Za-z_][A-Za-z0-9_]*\s*[=;]", inner, re.M):
+			continue
+		cand = body[:openIdx] + inner + body[closeIdx + 1:]
+		if cand != body:
+			results.append(("unwrap_scope", cand))
+	return results
+
+
+def mutateNullAndZero(body):
+	"""17. Toggle NULL <-> 0, 0.0f <-> 0.0, and return true/false <-> return 1/0."""
+	results = []
+	pairs = [
+		(re.compile(r"!=\s*NULL\b"), "!= 0", "neq_null_to_0"),
+		(re.compile(r"==\s*NULL\b"), "== 0", "eq_null_to_0"),
+		(re.compile(r"!=\s*0\b"), "!= NULL", "neq_0_to_null"),
+		(re.compile(r"==\s*0\b"), "== NULL", "eq_0_to_null"),
+		(re.compile(r"\b0\.0f\b"), "0.0", "f0_to_d0"),
+		(re.compile(r"\b0\.0\b(?!f)"), "0.0f", "d0_to_f0"),
+		(re.compile(r"\breturn\s+true\s*;"), "return 1;", "ret_true_to_1"),
+		(re.compile(r"\breturn\s+false\s*;"), "return 0;", "ret_false_to_0"),
+		(re.compile(r"\breturn\s+1\s*;"), "return true;", "ret_1_to_true"),
+		(re.compile(r"\breturn\s+0\s*;"), "return false;", "ret_0_to_false"),
+	]
+	for pat, repl, tag in pairs:
+		for m in pat.finditer(body):
+			results.append((tag, body[:m.start()] + repl + body[m.end():]))
+	return results
+
+
 ALL_MUTATORS = [
 	mutateSwapStatements,
 	mutateDecls,
@@ -742,23 +822,252 @@ ALL_MUTATORS = [
 	mutateFloatAndReturn,
 	mutateIndexing,
 	mutateLocalInline,
+	mutateSignedCasts,
+	mutateScopes,
+	mutateNullAndZero,
 ]
 
+HINT_MUTATORS = {
+	"signedness": {mutateIntTypes, mutateSignedCasts},
+	"float_cmp": {mutateComparisons, mutateIfElse, mutateFloatAndReturn, mutateNullAndZero},
+	"stack_frame": {mutateDecls, mutateScopes, mutateLocalInline},
+	"reg_order": {mutateCommuteBinops, mutateIndexing, mutateSwapStatements, mutateLocalInline},
+	"branch_polarity": {mutateIfElse, mutateBoolForms, mutateTernary, mutateSplitAnd},
+	"size_delta": {mutateLocalInline, mutateFloatAndReturn, mutateCompoundAssign, mutateLoops, mutateNullAndZero},
+}
 
-def generateMutations(body, rng, maxCandidates=120):
-	"""Return deduplicated [(desc, newBody)] from all 12 mutators, shuffled for diversity."""
+_REG_RE = re.compile(r"\b(eax|ebx|ecx|edx|esi|edi|ebp|esp|ax|bx|cx|dx|si|di|al|bl|cl|dl|ah|bh|ch|dh|xmm[0-7])\b")
+_MEM_SUM_RE = re.compile(r"\[([a-z0-9]+)\s*\+\s*([a-z0-9]+)\]")
+_ESP_OFF_RE = re.compile(r"\[esp\s*\+\s*(0x[0-9a-f]+|[0-9]+)\]")
+
+
+def analyzeDiff(origInsns, ourInsns, origSize=0, codeLen=0):
+	"""Build unified asm diff and extract diagnostic mutation hint tags.
+
+	origInsns / ourInsns: list of (mnemonic, op_str) tuples or formatted instruction strings.
+	Returns (diffText, hintsSet).
+	"""
+	def _fmt(seq):
+		out = []
+		for item in seq:
+			if isinstance(item, tuple):
+				m, op = item
+				out.append(f"{m} {op}".strip())
+			else:
+				out.append(str(item).strip())
+		return out
+
+	origLines = _fmt(origInsns)
+	ourLines = _fmt(ourInsns)
+	diffLines = list(difflib.unified_diff(origLines, ourLines, "original", "ours", n=2, lineterm=""))
+	diffText = "\n".join(diffLines)
+
+	hints = set()
+	if origSize and codeLen and origSize != codeLen:
+		hints.add("size_delta")
+
+	removed = []
+	added = []
+	for line in diffLines:
+		if line.startswith(("---", "+++", "@@")):
+			continue
+		if line.startswith("-"):
+			removed.append(line[1:].strip())
+		elif line.startswith("+"):
+			added.append(line[1:].strip())
+
+	changedText = " ".join(removed + added)
+	changedMnems = {l.split()[0] for l in (removed + added) if l.split()}
+
+	if changedMnems & {"movsx", "movzx", "sar", "shr", "idiv", "div"}:
+		hints.add("signedness")
+	remSigned = bool(changedMnems & {"jl", "jle", "jg", "jge"})
+	remUnsigned = bool(changedMnems & {"jb", "jbe", "ja", "jae"})
+	if remSigned and remUnsigned:
+		hints.add("signedness")
+
+	if changedMnems & {"ucomiss", "ucomisd", "comiss", "comisd", "jp", "jnp", "fld", "fstp", "fst", "fcomp", "fcomip"}:
+		hints.add("float_cmp")
+
+	if "sub esp" in changedText or "add esp" in changedText:
+		hints.add("stack_frame")
+	elif _ESP_OFF_RE.findall(" ".join(removed)) != _ESP_OFF_RE.findall(" ".join(added)):
+		if _ESP_OFF_RE.search(changedText):
+			hints.add("stack_frame")
+
+	branchPairs = [
+		({"je", "jz"}, {"jne", "jnz"}),
+		({"ja", "jnbe"}, {"jbe", "jna"}),
+		({"jb", "jnae"}, {"jae", "jnb"}),
+		({"jg", "jnle"}, {"jle", "jng"}),
+		({"jl", "jnge"}, {"jge", "jnl"}),
+	]
+	remMnems = {l.split()[0] for l in removed if l.split()}
+	addMnems = {l.split()[0] for l in added if l.split()}
+	for aSet, bSet in branchPairs:
+		if ((remMnems & aSet) and (addMnems & bSet)) or ((remMnems & bSet) and (addMnems & aSet)):
+			hints.add("branch_polarity")
+			break
+
+	# Check register-only swap or [r1 + r2] vs [r2 + r1]
+	remNorm = [_REG_RE.sub("<R>", l) for l in removed]
+	addNorm = [_REG_RE.sub("<R>", l) for l in added]
+	if remNorm and addNorm and remNorm == addNorm:
+		hints.add("reg_order")
+	else:
+		for r in removed:
+			m = _MEM_SUM_RE.search(r)
+			if m:
+				swapped = f"[{m.group(2)} + {m.group(1)}]"
+				if any(swapped in a for a in added):
+					hints.add("reg_order")
+					break
+
+	return diffText, hints
+
+
+def buildFragment(text, info):
+	"""Build a minimal single-function compilation fragment `(prefix, initBody, suffix)` for faster cl.exe trials.
+
+	Keeps the file preamble (includes, defines, usings, typedefs, declarations, and namespace openings before the
+	first `// FUNCTION: ENGINE` block), appends ONLY the target function, and closes open namespace braces.
+	Returns None when the structure is ambiguous (e.g. unbalanced preprocessor conditionals or target inside a
+	class/struct definition body).
+	"""
+	firstFunc = FUNC_ANN_RE.search(text)
+	if firstFunc is None:
+		return None
+	preambleEnd = text.rfind("\n", 0, firstFunc.start()) + 1
+	if info["annLineStart"] < preambleEnd:
+		return None
+	preamble = text[:preambleEnd]
+
+	# Bail out if preamble has unbalanced #if/#endif blocks
+	ppDepth = 0
+	for line in preamble.splitlines():
+		s = line.strip()
+		if re.match(r"^#\s*(if|ifdef|ifndef)\b", s):
+			ppDepth += 1
+		elif re.match(r"^#\s*endif\b", s):
+			ppDepth -= 1
+			if ppDepth < 0:
+				return None
+	if ppDepth != 0:
+		return None
+
+	# Track unclosed `{` in preamble (must only be namespace openings for safety)
+	openStack = []
+	for i, ch in scanForwardCode(preamble, 0):
+		if ch == "{":
+			header = preamble[max(0, i - 160):i]
+			lastNl = header.rfind("\n")
+			lastSemi = header.rfind(";")
+			lastClose = header.rfind("}")
+			cut = max(lastNl, lastSemi, lastClose)
+			snippet = header[cut + 1:].strip()
+			if not snippet and lastNl > 0:
+				prevNl = header.rfind("\n", 0, lastNl)
+				snippet = header[prevNl + 1:lastNl].strip()
+			isNs = bool(re.match(r"^namespace\b", snippet))
+			openStack.append(isNs)
+		elif ch == "}":
+			if not openStack:
+				return None
+			openStack.pop()
+
+	if any(not isNs for isNs in openStack):
+		return None
+
+	closeBraces = "\n".join("}" for _ in openStack)
+	if closeBraces:
+		closeBraces = "\n" + closeBraces + "\n"
+
+	funcLead = text[info["annLineStart"]:info["bodyOpen"]]
+	initBody = text[info["bodyOpen"]:info["bodyClose"] + 1]
+	# Preserve trailing newline cleanliness; strip EQUIVALENT comments inside lead if present
+	return preamble + funcLead, initBody, "\n" + closeBraces
+
+
+def generateMutations(body, rng, maxCandidates=120, hints=None):
+	"""Return deduplicated [(desc, newBody)] from all mutators, prioritizing hint-guided mutators when provided."""
 	seen = {body}
-	out = []
+	prioritySet = set()
+	if hints:
+		for h in hints:
+			prioritySet.update(HINT_MUTATORS.get(h, ()))
+	priorityOut = []
+	otherOut = []
 	for mutator in ALL_MUTATORS:
+		target = priorityOut if (prioritySet and mutator in prioritySet) else otherOut
 		try:
 			for desc, cand in mutator(body):
 				if cand not in seen:
 					seen.add(cand)
-					out.append((desc, cand))
+					target.append((desc, cand))
 		except Exception:
 			continue
-	rng.shuffle(out)
-	return out[:maxCandidates]
+	if not prioritySet:
+		rng.shuffle(otherOut)
+		return otherOut[:maxCandidates]
+	rng.shuffle(priorityOut)
+	rng.shuffle(otherOut)
+	prioCap = max(int(maxCandidates * 0.7), 1)
+	selected = priorityOut[:prioCap]
+	rem = maxCandidates - len(selected)
+	if rem > 0:
+		selected.extend(otherOut[:rem])
+	if len(selected) < maxCandidates and len(priorityOut) > prioCap:
+		selected.extend(priorityOut[prioCap:prioCap + (maxCandidates - len(selected))])
+	return selected[:maxCandidates]
+
+
+def patchCodeForDisasm(code, relocs, address, original, image, base, known, coff=None, symbol=None):
+	"""Patch COFF .obj relocation placeholders with resolved linked addresses/constants before disassembling.
+
+	Eliminates false `call 0x...` and `push 0` diff noise caused by unlinked zero placeholders in COFF objects.
+	"""
+	patched = bytearray(code)
+	defined = {n: (v, s) for n, v, s, _ in coff.symbols if s > 0} if coff is not None else {}
+	for relOff, symName, kind in relocs:
+		if relOff < 0 or relOff + 4 > len(patched):
+			continue
+		inplace = struct.unpack_from("<i", code, relOff)[0]
+		if kind == 0x14 and symName in known:
+			expected = (known[symName] + inplace) & 0xFFFFFFFF
+			if relOff + 4 <= len(original):
+				origTarget = (address + relOff + 4 + struct.unpack_from("<i", original, relOff)[0]) & 0xFFFFFFFF
+				if image is not None and objcmp.followThunks(image, base, origTarget) == objcmp.followThunks(image, base, expected):
+					expected = origTarget
+			rel32 = (expected - (address + relOff + 4)) & 0xFFFFFFFF
+			struct.pack_into("<I", patched, relOff, rel32)
+		elif kind == 0x06:
+			if symName in known and not symName.startswith(("__real@", "??_C@")):
+				target = (known[symName] + inplace) & 0xFFFFFFFF
+				struct.pack_into("<I", patched, relOff, target)
+			elif symName.startswith("__real@") and image is not None and relOff + 4 <= len(original):
+				try:
+					expectedVal = int(symName[7:], 16)
+				except ValueError:
+					continue
+				width = 8 if len(symName) - 7 > 8 else 4
+				origVa = struct.unpack_from("<I", original, relOff)[0]
+				at = origVa - base
+				if 0 <= at <= len(image) - width and int.from_bytes(image[at:at + width], "little") == expectedVal:
+					patched[relOff:relOff + 4] = original[relOff:relOff + 4]
+			elif symName.startswith("??_C@") and coff is not None and symName in defined and image is not None and relOff + 4 <= len(original):
+				val, secIdx = defined[symName]
+				sec = coff.sections[secIdx - 1]
+				skip = struct.unpack_from("<I", code, relOff)[0]
+				if skip >= sec["size"] - val:
+					skip = 0
+				width = sec["size"] - val - skip
+				if width > 0:
+					expectedBytes = coff.data[sec["raw"] + val + skip:sec["raw"] + val + skip + width]
+					origVa = struct.unpack_from("<I", original, relOff)[0]
+					at = origVa - base
+					if 0 <= at <= len(image) - width and bytes(image[at:at + width]) == expectedBytes:
+						patched[relOff:relOff + 4] = original[relOff:relOff + 4]
+	return bytes(patched)
 
 
 # --- Compiler & in-process scorer ------------------------------------------------------------------------------------
@@ -778,21 +1087,31 @@ class Context:
 			parts = line.split("\t")
 			self.sizes[int(parts[0], 16)] = int(parts[1])
 
-	def scoreObject(self, objPath, address):
-		"""Return (fitness, isExactMatch, bytePct, codeLen, origSize)."""
+	def scoreObjectDetailed(self, objPath, address):
+		"""Return detailed dict: fitness, matched, bytePct, codeLen, origSize, diff, hints."""
+		origSize = self.sizes.get(address, 0)
+		empty = {
+			"fitness": -1.0,
+			"matched": False,
+			"bytePct": 0.0,
+			"codeLen": 0,
+			"origSize": origSize,
+			"diff": "",
+			"hints": set(),
+		}
 		try:
 			coff = objcmp.Coff(objPath)
 		except Exception:
-			return -1.0, False, 0.0, 0, self.sizes.get(address, 0)
+			return empty
 		defined = {n for n, v, s, st in coff.symbols if s > 0}
 		candNames = [n for n in self.names.get(address, []) if n in defined]
 		if not candNames:
-			return -1.0, False, 0.0, 0, self.sizes.get(address, 0)
+			return empty
 		name = candNames[0]
 		try:
 			code, mask = coff.function(name)
 		except KeyError:
-			return -1.0, False, 0.0, 0, self.sizes.get(address, 0)
+			return empty
 		origSize = self.sizes.get(address, len(code))
 		original = self.image[address - self.base:address - self.base + len(code)]
 		same = sum(1 for k in range(len(code)) if mask[k] or code[k] == original[k])
@@ -800,19 +1119,45 @@ class Context:
 		if same == len(code) and len(code) == origSize:
 			if not objcmp.checkConstants(coff, name, original, self.image, self.base, self.known) \
 					and not objcmp.checkTargets(coff, name, original, address, self.image, self.base, self.known):
-				return 100.0, True, 100.0, len(code), origSize
-		# Smooth composite fitness so hill-climbing handles register shifts
+				return {
+					"fitness": 100.0,
+					"matched": True,
+					"bytePct": 100.0,
+					"codeLen": len(code),
+					"origSize": origSize,
+					"diff": "",
+					"hints": set(),
+				}
+		# Smooth composite fitness + diff-guided hints
 		md = _getDisassembler()
-		ourInsns = [i.mnemonic for i in md.disasm(bytes(code), address)]
-		origInsns = [i.mnemonic for i in md.disasm(bytes(self.image[address - self.base:address - self.base + origSize]), address)]
+		patchedCode = patchCodeForDisasm(code, coff.relocations(name), address, original, self.image, self.base, self.known, coff=coff, symbol=name)
+		ourDis = [(i.mnemonic, i.op_str) for i in md.disasm(patchedCode, address)]
+		origFull = bytes(self.image[address - self.base:address - self.base + origSize])
+		origDis = [(i.mnemonic, i.op_str) for i in md.disasm(origFull, address)]
+		ourInsns = [m for m, _ in ourDis]
+		origInsns = [m for m, _ in origDis]
 		mnemRatio = difflib.SequenceMatcher(None, origInsns, ourInsns).ratio()
 		lenDenom = max(len(origInsns), len(ourInsns), 1)
 		insnRatio = 1.0 - abs(len(origInsns) - len(ourInsns)) / lenDenom
 		sizeRatio = min(len(code), origSize) / max(len(code), origSize, 1)
 		fitness = min(99.95, 0.50 * bytePct + 30.0 * mnemRatio + 15.0 * insnRatio + 5.0 * sizeRatio)
-		return fitness, False, bytePct, len(code), origSize
+		diffText, hints = analyzeDiff(origDis, ourDis, origSize, len(code))
+		return {
+			"fitness": fitness,
+			"matched": False,
+			"bytePct": bytePct,
+			"codeLen": len(code),
+			"origSize": origSize,
+			"diff": diffText,
+			"hints": hints,
+		}
 
-	def compileAndScore(self, sourceText, cflags, address, tempDir, slotId):
+	def scoreObject(self, objPath, address):
+		"""Return (fitness, isExactMatch, bytePct, codeLen, origSize)."""
+		d = self.scoreObjectDetailed(objPath, address)
+		return d["fitness"], d["matched"], d["bytePct"], d["codeLen"], d["origSize"]
+
+	def compileAndScoreDetailed(self, sourceText, cflags, address, tempDir, slotId):
 		cpp = tempDir / f"ap_{slotId}.cpp"
 		obj = tempDir / f"ap_{slotId}.obj"
 		try:
@@ -821,9 +1166,21 @@ class Context:
 				[self.clExe, "/nologo"] + cflags + [f"/Fo{obj}", str(cpp)],
 				env=self.env, capture_output=True, text=True,
 			)
+			stderr = (proc.stderr or "") + (proc.stdout if proc.returncode != 0 else "")
 			if proc.returncode != 0 or not obj.exists():
-				return -1.0, False, 0.0, 0, self.sizes.get(address, 0)
-			return self.scoreObject(obj, address)
+				return {
+					"fitness": -1.0,
+					"matched": False,
+					"bytePct": 0.0,
+					"codeLen": 0,
+					"origSize": self.sizes.get(address, 0),
+					"diff": "",
+					"hints": set(),
+					"stderr": stderr[:2000],
+				}
+			d = self.scoreObjectDetailed(obj, address)
+			d["stderr"] = ""
+			return d
 		finally:
 			for p in (cpp, obj):
 				try:
@@ -831,29 +1188,34 @@ class Context:
 				except OSError:
 					pass
 
+	def compileAndScore(self, sourceText, cflags, address, tempDir, slotId):
+		d = self.compileAndScoreDetailed(sourceText, cflags, address, tempDir, slotId)
+		return d["fitness"], d["matched"], d["bytePct"], d["codeLen"], d["origSize"]
 
-def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamWidth=4):
-	"""Beam + hill-climbing search for a 100.0% exact match. Returns result dict."""
+
+def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamWidth=4, fastFragment=True):
+	"""Diff-guided beam + simulated-annealing search for a 100.0% exact match. Returns result dict."""
 	t0 = time.time()
 	text = sourcePath.read_text(encoding="utf-8", errors="replace")
 	info = extractFunction(text, address)
 	if info is None:
 		return {"status": "no_body", "address": address, "source": str(sourcePath), "evals": 0, "elapsed": 0.0}
 	cflags = build.cflagsFor(sourcePath)
-	prefix = text[:info["bodyOpen"]]
+	fullPrefix = text[:info["bodyOpen"]]
 	initBody = text[info["bodyOpen"]:info["bodyClose"] + 1]
-	suffix = text[info["bodyClose"] + 1:]
+	fullSuffix = text[info["bodyClose"] + 1:]
 	rng = random.Random(seed)
 	cache = {}
 	evals = 0
 	counter = 0
 
-	def render(body):
-		return prefix + body + suffix
+	def renderFull(body):
+		return fullPrefix + body + fullSuffix
 
 	with tempfile.TemporaryDirectory(dir=sourcePath.parent) as td:
 		tempDir = pathlib.Path(td)
-		fit0, ok0, pct0, sz0, origSz = ctx.compileAndScore(render(initBody), cflags, address, tempDir, 0)
+		d0 = ctx.compileAndScoreDetailed(renderFull(initBody), cflags, address, tempDir, 0)
+		fit0, ok0, pct0, sz0, origSz, hints0 = d0["fitness"], d0["matched"], d0["bytePct"], d0["codeLen"], d0["origSize"], d0["hints"]
 		evals += 1
 		cache[hashlib.sha1(initBody.encode("utf-8")).hexdigest()] = (fit0, ok0, pct0)
 		if ok0:
@@ -870,19 +1232,37 @@ def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamW
 				"evals": evals,
 				"elapsed": time.time() - t0,
 				"size": origSz,
+				"usedFragment": False,
 			}
 		if fit0 < 0:
 			return {"status": "compile_fail", "address": address, "source": str(sourcePath), "evals": evals, "elapsed": time.time() - t0}
 
-		best = (fit0, pct0, initBody, [])
-		beam = [(fit0, pct0, initBody, [])]
+		# Attempt fast single-function fragment compilation for large files
+		usedFragment = False
+		activePrefix, activeSuffix = fullPrefix, fullSuffix
+		if fastFragment and len(text) > 4000:
+			frag = buildFragment(text, info)
+			if frag is not None:
+				fPref, _, fSuff = frag
+				counter += 1
+				df = ctx.compileAndScoreDetailed(fPref + initBody + fSuff, cflags, address, tempDir, counter)
+				if df["fitness"] >= 0 and abs(df["fitness"] - fit0) < 0.01 and df["codeLen"] == sz0:
+					activePrefix, activeSuffix = fPref, fSuff
+					usedFragment = True
+
+		def renderTrial(body):
+			return activePrefix + body + activeSuffix
+
+		best = (fit0, pct0, initBody, [], hints0)
+		beam = [(fit0, pct0, initBody, [], hints0)]
+		visitedBeam = {initBody}
 		batchSize = max(workers * 2, 8)
 
 		with ThreadPoolExecutor(max_workers=workers) as pool:
 			while evals < budget:
 				queue = []
-				for _, _, bBody, bPath in beam:
-					for desc, candBody in generateMutations(bBody, rng, maxCandidates=60):
+				for _, _, bBody, bPath, bHints in beam:
+					for desc, candBody in generateMutations(bBody, rng, maxCandidates=60, hints=bHints):
 						h = hashlib.sha1(candBody.encode("utf-8")).hexdigest()
 						if h in cache:
 							continue
@@ -890,19 +1270,27 @@ def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamW
 						queue.append((desc, candBody, bPath + [desc]))
 				if not queue:
 					break
-				rng.shuffle(queue)
 				queue = queue[:min(len(queue), budget - evals, batchSize * 2)]
 				futures = []
 				for desc, candBody, path in queue:
 					counter += 1
-					futures.append((desc, candBody, path, pool.submit(ctx.compileAndScore, render(candBody), cflags, address, tempDir, counter)))
+					futures.append((desc, candBody, path, pool.submit(ctx.compileAndScoreDetailed, renderTrial(candBody), cflags, address, tempDir, counter)))
 				evals += len(futures)
 				scored = []
 				for desc, candBody, path, fut in futures:
-					fit, ok, pct, _, _ = fut.result()
+					d = fut.result()
+					fit, ok, pct, hints = d["fitness"], d["matched"], d["bytePct"], d["hints"]
 					h = hashlib.sha1(candBody.encode("utf-8")).hexdigest()
 					cache[h] = (fit, ok, pct)
 					if ok:
+						# Always verify fragment hits against the full translation unit
+						if usedFragment:
+							counter += 1
+							dv = ctx.compileAndScoreDetailed(renderFull(candBody), cflags, address, tempDir, counter)
+							if not dv["matched"]:
+								if dv["fitness"] > 0:
+									scored.append((dv["fitness"], dv["bytePct"], candBody, path, dv["hints"]))
+								continue
 						return {
 							"status": "matched",
 							"address": address,
@@ -916,21 +1304,38 @@ def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamW
 							"evals": evals,
 							"elapsed": time.time() - t0,
 							"size": origSz,
+							"usedFragment": usedFragment,
 						}
 					if fit > 0:
-						scored.append((fit, pct, candBody, path))
+						scored.append((fit, pct, candBody, path, hints))
 				if not scored:
 					break
 				poolCandidates = beam + scored
 				poolCandidates.sort(key=lambda item: (-item[0], -item[1], len(item[3])))
+				eliteCap = max(beamWidth - 1, 1)
 				dedup = []
 				seenBody = set()
 				for item in poolCandidates:
 					if item[2] not in seenBody:
 						seenBody.add(item[2])
 						dedup.append(item)
-					if len(dedup) >= beamWidth:
+					if len(dedup) >= eliteCap:
 						break
+				# Simulated annealing diversity slot to escape local minima
+				if len(dedup) < beamWidth:
+					temp = max(0.2, 2.5 * (1.0 - evals / max(budget, 1)))
+					saPool = [item for item in scored if item[2] not in seenBody and item[2] not in visitedBeam and (item[0] - best[0]) >= -temp]
+					if saPool:
+						pick = rng.choice(saPool)
+						dedup.append(pick)
+						seenBody.add(pick[2])
+						visitedBeam.add(pick[2])
+					else:
+						for item in poolCandidates:
+							if item[2] not in seenBody:
+								dedup.append(item)
+								seenBody.add(item[2])
+								break
 				if dedup[0][0] > best[0]:
 					best = dedup[0]
 				beam = dedup
@@ -948,6 +1353,7 @@ def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamW
 		"evals": evals,
 		"elapsed": time.time() - t0,
 		"size": origSz,
+		"usedFragment": usedFragment,
 	}
 
 
@@ -1013,19 +1419,20 @@ def sweepEquivalent(ctx, args):
 	improved = []
 	stuck = 0
 	for idx, (pct, sz, src, a) in enumerate(selected, 1):
-		res = searchFunction(ctx, src, a, budget=args.budget, workers=args.workers, seed=args.seed)
+		res = searchFunction(ctx, src, a, budget=args.budget, workers=args.workers, seed=args.seed, fastFragment=not args.no_fragment)
 		rel = src.relative_to(ROOT).as_posix()
+		fragTag = " [frag]" if res.get("usedFragment") else ""
 		if res["status"] in ("matched", "already_100"):
 			matched.append(res)
-			print(f"  [{idx}/{len(selected)}] MATCHED 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> 100.0% in {res['evals']} evals ({res['elapsed']:.1f}s) path={res['path']}  {rel}", flush=True)
+			print(f"  [{idx}/{len(selected)}] MATCHED 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> 100.0% in {res['evals']} evals ({res['elapsed']:.1f}s){fragTag} path={res['path']}  {rel}", flush=True)
 			if args.apply:
 				applyPromotion(res)
 		elif res["status"] == "improved":
 			improved.append(res)
-			print(f"  [{idx}/{len(selected)}] improved 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> {res['bestPct']:5.1f}% in {res['evals']} evals ({res['elapsed']:.1f}s)  {rel}", flush=True)
+			print(f"  [{idx}/{len(selected)}] improved 0x{a:08X} ({sz:3d}B) {pct:5.1f}% -> {res['bestPct']:5.1f}% in {res['evals']} evals ({res['elapsed']:.1f}s){fragTag}  {rel}", flush=True)
 		else:
 			stuck += 1
-			print(f"  [{idx}/{len(selected)}] stuck    0x{a:08X} ({sz:3d}B) {pct:5.1f}% in {res['evals']} evals ({res['elapsed']:.1f}s)  {rel}", flush=True)
+			print(f"  [{idx}/{len(selected)}] stuck    0x{a:08X} ({sz:3d}B) {pct:5.1f}% in {res['evals']} evals ({res['elapsed']:.1f}s){fragTag}  {rel}", flush=True)
 
 	print(f"\nSummary ({time.time() - t0:.1f}s total): already_100={len(already100)} (promoted={promotedExisting}), search_matched={len(matched)}, improved={len(improved)}, stuck={stuck}")
 	if not args.apply and (matched or already100):
@@ -1042,6 +1449,7 @@ def main():
 	parser.add_argument("--seed", type=int, default=1)
 	parser.add_argument("--out")
 	parser.add_argument("--apply", action="store_true")
+	parser.add_argument("--no-fragment", action="store_true", help="disable single-function fragment compilation")
 	parser.add_argument("--sweep-equivalent", action="store_true")
 	parser.add_argument("--min-pct", type=float, default=85.0)
 	parser.add_argument("--max-pct", type=float, default=99.99)
@@ -1057,7 +1465,7 @@ def main():
 		parser.error("provide SOURCE.cpp ADDRESS or --sweep-equivalent")
 	sourcePath = pathlib.Path(args.source).resolve()
 	address = int(args.address, 16)
-	res = searchFunction(ctx, sourcePath, address, budget=args.budget, workers=args.workers, seed=args.seed)
+	res = searchFunction(ctx, sourcePath, address, budget=args.budget, workers=args.workers, seed=args.seed, fastFragment=not args.no_fragment)
 	print(f"{res['status']}: 0x{address:08X} {res.get('startPct', 0):.1f}% -> {res.get('bestPct', 0):.1f}% in {res['evals']} evals ({res['elapsed']:.1f}s)")
 	if res.get("path"):
 		print(f"path: {' -> '.join(res['path'])}")

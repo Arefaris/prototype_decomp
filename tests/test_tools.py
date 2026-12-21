@@ -17,10 +17,13 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 import autokept  # noqa: E402
 import autopermute  # noqa: E402
+import autosynth  # noqa: E402
 import coff  # noqa: E402
 import datacheck  # noqa: E402
+import llmdecomp  # noqa: E402
 import objcmp  # noqa: E402
 import relink  # noqa: E402
+import simindex  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "re"))
 import abtest  # noqa: E402
@@ -359,6 +362,164 @@ class AutoPermuteTest(unittest.TestCase):
 		self.assertTrue(any(tag == "idx_swap" for tag, _ in autopermute.mutateIndexing(idxBody)))
 		self.assertTrue(any(tag == "inline_local" for tag, _ in autopermute.mutateLocalInline(idxBody)))
 		self.assertTrue(any(tag == "add_const" for tag, _ in autopermute.mutateLocalInline(idxBody)))
+
+
+class AutoPermuteV2Test(unittest.TestCase):
+	def testAnalyzeDiffDetectsHints(self):
+		orig = [("movsx", "eax, byte ptr [ecx + 4]"), ("ucomiss", "xmm0, xmm1"), ("je", "0x1000"), ("sub", "esp, 0x10")]
+		ours = [("movzx", "eax, byte ptr [ecx + 4]"), ("ucomiss", "xmm1, xmm0"), ("jne", "0x1000"), ("sub", "esp, 0x14")]
+		diffText, hints = autopermute.analyzeDiff(orig, ours, origSize=20, codeLen=22)
+		self.assertIn("@@", diffText)
+		self.assertIn("signedness", hints)
+		self.assertIn("float_cmp", hints)
+		self.assertIn("branch_polarity", hints)
+		self.assertIn("stack_frame", hints)
+		self.assertIn("size_delta", hints)
+
+	def testNewMutatorsAndHintPriority(self):
+		import random
+		body = "{\n\tint x = (int)v;\n\tif (p != NULL)\n\t{\n\t\tx = x >> 2;\n\t\treturn true;\n\t}\n\treturn false;\n}"
+		self.assertTrue(any(tag == "cast_int_to_uint" for tag, _ in autopermute.mutateSignedCasts(body)))
+		self.assertTrue(any(tag == "neq_null_to_0" for tag, _ in autopermute.mutateNullAndZero(body)))
+		self.assertTrue(any(tag == "ret_true_to_1" for tag, _ in autopermute.mutateNullAndZero(body)))
+		scopedBody = "{\n\ta = 1;\n\tb = 2;\n\treturn a + b;\n}"
+		self.assertTrue(any(tag == "wrap_scope" for tag, _ in autopermute.mutateScopes(scopedBody)))
+		rng = random.Random(42)
+		cands = autopermute.generateMutations(body, rng, maxCandidates=10, hints={"signedness"})
+		self.assertTrue(cands)
+		firstTags = [d for d, _ in cands[:4]]
+		self.assertTrue(any("int" in t or "cast" in t for t in firstTags))
+
+	def testBuildFragmentPreservesNamespaceAndTarget(self):
+		text = (
+			"#include \"a.h\"\n"
+			"namespace ns\n"
+			"{\n"
+			"// FUNCTION: ENGINE 0x10001000\n"
+			"int First() { return 1; }\n"
+			"// FUNCTION: ENGINE 0x10002000\n"
+			"int Target()\n"
+			"{\n"
+			"\treturn 2;\n"
+			"}\n"
+			"}\n"
+		)
+		info = autopermute.extractFunction(text, 0x10002000)
+		frag = autopermute.buildFragment(text, info)
+		self.assertIsNotNone(frag)
+		pref, body, suff = frag
+		joined = pref + body + suff
+		self.assertIn("namespace ns", joined)
+		self.assertNotIn("First()", joined)
+		self.assertIn("Target()", joined)
+		self.assertEqual(joined.count("{"), joined.count("}"))
+
+	def testPatchCodeForDisasmResolvesRelocations(self):
+		# `call rel32 (0); push imm32 (0); ret` at 0x10001000
+		code = b"\xE8\x00\x00\x00\x00\x68\x00\x00\x00\x00\xC3"
+		relocs = [(1, "?Callee@@YAXXZ", 0x14), (6, "?gData@@3HA", 0x06)]
+		known = {"?Callee@@YAXXZ": 0x10002000, "?gData@@3HA": 0x10D00000}
+		patched = autopermute.patchCodeForDisasm(code, relocs, 0x10001000, code, None, 0x10000000, known)
+		md = Cs(CS_ARCH_X86, CS_MODE_32)
+		insns = [f"{i.mnemonic} {i.op_str}".strip() for i in md.disasm(patched, 0x10001000)]
+		self.assertEqual(insns[0], "call 0x10002000")
+		self.assertEqual(insns[1], "push 0x10d00000")
+		self.assertEqual(insns[2], "ret")
+
+
+class AutoSynthTest(unittest.TestCase):
+	def testClassifyCommonMicroPatterns(self):
+		self.assertEqual(autosynth.classifyFunction(b"\xC3", 0x1000)["kind"], "empty_void")
+		self.assertEqual(autosynth.classifyFunction(b"\x33\xC0\xC3", 0x1000)["kind"], "const_zero")
+		rConst = autosynth.classifyFunction(b"\xB8\x40\x00\x00\x00\xC3", 0x1000)
+		self.assertEqual(rConst["kind"], "const_int")
+		self.assertEqual(rConst["cppBody"], "{ return 64; }")
+		rGet = autosynth.classifyFunction(b"\x8B\x41\x10\xC3", 0x1000)
+		self.assertEqual(rGet["kind"], "field_get_32")
+		self.assertEqual(rGet["fieldAccesses"][0], (0x10, 4, False, "read"))
+		rAddr = autosynth.classifyFunction(b"\x8D\x41\x04\xC3", 0x1000)
+		self.assertEqual(rAddr["kind"], "field_addr")
+		rFlt = autosynth.classifyFunction(b"\xD9\x41\x08\xC3", 0x1000)
+		self.assertEqual(rFlt["kind"], "field_get_f32")
+		self.assertTrue(rFlt["fieldAccesses"][0][2])
+		rSet = autosynth.classifyFunction(b"\x8B\x44\x24\x04\x89\x41\x0C\xC2\x04\x00", 0x1000)
+		self.assertEqual(rSet["kind"], "field_set")
+		self.assertEqual(rSet["fieldAccesses"][0], (0x0C, 4, False, "write"))
+
+
+class SimIndexTest(unittest.TestCase):
+	def testExtractFeaturesAndNearestNeighbor(self):
+		import numpy as np
+		aBytes = b"\x56\x8B\xF1\x8B\x46\x08\x85\xC0\x74\x05\xE8\x00\x00\x00\x00\x5E\xC3"
+		aTwin = b"\x56\x8B\xF1\x8B\x46\x0C\x85\xC0\x74\x05\xE8\x10\x00\x00\x00\x5E\xC3"
+		bBytes = b"\xD9\x41\x04\xD8\x41\x08\xD9\x59\x0C\xC3"
+		v1 = simindex.extractFeatures(aBytes, 0x1000)
+		v2 = simindex.extractFeatures(aTwin, 0x2000)
+		v3 = simindex.extractFeatures(bBytes, 0x3000)
+		self.assertAlmostEqual(float(np.linalg.norm(v1)), 1.0, places=4)
+		idx = simindex.SimIndex(
+			np.vstack([v2, v3]),
+			[
+				{"addr": 0x2000, "size": len(aTwin), "src": "a.cpp", "sym": "TwinA", "sig": "void A()", "body": "{}"},
+				{"addr": 0x3000, "size": len(bBytes), "src": "b.cpp", "sym": "OtherB", "sig": "float B()", "body": "{}"},
+			],
+		)
+		hits = idx.query(aBytes, 0x1000, topK=2)
+		self.assertEqual(hits[0]["addr"], 0x2000)
+		self.assertGreater(hits[0]["score"], hits[1]["score"])
+
+
+class LlmDecompTest(unittest.TestCase):
+	def testExtractCppCandidateStripsThinkAndSignature(self):
+		reply = (
+			"<think>analyze registers carefully</think>\n"
+			"Here is the body:\n"
+			"```cpp\n"
+			"int Foo::Bar(int x)\n"
+			"{\n"
+			"\tif (x > 0) { return x; }\n"
+			"\treturn 0;\n"
+			"}\n"
+			"```\n"
+		)
+		body = llmdecomp.extractCppCandidate(reply)
+		self.assertIsNotNone(body)
+		self.assertTrue(body.startswith("{"))
+		self.assertTrue(body.endswith("}"))
+		self.assertNotIn("Foo::Bar", body)
+		self.assertIn("return x;", body)
+
+	def testFormatSafeDraftUsesNonmatchingAndDraftMarker(self):
+		draft = llmdecomp.formatSafeDraft(0x10123450, "int Foo()", "{ return 1; }", 72.5, "test")
+		self.assertIn("#ifdef NONMATCHING", draft)
+		self.assertIn("// DRAFT: ENGINE 0x10123450", draft)
+		self.assertNotIn("// FUNCTION: ENGINE", draft)
+		self.assertIn("#endif", draft)
+
+	def testParseChatResponseOpenAiAndOllama(self):
+		openaiData = {"choices": [{"message": {"content": "```cpp\n{ return 42; }\n```"}}]}
+		ollamaData = {"message": {"content": "```cpp\n{ return 7; }\n```"}}
+		self.assertEqual(llmdecomp.parseChatResponse(openaiData, wire="openai"), "```cpp\n{ return 42; }\n```")
+		self.assertEqual(llmdecomp.parseChatResponse(ollamaData, wire="ollama"), "```cpp\n{ return 7; }\n```")
+		self.assertEqual(llmdecomp.parseChatResponse({}, wire="openai"), "")
+		self.assertEqual(llmdecomp.parseChatResponse({}, wire="ollama"), "")
+
+	def testParseOpenCodeStream(self):
+		lines = [
+			"not json noise",
+			'{"type":"text","part":{"type":"text","text":"```cpp\\n{ "}}',
+			'{"type":"text","text":"return 1; }\\n```"}',
+			'{"type":"step_finish","part":{"tokens":{"input":120,"output":25,"reasoning":10,"cache":{"read":40}}}}',
+		]
+		text, errs, tokens = llmdecomp.parseOpenCodeStream(lines)
+		self.assertEqual(text, "```cpp\n{ return 1; }\n```")
+		self.assertEqual(errs, [])
+		self.assertEqual(tokens["input"], 120)
+		self.assertEqual(tokens["output"], 25)
+		self.assertEqual(tokens["reasoning"], 10)
+		self.assertEqual(tokens["cache_read"], 40)
+		_, errs2, _ = llmdecomp.parseOpenCodeStream(['{"type":"error","error":{"message":"rate limit"}}'])
+		self.assertEqual(len(errs2), 1)
 
 
 if __name__ == "__main__":
