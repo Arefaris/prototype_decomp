@@ -271,7 +271,10 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknown0[0x60];
+		void* unknown0;
+		math::Vector pos;  // +4
+		math::Vector ori;  // +0x10
+		container::StringC<64> text;  // +0x1C
 	};
 
 
