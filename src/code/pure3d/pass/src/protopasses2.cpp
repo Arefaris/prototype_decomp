@@ -1,5 +1,6 @@
 // The small passes of the render pipeline and the constructors and destructors of the others (0x10764D20 - 0x10775000;
 // the file name is a guess, the units of this range are not told apart). Names are guesses.
+#include "code/pure3d/drawable.h"
 #include "code/core/refptr.h"
 #include "code/engine/driving/carattributes.h"
 #include "code/engine/render/async/shaderparameter.h"
@@ -487,6 +488,21 @@ namespace pure3d
 	// FUNCTION: ENGINE 0x107747E0
 	FastZPass::~FastZPass()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x10774E60
+	void FastZPass::Render(PassContext* context)
+	{
+		PartList* list = GetParts(context->scene);
+		int count = 0;
+		for (DrawablePart** it = list->begin; it != list->end; it++)
+		{
+			batches[count++] = &(*it)->batch;
+		}
+		if (count != 0)
+		{
+			pddi->DrawBatches(batches, count);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x107747F0
