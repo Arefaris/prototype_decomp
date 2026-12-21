@@ -587,6 +587,12 @@ namespace engine
 				UpdateRemote(id, flags, set);
 			}
 		}
+
+		// FUNCTION: ENGINE 0x107DF450
+		unsigned char PlayerInput::Unknown107DF450()
+		{
+			return *(unsigned char*)((char*)this + 0x0);
+		}
 	}
 }
 

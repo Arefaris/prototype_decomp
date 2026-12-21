@@ -420,6 +420,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<LocoStrafeTrack>;
 			template class fight::TrackFactoryTemplate<LocoStrafeTrack>;
 			template class fight::TrackFactoryCasterTemplate<LocoStrafeTrack>;
+
+			// FUNCTION: ENGINE 0x100EB2F0
+			int LocoStrafeAction::Unknown100EB2F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100EB300
+			int LocoStrafeAction::Unknown100EB300()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

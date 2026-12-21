@@ -127,6 +127,17 @@ namespace engine
 			return new ShaderAnimationAction(this, handle);
 		}
 
+		// FUNCTION: ENGINE 0x108ACD30
+		int ShaderAnimationAction::Unknown108ACD30()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
+
+		// FUNCTION: ENGINE 0x108ACD40
+		int ShaderAnimationAction::Unknown108ACD40()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
 	}
 
 
@@ -421,6 +432,12 @@ namespace engine
 	// FUNCTION: ENGINE 0x108AB520
 	void Unknown108AB520()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x108ACAF0
+	int SetEffectTimerAction::Unknown108ACAF0()
+	{
+		return *(int*)((char*)this + 0x0);
 	}
 }
 

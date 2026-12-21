@@ -340,6 +340,11 @@ namespace pure3d
 			pddi->Clear(flags);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10754680
+	void Pass::Unknown10754680(int a0)
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

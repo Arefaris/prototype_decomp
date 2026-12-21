@@ -1009,4 +1009,10 @@ namespace pure3d
 	{
 		gShadowFrameActive = false;
 	}
+
+	// FUNCTION: ENGINE 0x107584E0
+	float Light::Unknown107584E0(int a0)
+	{
+		return -1.0f;
+	}
 }

@@ -57,6 +57,10 @@ namespace proto
 
 		engine::GameObjectHandle target;  // +0x1C
 		core::Link<SmartHintSetTimerTrack> link;  // +0x20
+
+	public:
+		int Unknown1059EA20();
+		int Unknown1059EA30();
 	};
 }
 

@@ -223,6 +223,10 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<DramaticCameraTrack> link;  // +0x20
+
+			public:
+				int Unknown103598D0();
+				int Unknown103598E0();
 			};
 
 			// ---- actions end

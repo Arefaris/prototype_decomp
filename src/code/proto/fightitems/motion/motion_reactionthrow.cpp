@@ -386,6 +386,18 @@ namespace proto
 			template class fight::PropertyEnumConstList<ReactionThrowTrack>;
 			template class fight::TrackFactoryTemplate<ReactionThrowTrack>;
 			template class fight::TrackFactoryCasterTemplate<ReactionThrowTrack>;
+
+			// FUNCTION: ENGINE 0x101098C0
+			float ReactionThrowTrack::Unknown101098C0()
+			{
+				return *(float*)((char*)this + 0x6C);
+			}
+
+			// FUNCTION: ENGINE 0x10109940
+			void* ReactionThrowTrack::Unknown10109940()
+			{
+				return (void*)((char*)this + 0x10);
+			}
 		}
 	}
 }

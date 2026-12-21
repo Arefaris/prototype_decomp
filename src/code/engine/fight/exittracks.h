@@ -85,6 +85,9 @@ namespace engine
 		static void ClearProperties();
 
 		int type;  // +0xC
+
+	public:
+		int Unknown108B6F90();
 	};
 
 	extern fight::Property** gMessageConditionProperties;
@@ -114,6 +117,9 @@ namespace engine
 		static void ClearProperties();
 
 		fight::Name message;  // +0x10
+
+	public:
+		void* Unknown108B70F0();
 	};
 
 	extern fight::Property** gPrintMessageConditionProperties;

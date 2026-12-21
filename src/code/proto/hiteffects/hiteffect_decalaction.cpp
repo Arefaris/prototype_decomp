@@ -70,6 +70,12 @@ namespace proto
 		{
 			return cullOffscreen;
 		}
+
+		// FUNCTION: ENGINE 0x104FBA10
+		int DecalAction::Unknown104FBA10()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
 	}
 }
 

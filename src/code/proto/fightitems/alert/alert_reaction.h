@@ -99,6 +99,10 @@ namespace proto
 
 				core::Link<ReactionTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
+
+			public:
+				int Unknown1026D720();
+				int Unknown1026D730();
 			};
 
 			// ---- actions end

@@ -73,6 +73,10 @@ namespace proto
 
 				unsigned int unknown1C;
 				core::Link<PlayFMVTrack> link;  // +0x20
+
+			public:
+				int Unknown101D6730();
+				int Unknown101D6740();
 			};
 		}
 	}

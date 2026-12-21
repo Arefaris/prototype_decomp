@@ -159,5 +159,11 @@ namespace engine
 			int size = packer->bufferSize;
 			return packer->VerifyAll(players, data, size);
 		}
+
+		// FUNCTION: ENGINE 0x108A0BA0
+		int PhysicalControllerManager::Unknown108A0BA0()
+		{
+			return *(int*)((char*)this + 0x2C);
+		}
 	}
 }

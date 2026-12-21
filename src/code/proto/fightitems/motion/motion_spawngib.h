@@ -111,6 +111,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<SpawnGibTrack> link;  // +0x20
 				core::IRefCount* owner;  // +0x2C
+
+			public:
+				int Unknown10117CA0();
+				int Unknown10117CB0();
 			};
 
 			// ---- actions end

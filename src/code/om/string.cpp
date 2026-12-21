@@ -629,6 +629,11 @@ namespace om
 	void Unknown105B38A0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105B3C00
+	void String::Unknown105B3C00(int a0)
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

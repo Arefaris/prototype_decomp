@@ -131,6 +131,18 @@ namespace proto
 			template class fight::PropertyVector<SlaveTransformTrack>;
 			template class fight::TrackFactoryTemplate<SlaveTransformTrack>;
 			template class fight::TrackFactoryCasterTemplate<SlaveTransformTrack>;
+
+			// FUNCTION: ENGINE 0x10115D70
+			int SlaveTransformAction::Unknown10115D70()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10115D80
+			int SlaveTransformAction::Unknown10115D80()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

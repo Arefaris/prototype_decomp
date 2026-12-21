@@ -189,6 +189,18 @@ namespace proto
 			template class fight::PropertyConditionGroup<ConditionalExecuteTrack>;
 			template class fight::TrackFactoryTemplate<ConditionalExecuteTrack>;
 			template class fight::TrackFactoryCasterTemplate<ConditionalExecuteTrack>;
+
+			// FUNCTION: ENGINE 0x101E86E0
+			int ConditionalExecuteAction::Unknown101E86E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101E86F0
+			int ConditionalExecuteAction::Unknown101E86F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

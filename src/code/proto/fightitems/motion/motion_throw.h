@@ -223,6 +223,12 @@ namespace proto
 
 				core::Link<ThrowTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
+
+			public:
+				int Unknown1011FE10();
+				int Unknown1011FE20();
+				int Unknown1011FE80();
+				int Unknown1011FE90();
 			};
 
 			// ---- actions end

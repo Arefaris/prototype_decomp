@@ -246,6 +246,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<GroundSlideTrack>;
 			template class fight::TrackFactoryTemplate<GroundSlideTrack>;
 			template class fight::TrackFactoryCasterTemplate<GroundSlideTrack>;
+
+			// FUNCTION: ENGINE 0x100CE050
+			int GroundSlideAction::Unknown100CE050()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100CE060
+			int GroundSlideAction::Unknown100CE060()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

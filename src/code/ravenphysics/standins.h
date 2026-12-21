@@ -152,6 +152,9 @@ namespace ravenphysics
 
 		int* m0;
 		int m4;
+
+	public:
+		int Unknown10684FC0();
 	};
 
 	struct Block10685040
@@ -1001,6 +1004,10 @@ namespace ravenphysics
 		float m60;
 		unsigned char unknown64[0x4];
 		float m68;
+
+	public:
+		unsigned char Unknown1069EAC0();
+		void Unknown1069EAD0(unsigned char a0);
 	};
 
 	struct Block1069F4A0

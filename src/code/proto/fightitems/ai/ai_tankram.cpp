@@ -309,6 +309,18 @@ namespace proto
 			template class fight::PropertyFloatConstRange<TankRamTrack>;
 			template class fight::TrackFactoryTemplate<TankRamTrack>;
 			template class fight::TrackFactoryCasterTemplate<TankRamTrack>;
+
+			// FUNCTION: ENGINE 0x102080E0
+			int TankRamAction::Unknown102080E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x102080F0
+			int TankRamAction::Unknown102080F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

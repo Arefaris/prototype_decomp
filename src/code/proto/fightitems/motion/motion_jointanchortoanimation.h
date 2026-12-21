@@ -83,6 +83,10 @@ namespace proto
 				choreo::Driver* driver;  // +0x2C
 				choreo::Driver* secondDriver;  // +0x30
 				math::Matrix matrix;  // +0x34
+
+			public:
+				int Unknown100DC870();
+				int Unknown100DC880();
 			};
 
 			// ---- actions end

@@ -312,6 +312,17 @@ namespace pure3d
 	void Unknown10712040()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10710B20
+	void Scene::Unknown10710B20(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0xE9) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x10710B30
+	void Scene::Unknown10710B30(int a0)
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x10714560

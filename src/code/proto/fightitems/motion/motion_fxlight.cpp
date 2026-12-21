@@ -365,6 +365,18 @@ namespace proto
 			void Unknown100C1630()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100C1160
+			void FXLight_PointTrack::Unknown100C1160(int a0)
+			{
+				*(int*)((char*)this + 0x2C) = a0;
+			}
+
+			// FUNCTION: ENGINE 0x100C1170
+			int FXLight_PointTrack::Unknown100C1170()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

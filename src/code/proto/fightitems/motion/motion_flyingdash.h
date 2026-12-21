@@ -93,6 +93,10 @@ namespace proto
 				choreo::RootDriver* driver;  // +0x2C
 				math::Vector unknown30;  // +0x30
 				float unknown3C;  // +0x3C
+
+			public:
+				int Unknown100BEC00();
+				int Unknown100BEC10();
 			};
 
 			// ---- actions end

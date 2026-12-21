@@ -211,6 +211,10 @@ namespace proto
 		}
 
 		bool radioed;  // +0xC
+
+	public:
+		int Unknown10105A30();
+		int Unknown10105AD0();
 	};
 
 	struct SetReactionDisguiseMsg : public DisguiseMessage

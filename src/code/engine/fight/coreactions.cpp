@@ -999,6 +999,84 @@ namespace fight
 	{
 		return new ExecuteAction(listener, this, (Sequencer*)effect, owner);
 	}
+
+	// FUNCTION: ENGINE 0x105A7010
+	int OnEventAction::Unknown105A7010()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105A7020
+	int OnEventAction::Unknown105A7020()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B28B0
+	int StopAction::Unknown105B28B0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B2990
+	int StopAction::Unknown105B2990()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B29A0
+	int StopAction::Unknown105B29A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B2BF0
+	int SequenceAction::Unknown105B2BF0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B2C00
+	int SequenceAction::Unknown105B2C00()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B2FE0
+	int OpportunityAction::Unknown105B2FE0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B2FF0
+	int OpportunityAction::Unknown105B2FF0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B3380
+	int ExecuteAction::Unknown105B3380()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B33A0
+	int ExecuteAction::Unknown105B33A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B3490
+	int ExecuteAction::Unknown105B3490()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105B34A0
+	int ExecuteAction::Unknown105B34A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

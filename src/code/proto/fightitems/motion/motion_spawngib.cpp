@@ -273,6 +273,18 @@ namespace proto
 			template class fight::PropertyVector<SpawnGibTrack>;
 			template class fight::TrackFactoryTemplate<SpawnGibTrack>;
 			template class fight::TrackFactoryCasterTemplate<SpawnGibTrack>;
+
+			// FUNCTION: ENGINE 0x10117CA0
+			int SpawnGibAction::Unknown10117CA0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10117CB0
+			int SpawnGibAction::Unknown10117CB0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

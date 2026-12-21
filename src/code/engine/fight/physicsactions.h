@@ -90,6 +90,9 @@ namespace engine
 		virtual bool Slot5(int arg, float value);
 
 		core::Link<SetEffectTimerTrack> link;  // +0x1C
+
+	public:
+		int Unknown108ACAF0();
 	};
 
 	namespace animation
@@ -110,6 +113,10 @@ namespace engine
 
 			core::Link<ShaderAnimationTrack> link;  // +0x1C
 			GameObjectHandle target;  // +0x28
+
+		public:
+			int Unknown108ACD30();
+			int Unknown108ACD40();
 		};
 
 	}

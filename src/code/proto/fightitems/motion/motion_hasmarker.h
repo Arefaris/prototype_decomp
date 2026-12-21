@@ -104,6 +104,10 @@ namespace proto
 				virtual void Slot6();
 
 				core::Link<HideHUDTrack> link;  // +0x1C
+
+			public:
+				int Unknown100C0D60();
+				int Unknown100C0D70();
 			};
 
 			// ---- actions end

@@ -93,6 +93,9 @@ namespace proto
 		float watertowerNoInfectionTimer;  // +0x5C8
 		float watertowerNoSpawnTimer;  // +0x5CC
 		bool unknown5D0;
+
+	public:
+		void Unknown10428B80(unsigned char a0);
 	};
 }
 

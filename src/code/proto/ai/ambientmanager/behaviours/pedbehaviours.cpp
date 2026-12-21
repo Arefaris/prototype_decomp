@@ -236,6 +236,29 @@ namespace proto
 	void Unknown104332C0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1042FC70
+	void InfectedPedBehaviour::Unknown1042FC70(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10433380
+	void* PedBehaviour::Unknown10433380()
+	{
+		return (void*)((char*)this + 0xB0);
+	}
+
+	// FUNCTION: ENGINE 0x104333E0
+	int PedBehaviour::Unknown104333E0()
+	{
+		return *(int*)((char*)this + 0x8C);
+	}
+
+	// FUNCTION: ENGINE 0x10433400
+	int PedBehaviour::Unknown10433400()
+	{
+		return *(int*)((char*)this + 0xBC);
+	}
 }
 
 

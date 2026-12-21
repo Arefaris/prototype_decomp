@@ -94,6 +94,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<FootstepDamageTrack> link;  // +0x20
 				float unknown2C;  // +0x2C
+
+			public:
+				int Unknown100C0050();
+				int Unknown100C0060();
 			};
 
 			// ---- actions end

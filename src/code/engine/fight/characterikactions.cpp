@@ -187,6 +187,18 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new CharacterJumpAction(this, handle);
 	}
+
+	// FUNCTION: ENGINE 0x10931620
+	int CharacterJumpAction::Unknown10931620()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x10931630
+	int CharacterJumpAction::Unknown10931630()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

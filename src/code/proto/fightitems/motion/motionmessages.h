@@ -151,6 +151,9 @@ namespace proto
 		}
 
 		bool enable;  // +0xC
+
+	public:
+		int Unknown100B8720();
 	};
 
 	// RTTI: proto::DevastatorAvailableMessage: the object answers whether its devastator is available (message type 0x14)

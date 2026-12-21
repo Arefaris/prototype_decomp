@@ -104,6 +104,18 @@ namespace content
 	void Unknown105FCE70()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105FCDA0
+	unsigned char NameMetaType::Unknown105FCDA0()
+	{
+		return *(unsigned char*)((char*)this + 0x8);
+	}
+
+	// FUNCTION: ENGINE 0x105FCDB0
+	unsigned char NameMetaType::Unknown105FCDB0()
+	{
+		return *(unsigned char*)((char*)this + 0x9);
+	}
 }
 
 namespace scaleformp3d

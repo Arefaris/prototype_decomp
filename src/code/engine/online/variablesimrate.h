@@ -28,6 +28,11 @@ namespace engine
 		unsigned int maxRate;  // +4
 		unsigned int rate;  // +8
 		unsigned int targetRate;  // +0xC
+
+	public:
+		int Unknown108FEAC0();
+		void Unknown108FEAD0(int a0);
+		int Unknown108FEAE0();
 	};
 
 	// RTTI: engine::VariableSimRateDefault (3 vftable slots, 0x180 bytes): averages the last updates

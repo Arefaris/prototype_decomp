@@ -218,6 +218,18 @@ namespace proto
 				object->SendMessage(&message);
 				return true;
 			}
+
+			// FUNCTION: ENGINE 0x1026D720
+			int ReactionAction::Unknown1026D720()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1026D730
+			int ReactionAction::Unknown1026D730()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

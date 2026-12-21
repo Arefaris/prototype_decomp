@@ -439,6 +439,18 @@ namespace proto
 			template class fight::PropertyEnumConstList<ScriptedCameraTrack>;
 			template class fight::TrackFactoryTemplate<ScriptedCameraTrack>;
 			template class fight::TrackFactoryCasterTemplate<ScriptedCameraTrack>;
+
+			// FUNCTION: ENGINE 0x1035A750
+			int ScriptedCameraAction::Unknown1035A750()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1035A760
+			int ScriptedCameraAction::Unknown1035A760()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -448,6 +448,11 @@ namespace proto
 		bool GetLowMorale();
 		// 0x104335F0
 		int GetAnimationVersion();
+
+	public:
+		void* Unknown10433380();
+		int Unknown104333E0();
+		int Unknown10433400();
 	};
 
 	class CharacterPedBehaviour : public engine::Behaviour
@@ -475,6 +480,9 @@ namespace proto
 		virtual void SetState(int newState);
 	
 		unsigned char unknownTail[0xE4 - sizeof(proto::PedBehaviour)];
+
+	public:
+		void Unknown1042FC70(int a0);
 	};
 
 	class CopPedBehaviour : public proto::PedBehaviour

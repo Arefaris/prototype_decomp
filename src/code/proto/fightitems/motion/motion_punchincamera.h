@@ -94,6 +94,10 @@ namespace proto
 				virtual bool Slot7(int arg, float value);
 
 				core::Link<PunchinCameraTrack> link;  // +0x1C
+
+			public:
+				int Unknown1035A2D0();
+				int Unknown1035A2E0();
 			};
 
 			// ---- actions end

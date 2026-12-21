@@ -77,6 +77,9 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<DeformTrack> link;  // +0x20
+
+			public:
+				int Unknown100B1210();
 			};
 
 			// ---- actions end

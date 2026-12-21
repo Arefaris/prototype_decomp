@@ -125,6 +125,10 @@ namespace proto
 				choreo::Driver* driver;  // +0x20
 				unsigned char unknown24[0x20];
 				core::Link<LocoStrafeTrack> link;  // +0x44
+
+			public:
+				int Unknown100EB2F0();
+				int Unknown100EB300();
 			};
 
 			// ---- actions end

@@ -68,6 +68,10 @@ namespace fight
 		BranchWatch started;  // +0x44
 		core::IRefCount* owner;  // +0x50
 		bool fired;  // +0x54
+
+	public:
+		int Unknown105A7010();
+		int Unknown105A7020();
 	};
 
 	// RTTI: fight::SpawnAction (9 vftable slots, 0x80 bytes): runs the track's branch in a sequencer of its own
@@ -159,6 +163,11 @@ namespace fight
 		core::Link<StopTrack> link;  // +0x28
 		Sequencer* parent;  // +0x34
 		core::IRefCount* owner;  // +0x38
+
+	public:
+		int Unknown105B28B0();
+		int Unknown105B2990();
+		int Unknown105B29A0();
 	};
 
 	// RTTI: fight::SequenceAction (9 vftable slots, 0x4C bytes): runs a branch on its parent sequencer
@@ -180,6 +189,10 @@ namespace fight
 		int priority;  // +0x40
 		Sequencer* parent;  // +0x44
 		core::IRefCount* owner;  // +0x48
+
+	public:
+		int Unknown105B2BF0();
+		int Unknown105B2C00();
 	};
 
 	// RTTI: fight::OpportunityAction (9 vftable slots, 0x6C bytes)
@@ -209,6 +222,10 @@ namespace fight
 		int second;  // +0x58
 		float elapsed;  // +0x5C
 		BranchWatch started;  // +0x60
+
+	public:
+		int Unknown105B2FE0();
+		int Unknown105B2FF0();
 	};
 
 	// RTTI: fight::ExecuteAction (9 vftable slots, 0x88 bytes)
@@ -231,6 +248,12 @@ namespace fight
 		core::IRefCount* owner;  // +0x38
 		int unknown3C;
 		Sequencer sequencer;  // +0x40
+
+	public:
+		int Unknown105B3380();
+		int Unknown105B33A0();
+		int Unknown105B3490();
+		int Unknown105B34A0();
 	};
 }
 

@@ -379,4 +379,9 @@ namespace om
 			FixAfterErase(child);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x105B5DC0
+	void TreeHead::Unknown105B5DC0(int a0)
+	{
+	}
 }

@@ -101,4 +101,10 @@ namespace om
 	{
 		return target->GetName();
 	}
+
+	// FUNCTION: ENGINE 0x105E3EE0
+	int BufferedStream::Unknown105E3EE0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }

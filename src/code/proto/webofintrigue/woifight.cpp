@@ -829,6 +829,12 @@ namespace proto
 	WOIPlayReactionAction::~WOIPlayReactionAction()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105632A0
+	void* WOIPlayReactionTrack::Unknown105632A0()
+	{
+		return (void*)((char*)this + 0x10);
+	}
 }
 
 // Kept copies (template instances and wrappers of this unit):

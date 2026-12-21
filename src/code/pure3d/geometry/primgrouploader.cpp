@@ -1434,6 +1434,12 @@ namespace pure3d
 	void Unknown10B8C3C0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10B8BD70
+	int PrimGroupLoader::Unknown10B8BD70()
+	{
+		return *(int*)((char*)this + 0x18);
+	}
 }
 
 namespace pure3d

@@ -82,6 +82,9 @@ namespace proto
 
 			core::Link<DecalTrack> link;  // +0x1C
 			HitEffectParams* params;  // +0x28
+
+		public:
+			int Unknown104FBA10();
 		};
 
 		extern fight::Property** gDecalTrackProperties;

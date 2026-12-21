@@ -111,6 +111,18 @@ namespace proto
 			template class fight::PropertyFloatConstRange<ReactionHitApplyImpulseTrack>;
 			template class fight::TrackFactoryTemplate<ReactionHitApplyImpulseTrack>;
 			template class fight::TrackFactoryCasterTemplate<ReactionHitApplyImpulseTrack>;
+
+			// FUNCTION: ENGINE 0x1010D710
+			int ReactionHitApplyImpulseAction::Unknown1010D710()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1010D720
+			int ReactionHitApplyImpulseAction::Unknown1010D720()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -169,6 +169,18 @@ namespace proto
 			template class fight::PropertyNameList<ImpulseTrack>;
 			template class fight::TrackFactoryTemplate<ImpulseTrack>;
 			template class fight::TrackFactoryCasterTemplate<ImpulseTrack>;
+
+			// FUNCTION: ENGINE 0x100DB1D0
+			int ImpulseAction::Unknown100DB1D0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100DB1E0
+			int ImpulseAction::Unknown100DB1E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

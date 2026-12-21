@@ -92,6 +92,11 @@ namespace proto
 					bool hasRootTranslation;  // +0x55
 					bool spew;  // +0x56
 					unsigned char unknown57[0x1];
+
+			public:
+				float Unknown100DFFD0();
+				float Unknown100DFFE0();
+				float Unknown100DFFF0();
 			};
 
 			extern fight::Property** gJumpAnimationTrackProperties;
@@ -132,6 +137,10 @@ namespace proto
 				float unknown3C;  // +0x3C
 				int phase;  // +0x40
 				int unknown44;  // +0x44
+
+			public:
+				int Unknown100E0390();
+				int Unknown100E03A0();
 			};
 
 			// ---- actions end

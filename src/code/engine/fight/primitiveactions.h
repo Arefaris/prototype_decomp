@@ -26,6 +26,10 @@ namespace engine
 
 		core::Link<PrimitiveVisibilityTrack> link;  // +0x1C
 		GameObjectHandle target;  // +0x28
+
+	public:
+		int Unknown108EE7D0();
+		int Unknown108EE7E0();
 	};
 
 	// RTTI: engine::DestroyAction (9 vftable slots, size 0x38): puts the object on the deferred update list
@@ -60,6 +64,10 @@ namespace engine
 
 		GameObjectHandle target;  // +0x1C
 		core::Link<AnimationControlTrack> link;  // +0x20
+
+	public:
+		int Unknown108EEE70();
+		int Unknown108EEE80();
 	};
 }
 

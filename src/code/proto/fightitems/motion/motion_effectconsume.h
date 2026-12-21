@@ -103,6 +103,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x1C
 				int unknown20;  // +0x20
 				core::Link<EffectConsumeTrack> link;  // +0x24
+
+			public:
+				int Unknown100BAFC0();
+				int Unknown100BAFD0();
 			};
 
 			// ---- actions end

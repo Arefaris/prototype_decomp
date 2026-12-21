@@ -24,6 +24,12 @@ namespace engine
 
 		core::Link<PhysicsPoseBlendFactorTrack> link;  // +0x1C
 		GameObjectHandle target;  // +0x28
+
+	public:
+		int Unknown1092D3A0();
+		int Unknown1092D3B0();
+		int Unknown1092D400();
+		int Unknown1092D410();
 	};
 
 	// RTTI: engine::PhysicsJointBlendFactorAction (9 vftable slots, size 0x2C): blends the physics of one joint

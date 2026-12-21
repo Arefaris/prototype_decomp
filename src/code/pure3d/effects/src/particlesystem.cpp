@@ -549,6 +549,35 @@ namespace pure3d
 	void Unknown1070B3A0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10709C30
+	void ParticleSystemState::Unknown10709C30(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10709DB0
+	int ParticleSystemState::Unknown10709DB0(int a0)
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10709DC0
+	int ParticleSystemState::Unknown10709DC0(int a0)
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10709DD0
+	int ParticleSystemState::Unknown10709DD0(int a0)
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10709DE0
+	int ParticleSystemState::Unknown10709DE0(int a0)
+	{
+		return 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

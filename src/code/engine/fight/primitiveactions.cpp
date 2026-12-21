@@ -136,6 +136,60 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new AnimationControlAction(this, handle);
 	}
+
+	// FUNCTION: ENGINE 0x108EE7D0
+	int PrimitiveVisibilityAction::Unknown108EE7D0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EE7E0
+	int PrimitiveVisibilityAction::Unknown108EE7E0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EED00
+	float AnimationControlMessage::Unknown108EED00()
+	{
+		return *(float*)((char*)this + 0x18);
+	}
+
+	// FUNCTION: ENGINE 0x108EED10
+	float AnimationControlMessage::Unknown108EED10()
+	{
+		return *(float*)((char*)this + 0x10);
+	}
+
+	// FUNCTION: ENGINE 0x108EED20
+	float AnimationControlMessage::Unknown108EED20()
+	{
+		return *(float*)((char*)this + 0x14);
+	}
+
+	// FUNCTION: ENGINE 0x108EED30
+	int AnimationControlMessage::Unknown108EED30()
+	{
+		return *(int*)((char*)this + 0x20);
+	}
+
+	// FUNCTION: ENGINE 0x108EED40
+	int AnimationControlMessage::Unknown108EED40()
+	{
+		return *(int*)((char*)this + 0x24);
+	}
+
+	// FUNCTION: ENGINE 0x108EEE70
+	int AnimationControlAction::Unknown108EEE70()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EEE80
+	int AnimationControlAction::Unknown108EEE80()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

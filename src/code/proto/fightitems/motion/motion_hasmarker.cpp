@@ -300,6 +300,18 @@ namespace proto
 			void Unknown10162240()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100C0D60
+			int HideHUDAction::Unknown100C0D60()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100C0D70
+			int HideHUDAction::Unknown100C0D70()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

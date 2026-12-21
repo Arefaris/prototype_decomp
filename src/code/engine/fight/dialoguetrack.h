@@ -51,6 +51,13 @@ namespace engine
 		int MaxDelay;  // +0x2C
 		bool KillOnExit;  // +0x30
 		bool IfPlayerCanBeSeen;  // +0x31
+
+	public:
+		int Unknown108A85C0();
+		int Unknown108A85D0();
+		int Unknown108A8650();
+		int Unknown108A8670();
+		unsigned char Unknown108A8690();
 	};
 
 	extern fight::Property** gDialogueTrackProperties;

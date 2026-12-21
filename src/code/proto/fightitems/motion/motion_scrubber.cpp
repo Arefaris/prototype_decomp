@@ -151,6 +151,18 @@ namespace proto
 			template class fight::PropertyBool<ScrubberTrack>;
 			template class fight::TrackFactoryTemplate<ScrubberTrack>;
 			template class fight::TrackFactoryCasterTemplate<ScrubberTrack>;
+
+			// FUNCTION: ENGINE 0x1010E4B0
+			int ScrubberAction::Unknown1010E4B0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1010E4C0
+			int ScrubberAction::Unknown1010E4C0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

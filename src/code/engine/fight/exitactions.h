@@ -25,6 +25,10 @@ namespace engine
 		core::Link<ExitTrack> link;  // +0x28
 		int effect;  // +0x34
 		core::IRefCount* owner;  // +0x38
+
+	public:
+		int Unknown108F4530();
+		int Unknown108F4540();
 	};
 }
 

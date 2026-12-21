@@ -241,6 +241,11 @@ namespace proto
 					int priority;  // +0xA4
 					int targetingMode;  // +0xA8
 					unsigned char unknownAC[0x4];
+
+			public:
+				float Unknown1013D860();
+				float Unknown1013D870();
+				bool Unknown1013D880();
 			};
 
 			extern fight::Property** gAnimationBlendVerticalAimTrackProperties;

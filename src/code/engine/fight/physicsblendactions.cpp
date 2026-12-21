@@ -71,6 +71,30 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new PhysicsJointBlendFactorAction(this, handle);
 	}
+
+	// FUNCTION: ENGINE 0x1092D3A0
+	int PhysicsPoseBlendFactorAction::Unknown1092D3A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x1092D3B0
+	int PhysicsPoseBlendFactorAction::Unknown1092D3B0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x1092D400
+	int PhysicsPoseBlendFactorAction::Unknown1092D400()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x1092D410
+	int PhysicsPoseBlendFactorAction::Unknown1092D410()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

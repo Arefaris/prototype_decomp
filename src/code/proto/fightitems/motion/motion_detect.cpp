@@ -870,6 +870,30 @@ namespace proto
 			template class fight::PropertyConditionGroup<DetectTrack>;
 			template class fight::TrackFactoryTemplate<DetectTrack>;
 			template class fight::TrackFactoryCasterTemplate<DetectTrack>;
+
+			// FUNCTION: ENGINE 0x100B2320
+			float DetectAction::Unknown100B2320()
+			{
+				return *(float*)((char*)this + 0x50);
+			}
+
+			// FUNCTION: ENGINE 0x100B2330
+			float DetectAction::Unknown100B2330()
+			{
+				return *(float*)((char*)this + 0x54);
+			}
+
+			// FUNCTION: ENGINE 0x100B2420
+			int DetectAction::Unknown100B2420()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100B2430
+			int DetectAction::Unknown100B2430()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

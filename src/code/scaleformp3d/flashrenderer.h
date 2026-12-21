@@ -126,6 +126,9 @@ namespace scaleformp3d
 		bool mIndicesCurrent;                  // 0x34DE
 		unsigned char unknown34DF[0x3554 - 0x34DF];
 		int mMarkerLayer;                      // 0x3554
+
+	public:
+		void Unknown1095CF20(int a0, int a1, int a2, int a3, int a4);
 	};
 }
 

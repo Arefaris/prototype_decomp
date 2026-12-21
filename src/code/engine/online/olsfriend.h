@@ -391,6 +391,9 @@ namespace engine
 		int unknown10;
 		char text[0x100];  // +0x14: the text the presence and attribute queries answer with
 		int state;  // +0x114: the kind of search the list was last loaded with
+
+	public:
+		int Unknown108E9CF0();
 	};
 }
 

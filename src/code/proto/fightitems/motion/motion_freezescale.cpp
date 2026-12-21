@@ -266,6 +266,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<FreezeScaleTrack>;
 			template class fight::TrackFactoryTemplate<FreezeScaleTrack>;
 			template class fight::TrackFactoryCasterTemplate<FreezeScaleTrack>;
+
+			// FUNCTION: ENGINE 0x100C0840
+			int FreezeScaleAction::Unknown100C0840()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100C0850
+			int FreezeScaleAction::Unknown100C0850()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

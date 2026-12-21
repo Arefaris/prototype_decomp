@@ -36,6 +36,10 @@ namespace engine
 		bool unknown30;
 		float nearPlane;  // +0x34
 		float farPlane;  // +0x38
+
+	public:
+		int Unknown108F2130();
+		int Unknown108F2140();
 	};
 
 	// 0x108F23A0 / 0x108F23D0: this unit's copies of the helpers that store and release a camera controller
@@ -60,6 +64,10 @@ namespace engine
 		core::IRefCount* owner;  // +0x28
 		// The playback the animated camera was given (released again when the action ends)
 		pure3d::CameraAnimationController* playback;  // +0x2C
+
+	public:
+		int Unknown108F24D0();
+		int Unknown108F24E0();
 	};
 
 	// RTTI: engine::TimeDilationAction (9 vftable slots, size 0x30): scales the simulation time while it runs
@@ -79,6 +87,10 @@ namespace engine
 		core::Link<TimeDilationTrack> link;  // +0x1C
 		float previousScale;  // +0x28
 		float elapsed;  // +0x2C
+
+	public:
+		int Unknown108F29F0();
+		int Unknown108F2A00();
 	};
 }
 

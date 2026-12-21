@@ -1134,6 +1134,12 @@ namespace proto
 	void Unknown102DAA80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102D9090
+	int LODRenderData::Unknown102D9090()
+	{
+		return *(int*)((char*)this + 0x8);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

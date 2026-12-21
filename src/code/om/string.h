@@ -104,6 +104,9 @@ namespace om
 		unsigned short unknown6;
 		unsigned short length;  // 8
 		unsigned short unknownA;
+
+	public:
+		void Unknown105B3C00(int a0);
 	};
 
 	// 0x105B3E70: the formatted text (up to 4096 characters; the first argument is not read)

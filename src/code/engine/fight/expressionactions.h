@@ -76,6 +76,10 @@ namespace engine
 
 			core::Link<ExpressionAnimationTrack> link;  // +0x1C
 			GameObjectHandle target;  // +0x28
+
+		public:
+			int Unknown108F4D30();
+			int Unknown108F4D40();
 		};
 
 		// RTTI: engine::animation::PuppetMoveAction (9 vftable slots, size 0x3C)

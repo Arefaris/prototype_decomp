@@ -21,6 +21,10 @@ namespace engine
 
 		bool enabled;  // +0xC
 		float blendDuration;  // +0x10
+
+	public:
+		int Unknown108F4680();
+		int Unknown108F4690();
 	};
 }
 

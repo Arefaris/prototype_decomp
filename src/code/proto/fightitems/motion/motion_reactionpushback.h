@@ -113,6 +113,9 @@ namespace proto
 					int priority;  // +0x2C
 					bool snapToPushback;  // +0x30
 					unsigned char unknown31[0x3];
+
+			public:
+				float Unknown10108500();
 			};
 
 			extern fight::Property** gReactionPushbackTrackProperties;

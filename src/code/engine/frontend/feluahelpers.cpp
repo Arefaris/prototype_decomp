@@ -52,6 +52,26 @@ namespace engine
 		core::HeapScope scope(heap);
 		gFELuaHelper = new FELuaHelper;
 	}
+
+	// FUNCTION: ENGINE 0x108E1BF0
+	void FELuaHelper::Unknown108E1BF0(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108E1C00
+	void FELuaHelper::Unknown108E1C00(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108E1C20
+	void FELuaHelper::Unknown108E1C20(int a0, int a1)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108E1C30
+	void FELuaHelper::Unknown108E1C30(int a0, int a1)
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -143,6 +143,9 @@ namespace engine
 		core::IRefCount* owner;  // +0x38
 		int unknown3C;
 		fight::Name sequence;  // +0x40
+
+	public:
+		int Unknown108F1490();
 	};
 }
 

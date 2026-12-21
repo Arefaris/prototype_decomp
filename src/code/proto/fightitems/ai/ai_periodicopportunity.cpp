@@ -489,6 +489,24 @@ namespace proto
 			template class fight::PropertyConditionGroup<DelayedSequenceTrack>;
 			template class fight::TrackFactoryTemplate<DelayedSequenceTrack>;
 			template class fight::TrackFactoryCasterTemplate<DelayedSequenceTrack>;
+
+			// FUNCTION: ENGINE 0x102063F0
+			int PeriodicOpportunityAction::Unknown102063F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10206450
+			int PeriodicOpportunityAction::Unknown10206450()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x102064B0
+			int PeriodicOpportunityAction::Unknown102064B0()
+			{
+				return *(int*)((char*)this + 0x8);
+			}
 		}
 
 	// FUNCTION: ENGINE 0x102061F0

@@ -188,6 +188,12 @@ namespace proto
 				float unknown30;  // +0x30
 				float unknown34;  // +0x34
 				float unknown38;  // +0x38
+
+			public:
+				int Unknown1012D170();
+				int Unknown1012D180();
+				int Unknown1012D1E0();
+				int Unknown1012D1F0();
 			};
 
 			// RTTI: proto::fightitems::motion::WallJumpUpAction (0x70C0 bytes; base fight::Action)

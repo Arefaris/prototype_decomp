@@ -228,6 +228,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<WallExitTrack>;
 			template class fight::TrackFactoryTemplate<WallExitTrack>;
 			template class fight::TrackFactoryCasterTemplate<WallExitTrack>;
+
+			// FUNCTION: ENGINE 0x1012C160
+			int WallExitAction::Unknown1012C160()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1012C170
+			int WallExitAction::Unknown1012C170()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -44,6 +44,14 @@ namespace proto
 		bool unknown365;
 		bool unknown366;
 		bool taskActive;  // +0x367
+
+	public:
+		int Unknown104CE510();
+		int Unknown104CE520();
+		int Unknown104CE530();
+		int Unknown104CE540();
+		int Unknown104CE550();
+		int Unknown104CE560();
 	};
 }
 

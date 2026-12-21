@@ -21,6 +21,17 @@ namespace engine
 		return new HealthAction(this, handle);
 	}
 
+	// FUNCTION: ENGINE 0x108BA670
+	int HealthAction::Unknown108BA670()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108BA680
+	int HealthAction::Unknown108BA680()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

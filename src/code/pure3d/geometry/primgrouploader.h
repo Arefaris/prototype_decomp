@@ -78,6 +78,9 @@ namespace pure3d
 		int unknown20;
 		int unknown24;
 		int unknown28;
+
+	public:
+		int Unknown10B8BD70();
 	};
 }
 

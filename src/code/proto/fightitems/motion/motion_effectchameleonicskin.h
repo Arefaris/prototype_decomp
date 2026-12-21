@@ -89,6 +89,10 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<EffectChameleonicSkinTrack> link;  // +0x20
+
+			public:
+				int Unknown100BA990();
+				int Unknown100BA9A0();
 			};
 
 			// ---- actions end

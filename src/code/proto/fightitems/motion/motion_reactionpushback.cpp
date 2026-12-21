@@ -359,6 +359,12 @@ namespace proto
 			template class fight::PropertyIntConstRange<ReactionPushbackTrack>;
 			template class fight::TrackFactoryTemplate<ReactionPushbackTrack>;
 			template class fight::TrackFactoryCasterTemplate<ReactionPushbackTrack>;
+
+			// FUNCTION: ENGINE 0x10108500
+			float ReactionPushbackTrack::Unknown10108500()
+			{
+				return *(float*)((char*)this + 0x20);
+			}
 		}
 	}
 }

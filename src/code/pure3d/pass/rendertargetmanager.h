@@ -134,6 +134,10 @@ namespace pure3d
 		unsigned int width;
 		unsigned int height;
 		bool unknown58;
+
+	public:
+		int Unknown1073A760();
+		int Unknown1073A770();
 	};
 }
 

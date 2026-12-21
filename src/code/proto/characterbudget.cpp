@@ -51,6 +51,18 @@ namespace proto
 		// 0x112562B8: the name of the attribute that holds an object's class name
 		extern core::Name<core::CaseSensitiveKey> gClassNameAttributeName;
 	}
+
+	// FUNCTION: ENGINE 0x10385D80
+	int SoldierBudgets::Unknown10385D80()
+	{
+		return *(int*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x10385D90
+	void SoldierBudgets::Unknown10385D90(int a0)
+	{
+		*(int*)((char*)this + 0x1C) = a0;
+	}
 }
 
 namespace proto

@@ -882,6 +882,12 @@ namespace pure3d
 		return unknown108;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10777580
+	float BlendEntry::Unknown10777580()
+	{
+		return *(float*)((char*)this + 0x14);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

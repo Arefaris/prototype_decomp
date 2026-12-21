@@ -97,4 +97,10 @@ namespace audio
 	{
 		return waveFormat;
 	}
+
+	// FUNCTION: ENGINE 0x10ABA6A0
+	int WdmKsRendererDriver::Unknown10ABA6A0()
+	{
+		return *(int*)((char*)this + 0x20);
+	}
 }

@@ -102,6 +102,9 @@ namespace proto
 			float objectSpeed;  // +0xA4
 			bool fromMuscleMass;  // +0xA8
 			unsigned char unknownA9[0xB0 - 0xA9];
+
+		public:
+			void* Unknown104FB880();
 		};
 	}
 }

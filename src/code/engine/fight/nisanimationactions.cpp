@@ -362,6 +362,12 @@ namespace engine
 	{
 		return Slot5(1, value);
 	}
+
+	// FUNCTION: ENGINE 0x108F1490
+	int SequenceNISNodeAction::Unknown108F1490()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

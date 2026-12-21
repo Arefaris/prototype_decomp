@@ -111,4 +111,40 @@ namespace proto
 		}
 		unknown366 = false;
 	}
+
+	// FUNCTION: ENGINE 0x104CE510
+	int FEHudButtonHint::Unknown104CE510()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x104CE520
+	int FEHudButtonHint::Unknown104CE520()
+	{
+		return *(int*)((char*)this + 0x4);
+	}
+
+	// FUNCTION: ENGINE 0x104CE530
+	int FEHudButtonHint::Unknown104CE530()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x104CE540
+	int FEHudButtonHint::Unknown104CE540()
+	{
+		return *(int*)((char*)this + 0x4);
+	}
+
+	// FUNCTION: ENGINE 0x104CE550
+	int FEHudButtonHint::Unknown104CE550()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x104CE560
+	int FEHudButtonHint::Unknown104CE560()
+	{
+		return *(int*)((char*)this + 0x4);
+	}
 }

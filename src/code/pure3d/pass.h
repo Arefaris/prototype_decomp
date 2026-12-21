@@ -186,6 +186,9 @@ namespace pure3d
 			};
 		};
 		PassEntries entries;  // +0x28
+
+	public:
+		void Unknown10754680(int a0);
 	};
 }
 

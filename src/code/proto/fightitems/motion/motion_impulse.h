@@ -72,6 +72,10 @@ namespace proto
 
 				core::Link<ImpulseTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
+
+			public:
+				int Unknown100DB1D0();
+				int Unknown100DB1E0();
 			};
 
 			// ---- actions end

@@ -388,6 +388,12 @@ namespace proto
 			template class fight::PropertyBool<RadialBlurTrack>;
 			template class fight::TrackFactoryTemplate<RadialBlurTrack>;
 			template class fight::TrackFactoryCasterTemplate<RadialBlurTrack>;
+
+			// FUNCTION: ENGINE 0x101040A0
+			int RadialBlurTrack::Unknown101040A0()
+			{
+				return *(int*)((char*)this + 0x24);
+			}
 		}
 	}
 }

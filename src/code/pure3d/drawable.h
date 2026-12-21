@@ -433,6 +433,9 @@ namespace pure3d
 		unsigned char updateWhenVisible : 1;
 		unsigned char flags101 : 6;
 		unsigned char unknown102[6];
+
+	public:
+		void Unknown106DF6E0(int a0);
 	};
 
 	inline DrawablePart* PartRef::Get() const

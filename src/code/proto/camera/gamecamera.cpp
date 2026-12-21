@@ -37,4 +37,14 @@ namespace proto
 	{
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x10351170
+	void GameCamera::Unknown10351170(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10351180
+	void GameCamera::Unknown10351180(int a0)
+	{
+	}
 }

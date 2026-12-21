@@ -79,6 +79,10 @@ namespace proto
 				core::Link<ScrubberTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				choreo::Driver* driver;  // +0x2C
+
+			public:
+				int Unknown1010E4B0();
+				int Unknown1010E4C0();
 			};
 
 			// ---- actions end

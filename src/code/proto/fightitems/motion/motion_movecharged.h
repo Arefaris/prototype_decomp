@@ -76,6 +76,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 				choreo::RootDriver* driver;  // +0x2C
 				math::Vector distance;  // +0x30
+
+			public:
+				int Unknown100F6050();
+				int Unknown100F6060();
 			};
 
 			// ---- actions end

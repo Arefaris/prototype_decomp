@@ -164,6 +164,18 @@ namespace proto
 			{
 				return new PlayFMVAction(this);
 			}
+
+			// FUNCTION: ENGINE 0x101D6730
+			int PlayFMVAction::Unknown101D6730()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101D6740
+			int PlayFMVAction::Unknown101D6740()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

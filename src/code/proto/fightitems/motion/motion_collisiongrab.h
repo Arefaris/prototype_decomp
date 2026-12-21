@@ -139,6 +139,10 @@ namespace proto
 
 				core::Link<CollisionGrabTrack> link;  // +0x9C
 				engine::GameObjectHandle grabber;  // +0xA8
+
+			public:
+				int Unknown100A7160();
+				int Unknown100A7170();
 			};
 
 

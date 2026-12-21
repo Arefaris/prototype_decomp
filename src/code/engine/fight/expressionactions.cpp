@@ -424,6 +424,18 @@ namespace engine
 			GameObjectHandle handle = GetObjectHandle(owner);
 			return new JointLockAction(this, handle);
 		}
+
+		// FUNCTION: ENGINE 0x108F4D30
+		int ExpressionAnimationAction::Unknown108F4D30()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
+
+		// FUNCTION: ENGINE 0x108F4D40
+		int ExpressionAnimationAction::Unknown108F4D40()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108F64F0
@@ -473,6 +485,18 @@ namespace engine
 		}
 		GameObjectHandle handle = trackOwner->handle;
 		return new UndamageableAction(handle);
+	}
+
+	// FUNCTION: ENGINE 0x108F4680
+	int SetExpressionBlendingEnabledMessage::Unknown108F4680()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F4690
+	int SetExpressionBlendingEnabledMessage::Unknown108F4690()
+	{
+		return *(int*)((char*)this + 0x0);
 	}
 }
 

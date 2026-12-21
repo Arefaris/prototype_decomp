@@ -32,6 +32,10 @@ namespace engine
 		core::Link<EffectLODDisableTrack> link;  // +0x28
 		core::IRefCount* unknown34;
 		fight::Sequencer sequencer;  // +0x38
+
+	public:
+		int Unknown108B95E0();
+		int Unknown108B96F0();
 	};
 
 	// RTTI: engine::EffectLODSwitchAction (9 vftable slots, size 0x30)
@@ -50,6 +54,10 @@ namespace engine
 		core::Link<EffectLODSwitchTrack> link;  // +0x1C
 		core::IRefCount* unknown28;
 		core::IRefCount* unknown2c;
+
+	public:
+		int Unknown108B98D0();
+		int Unknown108B9A00();
 	};
 
 	// RTTI: engine::EffectLODBiasAction (9 vftable slots, size 0x2C)
@@ -67,6 +75,10 @@ namespace engine
 
 		core::Link<EffectLODBiasTrack> link;  // +0x1C
 		core::IRefCount* unknown28;
+
+	public:
+		int Unknown108B9FB0();
+		int Unknown108BA0A0();
 	};
 }
 

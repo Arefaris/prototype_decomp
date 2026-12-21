@@ -634,4 +634,10 @@ namespace pure3d
 		unknown114 = other.unknown114;
 		return *this;
 	}
+
+	// FUNCTION: ENGINE 0x10707450
+	int Mesh::Unknown10707450()
+	{
+		return *(int*)((char*)this + 0x1C);
+	}
 }

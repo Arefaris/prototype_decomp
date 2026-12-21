@@ -201,6 +201,10 @@ namespace proto
 		fight::BranchWatch watch;  // +0x40C
 		container::ArrayCDynamic<int, 80> list418;  // +0x418
 		int unknown55C;
+
+	public:
+		void Unknown103CA6D0(int a0, int a1);
+		void Unknown103CA6E0(int a0);
 	};
 }
 

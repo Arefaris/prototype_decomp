@@ -70,6 +70,10 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<DriftTrack> link;  // +0x20
+
+			public:
+				int Unknown100B8950();
+				int Unknown100B8960();
 			};
 
 			// ---- actions end

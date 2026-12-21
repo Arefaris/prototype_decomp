@@ -78,6 +78,10 @@ namespace proto
 
 				core::Link<SetVisibilityTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
+
+			public:
+				int Unknown1010EBE0();
+				int Unknown1010EBF0();
 			};
 
 			// ---- actions end

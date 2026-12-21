@@ -80,6 +80,10 @@ namespace proto
 				bool active;  // +0x3C
 				unsigned char unknown3D[0x3];
 				fight::Sequencer sequencer;  // +0x40
+
+			public:
+				int Unknown101E86E0();
+				int Unknown101E86F0();
 			};
 
 			// ---- actions end

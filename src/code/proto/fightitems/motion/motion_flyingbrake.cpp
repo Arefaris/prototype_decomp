@@ -249,6 +249,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<FlyingBrakeTrack>;
 			template class fight::TrackFactoryTemplate<FlyingBrakeTrack>;
 			template class fight::TrackFactoryCasterTemplate<FlyingBrakeTrack>;
+
+			// FUNCTION: ENGINE 0x100BE300
+			int FlyingBrakeAction::Unknown100BE300()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BE310
+			int FlyingBrakeAction::Unknown100BE310()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

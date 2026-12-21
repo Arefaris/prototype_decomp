@@ -35,6 +35,10 @@ namespace proto
 		unsigned char unknown68[0xcc - 0x68];
 		// Read by VehicleCamera's vftable slot 4 (0x10354B60); meaning unknown, name is a guess
 		bool unknownCC;
+
+	public:
+		void Unknown10351170(int a0);
+		void Unknown10351180(int a0);
 	};
 
 	class VehicleCamera : public GameCamera

@@ -70,6 +70,10 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<CameraHintTrack> link;  // +0x20
+
+			public:
+				int Unknown10358D20();
+				int Unknown10358D30();
 			};
 
 			// ---- actions end

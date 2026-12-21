@@ -365,6 +365,9 @@ namespace audio
 		void* mixEvents;  // 0x158
 		unsigned int numberOfMixEvents;  // 0x15C
 		WAVEFORMAT waveFormat;  // 0x160
+
+	public:
+		int Unknown10ABA6A0();
 	};
 
 	// The interface the DirectSound driver implements besides the driver base (at 0x7C of the object; RTTI:

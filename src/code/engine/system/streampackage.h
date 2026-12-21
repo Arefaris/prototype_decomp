@@ -414,6 +414,10 @@ namespace engine
 			int unknown14;
 			int unknown18;
 			bool unknown1C;
+
+		public:
+			int Unknown108A60B0();
+			int Unknown108A60C0();
 		};
 
 		class ClientLoading : public StreamPackageState

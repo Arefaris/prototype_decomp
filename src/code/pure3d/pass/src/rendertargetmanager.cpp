@@ -663,6 +663,18 @@ namespace pure3d
 	void Unknown1073B190()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1073A760
+	int RenderTargetManager::Unknown1073A760()
+	{
+		return *(int*)((char*)this + 0x50);
+	}
+
+	// FUNCTION: ENGINE 0x1073A770
+	int RenderTargetManager::Unknown1073A770()
+	{
+		return *(int*)((char*)this + 0x54);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

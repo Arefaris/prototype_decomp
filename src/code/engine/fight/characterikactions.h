@@ -73,6 +73,10 @@ namespace engine
 		choreo::RootDriver* driver;  // +0x2C
 		math::Vector velocity;  // +0x30
 		bool landed;  // +0x3C
+
+	public:
+		int Unknown10931620();
+		int Unknown10931630();
 	};
 }
 

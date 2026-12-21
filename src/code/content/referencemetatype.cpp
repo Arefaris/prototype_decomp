@@ -371,4 +371,9 @@ namespace content
 	void Unknown105FF360()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105FF2C0
+	void ReferenceMetaType::Unknown105FF2C0(int a0, int a1)
+	{
+	}
 }

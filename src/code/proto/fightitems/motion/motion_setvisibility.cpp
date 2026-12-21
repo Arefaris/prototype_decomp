@@ -193,6 +193,18 @@ namespace proto
 			template class fight::PropertyBool<SetVisibilityTrack>;
 			template class fight::TrackFactoryTemplate<SetVisibilityTrack>;
 			template class fight::TrackFactoryCasterTemplate<SetVisibilityTrack>;
+
+			// FUNCTION: ENGINE 0x1010EBE0
+			int SetVisibilityAction::Unknown1010EBE0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1010EBF0
+			int SetVisibilityAction::Unknown1010EBF0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

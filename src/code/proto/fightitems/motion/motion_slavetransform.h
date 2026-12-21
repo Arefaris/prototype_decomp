@@ -73,6 +73,10 @@ namespace proto
 				core::Link<SlaveTransformTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				engine::GameObjectHandle master;  // +0x2C
+
+			public:
+				int Unknown10115D70();
+				int Unknown10115D80();
 			};
 
 			// ---- actions end

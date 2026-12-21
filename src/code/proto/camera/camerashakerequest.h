@@ -78,6 +78,9 @@ namespace proto
 			core::Link<CameraShakeRequestTrack> link;  // +0x1C
 			math::Vector position;  // +0x28
 			float unknown34;
+
+		public:
+			int Unknown10359310();
 		};
 		// ---- actions end
 	}

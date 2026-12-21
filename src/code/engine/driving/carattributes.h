@@ -90,6 +90,9 @@ namespace engine
 
 			const float* knots;  // +0x0
 			float values[5];  // +0x4
+
+		public:
+			void* Unknown109346A0();
 		};
 
 		// How a car's suspension pushes back (struct in the RTTI of its reflection helpers; 0x40 bytes). The graph

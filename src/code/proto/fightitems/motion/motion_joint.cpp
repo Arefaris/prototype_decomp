@@ -300,6 +300,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<JointTrack>;
 			template class fight::TrackFactoryTemplate<JointTrack>;
 			template class fight::TrackFactoryCasterTemplate<JointTrack>;
+
+			// FUNCTION: ENGINE 0x100DBCF0
+			int JointAction::Unknown100DBCF0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100DBD00
+			int JointAction::Unknown100DBD00()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

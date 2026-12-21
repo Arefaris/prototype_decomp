@@ -139,6 +139,18 @@ namespace proto
 			template class fight::PropertyEnumConstList<CameraHintTrack>;
 			template class fight::TrackFactoryTemplate<CameraHintTrack>;
 			template class fight::TrackFactoryCasterTemplate<CameraHintTrack>;
+
+			// FUNCTION: ENGINE 0x10358D20
+			int CameraHintAction::Unknown10358D20()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10358D30
+			int CameraHintAction::Unknown10358D30()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

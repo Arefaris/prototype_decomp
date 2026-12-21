@@ -97,6 +97,29 @@ namespace engine
 		return new ScenarioStringAction(this, handle);
 	}
 
+	// FUNCTION: ENGINE 0x108A8410
+	int PlaybackAction::Unknown108A8410()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108A8420
+	int PlaybackAction::Unknown108A8420()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108A8FA0
+	int ScenarioStringAction::Unknown108A8FA0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108A8FB0
+	int ScenarioStringAction::Unknown108A8FB0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

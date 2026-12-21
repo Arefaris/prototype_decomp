@@ -157,6 +157,18 @@ namespace proto
 			template class fight::PropertyVector<CameraResetTrack>;
 			template class fight::TrackFactoryTemplate<CameraResetTrack>;
 			template class fight::TrackFactoryCasterTemplate<CameraResetTrack>;
+
+			// FUNCTION: ENGINE 0x10358FC0
+			int CameraResetAction::Unknown10358FC0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10358FD0
+			int CameraResetAction::Unknown10358FD0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

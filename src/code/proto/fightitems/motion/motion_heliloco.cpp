@@ -410,6 +410,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<HeliLocoTrack>;
 			template class fight::TrackFactoryTemplate<HeliLocoTrack>;
 			template class fight::TrackFactoryCasterTemplate<HeliLocoTrack>;
+
+			// FUNCTION: ENGINE 0x100D2CF0
+			int HeliLocoAction::Unknown100D2CF0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100D2D00
+			int HeliLocoAction::Unknown100D2D00()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

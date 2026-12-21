@@ -31,6 +31,9 @@ namespace om
 		unsigned int bufferStart;  // 0x18: the position of the target the buffer starts at
 		unsigned int position;  // 0x1C
 		bool flag;  // 0x20
+
+	public:
+		int Unknown105E3EE0();
 	};
 }
 

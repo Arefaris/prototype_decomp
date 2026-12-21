@@ -307,6 +307,12 @@ namespace proto
 
 				core::Link<DetectTrack> link;  // +0x9C
 				core::IRefCount* effect;  // +0xA8
+
+			public:
+				float Unknown100B2320();
+				float Unknown100B2330();
+				int Unknown100B2420();
+				int Unknown100B2430();
 			};
 
 

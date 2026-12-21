@@ -232,6 +232,18 @@ namespace proto
 			template class fight::PropertyColour<EffectChameleonicSkinTrack>;
 			template class fight::TrackFactoryTemplate<EffectChameleonicSkinTrack>;
 			template class fight::TrackFactoryCasterTemplate<EffectChameleonicSkinTrack>;
+
+			// FUNCTION: ENGINE 0x100BA990
+			int EffectChameleonicSkinAction::Unknown100BA990()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BA9A0
+			int EffectChameleonicSkinAction::Unknown100BA9A0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

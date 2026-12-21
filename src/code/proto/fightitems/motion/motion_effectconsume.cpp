@@ -303,6 +303,18 @@ namespace proto
 			template class fight::PropertyVector<EffectConsumeTrack>;
 			template class fight::TrackFactoryTemplate<EffectConsumeTrack>;
 			template class fight::TrackFactoryCasterTemplate<EffectConsumeTrack>;
+
+			// FUNCTION: ENGINE 0x100BAFC0
+			int EffectConsumeAction::Unknown100BAFC0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BAFD0
+			int EffectConsumeAction::Unknown100BAFD0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

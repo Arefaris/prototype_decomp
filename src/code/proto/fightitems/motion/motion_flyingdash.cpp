@@ -260,6 +260,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<FlyingDashTrack>;
 			template class fight::TrackFactoryTemplate<FlyingDashTrack>;
 			template class fight::TrackFactoryCasterTemplate<FlyingDashTrack>;
+
+			// FUNCTION: ENGINE 0x100BEC00
+			int FlyingDashAction::Unknown100BEC00()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BEC10
+			int FlyingDashAction::Unknown100BEC10()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -314,6 +314,42 @@ namespace engine
 	{
 		return new TimeDilationAction(this);
 	}
+
+	// FUNCTION: ENGINE 0x108F2130
+	int CameraClipPlaneAction::Unknown108F2130()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F2140
+	int CameraClipPlaneAction::Unknown108F2140()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F24D0
+	int CameraAnimationAction::Unknown108F24D0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F24E0
+	int CameraAnimationAction::Unknown108F24E0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F29F0
+	int TimeDilationAction::Unknown108F29F0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F2A00
+	int TimeDilationAction::Unknown108F2A00()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

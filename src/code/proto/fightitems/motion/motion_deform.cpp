@@ -183,6 +183,12 @@ namespace proto
 			template class fight::PropertyVector<DeformTrack>;
 			template class fight::TrackFactoryTemplate<DeformTrack>;
 			template class fight::TrackFactoryCasterTemplate<DeformTrack>;
+
+			// FUNCTION: ENGINE 0x100B1210
+			int DeformAction::Unknown100B1210()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

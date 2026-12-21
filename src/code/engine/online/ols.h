@@ -80,6 +80,9 @@ namespace engine
 		virtual ~OLSProfileStorageMessage()
 		{
 		}
+
+	public:
+		int Unknown1088ACD0();
 	};
 
 	// Tells that a profile was picked (type 0, id 6 and 7; the inline constructor is the engine's, the deleting destructor is

@@ -205,6 +205,30 @@ namespace music
 		second.valid = true;
 		second.parameters = parameters;
 	}
+
+	// FUNCTION: ENGINE 0x105F9A20
+	int CellPlayer::Unknown105F9A20()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105F9A30
+	int CellPlayer::Unknown105F9A30()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x105F9A40
+	int CellPlayer::Unknown105F9A40()
+	{
+		return *(int*)((char*)this + 0x10);
+	}
+
+	// FUNCTION: ENGINE 0x105F9A50
+	int CellPlayer::Unknown105F9A50()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 namespace om

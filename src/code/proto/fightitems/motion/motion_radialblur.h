@@ -136,6 +136,9 @@ namespace proto
 					int attachSpace;  // +0x98
 					bool inGameCameraOnly;  // +0x9C
 					unsigned char unknown9D[0x3];
+
+			public:
+				int Unknown101040A0();
 			};
 
 			extern fight::Property** gRadialBlurTrackProperties;

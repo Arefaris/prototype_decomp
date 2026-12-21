@@ -56,6 +56,10 @@ namespace engine
 
 		GameObjectHandle target;  // +0x1C
 		core::Link<SimpleMessageTrack> link;  // +0x20
+
+	public:
+		int Unknown108ED190();
+		int Unknown108ED1A0();
 	};
 
 	// RTTI: engine::SetRotationAttributeAction (9 vftable slots, size 0x2C)
@@ -116,6 +120,10 @@ namespace engine
 		choreo::Driver* driver;  // +0x38
 		float unknown3c;
 		int unknown40;
+
+	public:
+		int Unknown108EDCC0();
+		int Unknown108EDCD0();
 	};
 }
 

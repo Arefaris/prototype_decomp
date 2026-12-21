@@ -260,6 +260,30 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new PuppetAnimationAction(listener, this, handle);
 	}
+
+	// FUNCTION: ENGINE 0x108ED190
+	int SimpleMessageAction::Unknown108ED190()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108ED1A0
+	int SimpleMessageAction::Unknown108ED1A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EDCC0
+	int PuppetAnimationAction::Unknown108EDCC0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EDCD0
+	int PuppetAnimationAction::Unknown108EDCD0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

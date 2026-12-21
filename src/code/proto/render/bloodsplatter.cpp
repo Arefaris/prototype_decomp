@@ -73,6 +73,36 @@ namespace proto
 	}
 
 	int BloodSplatter::sCount = 0;
+
+	// FUNCTION: ENGINE 0x102CC110
+	void* BloodSplatterState::Unknown102CC110()
+	{
+		return (void*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x102CC120
+	void* BloodSplatterState::Unknown102CC120()
+	{
+		return (void*)((char*)this + 0x24);
+	}
+
+	// FUNCTION: ENGINE 0x102CC130
+	float BloodSplatterState::Unknown102CC130()
+	{
+		return *(float*)((char*)this + 0x2C);
+	}
+
+	// FUNCTION: ENGINE 0x102CC140
+	float BloodSplatterState::Unknown102CC140()
+	{
+		return *(float*)((char*)this + 0x30);
+	}
+
+	// FUNCTION: ENGINE 0x102CC150
+	float BloodSplatterState::Unknown102CC150()
+	{
+		return *(float*)((char*)this + 0x38);
+	}
 }
 
 namespace pure3d

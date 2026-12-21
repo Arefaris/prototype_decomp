@@ -36,6 +36,12 @@ namespace engine
 		const char* GetPlatformType();
 		// 0x108E1C40: fe_ReleaseAssert, a report that stays in the final build
 		void ReleaseAssert(bool ok, const char* message);
+
+	public:
+		void Unknown108E1BF0(int a0);
+		void Unknown108E1C00(int a0);
+		void Unknown108E1C20(int a0, int a1);
+		void Unknown108E1C30(int a0, int a1);
 	};
 }
 

@@ -129,6 +129,10 @@ namespace proto
 					bool abortWhenInterrupted;  // +0xAC
 					bool falloff;  // +0xAD
 					unsigned char unknownAE[0x2];
+
+			public:
+				void Unknown100C1160(int a0);
+				int Unknown100C1170();
 			};
 
 			extern fight::Property** gFXLight_PointTrackProperties;

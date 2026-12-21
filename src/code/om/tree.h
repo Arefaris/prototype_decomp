@@ -130,6 +130,9 @@ namespace om
 
 		TreeNode* root;
 		TreeNode nil;
+
+	public:
+		void Unknown105B5DC0(int a0);
 	};
 }
 

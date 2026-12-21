@@ -163,6 +163,9 @@ namespace proto
 					int priority;  // +0x9C
 					bool debugDraw;  // +0xA0
 					unsigned char unknownA1[0x7];
+
+			public:
+				void* Unknown100D68E0();
 			};
 
 			extern fight::Property** gHunterShortRangeLocoTrackProperties;

@@ -295,6 +295,9 @@ namespace audio
 		{
 			gEventQueue->Free(block, 8);
 		}
+
+	public:
+		unsigned short Unknown105BAA80();
 	};
 
 	// The part every event of a template instance shares: the queue's memory and the player the handle names

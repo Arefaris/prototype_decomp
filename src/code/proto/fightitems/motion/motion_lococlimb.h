@@ -96,6 +96,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 				choreo::Driver* driver;  // +0x2C
 				unsigned char unknown30[0x10];
+
+			public:
+				int Unknown100E5110();
+				int Unknown100E5120();
 			};
 
 			// ---- actions end

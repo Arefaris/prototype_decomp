@@ -175,6 +175,12 @@ namespace proto
 		template class fight::PropertyEnumConstList<CameraShakeRequestTrack>;
 		template class fight::TrackFactoryTemplate<CameraShakeRequestTrack>;
 		template class fight::TrackFactoryCasterTemplate<CameraShakeRequestTrack>;
+
+		// FUNCTION: ENGINE 0x10359310
+		int CameraShakeRequestAction::Unknown10359310()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
 	}
 }
 

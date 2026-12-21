@@ -117,6 +117,10 @@ namespace proto
 				int request;  // +0x2C
 				float elapsed;  // +0x30
 				float fadeInTime;  // +0x34
+
+			public:
+				int Unknown10116320();
+				int Unknown10116330();
 			};
 
 			// ---- actions end

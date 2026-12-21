@@ -338,6 +338,9 @@ namespace proto
 		int unknown60C;
 		int unknown610;
 		bool unknown614;
+
+	public:
+		float Unknown10409F80();
 	};
 
 	// 0x11267760

@@ -80,6 +80,12 @@ namespace music
 		int unknownC;
 		Cue** cue;  // 0x10
 		int unknown14;
+
+	public:
+		int Unknown105F9A20();
+		int Unknown105F9A30();
+		int Unknown105F9A40();
+		int Unknown105F9A50();
 	};
 
 	// 0x105E3790 (name guessed): makes the reflection of the player

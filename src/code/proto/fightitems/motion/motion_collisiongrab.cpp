@@ -520,6 +520,18 @@ namespace proto
 			void Unknown1014AC40()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x100A7160
+			int CollisionGrabAction::Unknown100A7160()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100A7170
+			int CollisionGrabAction::Unknown100A7170()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

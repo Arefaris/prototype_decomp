@@ -138,6 +138,11 @@ namespace proto
 				int second;  // +0x58
 				float elapsed;  // +0x5C
 				fight::BranchWatch started;  // +0x60
+
+			public:
+				int Unknown102063F0();
+				int Unknown10206450();
+				int Unknown102064B0();
 			};
 			// RTTI: proto::fightitems::ai::DelayedSequenceAction (9 vftable slots, 0x44 bytes)
 			class DelayedSequenceAction : public fight::Action

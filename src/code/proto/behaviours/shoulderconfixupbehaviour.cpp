@@ -329,3 +329,17 @@ namespace proto
 // FUNCTION: ENGINE 0x10077810
 // FUNCTION: ENGINE 0x1005DDC0
 // FUNCTION: ENGINE 0x1006A1F0
+
+
+namespace content
+{
+	// FUNCTION: ENGINE 0x10076660
+	void LoadObject::Unknown10076660(int a0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10076830
+	void MetaLoadObject::Unknown10076830(int a0)
+	{
+	}
+}

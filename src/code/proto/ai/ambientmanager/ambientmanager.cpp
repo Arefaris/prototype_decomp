@@ -194,6 +194,12 @@ namespace proto
 	void Unknown1040BE90()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10409F80
+	float AmbientManager::Unknown10409F80()
+	{
+		return *(float*)((char*)this + 0x5FC);
+	}
 }
 
 namespace proto

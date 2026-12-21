@@ -460,6 +460,11 @@ namespace proto
 	void Unknown10078AD0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10078B50
+	void TunnelingBehaviour::Unknown10078B50(int a0)
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

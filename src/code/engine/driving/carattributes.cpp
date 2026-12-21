@@ -397,6 +397,12 @@ namespace engine
 			sList.count = 23;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x109346A0
+		void* GraphCurve::Unknown109346A0()
+		{
+			return (void*)((char*)this + 0x4);
+		}
 	}
 }
 

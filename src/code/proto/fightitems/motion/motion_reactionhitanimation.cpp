@@ -281,6 +281,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<ReactionHitAnimationTrack>;
 			template class fight::TrackFactoryTemplate<ReactionHitAnimationTrack>;
 			template class fight::TrackFactoryCasterTemplate<ReactionHitAnimationTrack>;
+
+			// FUNCTION: ENGINE 0x1010D040
+			int ReactionHitAnimationAction::Unknown1010D040()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1010D050
+			int ReactionHitAnimationAction::Unknown1010D050()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

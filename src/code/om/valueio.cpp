@@ -1187,6 +1187,18 @@ namespace om
 		return stream->Write(data, size);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105B7B70
+	void StreamBuffer::Unknown105B7B70(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x4) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x105B7B80
+	unsigned char StreamBuffer::Unknown105B7B80()
+	{
+		return *(unsigned char*)((char*)this + 0x4);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

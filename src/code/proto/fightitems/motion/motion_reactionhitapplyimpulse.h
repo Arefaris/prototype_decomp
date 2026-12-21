@@ -63,6 +63,10 @@ namespace proto
 
 				core::IRefCount* event;  // +0x1C
 				core::Link<ReactionHitApplyImpulseTrack> link;  // +0x20
+
+			public:
+				int Unknown1010D710();
+				int Unknown1010D720();
 			};
 
 			// ---- actions end

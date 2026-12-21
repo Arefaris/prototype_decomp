@@ -129,6 +129,10 @@ namespace proto
 
 				core::IRefCount* event;  // +0x1C
 				core::Link<ReactionHitPushbackAddTrack> link;  // +0x20
+
+			public:
+				int Unknown1010DEB0();
+				int Unknown1010DEC0();
 			};
 
 			// ---- actions end

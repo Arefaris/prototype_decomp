@@ -243,6 +243,9 @@ namespace proto
 		fight::Name targetGrabSlot;  // +0x38
 		float timeBegin;  // +0x40
 		int priority;  // +0x44
+
+	public:
+		void* Unknown105632A0();
 	};
 
 	extern fight::Property** gWOIPlayReactionTrackProperties;

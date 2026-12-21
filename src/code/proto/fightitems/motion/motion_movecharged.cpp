@@ -304,6 +304,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<MoveChargedTrack>;
 			template class fight::TrackFactoryTemplate<MoveChargedTrack>;
 			template class fight::TrackFactoryCasterTemplate<MoveChargedTrack>;
+
+			// FUNCTION: ENGINE 0x100F6050
+			int MoveChargedAction::Unknown100F6050()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100F6060
+			int MoveChargedAction::Unknown100F6060()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

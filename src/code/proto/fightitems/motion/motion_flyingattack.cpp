@@ -353,6 +353,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<FlyingAttackTrack>;
 			template class fight::TrackFactoryTemplate<FlyingAttackTrack>;
 			template class fight::TrackFactoryCasterTemplate<FlyingAttackTrack>;
+
+			// FUNCTION: ENGINE 0x100BD4E0
+			int FlyingAttackAction::Unknown100BD4E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BD4F0
+			int FlyingAttackAction::Unknown100BD4F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

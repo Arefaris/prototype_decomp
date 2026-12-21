@@ -116,6 +116,12 @@ namespace proto
 			template class fight::PropertyBool<IntersectionPropertiesCondition>;
 			template class fight::ConditionFactoryTemplate<IntersectionPropertiesCondition>;
 			template class fight::ConditionFactoryCasterTemplate<IntersectionPropertiesCondition>;
+
+			// FUNCTION: ENGINE 0x100DB7F0
+			int IntersectionPropertiesCondition::Unknown100DB7F0()
+			{
+				return *(int*)((char*)this + 0x4);
+			}
 		}
 	}
 }

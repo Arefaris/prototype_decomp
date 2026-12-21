@@ -215,6 +215,36 @@ namespace engine
 	{
 		return new DialogueAction(this, GetObjectHandle(owner), owner);
 	}
+
+	// FUNCTION: ENGINE 0x108A85C0
+	int DialogueTrack::Unknown108A85C0()
+	{
+		return *(int*)((char*)this + 0x18);
+	}
+
+	// FUNCTION: ENGINE 0x108A85D0
+	int DialogueTrack::Unknown108A85D0()
+	{
+		return *(int*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x108A8650
+	int DialogueTrack::Unknown108A8650()
+	{
+		return *(int*)((char*)this + 0x28);
+	}
+
+	// FUNCTION: ENGINE 0x108A8670
+	int DialogueTrack::Unknown108A8670()
+	{
+		return *(int*)((char*)this + 0x2C);
+	}
+
+	// FUNCTION: ENGINE 0x108A8690
+	unsigned char DialogueTrack::Unknown108A8690()
+	{
+		return *(unsigned char*)((char*)this + 0x31);
+	}
 }
 
 // Kept copies (template instances and compiler-generated functions of this unit):

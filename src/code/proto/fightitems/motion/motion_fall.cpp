@@ -387,6 +387,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<FallTrack>;
 			template class fight::TrackFactoryTemplate<FallTrack>;
 			template class fight::TrackFactoryCasterTemplate<FallTrack>;
+
+			// FUNCTION: ENGINE 0x100BC300
+			int FallAction::Unknown100BC300()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100BC310
+			int FallAction::Unknown100BC310()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

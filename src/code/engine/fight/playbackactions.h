@@ -35,6 +35,10 @@ namespace engine
 		GameObjectHandle target;  // +0x1C
 		core::Link<PlaybackTrack> link;  // +0x20
 		core::IRefCount* unknown2c;  // +0x2C
+
+	public:
+		int Unknown108A8410();
+		int Unknown108A8420();
 	};
 
 	// RTTI: engine::ScenarioStringAction (9 vftable slots, size 0x2C)
@@ -51,6 +55,10 @@ namespace engine
 
 		GameObjectHandle target;  // +0x1C
 		core::Link<ScenarioStringTrack> link;  // +0x20
+
+	public:
+		int Unknown108A8FA0();
+		int Unknown108A8FB0();
 	};
 
 }

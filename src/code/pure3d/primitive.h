@@ -485,6 +485,9 @@ namespace pure3d
 		math::Vector mPosition;
 		math::Vector unknown1C;
 		unsigned char mInverse[0x40];
+
+	public:
+		unsigned char Unknown1072EB60();
 	};
 
 	struct JointChannels;
@@ -752,6 +755,9 @@ namespace pure3d
 		int mWeightCount;
 		float* mWeights;
 		unsigned char unknown4C[4];
+
+	public:
+		int Unknown10734570();
 	};
 
 	// RTTI: pure3d::CompDrawVisibilityAnimationController (27 slots, vftable 0x10E5D744, 0x60 bytes; the same
@@ -1061,6 +1067,9 @@ namespace pure3d
 	private:
 		// 0x10707BB0: takes the primitive's flags from the shader's (name guess)
 		void SetFlagsFromShader();
+
+	public:
+		int Unknown10707450();
 	};
 
 	// Particle system parameter names (globals of the particle module at 0x1127F0B8 - 0x1127F338; set up from
@@ -2401,6 +2410,14 @@ namespace pure3d
 		int unknown4C8;
 		int unknown4CC;
 		int unknown4D0;
+
+	public:
+		unsigned char Unknown106E9930();
+		void Unknown10709C30(int a0);
+		int Unknown10709DB0(int a0);
+		int Unknown10709DC0(int a0);
+		int Unknown10709DD0(int a0);
+		int Unknown10709DE0(int a0);
 	};
 }
 

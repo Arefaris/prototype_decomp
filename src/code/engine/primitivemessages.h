@@ -59,6 +59,13 @@ namespace engine
 		float relativeSpeed;  // +0x14
 		int cycleMode;  // +0x18
 		int numCycles;  // +0x1C
+
+	public:
+		float Unknown108EED00();
+		float Unknown108EED10();
+		float Unknown108EED20();
+		int Unknown108EED30();
+		int Unknown108EED40();
 	};
 }
 

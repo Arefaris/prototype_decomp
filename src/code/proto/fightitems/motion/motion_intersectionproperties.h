@@ -42,6 +42,9 @@ namespace proto
 					int colliderBits;  // +0x10
 					bool match;  // +0x14
 					unsigned char unknown15[0x3];
+
+			public:
+				int Unknown100DB7F0();
 			};
 
 			extern fight::Property** gIntersectionPropertiesConditionProperties;

@@ -78,6 +78,24 @@ namespace engine
 			samples[i].time.Set(1, 0);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x108FEAC0
+	int VariableSimRate::Unknown108FEAC0()
+	{
+		return *(int*)((char*)this + 0x4);
+	}
+
+	// FUNCTION: ENGINE 0x108FEAD0
+	void VariableSimRate::Unknown108FEAD0(int a0)
+	{
+		*(int*)((char*)this + 0x8) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x108FEAE0
+	int VariableSimRate::Unknown108FEAE0()
+	{
+		return *(int*)((char*)this + 0xC);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

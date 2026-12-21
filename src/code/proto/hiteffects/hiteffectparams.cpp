@@ -248,6 +248,12 @@ namespace proto
 		{
 			return unknown70;
 		}
+
+		// FUNCTION: ENGINE 0x104FB880
+		void* HitEffectParams::Unknown104FB880()
+		{
+			return (void*)((char*)this + 0x98);
+		}
 	}
 }
 

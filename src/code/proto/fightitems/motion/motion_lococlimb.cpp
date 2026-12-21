@@ -282,6 +282,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<LocoClimbTrack>;
 			template class fight::TrackFactoryTemplate<LocoClimbTrack>;
 			template class fight::TrackFactoryCasterTemplate<LocoClimbTrack>;
+
+			// FUNCTION: ENGINE 0x100E5110
+			int LocoClimbAction::Unknown100E5110()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100E5120
+			int LocoClimbAction::Unknown100E5120()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -26,6 +26,10 @@ namespace om
 
 		Stream* stream;
 		bool swap;
+
+	public:
+		void Unknown105B7B70(unsigned char a0);
+		unsigned char Unknown105B7B80();
 	};
 
 	// What a binary stream knows about the objects it makes (four words, all the address 0x105BFF30 answers; names

@@ -452,6 +452,10 @@ namespace content
 
 		bool flag8;
 		bool flag9;
+
+	public:
+		unsigned char Unknown105FCDA0();
+		unsigned char Unknown105FCDB0();
 	};
 
 	// 0x10604360

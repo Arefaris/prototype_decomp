@@ -606,6 +606,30 @@ namespace proto
 			template class fight::PropertyIntConstRange<WallJumpUpTrack>;
 			template class fight::TrackFactoryTemplate<WallJumpUpTrack>;
 			template class fight::TrackFactoryCasterTemplate<WallJumpUpTrack>;
+
+			// FUNCTION: ENGINE 0x1012D170
+			int WallJumpAction::Unknown1012D170()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1012D180
+			int WallJumpAction::Unknown1012D180()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1012D1E0
+			int WallJumpAction::Unknown1012D1E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1012D1F0
+			int WallJumpAction::Unknown1012D1F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

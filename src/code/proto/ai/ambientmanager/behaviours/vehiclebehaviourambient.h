@@ -555,6 +555,10 @@ namespace proto
 		unsigned char unknown18C[0x198 - 0x18c];
 		float unknown198;          // +0x198: the distance to the next path node less one (0x104482B0)
 		float unknown19C;          // +0x19c
+
+	public:
+		unsigned char Unknown10445610();
+		unsigned char Unknown10445630();
 	};
 }
 

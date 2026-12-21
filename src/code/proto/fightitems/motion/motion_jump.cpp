@@ -458,6 +458,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<JumpTrack>;
 			template class fight::TrackFactoryTemplate<JumpTrack>;
 			template class fight::TrackFactoryCasterTemplate<JumpTrack>;
+
+			// FUNCTION: ENGINE 0x100DF4D0
+			int JumpAction::Unknown100DF4D0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100DF4E0
+			int JumpAction::Unknown100DF4E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -72,6 +72,10 @@ namespace proto
 
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<CameraResetTrack> link;  // +0x20
+
+			public:
+				int Unknown10358FC0();
+				int Unknown10358FD0();
 			};
 
 			// ---- actions end

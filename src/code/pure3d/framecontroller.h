@@ -148,6 +148,9 @@ namespace pure3d
 		bool forward;       // +0x24
 		unsigned char unknown25[3];
 		Animation* animation; // +0x28
+
+	public:
+		float Unknown10777580();
 	};
 
 	// The base of the pose, light and camera controllers: up to five animations, the last one fading in

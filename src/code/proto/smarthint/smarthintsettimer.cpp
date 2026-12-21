@@ -147,6 +147,18 @@ namespace proto
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x1059EA20
+	int SmartHintSetTimerAction::Unknown1059EA20()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x1059EA30
+	int SmartHintSetTimerAction::Unknown1059EA30()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

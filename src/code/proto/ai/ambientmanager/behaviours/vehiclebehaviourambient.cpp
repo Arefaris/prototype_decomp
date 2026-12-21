@@ -1877,6 +1877,18 @@ namespace proto
 		return -1.0f;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10445610
+	unsigned char VehicleBehaviourAmbient::Unknown10445610()
+	{
+		return *(unsigned char*)((char*)this + 0xE8);
+	}
+
+	// FUNCTION: ENGINE 0x10445630
+	unsigned char VehicleBehaviourAmbient::Unknown10445630()
+	{
+		return *(unsigned char*)((char*)this + 0xD8);
+	}
 }
 
 namespace proto

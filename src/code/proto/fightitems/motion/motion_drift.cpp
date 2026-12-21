@@ -152,7 +152,25 @@ namespace proto
 			template class fight::PropertyFloatConstRange<DriftTrack>;
 			template class fight::TrackFactoryTemplate<DriftTrack>;
 			template class fight::TrackFactoryCasterTemplate<DriftTrack>;
+
+			// FUNCTION: ENGINE 0x100B8950
+			int DriftAction::Unknown100B8950()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100B8960
+			int DriftAction::Unknown100B8960()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
+	}
+
+	// FUNCTION: ENGINE 0x100B8720
+	int DriftEnableMessage::Unknown100B8720()
+	{
+		return *(int*)((char*)this + 0x0);
 	}
 }
 

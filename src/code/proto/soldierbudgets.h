@@ -77,6 +77,10 @@ namespace proto
 		int unknown90;  // +0x90
 		unsigned char unknown94[4];
 		CharacterBudgetPolicyList* policies;  // +0x98
+
+	public:
+		int Unknown10385D80();
+		void Unknown10385D90(int a0);
 	};
 }
 

@@ -64,6 +64,9 @@ namespace proto
 					float scaleX;  // +0x3C
 					float scaleY;  // +0x40
 					float timeBegin;  // +0x44
+
+			public:
+				void* Unknown100B0770();
 			};
 
 			extern fight::Property** gDecalTrackProperties;

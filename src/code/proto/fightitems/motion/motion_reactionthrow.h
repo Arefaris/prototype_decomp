@@ -127,6 +127,10 @@ namespace proto
 					int priority;  // +0x98
 					bool usePuppet;  // +0x9C
 					unsigned char unknown9D[0x3];
+
+			public:
+				float Unknown101098C0();
+				void* Unknown10109940();
 			};
 
 			extern fight::Property** gReactionThrowTrackProperties;

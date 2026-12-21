@@ -708,6 +708,18 @@ namespace proto
 			template class fight::PropertyName<DramaticCameraTrack>;
 			template class fight::TrackFactoryTemplate<DramaticCameraTrack>;
 			template class fight::TrackFactoryCasterTemplate<DramaticCameraTrack>;
+
+			// FUNCTION: ENGINE 0x103598D0
+			int DramaticCameraAction::Unknown103598D0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x103598E0
+			int DramaticCameraAction::Unknown103598E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

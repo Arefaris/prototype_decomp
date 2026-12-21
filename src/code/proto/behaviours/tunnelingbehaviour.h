@@ -89,6 +89,9 @@ namespace proto
 		bool locked;  // +0x4C
 		float timer;  // +0x50
 		math::Vector unknown54;
+
+	public:
+		void Unknown10078B50(int a0);
 	};
 
 }

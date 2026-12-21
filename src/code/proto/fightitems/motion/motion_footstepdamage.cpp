@@ -261,6 +261,18 @@ namespace proto
 			template class fight::PropertyEnumConstList<FootstepDamageTrack>;
 			template class fight::TrackFactoryTemplate<FootstepDamageTrack>;
 			template class fight::TrackFactoryCasterTemplate<FootstepDamageTrack>;
+
+			// FUNCTION: ENGINE 0x100C0050
+			int FootstepDamageAction::Unknown100C0050()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100C0060
+			int FootstepDamageAction::Unknown100C0060()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

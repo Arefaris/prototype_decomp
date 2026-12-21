@@ -4539,6 +4539,18 @@ namespace proto
 			template class fight::PropertyNameList<GrabSlotEnableStuckTestTrack>;
 			template class fight::TrackFactoryTemplate<GrabSlotEnableStuckTestTrack>;
 			template class fight::TrackFactoryCasterTemplate<GrabSlotEnableStuckTestTrack>;
+
+			// FUNCTION: ENGINE 0x100C48B0
+			void* GrabGrabTargetTrack::Unknown100C48B0()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x100C48C0
+			void* GrabGrabTargetTrack::Unknown100C48C0()
+			{
+				return (void*)((char*)this + 0x34);
+			}
 		}
 	}
 }

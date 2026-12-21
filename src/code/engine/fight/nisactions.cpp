@@ -175,6 +175,30 @@ namespace engine
 	{
 		return new SetObjectLightGroupAction(this, object);
 	}
+
+	// FUNCTION: ENGINE 0x108EF820
+	int NISExecuteAction::Unknown108EF820()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EF830
+	int NISExecuteAction::Unknown108EF830()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EFB40
+	int SubTitleAction::Unknown108EFB40()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108EFB50
+	int SubTitleAction::Unknown108EFB50()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

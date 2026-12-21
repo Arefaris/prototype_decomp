@@ -100,6 +100,10 @@ namespace proto
 				choreo::Driver* driver;  // +0x2C
 				unsigned char unknown30[0x38];
 				float unknown68;  // +0x68
+
+			public:
+				int Unknown100DBCF0();
+				int Unknown100DBD00();
 			};
 
 			// ---- actions end

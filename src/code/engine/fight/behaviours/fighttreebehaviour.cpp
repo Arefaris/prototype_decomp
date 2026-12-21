@@ -212,6 +212,12 @@ namespace engine
 	void Unknown10863990()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x108639D0
+	int FightTreeBehaviour::Unknown108639D0()
+	{
+		return *(int*)((char*)this + 0x8);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

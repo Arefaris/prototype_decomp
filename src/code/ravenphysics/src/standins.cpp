@@ -1943,4 +1943,22 @@ namespace ravenphysics
 	{
 		return 1024;
 	}
+
+	// FUNCTION: ENGINE 0x10684FC0
+	int Block10684FA0::Unknown10684FC0()
+	{
+		return (*(int*)((char*)this + 0x8) - *(int*)((char*)this + 0x0)) >> 3;
+	}
+
+	// FUNCTION: ENGINE 0x1069EAC0
+	unsigned char Block1069EA60::Unknown1069EAC0()
+	{
+		return *(unsigned char*)((char*)this + 0x5C);
+	}
+
+	// FUNCTION: ENGINE 0x1069EAD0
+	void Block1069EA60::Unknown1069EAD0(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x5C) = a0;
+	}
 }

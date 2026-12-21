@@ -221,6 +221,12 @@ namespace proto
 			template class fight::PropertyVector<DecalTrack>;
 			template class fight::TrackFactoryTemplate<DecalTrack>;
 			template class fight::TrackFactoryCasterTemplate<DecalTrack>;
+
+			// FUNCTION: ENGINE 0x100B0770
+			void* DecalTrack::Unknown100B0770()
+			{
+				return (void*)((char*)this + 0x10);
+			}
 		}
 	}
 }

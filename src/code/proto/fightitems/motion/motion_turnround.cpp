@@ -198,6 +198,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<TurnRoundTrack>;
 			template class fight::TrackFactoryTemplate<TurnRoundTrack>;
 			template class fight::TrackFactoryCasterTemplate<TurnRoundTrack>;
+
+			// FUNCTION: ENGINE 0x101236E0
+			int TurnRoundAction::Unknown101236E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101236F0
+			int TurnRoundAction::Unknown101236F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

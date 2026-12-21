@@ -158,6 +158,9 @@ namespace engine
 			int slot;
 			PlayerInfo* input;
 			int unknown2C4;
+
+		public:
+			unsigned char Unknown107DF450();
 		};
 
 		// The slot table base (another unit): slots of {player id, PlayerInput}
@@ -356,6 +359,9 @@ namespace engine
 			unsigned int selected;  // +0x2C
 			unsigned int secondary;  // +0x30
 			bool unknown34;
+
+		public:
+			int Unknown108A0BA0();
 		};
 
 		// RTTI: PlayerInfoFactoryInterface (2 slots, no virtual destructor) and PlayerInfoFactory (slots 0 and 1 in

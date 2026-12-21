@@ -1334,6 +1334,12 @@ namespace proto
 			template class fight::PropertyFloatConstRange<HunterLandedTrack>;
 			template class fight::TrackFactoryTemplate<HunterLandedTrack>;
 			template class fight::TrackFactoryCasterTemplate<HunterLandedTrack>;
+
+			// FUNCTION: ENGINE 0x100D68E0
+			void* HunterShortRangeLocoTrack::Unknown100D68E0()
+			{
+				return (void*)((char*)this + 0x10);
+			}
 		}
 	}
 }

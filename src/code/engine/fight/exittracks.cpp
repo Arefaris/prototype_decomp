@@ -206,6 +206,17 @@ namespace engine
 
 	template class fight::PropertyName<PrintMessageCondition>;
 
+	// FUNCTION: ENGINE 0x108B6F90
+	int MessageCondition::Unknown108B6F90()
+	{
+		return *(int*)((char*)this + 0xC);
+	}
+
+	// FUNCTION: ENGINE 0x108B70F0
+	void* PrintMessageCondition::Unknown108B70F0()
+	{
+		return (void*)((char*)this + 0x10);
+	}
 }
 
 // Kept copies (template instances and compiler-generated functions of this unit):

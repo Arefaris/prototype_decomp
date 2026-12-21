@@ -106,6 +106,9 @@ namespace proto
 		core::IRefCount* source;
 		int unknown4;
 		content::ObjectName name;
+
+	public:
+		int Unknown102D9090();
 	};
 
 	typedef container::ArrayDynamic<LODRenderData, container::AllocatorNew> LODRenderDataArray;

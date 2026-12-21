@@ -99,6 +99,10 @@ namespace proto
 				engine::HandleBase unknown30;  // +0x30
 				float unknown34;  // +0x34
 				float unknown38;  // +0x38
+
+			public:
+				int Unknown100BF590();
+				int Unknown100BF5A0();
 			};
 
 			// ---- actions end

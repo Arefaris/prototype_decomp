@@ -128,6 +128,18 @@ namespace proto
 			template class fight::PropertyFloatConstRange<CheckBodyTrack>;
 			template class fight::TrackFactoryTemplate<CheckBodyTrack>;
 			template class fight::TrackFactoryCasterTemplate<CheckBodyTrack>;
+
+			// FUNCTION: ENGINE 0x101DFB60
+			int CheckBodyAction::Unknown101DFB60()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101DFB70
+			int CheckBodyAction::Unknown101DFB70()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -90,6 +90,9 @@ namespace engine
 			int scriptLength;  // +0x1C
 			// The reference of the compiled function
 			int function;  // +0x20
+
+		public:
+			void Unknown10808970(int a0);
 		};
 
 		extern fight::Property** gLuaTrackProperties;
@@ -149,6 +152,9 @@ namespace engine
 			char* script;  // +0xC
 			int scriptLength;  // +0x10
 			int function;  // +0x14
+
+		public:
+			void Unknown10809640(int a0);
 		};
 
 		extern fight::Property** gLuaConditionProperties;

@@ -28,6 +28,10 @@ namespace engine
 		core::Link<NISExecuteTrack> link;  // +0x1C
 		GameObjectHandle target;  // +0x28
 		core::IRefCount* owner;  // +0x2C
+
+	public:
+		int Unknown108EF820();
+		int Unknown108EF830();
 	};
 
 	// RTTI: engine::SubTitleAction (9 vftable slots, size 0x2C): shows the track's subtitle
@@ -45,6 +49,10 @@ namespace engine
 
 		core::Link<SubTitleTrack> link;  // +0x1C
 		int subtitle;  // +0x28
+
+	public:
+		int Unknown108EFB40();
+		int Unknown108EFB50();
 	};
 
 	// RTTI: engine::SetObjectLightGroupAction (9 vftable slots, size 0x2C): puts an object in the track's light group

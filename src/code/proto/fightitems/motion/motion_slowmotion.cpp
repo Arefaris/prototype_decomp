@@ -230,6 +230,18 @@ namespace proto
 			template class fight::PropertyBool<SlowMotionTrack>;
 			template class fight::TrackFactoryTemplate<SlowMotionTrack>;
 			template class fight::TrackFactoryCasterTemplate<SlowMotionTrack>;
+
+			// FUNCTION: ENGINE 0x10116320
+			int SlowMotionAction::Unknown10116320()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10116330
+			int SlowMotionAction::Unknown10116330()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

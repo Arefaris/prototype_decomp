@@ -150,6 +150,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x1C
 				core::Link<ScriptedCameraTrack> link;  // +0x20
 				int cameraIndex;  // +0x2C
+
+			public:
+				int Unknown1035A750();
+				int Unknown1035A760();
 			};
 
 			// ---- actions end

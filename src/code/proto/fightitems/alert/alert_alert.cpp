@@ -3150,6 +3150,18 @@ namespace proto
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10105A30
+	int SetMilitaryRadioedDisguiseMsg::Unknown10105A30()
+	{
+		return *(int*)((char*)this + 0x20);
+	}
+
+	// FUNCTION: ENGINE 0x10105AD0
+	int SetMilitaryRadioedDisguiseMsg::Unknown10105AD0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 namespace proto

@@ -26,6 +26,16 @@ namespace engine
 	{
 		fight::Property** gLuaTrackProperties;
 		fight::Property** gLuaConditionProperties;
+
+		// FUNCTION: ENGINE 0x10808970
+		void LuaTrack::Unknown10808970(int a0)
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10809640
+		void LuaCondition::Unknown10809640(int a0)
+		{
+		}
 	}
 
 	// ---- the script hook -----------------------------------------------------------------------------------------

@@ -73,6 +73,10 @@ namespace proto
 				bool unknown38;  // +0x38
 				unsigned char unknown39[0x3];
 				float unknown3C;  // +0x3C
+
+			public:
+				int Unknown101DFB60();
+				int Unknown101DFB70();
 			};
 
 			// ---- actions end

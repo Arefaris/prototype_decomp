@@ -549,6 +549,30 @@ namespace proto
 			template class fight::PropertyIntConstRange<ThrowTrack>;
 			template class fight::TrackFactoryTemplate<ThrowTrack>;
 			template class fight::TrackFactoryCasterTemplate<ThrowTrack>;
+
+			// FUNCTION: ENGINE 0x1011FE10
+			int ThrowAction::Unknown1011FE10()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1011FE20
+			int ThrowAction::Unknown1011FE20()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1011FE80
+			int ThrowAction::Unknown1011FE80()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1011FE90
+			int ThrowAction::Unknown1011FE90()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

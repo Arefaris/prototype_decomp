@@ -259,6 +259,18 @@ namespace engine
 			}
 			return true;
 		}
+
+		// FUNCTION: ENGINE 0x108A60B0
+		int Loading::Unknown108A60B0()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
+
+		// FUNCTION: ENGINE 0x108A60C0
+		int Loading::Unknown108A60C0()
+		{
+			return *(int*)((char*)this + 0x4);
+		}
 	}
 }
 

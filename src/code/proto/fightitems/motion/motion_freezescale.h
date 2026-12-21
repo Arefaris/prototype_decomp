@@ -81,6 +81,10 @@ namespace proto
 				engine::GameObjectHandle target;  // +0x28
 				choreo::Driver* driver;  // +0x2C
 				core::IRefCount* pose;  // +0x30
+
+			public:
+				int Unknown100C0840();
+				int Unknown100C0850();
 			};
 
 			// ---- actions end

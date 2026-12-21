@@ -117,6 +117,42 @@ namespace engine
 	{
 		return new EffectLODBiasAction(this, owner);
 	}
+
+	// FUNCTION: ENGINE 0x108B95E0
+	int EffectLODDisableAction::Unknown108B95E0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108B96F0
+	int EffectLODDisableAction::Unknown108B96F0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108B98D0
+	int EffectLODSwitchAction::Unknown108B98D0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108B9A00
+	int EffectLODSwitchAction::Unknown108B9A00()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108B9FB0
+	int EffectLODBiasAction::Unknown108B9FB0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108BA0A0
+	int EffectLODBiasAction::Unknown108BA0A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

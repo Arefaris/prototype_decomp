@@ -96,6 +96,10 @@ namespace proto
 				math::Vector unknown30;  // +0x30
 				math::Vector unknown3C;  // +0x3C
 				float unknown48;  // +0x48
+
+			public:
+				int Unknown100BE300();
+				int Unknown100BE310();
 			};
 
 			// ---- actions end

@@ -271,6 +271,12 @@ namespace engine
 	{
 		LoadUserSearch(kind, "");
 	}
+
+	// FUNCTION: ENGINE 0x108E9CF0
+	int OLSFriend::Unknown108E9CF0()
+	{
+		return *(int*)((char*)this + 0x10);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

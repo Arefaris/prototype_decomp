@@ -619,6 +619,16 @@ done:
 	void Unknown103CC210()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x103CA6D0
+	void DisguiseBehaviour::Unknown103CA6D0(int a0, int a1)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103CA6E0
+	void DisguiseBehaviour::Unknown103CA6E0(int a0)
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

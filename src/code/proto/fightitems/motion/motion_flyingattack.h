@@ -122,6 +122,10 @@ namespace proto
 				float unknown44;  // +0x44
 				float unknown48;  // +0x48
 				float unknown4C;  // +0x4C
+
+			public:
+				int Unknown100BD4E0();
+				int Unknown100BD4F0();
 			};
 
 			// ---- actions end

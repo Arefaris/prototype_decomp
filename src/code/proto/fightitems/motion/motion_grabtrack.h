@@ -995,6 +995,10 @@ namespace proto
 					float timeBegin;  // +0xA4
 					float timeEnd;  // +0xA8
 					int interruptPriority;  // +0xAC
+
+			public:
+				void* Unknown100C48B0();
+				void* Unknown100C48C0();
 			};
 
 			extern fight::Property** gGrabGrabTargetTrackProperties;

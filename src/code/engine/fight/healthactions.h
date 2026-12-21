@@ -22,6 +22,10 @@ namespace engine
 
 		GameObjectHandle target;  // +0x1C
 		core::Link<HealthTrack> link;  // +0x20
+
+	public:
+		int Unknown108BA670();
+		int Unknown108BA680();
 	};
 
 }

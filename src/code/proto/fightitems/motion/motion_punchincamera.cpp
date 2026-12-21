@@ -234,6 +234,18 @@ namespace proto
 			template class fight::PropertyVector<PunchinCameraTrack>;
 			template class fight::TrackFactoryTemplate<PunchinCameraTrack>;
 			template class fight::TrackFactoryCasterTemplate<PunchinCameraTrack>;
+
+			// FUNCTION: ENGINE 0x1035A2D0
+			int PunchinCameraAction::Unknown1035A2D0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1035A2E0
+			int PunchinCameraAction::Unknown1035A2E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

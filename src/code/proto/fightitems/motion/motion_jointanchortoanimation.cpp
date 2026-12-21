@@ -208,6 +208,18 @@ namespace proto
 			template class fight::PropertyIntConstRange<JointAnchorToAnimationTrack>;
 			template class fight::TrackFactoryTemplate<JointAnchorToAnimationTrack>;
 			template class fight::TrackFactoryCasterTemplate<JointAnchorToAnimationTrack>;
+
+			// FUNCTION: ENGINE 0x100DC870
+			int JointAnchorToAnimationAction::Unknown100DC870()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100DC880
+			int JointAnchorToAnimationAction::Unknown100DC880()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

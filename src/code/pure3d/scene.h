@@ -109,6 +109,10 @@ namespace pure3d
 		unsigned char unknown119[3];
 		// The batches of the parts a shadow pass draws (room for as many as a pass finds)
 		const void* batches[0x15B9];
+
+	public:
+		void Unknown10710B20(unsigned char a0);
+		void Unknown10710B30(int a0);
 	};
 }
 

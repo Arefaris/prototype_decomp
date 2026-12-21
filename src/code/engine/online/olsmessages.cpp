@@ -30,6 +30,12 @@ namespace engine
 	void Unknown1088AD10()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1088ACD0
+	int OLSProfileStorageMessage::Unknown1088ACD0()
+	{
+		return *(unsigned short*)((char*)this + 0x8);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

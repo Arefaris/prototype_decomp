@@ -36,6 +36,13 @@ namespace proto
 		float fadeOut;  // +0x34
 		float remaining;  // +0x38
 		float fadeIn;  // +0x3C
+
+	public:
+		void* Unknown102CC110();
+		void* Unknown102CC120();
+		float Unknown102CC130();
+		float Unknown102CC140();
+		float Unknown102CC150();
 	};
 
 	class BloodSplatter : public pure3d::Primitive

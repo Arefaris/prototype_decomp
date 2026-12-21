@@ -199,4 +199,10 @@ namespace proto
 		maxPatrols = count;
 		patrolCount = count;
 	}
+
+	// FUNCTION: ENGINE 0x10428B80
+	void PatrolManager::Unknown10428B80(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x10) = a0;
+	}
 }

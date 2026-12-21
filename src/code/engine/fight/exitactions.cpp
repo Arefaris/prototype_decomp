@@ -37,6 +37,18 @@ namespace engine
 	{
 		return new ExitAction(listener, this, (int)effect, owner);
 	}
+
+	// FUNCTION: ENGINE 0x108F4530
+	int ExitAction::Unknown108F4530()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x108F4540
+	int ExitAction::Unknown108F4540()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

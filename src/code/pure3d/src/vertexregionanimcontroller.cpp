@@ -305,6 +305,12 @@ namespace pure3d
 	void Unknown1072EF10()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1072EB60
+	unsigned char VertexDeformRegion::Unknown1072EB60()
+	{
+		return *(unsigned char*)((char*)this + 0xC);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

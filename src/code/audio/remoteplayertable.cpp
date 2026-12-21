@@ -35,6 +35,12 @@ namespace audio
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105BAA80
+	unsigned short RemotePlayerEvent_FreePlayer::Unknown105BAA80()
+	{
+		return *(unsigned short*)((char*)this + 0x4);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
