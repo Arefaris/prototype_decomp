@@ -15,26 +15,26 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       ██████████░░░░░░░░░░░░░░░░░░░░  33.203 %
-Functions  ██████████████████░░░░░░░░░░░░  59.279 %  (83196 / 140347)
-  audio      1469 functions matched, 50,460 bytes
-  choreo      653 functions matched, 34,968 bytes
-  compress     54 functions matched, 1,663 bytes
-  container    66 functions matched, 4,368 bytes
-  content     618 functions matched, 28,827 bytes
+Code       ██████████░░░░░░░░░░░░░░░░░░░░  33.318 %
+Functions  ██████████████████░░░░░░░░░░░░  59.486 %  (83487 / 140347)
+  audio      1383 functions matched, 47,576 bytes
+  choreo      642 functions matched, 34,651 bytes
+  compress     48 functions matched, 1,519 bytes
+  container    61 functions matched, 4,169 bytes
+  content     592 functions matched, 28,050 bytes
   core       1853 functions matched, 85,665 bytes
   crypto       72 functions matched, 21,170 bytes
-  engine    18000 functions matched, 714,346 bytes
-  gfx         207 functions matched, 4,465 bytes
+  engine    18029 functions matched, 715,373 bytes
+  gfx         294 functions matched, 6,194 bytes
   lua         597 functions matched, 59,347 bytes
   math        212 functions matched, 25,809 bytes
-  mgraph     9736 functions matched, 360,756 bytes
-  music      1585 functions matched, 51,951 bytes
-  om         1593 functions matched, 60,964 bytes
-  proto     38638 functions matched, 1,407,362 bytes
-  pure3d     5277 functions matched, 227,456 bytes
-  ravenphysics  2508 functions matched, 95,404 bytes
-  scaleformp3d    74 functions matched, 2,749 bytes
+  mgraph     9835 functions matched, 364,441 bytes
+  music      1598 functions matched, 52,391 bytes
+  om         1647 functions matched, 62,322 bytes
+  proto     38685 functions matched, 1,409,844 bytes
+  pure3d     5321 functions matched, 229,025 bytes
+  ravenphysics  2548 functions matched, 98,589 bytes
+  scaleformp3d    86 functions matched, 2,823 bytes
 ```
 
 Updated 2026-12-21 by `ninja progress`; details in [docs/progress.md](docs/progress.md).

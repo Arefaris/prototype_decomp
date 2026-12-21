@@ -22,12 +22,6 @@ template void std::_Pop_heap<ravenphysics::Endpoint*, int, ravenphysics::Endpoin
 // FUNCTION: ENGINE 0x106B6FD0
 template void std::_Pop_heap<ravenphysics::SortEntry*, int, ravenphysics::SortEntry>(ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry, int*);
 
-// FUNCTION: ENGINE 0x106B6EF0
-template ravenphysics::SortEntry* stdext::unchecked_copy_backward<ravenphysics::SortEntry*, ravenphysics::SortEntry*>(ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry*);
-
-// FUNCTION: ENGINE 0x106B6FD0
-template void std::_Pop_heap<ravenphysics::SortEntry*, int, ravenphysics::SortEntry>(ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry, int*);
-
 // FUNCTION: ENGINE 0x106B7590
 template void std::_Median<ravenphysics::Endpoint*>(ravenphysics::Endpoint*, ravenphysics::Endpoint*, ravenphysics::Endpoint*);
 
@@ -49,17 +43,11 @@ template std::pair<ravenphysics::SortEntry*, ravenphysics::SortEntry*> std::_Ung
 // FUNCTION: ENGINE 0x106B82E0
 template void std::make_heap<ravenphysics::SortEntry*>(ravenphysics::SortEntry*, ravenphysics::SortEntry*);
 
-// FUNCTION: ENGINE 0x106B82E0
-template void std::make_heap<ravenphysics::SortEntry*>(ravenphysics::SortEntry*, ravenphysics::SortEntry*);
-
 // FUNCTION: ENGINE 0x106B86C0
 template void std::_Insertion_sort1<ravenphysics::SortEntry*, ravenphysics::SortEntry>(ravenphysics::SortEntry*, ravenphysics::SortEntry*, ravenphysics::SortEntry*);
 
 // FUNCTION: ENGINE 0x106B87B0
 template void std::pop_heap<ravenphysics::Endpoint*>(ravenphysics::Endpoint*, ravenphysics::Endpoint*);
-
-// FUNCTION: ENGINE 0x106B87F0
-template void std::pop_heap<ravenphysics::SortEntry*>(ravenphysics::SortEntry*, ravenphysics::SortEntry*);
 
 // FUNCTION: ENGINE 0x106B87F0
 template void std::pop_heap<ravenphysics::SortEntry*>(ravenphysics::SortEntry*, ravenphysics::SortEntry*);

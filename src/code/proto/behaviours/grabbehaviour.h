@@ -144,6 +144,10 @@ namespace proto
 		explicit GrabSelectionBehaviour(engine::GameObject* newOwner);
 		// 0x102CA590 (the deleting destructor is 0x102CAA40)
 		virtual ~GrabSelectionBehaviour();
+		// 0x102CA350: the base's
+		virtual void Slot1();
+		// 0x102CBB30
+		virtual void OnMessage(engine::Message* message);
 		// vftable slot 4 (0x102CA360): the timer runs out, then the behaviour stops being updated
 		virtual void Update(float dt, unsigned short mask);
 		// 0x102CA3B0: forgets the object picked
