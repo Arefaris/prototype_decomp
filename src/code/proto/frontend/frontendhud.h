@@ -12,6 +12,17 @@ namespace proto
 	public:
 		// 0x104B94D0 (name unknown): takes the marker of the object (the handle in its saved form) out, giving it an icon type
 		void Unknown104B94D0(engine::LuaGOH handle, int iconType);
+
+		// 0x104B57D0: the look of the marker of an object (name guess)
+		void Unknown104B57D0(engine::LuaGOH handle, int kind);
+		// 0x104B5790: its size (name guess)
+		void Unknown104B5790(engine::LuaGOH handle, float width, float height);
+
+		unsigned char unknown0[0x24];
+		float width;  // +0x24
+		float height;  // +0x28
+		unsigned char unknown2C[4];
+		int kind;  // +0x30
 	};
 
 	class FrontEndHud

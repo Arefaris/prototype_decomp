@@ -1,6 +1,7 @@
 // The unit of the marker manager (0x104B56A0 - 0x104BA3C0): the out-of-line copies of the marker messages' members. The
 // file name is a guess.
 #include "code/proto/frontend/markermessages.h"
+#include "code/proto/frontend/frontendhud.h"
 
 namespace proto
 {
@@ -15,6 +16,19 @@ namespace proto
 		delete new GetMarkerCallerTypeMessage;
 	}
 #pragma inline_depth()
+
+	// FUNCTION: ENGINE 0x104B5790
+	void MarkerList::Unknown104B5790(engine::LuaGOH handle, float newWidth, float newHeight)
+	{
+		width = newWidth;
+		height = newHeight;
+	}
+
+	// FUNCTION: ENGINE 0x104B57D0
+	void MarkerList::Unknown104B57D0(engine::LuaGOH handle, int newKind)
+	{
+		kind = newKind;
+	}
 
 	// FUNCTION: ENGINE 0x104B5D10
 	void Unknown104B5D10()
