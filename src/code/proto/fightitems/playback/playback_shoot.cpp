@@ -208,6 +208,26 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10258100
+			ShootAction::~ShootAction()
+			{
+				core::SafeReleaseRef(ownerRef);
+			}
+
+			// FUNCTION: ENGINE 0x10258340
+			ShootAction::ShootAction(ShootTrack* newTrack, fight::Track* listener, core::IRefCount* owner)
+				: fight::Action(0xE00), link(newTrack), ownerRef(0), hasShot(false)
+			{
+				target = engine::GetObjectHandle(owner);
+				engine::AssignRefCounted(&ownerRef, owner);
+			}
+
+			// FUNCTION: ENGINE 0x10258720
+			fight::Action* ShootTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new ShootAction(this, listener, owner);
+			}
+
 			// ---- actions end
 			template class fight::PropertyBool<WasShotByPlayerCondition>;
 			template class fight::ConditionFactoryTemplate<WasShotByPlayerCondition>;
@@ -252,3 +272,4 @@ namespace proto
 // FUNCTION: ENGINE 0x1025C5A0
 // FUNCTION: ENGINE 0x1025C5C0
 // FUNCTION: ENGINE 0x1025C610
+// FUNCTION: ENGINE 0x102583E0

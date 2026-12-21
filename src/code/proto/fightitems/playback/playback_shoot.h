@@ -8,6 +8,7 @@
 #include "code/proto/fightitems/scenario/scenariodata.h"
 #include "code/proto/fightitems/ai/aidata.h"
 #include "code/proto/fightitems/playback/playbackdata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -90,6 +91,21 @@ namespace proto
 			void RegisterShootTrackFactory(fight::TrackRegistry* registry, const char* name);
 
 			// ---- actions begin
+
+			// RTTI: proto::fightitems::playback::ShootAction (9 vftable slots, 0x34 bytes)
+			class ShootAction : public fight::Action
+			{
+			public:
+				// 0x10258340
+				ShootAction(ShootTrack* newTrack, fight::Track* listener, core::IRefCount* owner);
+				// 0x10258100
+				virtual ~ShootAction();
+
+				core::Link<ShootTrack> link;     // +0x1C
+				core::IRefCount* ownerRef;       // +0x28
+				engine::GameObjectHandle target; // +0x2C
+				bool hasShot;                    // +0x30
+			};
 
 			// ---- actions end
 		}
