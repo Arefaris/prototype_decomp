@@ -3,6 +3,7 @@
     python -m unittest discover tests
 """
 
+import json
 import pathlib
 import struct
 import sys
@@ -17,6 +18,7 @@ from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 import autokept  # noqa: E402
 import autoclone  # noqa: E402
+import autocluster  # noqa: E402
 import autoname  # noqa: E402
 import autopermute  # noqa: E402
 import autosynth  # noqa: E402
@@ -755,6 +757,94 @@ class AutoCloneTest(unittest.TestCase):
 			objPath = pathlib.Path(td) / "probe.obj"
 			writer.write(objPath)
 			self.assertEqual(autoclone.findProbeComdat(objcmp.Coff(objPath)), "?Probe@__AutoProbe@@QAEXXZ")
+
+
+class AutoClusterTest(unittest.TestCase):
+	def testScopeComponentsOfQualifiedAndTemplateNames(self):
+		if sys.platform != "win32":
+			self.skipTest("scopeComponents undecorates with dbghelp")
+		self.assertEqual(autocluster.scopeComponents("?InvSqrt@math@@YAMM@Z"), ["math"])
+		self.assertEqual(autocluster.scopeComponents(
+			"?GetType@?$MetaEnum@W4AudioFileType@audio@@@om@@UAEPBVtype_info@@XZ"), ["om"])
+		# Every plain-identifier scope, the class included: namespaceOf keeps only what the unit opens
+		self.assertEqual(autocluster.scopeComponents(
+			"?Slot5@GrabButtonStruggleAction@motion@fightitems@proto@@UAE_NHM@Z"),
+			["proto", "fightitems", "motion", "GrabButtonStruggleAction"])
+		self.assertEqual(autocluster.scopeComponents("?Get@Inner@Outer@ns@@QAEHXZ"), ["ns", "Outer", "Inner"])
+		# A template instantiation is where the chain stops: nothing nested in it can be a namespace
+		self.assertEqual(autocluster.scopeComponents(
+			"?Invoke@?$MetaMethod1@VFoo@audio@@@om@@QAEXXZ"), ["om"])
+
+	def testNamespaceOfKeepsOnlyChainsTheUnitOpens(self):
+		text = "namespace proto\n{\n\tnamespace motion\n\t{\n\t\tint A() { return 1; }\n\t}\n}\n"
+		self.assertEqual(autocluster.namespaceOf(["proto", "motion"], text), "proto::motion")
+		self.assertEqual(autocluster.namespaceOf(["proto", "fightitems"], text), "proto")
+		self.assertEqual(autocluster.namespaceOf(["audio"], text), "")
+
+	def testInferNamespaceVotesWithNearestNeighbours(self):
+		text = "namespace om\n{\n\tint A() { return 1; }\n}\n\nnamespace audio\n{\n\tint B() { return 2; }\n}\n"
+		names = {0x1000: ["?A@om@@YAHXZ"], 0x1010: ["?B@audio@@YAHXZ"], 0x1020: ["?C@audio@@YAHXZ"]}
+		self.assertEqual(autocluster.inferNamespace(0x1018, [0x1000, 0x1010, 0x1020], names, text), "audio")
+		self.assertEqual(autocluster.inferNamespace(0x900, [0x1000], names, text), "om")
+		# A neighbour whose namespace the unit does not open gives no vote
+		self.assertEqual(autocluster.inferNamespace(0x1018, [0x2000], {0x2000: ["?D@mgraph@@YAHXZ"]}, text), "")
+
+	def testFunctionBlockIsAllmanAndIndented(self):
+		block = autocluster.functionBlock(0x10AB6580, "int", "{ return 0; }", "Unknown10AB6580", indent=1)
+		self.assertEqual(block.splitlines(), [
+			"\t// FUNCTION: ENGINE 0x10AB6580",
+			"\tint Unknown10AB6580()",
+			"\t{",
+			"\t\treturn 0;",
+			"\t}",
+		])
+		empty = autocluster.functionBlock(0x10AB6590, "void", "{}", "Unknown10AB6590")
+		self.assertEqual(empty.splitlines(), ["// FUNCTION: ENGINE 0x10AB6590", "void Unknown10AB6590()", "{", "}"])
+
+	def testRelocationProblemsRejectHardCodedAddresses(self):
+		class FakeCoff:
+			def __init__(self, relocs):
+				self._relocs = relocs
+
+			def relocations(self, symbol):
+				return self._relocs
+
+		# `mov eax, 0x10D902E5; ret`: the engine relocates the word at +1, a literal of ours does not
+		problems = autocluster.relocationProblems(FakeCoff([]), "?f@@YAHXZ", 0x10AB7C20, 6, [0x10AB7C21])
+		self.assertEqual(len(problems), 1)
+		self.assertIn("hard-coded address", problems[0])
+		# `fld dword ptr [__real@...]`: our object relocates the same word, so it is a value we can compare
+		ours = FakeCoff([(2, "__real@00000000", 0x06)])
+		self.assertEqual(autocluster.relocationProblems(ours, "?f@@YAMXZ", 0x104541A0, 10, [0x104541A2]), [])
+		# A relocation outside the function is none of its business
+		self.assertEqual(autocluster.relocationProblems(FakeCoff([]), "?f@@YAXXZ", 0x1000, 4, [0x1004, 0x2000]), [])
+
+	def testLoadCandidatesKeepsOnlyParameterlessProbesOfWantedPatterns(self):
+		report = {"results": [
+			{"status": "exact_bytes_100", "callingConv": "__cdecl", "pattern": "empty_void", "address": "0x10001000",
+				"size": 1, "tag": "sandbox_empty_void", "body": "void __cdecl AutoProbe()\n{}"},
+			{"status": "exact_bytes_100", "callingConv": "__cdecl", "pattern": "const_zero", "address": "0x10001010",
+				"size": 3, "tag": "sandbox_const_zero", "body": "int __cdecl AutoProbe()\n{ return 0; }"},
+			# a probe with parameters: the free-function signature would be a second guess
+			{"status": "exact_bytes_100", "callingConv": "__cdecl", "pattern": "empty_void", "address": "0x10001020",
+				"size": 1, "tag": "x", "body": "void __cdecl AutoProbe(int a0)\n{}"},
+			# a method probe, and a pattern we did not ask for
+			{"status": "exact_bytes_100", "callingConv": "__thiscall", "pattern": "field_get_32",
+				"address": "0x10001030", "size": 4, "tag": "x", "body": "struct __AutoProbe {};"},
+			{"status": "exact_bytes_100", "callingConv": "__cdecl", "pattern": "zero_ctor", "address": "0x10001040",
+				"size": 8, "tag": "x", "body": "void __cdecl AutoProbe()\n{}"},
+			# not verified
+			{"status": "warm_70_99", "callingConv": "__cdecl", "pattern": "empty_void", "address": "0x10001050",
+				"size": 1, "tag": "x", "body": "void __cdecl AutoProbe()\n{}"},
+		]}
+		with tempfile.TemporaryDirectory() as directory:
+			path = pathlib.Path(directory) / "report.json"
+			path.write_text(json.dumps(report), encoding="utf-8")
+			candidates = autocluster.loadCandidates(path, {"empty_void", "const_zero"}, {"__cdecl"})
+		self.assertEqual(sorted(candidates), [0x10001000, 0x10001010])
+		self.assertEqual(candidates[0x10001000]["retType"], "void")
+		self.assertEqual(candidates[0x10001010]["retType"], "int")
+		self.assertEqual(candidates[0x10001010]["body"], "{ return 0; }")
 
 
 if __name__ == "__main__":
