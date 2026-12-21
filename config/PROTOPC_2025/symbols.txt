@@ -116941,3 +116941,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown106EC300@pure3d@@YAXXZ = 0x106EC300 ; function | referred to by particlemanager.cpp (name guess)
 ?Unknown106EC3A0@pure3d@@YAXXZ = 0x106EC3A0 ; function size:0x34 | referred to by particlemanager.cpp (name guess)
 ?Unknown10716AD0@pure3d@@YAXXZ = 0x10716AD0 ; function size:0xE0E | referred to by particlegeneratorupdate.cpp (name guess)
+?Unknown10757B30@LightGroupTable@pure3d@@QAEPAVLightGroup@2@XZ = 0x10757B30 ; function size:0x12 | referred to by light.cpp (name guess)

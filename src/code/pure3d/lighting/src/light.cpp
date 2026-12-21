@@ -5,6 +5,8 @@
 #include "code/pure3d/context.h"
 #include "code/pure3d/light.h"
 #include "code/pure3d/lighting.h"
+#include "code/pure3d/lightgroup.h"
+#include "code/core/strings.h"
 #include "code/pure3d/primitive.h"
 #include "code/pure3d/visibility.h"
 
@@ -967,6 +969,43 @@ namespace pure3d
 			UpdateBounds();
 		}
 		return &bounds;
+	}
+
+	// FUNCTION: ENGINE 0x10758020
+	bool LightGroupTable::Unknown10758020(const core::Name<core::CaseSensitiveKey>* name, Light* light)
+	{
+		LightGroup* group = (LightGroup*)FindGroup(name);
+		if (group == 0)
+		{
+			group = Unknown10757B30();
+			if (group == 0)
+			{
+				return false;
+			}
+			group->SetName(*name);
+		}
+		bool added = group->AddLight(light, false);
+		if (scene->Contains(light))
+		{
+			scene->RemoveLight(light);
+		}
+		return added;
+	}
+
+	// FUNCTION: ENGINE 0x10758090
+	bool LightGroupTable::Unknown10758090(const core::Name<core::CaseSensitiveKey>* name, Light* light)
+	{
+		LightGroup* group = (LightGroup*)FindGroup(name);
+		if (group == 0)
+		{
+			return false;
+		}
+		bool removed = group->RemoveLight(light);
+		if (removed && group->count == 0)
+		{
+			group->SetName(*(const core::Name<core::CaseSensitiveKey>*)core::GetStringHeapCounter1());
+		}
+		return removed;
 	}
 
 	// FUNCTION: ENGINE 0x1075B390
