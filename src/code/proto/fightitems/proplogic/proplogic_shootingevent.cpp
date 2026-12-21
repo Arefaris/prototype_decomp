@@ -86,6 +86,54 @@ namespace proto
 			void Unknown10D82300()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x1025E250
+			void* ShootingEventCondition::Unknown1025E250()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x1025E270
+			void* ShootingEventCondition::Unknown1025E270()
+			{
+				return (void*)((char*)this + 0x34);
+			}
+
+			// FUNCTION: ENGINE 0x1025E2A0
+			void* ShootingEventCondition::Unknown1025E2A0()
+			{
+				return (void*)((char*)this + 0x5C);
+			}
+
+			// FUNCTION: ENGINE 0x1025E330
+			int ShootingEventCondition::Unknown1025E330()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1025E340
+			int ShootingEventCondition::Unknown1025E340()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1025E3F0
+			int ShootingEventCondition::Unknown1025E3F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1025E450
+			int ShootingEventCondition::Unknown1025E450()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x1025E5E0
+			int ShootingEventCondition::Unknown1025E5E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

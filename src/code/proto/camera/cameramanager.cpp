@@ -801,6 +801,12 @@ namespace proto
 	{
 		return 3;
 	}
+
+	// FUNCTION: ENGINE 0x1032BB00
+	int CameraManager::Unknown1032BB00()
+	{
+		return *(int*)((char*)this + 0x34);
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

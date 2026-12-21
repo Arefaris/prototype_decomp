@@ -591,6 +591,12 @@ namespace proto
 		void Unknown105013F0()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x105088A0
+		void* FXLight_PointTrack::Unknown105088A0()
+		{
+			return (void*)((char*)this + 0x58);
+		}
 	}
 }
 

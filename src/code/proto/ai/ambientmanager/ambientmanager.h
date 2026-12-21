@@ -341,6 +341,10 @@ namespace proto
 
 	public:
 		float Unknown10409F80();
+
+	public:
+		void Unknown104099D0(int a0);
+		void* Unknown10409CE0();
 	};
 
 	// 0x11267760

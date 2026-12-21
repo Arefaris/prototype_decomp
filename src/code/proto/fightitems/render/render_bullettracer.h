@@ -111,6 +111,33 @@ namespace proto
 					bool headParameters;  // +0xD8
 					bool tailParameters;  // +0xD9
 					unsigned char unknownDA[0x6];
+
+			public:
+				int Unknown10260880();
+				float Unknown10260890();
+				float Unknown10260B10();
+				float Unknown10260B20();
+				float Unknown10260B30();
+				float Unknown10260B40();
+				int Unknown10260B50();
+				void* Unknown10260B60();
+				int Unknown10260B70();
+				int Unknown10260BA0();
+				float Unknown10260BD0();
+				float Unknown10260BE0();
+				float Unknown10260BF0();
+				float Unknown10260C00();
+				float Unknown10260C10();
+				unsigned char Unknown10260C20();
+				float Unknown10260C50();
+				float Unknown10260C60();
+				float Unknown10260C70();
+				float Unknown10260C80();
+				float Unknown10260C90();
+				int Unknown10260E40();
+				int Unknown10260F00();
+				int Unknown10261010();
+				int Unknown10261020();
 			};
 
 			extern fight::Property** gBulletTracerTrackProperties;

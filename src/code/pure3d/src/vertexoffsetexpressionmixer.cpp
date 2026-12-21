@@ -182,6 +182,18 @@ namespace pure3d
 	void Unknown10730A90()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10730B30
+	int VertexOffsetExpressionMixer::Unknown10730B30()
+	{
+		return (*(int*)((char*)this + 0x30) - *(int*)((char*)this + 0x2C)) >> 4;
+	}
+
+	// FUNCTION: ENGINE 0x10730B50
+	int VertexOffsetExpressionMixer::Unknown10730B50()
+	{
+		return (*(int*)((char*)this + 0x3C) - *(int*)((char*)this + 0x38)) >> 4;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

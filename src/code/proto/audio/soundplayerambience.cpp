@@ -589,6 +589,12 @@ namespace proto
 	void Unknown104A2EC0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104A3420
+	void* SoundPlayerAmbience::Unknown104A3420()
+	{
+		return (void*)((char*)this + 0x2420);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

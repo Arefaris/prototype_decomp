@@ -415,6 +415,10 @@ namespace pure3d
 			MixEntry* capacity;
 		} mMixEntries;
 		bool mChanged;
+
+	public:
+		int Unknown10730B30();
+		int Unknown10730B50();
 	};
 
 	// RTTI: pure3d::ExpressionPose (base RefCounted, vftable 0x10E5D340): the weight of every expression of a face,

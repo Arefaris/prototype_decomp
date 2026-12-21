@@ -1765,6 +1765,96 @@ namespace proto
 			{
 				return *(float*)((char*)this + 0x14);
 			}
+
+			// FUNCTION: ENGINE 0x101104A0
+			unsigned char ShootTrack::Unknown101104A0()
+			{
+				return *(unsigned char*)((char*)this + 0x59);
+			}
+
+			// FUNCTION: ENGINE 0x10111F10
+			int ShootAutoTargetAction::Unknown10111F10()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10111F20
+			int ShootAutoTargetAction::Unknown10111F20()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10111F80
+			int ShootAutoTargetAction::Unknown10111F80()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10111F90
+			int ShootAutoTargetAction::Unknown10111F90()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112010
+			int ShootAutoTargetAction::Unknown10112010()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112020
+			int ShootAutoTargetAction::Unknown10112020()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112080
+			int ShootAutoTargetAction::Unknown10112080()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112090
+			int ShootAutoTargetAction::Unknown10112090()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101120F0
+			int ShootAutoTargetAction::Unknown101120F0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112100
+			int ShootAutoTargetAction::Unknown10112100()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112160
+			int ShootAutoTargetAction::Unknown10112160()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10112170
+			int ShootAutoTargetAction::Unknown10112170()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101121D0
+			int ShootAutoTargetAction::Unknown101121D0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101121E0
+			int ShootAutoTargetAction::Unknown101121E0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

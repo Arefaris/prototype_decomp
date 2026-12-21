@@ -430,6 +430,168 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<TemporaryTargetableTrack>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10098A60
+	float GetTargetableInfoMessage::Unknown10098A60()
+	{
+		return *(float*)((char*)this + 0x38);
+	}
+
+	// FUNCTION: ENGINE 0x10098A70
+	unsigned char GetTargetableInfoMessage::Unknown10098A70()
+	{
+		return *(unsigned char*)((char*)this + 0x53);
+	}
+
+	// FUNCTION: ENGINE 0x10098A80
+	unsigned char GetTargetableInfoMessage::Unknown10098A80()
+	{
+		return *(unsigned char*)((char*)this + 0x52);
+	}
+
+	// FUNCTION: ENGINE 0x10098AB0
+	float GetTargetableInfoMessage::Unknown10098AB0()
+	{
+		return *(float*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x10098AC0
+	float GetTargetableInfoMessage::Unknown10098AC0()
+	{
+		return *(float*)((char*)this + 0x28);
+	}
+
+	// FUNCTION: ENGINE 0x10098AD0
+	unsigned char GetTargetableInfoMessage::Unknown10098AD0()
+	{
+		return *(unsigned char*)((char*)this + 0x50);
+	}
+
+	// FUNCTION: ENGINE 0x10098AE0
+	unsigned char GetTargetableInfoMessage::Unknown10098AE0()
+	{
+		return *(unsigned char*)((char*)this + 0x51);
+	}
+
+	// FUNCTION: ENGINE 0x10098AF0
+	float GetTargetableInfoMessage::Unknown10098AF0()
+	{
+		return *(float*)((char*)this + 0x2C);
+	}
+
+	// FUNCTION: ENGINE 0x10098B00
+	int GetTargetableInfoMessage::Unknown10098B00()
+	{
+		return *(int*)((char*)this + 0x48);
+	}
+
+	// FUNCTION: ENGINE 0x10098B10
+	int GetTargetableInfoMessage::Unknown10098B10()
+	{
+		return *(int*)((char*)this + 0x4C);
+	}
+
+	// FUNCTION: ENGINE 0x10098B20
+	int GetTargetableInfoMessage::Unknown10098B20()
+	{
+		return *(int*)((char*)this + 0x40);
+	}
+
+	// FUNCTION: ENGINE 0x10098B30
+	int GetTargetableInfoMessage::Unknown10098B30()
+	{
+		return *(int*)((char*)this + 0x3C);
+	}
+
+	// FUNCTION: ENGINE 0x10098B40
+	int GetTargetableInfoMessage::Unknown10098B40()
+	{
+		return *(int*)((char*)this + 0x44);
+	}
+
+	// FUNCTION: ENGINE 0x10098B50
+	float GetTargetableInfoMessage::Unknown10098B50()
+	{
+		return *(float*)((char*)this + 0x20);
+	}
+
+	// FUNCTION: ENGINE 0x10098B60
+	float GetTargetableInfoMessage::Unknown10098B60()
+	{
+		return *(float*)((char*)this + 0x24);
+	}
+
+	// FUNCTION: ENGINE 0x10098B90
+	float GetTargetableInfoMessage::Unknown10098B90()
+	{
+		return *(float*)((char*)this + 0x2C);
+	}
+
+	// FUNCTION: ENGINE 0x10098BA0
+	int GetTargetableInfoMessage::Unknown10098BA0()
+	{
+		return *(int*)((char*)this + 0x30);
+	}
+
+	// FUNCTION: ENGINE 0x10098BB0
+	float GetTargetableInfoMessage::Unknown10098BB0()
+	{
+		return *(float*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x10098BC0
+	float GetTargetableInfoMessage::Unknown10098BC0()
+	{
+		return *(float*)((char*)this + 0x20);
+	}
+
+	// FUNCTION: ENGINE 0x10098BD0
+	float GetTargetableInfoMessage::Unknown10098BD0()
+	{
+		return *(float*)((char*)this + 0x40);
+	}
+
+	// FUNCTION: ENGINE 0x10098BE0
+	float GetTargetableInfoMessage::Unknown10098BE0()
+	{
+		return *(float*)((char*)this + 0x3C);
+	}
+
+	// FUNCTION: ENGINE 0x10098C10
+	float GetTargetableInfoMessage::Unknown10098C10()
+	{
+		return *(float*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x10098C20
+	float GetTargetableInfoMessage::Unknown10098C20()
+	{
+		return *(float*)((char*)this + 0x30);
+	}
+
+	// FUNCTION: ENGINE 0x10098C30
+	unsigned char GetTargetableInfoMessage::Unknown10098C30()
+	{
+		return *(unsigned char*)((char*)this + 0x54);
+	}
+
+	// FUNCTION: ENGINE 0x10098C40
+	unsigned char GetTargetableInfoMessage::Unknown10098C40()
+	{
+		return *(unsigned char*)((char*)this + 0x55);
+	}
+
+	// FUNCTION: ENGINE 0x10098C50
+	int GetTargetableInfoMessage::Unknown10098C50()
+	{
+		return *(int*)((char*)this + 0x50);
+	}
+
+	// FUNCTION: ENGINE 0x101097A0
+	void SetTargetClassMessage::Unknown101097A0(int a0)
+	{
+		*(int*)((char*)this + 0x10) = a0;
+	}
 }
 
 namespace proto

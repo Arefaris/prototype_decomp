@@ -474,6 +474,9 @@ namespace proto
 					bool applyOnParent;  // +0x58
 					bool fixedDirection;  // +0x59
 					unsigned char unknown5A[0x6];
+
+			public:
+				unsigned char Unknown101104A0();
 			};
 
 			extern fight::Property** gShootTrackProperties;
@@ -733,6 +736,22 @@ namespace proto
 				float unknown34;  // +0x34
 				bool unknown38;  // +0x38
 				unsigned char unknown39[0x3];
+
+			public:
+				int Unknown10111F10();
+				int Unknown10111F20();
+				int Unknown10111F80();
+				int Unknown10111F90();
+				int Unknown10112010();
+				int Unknown10112020();
+				int Unknown10112080();
+				int Unknown10112090();
+				int Unknown101120F0();
+				int Unknown10112100();
+				int Unknown10112160();
+				int Unknown10112170();
+				int Unknown101121D0();
+				int Unknown101121E0();
 			};
 
 			// RTTI: proto::fightitems::motion::ShootSelectWeaponConfigurationAction (9 vftable slots, 0x2C bytes)

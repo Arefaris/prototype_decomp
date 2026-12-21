@@ -205,6 +205,10 @@ namespace proto
 	public:
 		void Unknown103CA6D0(int a0, int a1);
 		void Unknown103CA6E0(int a0);
+
+	public:
+		void Unknown103CD470(int a0);
+		int Unknown103CD740();
 	};
 }
 

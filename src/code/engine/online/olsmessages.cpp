@@ -46,6 +46,66 @@ namespace engine
 	void Unknown1088AA30()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10886A70
+	int OLSUserMessage::Unknown10886A70()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x10886A80
+	void OLSUserMessage::Unknown10886A80(int a0)
+	{
+		*(int*)((char*)this + 0x0) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x10886A90
+	void* OLSUserMessage::Unknown10886A90()
+	{
+		return (void*)((char*)this + 0x4);
+	}
+
+	// FUNCTION: ENGINE 0x10886AA0
+	void OLSUserMessage::Unknown10886AA0(int a0)
+	{
+		*(int*)((char*)this + 0xC) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x10886AB0
+	void OLSUserMessage::Unknown10886AB0(int a0)
+	{
+		*(int*)((char*)this + 0x10) = a0;
+	}
+
+	// FUNCTION: ENGINE 0x10886AC0
+	int OLSUserMessage::Unknown10886AC0()
+	{
+		return *(int*)((char*)this + 0x10);
+	}
+
+	// FUNCTION: ENGINE 0x10886AD0
+	int OLSUserMessage::Unknown10886AD0()
+	{
+		return *(int*)((char*)this + 0x14);
+	}
+
+	// FUNCTION: ENGINE 0x10886AE0
+	int OLSUserMessage::Unknown10886AE0()
+	{
+		return *(int*)((char*)this + 0x18);
+	}
+
+	// FUNCTION: ENGINE 0x10886AF0
+	int OLSUserMessage::Unknown10886AF0()
+	{
+		return *(int*)((char*)this + 0x1C);
+	}
+
+	// FUNCTION: ENGINE 0x10887D60
+	void OLSGameMessage::Unknown10887D60(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x38) = a0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

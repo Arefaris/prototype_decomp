@@ -68,6 +68,24 @@ namespace proto
 	void Unknown102E5300()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x100811B0
+	int ShaderInputPatchFloat4::Unknown100811B0()
+	{
+		return *(int*)((char*)this + 0xA0);
+	}
+
+	// FUNCTION: ENGINE 0x100811C0
+	int ShaderInputPatchFloat4::Unknown100811C0()
+	{
+		return *(int*)((char*)this + 0x168);
+	}
+
+	// FUNCTION: ENGINE 0x100811D0
+	int ShaderInputPatchFloat4::Unknown100811D0()
+	{
+		return *(int*)((char*)this + 0x1C8);
+	}
 }
 
 namespace content

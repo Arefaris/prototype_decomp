@@ -60,6 +60,15 @@ namespace proto
 					float timeBegin;  // +0x50
 					float timeEnd;  // +0x54
 					float turning;  // +0x58
+
+			public:
+				int Unknown102789C0();
+				float Unknown102789D0();
+				float Unknown102789E0();
+				float Unknown102789F0();
+				float Unknown10278A00();
+				float Unknown10278A10();
+				float Unknown10278A20();
 			};
 
 			extern fight::Property** gFishTailTrackProperties;

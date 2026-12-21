@@ -549,6 +549,11 @@ namespace proto
 		virtual ~FightVariablesMessage()
 		{
 		}
+
+	public:
+		int Unknown10095090();
+		void Unknown100950B0(unsigned char a0);
+		void Unknown100950C0(unsigned char a0);
 	};
 
 	// RTTI: proto::VariableIntMessage: the base of the messages about an integer variable

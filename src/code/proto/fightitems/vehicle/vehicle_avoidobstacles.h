@@ -80,6 +80,9 @@ namespace proto
 				bool unknown40;  // +0x40
 				unsigned char unknown41[0x3];
 				int unknown44;  // +0x44
+
+			public:
+				int Unknown10276830();
 			};
 
 			// ---- actions end

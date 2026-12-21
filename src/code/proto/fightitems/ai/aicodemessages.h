@@ -349,6 +349,34 @@ namespace proto
 		int targetClass;  // +0x10
 		float unknown14;
 		float unknown18;
+
+	public:
+		float Unknown10098A60();
+		unsigned char Unknown10098A70();
+		unsigned char Unknown10098A80();
+		float Unknown10098AB0();
+		float Unknown10098AC0();
+		unsigned char Unknown10098AD0();
+		unsigned char Unknown10098AE0();
+		float Unknown10098AF0();
+		int Unknown10098B00();
+		int Unknown10098B10();
+		int Unknown10098B20();
+		int Unknown10098B30();
+		int Unknown10098B40();
+		float Unknown10098B50();
+		float Unknown10098B60();
+		float Unknown10098B90();
+		int Unknown10098BA0();
+		float Unknown10098BB0();
+		float Unknown10098BC0();
+		float Unknown10098BD0();
+		float Unknown10098BE0();
+		float Unknown10098C10();
+		float Unknown10098C20();
+		unsigned char Unknown10098C30();
+		unsigned char Unknown10098C40();
+		int Unknown10098C50();
 	};
 
 	// RTTI: proto::ThreatMessage: the base of the messages about the threats of an object (message type 0x35)

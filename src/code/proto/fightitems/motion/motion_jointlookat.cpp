@@ -556,6 +556,18 @@ namespace proto
 			template class fight::PropertyBool<JointLookAtTrack>;
 			template class fight::TrackFactoryTemplate<JointLookAtTrack>;
 			template class fight::TrackFactoryCasterTemplate<JointLookAtTrack>;
+
+			// FUNCTION: ENGINE 0x100DDF30
+			int JointLookAtAction::Unknown100DDF30()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x100DDF40
+			int JointLookAtAction::Unknown100DDF40()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

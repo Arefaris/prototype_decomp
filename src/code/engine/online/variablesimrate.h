@@ -59,6 +59,9 @@ namespace engine
 		Sample samples[30];  // +0x10
 		unsigned int next;  // +0x178: the sample that is written next
 		unsigned int count;  // +0x17C: how many of the newest samples the rate is chosen from
+
+	public:
+		void Unknown108FECF0(int a0);
 	};
 }
 

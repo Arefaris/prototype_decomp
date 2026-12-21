@@ -137,6 +137,10 @@ namespace proto
 				float speed;  // +0x68
 				float charge;  // +0x6C
 				bool unknown70;
+
+			public:
+				int Unknown100E1660();
+				int Unknown100E1670();
 			};
 
 			// ---- actions end

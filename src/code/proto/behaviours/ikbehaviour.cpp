@@ -226,6 +226,12 @@ namespace proto
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x100717B0
+	void* IKLimbInfo::Unknown100717B0()
+	{
+		return (void*)((char*)this + 0x4);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -55,4 +55,10 @@ namespace content
 		core::CriticalSectionLeave(gInventoryLock);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10601C40
+	void LoadInventory::Unknown10601C40(unsigned char a0)
+	{
+		*(unsigned char*)((char*)this + 0x9) = a0;
+	}
 }

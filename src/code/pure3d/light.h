@@ -286,6 +286,9 @@ namespace pure3d
 
 	public:
 		float Unknown107584E0(int a0);
+
+	public:
+		int Unknown107562A0();
 	};
 }
 

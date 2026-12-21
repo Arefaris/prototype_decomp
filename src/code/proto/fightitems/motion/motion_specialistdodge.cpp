@@ -198,6 +198,66 @@ namespace proto
 			template class fight::PropertyTrackGroup<SpecialistDodgeTrack>;
 			template class fight::TrackFactoryTemplate<SpecialistDodgeTrack>;
 			template class fight::TrackFactoryCasterTemplate<SpecialistDodgeTrack>;
+
+			// FUNCTION: ENGINE 0x10118A40
+			void* SpecialistDodgeTrack::Unknown10118A40()
+			{
+				return (void*)((char*)this + 0x14);
+			}
+
+			// FUNCTION: ENGINE 0x10118A50
+			void* SpecialistDodgeTrack::Unknown10118A50()
+			{
+				return (void*)((char*)this + 0x18);
+			}
+
+			// FUNCTION: ENGINE 0x10118A60
+			void* SpecialistDodgeTrack::Unknown10118A60()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x10118A80
+			float SpecialistDodgeTrack::Unknown10118A80()
+			{
+				return *(float*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10118AD0
+			int SpecialistDodgeTrack::Unknown10118AD0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10118AE0
+			int SpecialistDodgeTrack::Unknown10118AE0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10118B10
+			void* SpecialistDodgeTrack::Unknown10118B10()
+			{
+				return (void*)((char*)this + 0x4);
+			}
+
+			// FUNCTION: ENGINE 0x10118B50
+			int SpecialistDodgeTrack::Unknown10118B50()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10118E60
+			int SpecialistDodgeTrack::Unknown10118E60()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x10118E70
+			int SpecialistDodgeTrack::Unknown10118E70()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

@@ -129,6 +129,12 @@ namespace proto
 			template class fight::PropertyBool<AvoidObstaclesTrack>;
 			template class fight::TrackFactoryTemplate<AvoidObstaclesTrack>;
 			template class fight::TrackFactoryCasterTemplate<AvoidObstaclesTrack>;
+
+			// FUNCTION: ENGINE 0x10276830
+			int AvoidObstaclesAction::Unknown10276830()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
 		}
 	}
 }

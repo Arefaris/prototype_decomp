@@ -199,6 +199,9 @@ namespace proto
 		int splineKeyIndex;  // +0x74
 		bool unknown78;
 		unsigned char unknown79[3];
+
+	public:
+		int Unknown1032BB00();
 	};
 
 	// 0x1032F5A0 / 0x1032F600: make and free the global

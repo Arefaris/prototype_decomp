@@ -96,6 +96,48 @@ namespace proto
 			template class fight::PropertyFloatConstRange<StateMachineStopTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineStopTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineStopTrack>;
+
+			// FUNCTION: ENGINE 0x101D7F90
+			void* StateMachineStopTrack::Unknown101D7F90()
+			{
+				return (void*)((char*)this + 0x10);
+			}
+
+			// FUNCTION: ENGINE 0x101D7FB0
+			void* StateMachineStopTrack::Unknown101D7FB0()
+			{
+				return (void*)((char*)this + 0x2C);
+			}
+
+			// FUNCTION: ENGINE 0x101D7FD0
+			int StateMachineStopTrack::Unknown101D7FD0()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101D8000
+			int StateMachineStopTrack::Unknown101D8000()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101D8120
+			int StateMachineStopTrack::Unknown101D8120()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101D8130
+			int StateMachineStopTrack::Unknown101D8130()
+			{
+				return *(int*)((char*)this + 0x0);
+			}
+
+			// FUNCTION: ENGINE 0x101D8570
+			void* StateMachineStopTrack::Unknown101D8570()
+			{
+				return (void*)((char*)this + 0x50);
+			}
 		}
 	}
 }

@@ -3560,6 +3560,12 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<DestinationGoToTrack>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x101F60F0
+	int GetSpeedMovementMessage::Unknown101F60F0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 template core::Link<proto::fightitems::ai::SetAvoidanceGapAnywhereTrack>::~Link();

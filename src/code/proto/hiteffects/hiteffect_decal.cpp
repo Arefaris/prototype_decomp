@@ -168,6 +168,12 @@ namespace proto
 		template class fight::PropertyEnumConstList<DecalTrack>;
 		template class fight::TrackFactoryTemplate<DecalTrack>;
 		template class fight::TrackFactoryCasterTemplate<DecalTrack>;
+
+		// FUNCTION: ENGINE 0x104FB8D0
+		int DecalTrack::Unknown104FB8D0()
+		{
+			return *(int*)((char*)this + 0x0);
+		}
 	}
 }
 

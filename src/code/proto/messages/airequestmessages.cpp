@@ -921,3 +921,31 @@ void Unknown1036FCF0()
 void Unknown1037C150()
 {
 }
+
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x1027EDE0
+	void* WorldMsg::Unknown1027EDE0()
+	{
+	return (void*)((char*)this + 0x8);
+	}
+
+	// FUNCTION: ENGINE 0x1027EDF0
+	int WorldMsg::Unknown1027EDF0()
+	{
+		return *(int*)((char*)this + 0x24);
+	}
+
+	// FUNCTION: ENGINE 0x1027EE00
+	int WorldMsg::Unknown1027EE00()
+	{
+		return *(int*)((char*)this + 0x40);
+	}
+
+	// FUNCTION: ENGINE 0x1027EE10
+	void* WorldMsg::Unknown1027EE10()
+	{
+		return (void*)((char*)this + 0x9C);
+	}
+}

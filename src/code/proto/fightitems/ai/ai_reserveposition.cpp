@@ -1353,6 +1353,36 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<ReserveTargetsPositionTrack>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x101E45A0
+	int GetDestinationMessage::Unknown101E45A0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x101E45B0
+	int GetDestinationMessage::Unknown101E45B0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x101E45C0
+	int GetDestinationMessage::Unknown101E45C0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x101E45D0
+	int GetDestinationMessage::Unknown101E45D0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
+
+	// FUNCTION: ENGINE 0x101E45E0
+	int GetDestinationMessage::Unknown101E45E0()
+	{
+		return *(int*)((char*)this + 0x0);
+	}
 }
 
 template core::Link<proto::fightitems::ai::ReservePositionTrack>::~Link();
