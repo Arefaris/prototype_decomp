@@ -116023,3 +116023,9 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown103F2B30@content@@YAPAV?$PrimitiveMetaType@_N@1@PBD@Z = 0x103F2B30 ; function size:0x32 | content::Unknown103F2B30 (name guess)
 ?Unknown103F2B70@content@@YAPAV?$PrimitiveMetaType@M@1@PBD@Z = 0x103F2B70 ; function size:0x32 | content::Unknown103F2B70 (name guess)
 
+??$unchecked_copy_backward@PAUSortEntry@ravenphysics@@PAU12@@stdext@@YAPAUSortEntry@ravenphysics@@PAU12@00@Z = 0x106B6EF0 ; function size:0x3E | unchecked_copy_backward (template instance of the SortEntry sorts; name guess)
+??$_Pop_heap@PAUSortEntry@ravenphysics@@HU12@@std@@YAXPAUSortEntry@ravenphysics@@00U12@PAH@Z = 0x106B6FD0 ; function size:0x32 | _Pop_heap (template instance of the SortEntry sorts; name guess)
+??$make_heap@PAUSortEntry@ravenphysics@@@std@@YAXPAUSortEntry@ravenphysics@@0@Z = 0x106B82E0 ; function size:0x23 | make_heap (template instance of the SortEntry sorts; name guess)
+??$pop_heap@PAUSortEntry@ravenphysics@@@std@@YAXPAUSortEntry@ravenphysics@@0@Z = 0x106B87F0 ; function size:0x42 | pop_heap (template instance of the SortEntry sorts; name guess)
+?Read@?$ArgumentReader@_K@om@@SA_KPAVBinaryStream@2@PAVGarbageList@2@@Z = 0x105EF070 ; function size:0x20 | om::ArgumentReader<unsigned __int64>::Read (template instance)
+??$WriteResult@M@om@@YAXPAVBinaryStream@0@ABM@Z = 0x105EFD50 ; function size:0x18 | om::WriteResult<float> (template instance)
