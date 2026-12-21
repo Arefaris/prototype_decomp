@@ -116314,3 +116314,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?IsDerived@?$BaseClassCasterImpl@VBehaviour@engine@@VLODAIBehaviour@proto@@@content@@UAE_NPAX@Z = 0x10027FC0 ; function | content::BaseClassCasterImpl<class engine::Behaviour,class proto::LODAIBehaviour> slot (name guess)
 ??_R0?AU?$BaseClassCasterImpl@VBehaviour@engine@@VLODAIBehaviour@proto@@@content@@@8 = 0x11087718 ; data | data RTTI type descriptor of content::BaseClassCasterImpl<class engine::Behaviour,class proto::LODAIBehaviour>
 ??_R0?AVLODAIBehaviour@proto@@@8 = 0x11074794 ; data | data RTTI type descriptor of proto::LODAIBehaviour
+?GetClassInfo@Tread@TreadEffects@proto@@SAPAUClassInfo@content@@XZ = 0x102F41C0 ; function size:0x33 | (name guess)
+?GetMembers@Tread@TreadEffects@proto@@SAPAUMemberList@content@@XZ = 0x102F6770 ; function size:0x7F | (name guess)

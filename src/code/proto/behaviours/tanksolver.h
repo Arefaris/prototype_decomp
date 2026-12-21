@@ -407,7 +407,21 @@ namespace proto
 		static content::ClassInfo* GetClassInfo(); //@0x102F4200
 		static content::MemberList* GetMembers(); //@0x102FC730
 
-		unsigned char unknown0[0x78];
+		// One side's tread (name from its ClassInfo, "proto::TreadEffectsPlugin::Tread")
+		struct Tread
+		{
+			static content::ClassInfo* GetClassInfo(); //@0x102F41C0
+			static content::MemberList* GetMembers(); //@0x102F6770
+
+			core::Name<core::CaseSensitiveKey> primGroup;
+			unsigned char unknown8[8];
+		};
+
+		int unknown0;
+		core::Name<core::CaseInsensitiveKey32> shaderPatch;  // +4
+		Tread left;  // +8
+		Tread right;  // +0x18
+		unsigned char unknown28[0x50];
 	};
 
 	class TankSolverBehaviour : public engine::Behaviour
