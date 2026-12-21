@@ -17,6 +17,11 @@ namespace om
 	{
 	}
 
+	// FUNCTION: ENGINE 0x105BFEA0
+	inline NullStream::~NullStream()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x105BFF00
 	bool NullStream::Write(const void* data, unsigned int size)
 	{
