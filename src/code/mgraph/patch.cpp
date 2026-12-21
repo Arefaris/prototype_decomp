@@ -264,3 +264,12 @@ namespace om
 	// FUNCTION: ENGINE 0x105BA4F0
 	template void EntityType<mgraph::Patch>::Register(const char*, int);
 }
+
+namespace audio
+{
+	// FUNCTION: ENGINE 0x105B9B80
+	void ReleaseMixTypes()
+	{
+		delete om::FindEntityType(typeid(mgraph::Patch));
+	}
+}
