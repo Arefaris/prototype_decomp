@@ -116940,3 +116940,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?RemoveRagdollLOD@engine@@YAXVGameObjectHandle@1@_N@Z = 0x1085C620 ; function size:0x6A | referred to by ragdolllodbehaviour.cpp (name guess)
 ?RestoreFromRagdoll@engine@@YAXPAVPhysicsObject@ravenphysics@@@Z = 0x1084C690 ; function size:0x40E | referred to by ragdolllodbehaviour.cpp (name guess)
 ?ReadRecord@GameDBStorage@engine@@QAEHIPBUProfileRecord@12@@Z = 0x108A5890 ; function size:0x35 | engine::GameDBStorage::ReadRecord (name guess)
+??0PhysicsSetCollisionObjectEnabledMessage@engine@@QAE@H_N@Z = 0x108AB160 ; function size:0x38 | engine::PhysicsSetCollisionObjectEnabledMessage constructor
+?GetPhysicsObject@engine@@YAPAVPhysicsObject@ravenphysics@@PAVGameObject@1@@Z = 0x108AB590 ; function size:0x47 | engine::GetPhysicsObject (file-local, name guess)
+??_R0?AUPhysicsSetCollisionObjectEnabledMessage@engine@@@8 = 0x111D662C ; data | data RTTI type descriptor of engine::PhysicsSetCollisionObjectEnabledMessage
