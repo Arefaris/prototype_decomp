@@ -4,10 +4,22 @@
 #define AUDIO_RENDERER_H
 
 #include "code/om/string.h"
+#include "code/om/tree.h"
 
 namespace audio
 {
 	class RendererDriver;
+
+	// The renderer's implementation, which the renderer keeps at its first word (RTTI: audio::RendererImpl; only the
+	// members the driver list uses are named)
+	class RendererImpl
+	{
+	public:
+		unsigned char unknown0[0x4C];
+		RendererDriver* driver;  // 0x4C: the driver in use
+		unsigned char unknown50[4];
+		om::TreeHead drivers;  // 0x54: the drivers the renderer may use, ordered by name
+	};
 
 	class Renderer
 	{

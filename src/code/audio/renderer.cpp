@@ -89,4 +89,31 @@ namespace audio
 		}
 	}
 #endif
+
+	// The driver's tree node sits at +0x6C of the driver (the list runs over the nodes)
+	// FUNCTION: ENGINE 0x105D1D10
+	RendererDriver* Renderer::GetFirstDriver()
+	{
+		RendererImpl* impl = *reinterpret_cast<RendererImpl**>(this);
+		om::TreeNode* node = impl->drivers.First();
+		if (node != 0)
+		{
+			return reinterpret_cast<RendererDriver*>(reinterpret_cast<char*>(node) - 0x6C);
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D1D30
+	RendererDriver* Renderer::GetNextDriver(RendererDriver* driver)
+	{
+		RendererImpl* impl = *reinterpret_cast<RendererImpl**>(this);
+		om::TreeHead* drivers = &impl->drivers;
+		om::TreeNode* node = driver != 0 ? reinterpret_cast<om::TreeNode*>(reinterpret_cast<char*>(driver) + 0x6C) : 0;
+		node = drivers->Next(node);
+		if (node != 0)
+		{
+			return reinterpret_cast<RendererDriver*>(reinterpret_cast<char*>(node) - 0x6C);
+		}
+		return 0;
+	}
 }
