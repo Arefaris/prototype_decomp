@@ -174,6 +174,19 @@ namespace pure3d
 		return &node->pair.value;
 	}
 
+	// FUNCTION: ENGINE 0x107068F0
+	// NONMATCHING: the engine inlines the table's find into the function and calls the tree's find directly; ours calls the wrapper (30.8 %)
+#ifdef NONMATCHING
+	const char* ShaderLoader::GetInputName(unsigned int code)
+	{
+		if (names.Find(code).node != 0)
+		{
+			return *names.At(&code);
+		}
+		return "";
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x10706960
 	// EQUIVALENT: 41.8 % of the bytes, 435 of the engine's 617 instructions in its order; the same reads, calls (with
 	// the same arguments), branches and stores. The engine keeps the draw parameters' bit word in a register through

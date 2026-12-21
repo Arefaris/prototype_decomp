@@ -1,9 +1,22 @@
 // engine::GameDBStorage (RTTI name): the profile storage of the game database. The unit is 0x108A56C0 - 0x108A5F30 (no
 // assert path names it; the file name is a guess). Names are guesses.
+#include <string.h>
 #include "code/engine/database/gamedatabase.h"
+
+// The engine's allocator with a heap kind (the kind is passed as 0x80 for the profile buffers)
+void* operator new[](unsigned int size, int heap);
 
 namespace engine
 {
+	namespace StorageManager
+	{
+		void Request1(int a, int b, int c, int d);
+		void Request4(int a, int b);
+		void Request5(int a, int b);
+		void Request6(int a, int b, int c);
+		void Request2(int a, int b, const unsigned short* text, int c, int d, const bool* e, bool f);
+	}
+
 	// FUNCTION: ENGINE 0x108A5BB0
 	GameDBStorage::GameDBStorage() : callback(0), timestampSubject(0), timestampObserved(false), state(0), unknown14(0), data(0), player(-1), profileSize(0)
 	{
@@ -52,15 +65,75 @@ namespace engine
 		callback = newCallback;
 	}
 
+	// FUNCTION: ENGINE 0x108A5770
+	// NONMATCHING: the engine pushes the int e unchanged for the bool argument of StorageManager::Request2; a conversion
+	// to bool adds a setne (25.9 %)
+#ifdef NONMATCHING
+	bool GameDBStorage::Save(unsigned int player, void* buffer, int a, int b, int c, int d, int e)
+	{
+		if (state != 0)
+		{
+			return false;
+		}
+		StorageManager::Request2((int)buffer, (int)player, (const unsigned short*)a, b, c, (const bool*)d, e != 0);
+		unknown14 = buffer;
+		this->player = player;
+		state = 4;
+		return true;
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x108A56D0
+	bool GameDBStorage::Slot3(int a, int b)
+	{
+		if (state != 0 || callback == 0)
+		{
+			return false;
+		}
+		void* profile = callback->BuildProfile(a);
+		StorageManager::Request6((int)profile, a, b);
+		player = a;
+		unknown14 = profile;
+		state = 2;
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x108A5720
+	bool GameDBStorage::Slot4(int a)
+	{
+		if (state != 0)
+		{
+			return false;
+		}
+		unsigned int size = profileSize;
+		player = a;
+		data = operator new[](size, 0x80);
+		memset(data, 0, size);
+		StorageManager::Request5((int)data, player);
+		state = 3;
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x108A57D0
+	bool GameDBStorage::Slot6(int a, int b, int c)
+	{
+		if (state != 0)
+		{
+			return false;
+		}
+		unsigned int size = bufferSize;
+		player = a;
+		data = operator new[](size, 0x80);
+		memset(data, 0, size);
+		StorageManager::Request1((int)data, player, b, c);
+		state = 5;
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x108A5870
 	bool GameDBStorage::IsOperationInProgress()
 	{
 		return state != 0;
-	}
-
-	namespace StorageManager
-	{
-		void Request4(int a, int b);
 	}
 
 	// FUNCTION: ENGINE 0x108A5830

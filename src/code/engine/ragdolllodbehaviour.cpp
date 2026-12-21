@@ -114,6 +114,26 @@ namespace engine
 		sList.count = 7;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10927120
+	// NONMATCHING: the engine tests the type with sub and keeps the result in eax for the id test (97.6 %)
+#ifdef NONMATCHING
+	void RagdollLODBehaviour::OnMessage(Message* message)
+	{
+		int kind = message->type - 2;
+		if (kind != 0)
+		{
+			if (kind == 1 && message->id == 0x1D)
+			{
+				Unknown10926460(message);
+			}
+		}
+		else
+		{
+			Unknown10925260();
+		}
+	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

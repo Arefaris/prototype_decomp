@@ -247,8 +247,8 @@ namespace engine
 		virtual void OnDBSlot0(int a, int b);
 		virtual void OnDBSlot1(int a, int b);
 		virtual void Slot2();
-		virtual void Slot3(int a, int b);
-		virtual void Slot4(int a);
+		virtual bool Slot3(int a, int b);
+		virtual bool Slot4(int a);
 		virtual bool Save(unsigned int player, void* buffer, int a, int b, int c, int d, int e);
 		virtual bool Slot6(int a, int b, int c);
 		virtual bool Slot7(int a, int b);

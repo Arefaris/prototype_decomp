@@ -58,6 +58,8 @@ namespace om
 		bool Contains(TreeNode* node);
 		// 0x105B61B0: takes the node out
 		void Erase(TreeNode* node);
+		// 0x1086FF50: enters an audio sound (engine::AudioSound) into the tree in the order of its name (name guess)
+		void InsertAudioSound(void* sound);
 		// 0x105B5880: enters an entity under its name (name guessed); false when an entity of that name is there already
 		bool InsertEntity(Entity* entity);
 		// 0x105B4D40 / 0x105B4F60: enters an entity type under its name, and under its type_info (names guessed)
