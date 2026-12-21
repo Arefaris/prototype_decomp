@@ -21,6 +21,26 @@ public:
 		// 0x1056AB70
 		static content::MemberList* GetMembers();
 
+		HackVector()
+		{
+			x = 0.0f;
+			y = 0.0f;
+			z = 0.0f;
+		}
+		HackVector(const HackVector& other)
+		{
+			x = other.x;
+			y = other.y;
+			z = other.z;
+		}
+		HackVector& operator=(const HackVector& other)
+		{
+			x = other.x;
+			y = other.y;
+			z = other.z;
+			return *this;
+		}
+
 		float x;
 		float y;
 		float z;
@@ -68,6 +88,9 @@ public:
 	class Edge
 	{
 	public:
+		// 0x1056CCE0
+		Edge();
+
 		// 0x10567ED0
 		static content::ClassInfo* GetClassInfo();
 		// 0x1056CB40
