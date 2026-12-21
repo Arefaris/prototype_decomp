@@ -2,6 +2,9 @@
 // classes (constructor, destructor, the reflection of the class and the statics that look up and release it) and the
 // allocation of the node classes themselves, in the order the compiler emitted them (a guess: one translation unit).
 #include "code/mgraph/nodes.h"
+#include "code/mgraph/inlets.h"
+#include "code/mgraph/meter.h"
+#include "code/mgraph/throw.h"
 #include "code/mgraph/listnodes.h"
 #include "code/om/metaclass.h"
 
@@ -15,6 +18,28 @@ const char* mgraph::PropertyNodeBase::AllocationTag()
 namespace mgraph
 {
 	using namespace om;
+
+	// FUNCTION: ENGINE 0x10B4AE90
+	bool IsPresent(const FrameEntry<float>* entry)
+	{
+		return entry != 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B4CDB0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<bool> > >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<bool> >(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<bool> > >());
+	}
+	// FUNCTION: ENGINE 0x10B4CE00
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<bool,unsigned short> > > >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<bool,unsigned short> > >(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<bool,unsigned short> > > >());
+	}
+	// FUNCTION: ENGINE 0x10B52300
+	template<> Node* NodeType<mgraph::ListEntry<om::Vector> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::ListEntry<om::Vector>(static_cast<Graph*>(graph), *nodeName);
+	}
 
 	// FUNCTION: ENGINE 0x10B005A0
 	template mgraph::NodeType<mgraph::PropertyNodeBase>::NodeType(MetaClassBase*, unsigned int const&, Name<CaseSensitive64BitKey> const&);

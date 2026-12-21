@@ -4,6 +4,8 @@
 #include "code/om/dynamicobject.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/vector.h"
+#include "code/engine/camera/cinematographer.h"
+#include "code/engine/physicsbehaviour.h"
 
 #pragma warning(disable: 4661)
 
@@ -130,6 +132,57 @@ namespace om
 	template char const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<float,unsigned short>> >::AllocationTag();
 	// FUNCTION: ENGINE 0x10A9D390
 	template char const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<unsigned int,unsigned short>> >::AllocationTag();
+
+	template<class B> FactoryBase<B>::FactoryBase(const ClassName& newKey) : key(newKey)
+	{
+	}
+
+	template<class B, class D> Factory<B, D>::Factory(const ClassName& newKey) : FactoryBase<B>(newKey)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9D3A0
+	template FactoryBase<DynamicPropertyBase>::FactoryBase(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E360
+	template Factory<DynamicPropertyBase,DynamicProperty<unsigned char> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E430
+	template Factory<DynamicPropertyBase,DynamicProperty<unsigned short> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E4C0
+	template Factory<DynamicPropertyBase,DynamicProperty<unsigned int> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E540
+	template Factory<DynamicPropertyBase,DynamicProperty<unsigned __int64> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E5C0
+	template Factory<DynamicPropertyBase,DynamicProperty<char> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E650
+	template Factory<DynamicPropertyBase,DynamicProperty<short> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E6E0
+	template Factory<DynamicPropertyBase,DynamicProperty<int> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E770
+	template Factory<DynamicPropertyBase,DynamicProperty<__int64> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E7F0
+	template Factory<DynamicPropertyBase,DynamicProperty<float> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E860
+	template Factory<DynamicPropertyBase,DynamicProperty<bool> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E8D0
+	template Factory<DynamicPropertyBase,DynamicProperty<String> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E940
+	template Factory<DynamicPropertyBase,DynamicProperty<Vector> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E9B0
+	template Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<String,unsigned short>> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9EA30
+	template Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<float,unsigned short>> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9EAC0
+	template Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<unsigned int,unsigned short>> >::Factory(const ClassName&);
+	// FUNCTION: ENGINE 0x10A9E450
+	template type_info const* Factory<DynamicPropertyBase,DynamicProperty<unsigned short> >::GetType();
+	// FUNCTION: ENGINE 0x10A9E9D0
+	template type_info const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<String,unsigned short>> >::GetType();
+	// FUNCTION: ENGINE 0x10A9EA50
+	template type_info const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<float,unsigned short>> >::GetType();
+	// FUNCTION: ENGINE 0x10A9EAE0
+	template type_info const* Factory<DynamicPropertyBase,DynamicProperty<DynamicArray<unsigned int,unsigned short>> >::GetType();
+	// FUNCTION: ENGINE 0x10A9E480
+	template void Factory<DynamicPropertyBase,DynamicProperty<unsigned short> >::operator delete(void*);
 
 	// FUNCTION: ENGINE 0x10AA3270
 	template bool ReadBinary<__int64>(BinaryStream*, __int64*);
@@ -1537,3 +1590,47 @@ namespace om
 // FUNCTION: ENGINE 0x10AA6650
 // FUNCTION: ENGINE 0x10AA66B0
 // FUNCTION: ENGINE 0x10AA6960
+// FUNCTION: ENGINE 0x10A9ECD0
+// FUNCTION: ENGINE 0x10A9EC10
+// FUNCTION: ENGINE 0x10A9ED00
+// FUNCTION: ENGINE 0x10A9EC40
+// FUNCTION: ENGINE 0x10A9ED30
+// FUNCTION: ENGINE 0x10A9EC70
+// FUNCTION: ENGINE 0x10A9EEB0
+// FUNCTION: ENGINE 0x10A9EE80
+// FUNCTION: ENGINE 0x10A9EE50
+// FUNCTION: ENGINE 0x10A9ED60
+// FUNCTION: ENGINE 0x10A9ECA0
+// FUNCTION: ENGINE 0x10A9D290
+
+namespace engine
+{
+	namespace camera
+	{
+		// FUNCTION: ENGINE 0x108D4A80
+		CameraHistory::CameraHistory()
+		{
+			unknown6E8 = 0;
+			unknown6EC = 0;
+		}
+
+		// FUNCTION: ENGINE 0x108D4730
+		CameraHistory::~CameraHistory()
+		{
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108D4410
+	float PhysicsBehaviour::BlendFactor::Get() const
+	{
+		return x;
+	}
+
+	// FUNCTION: ENGINE 0x108D4450
+	void PhysicsBehaviour::BlendFactor::Set(float value)
+	{
+		x = value;
+		y = value;
+		z = 0.0f;
+	}
+}

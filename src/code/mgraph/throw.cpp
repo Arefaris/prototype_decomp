@@ -622,6 +622,108 @@ namespace mgraph
 	{
 		return "";
 	}
+	// FUNCTION: ENGINE 0x10B4F120
+	template char const* mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>::AllocationTag();
+	// FUNCTION: ENGINE 0x10B4F130
+	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>::GetPacketType();
+	// FUNCTION: ENGINE 0x10B4F0C0
+	template void mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>::operator delete(void*);
+	// FUNCTION: ENGINE 0x10B4F140
+	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>::GetPacketTypeCached();
+	// FUNCTION: ENGINE 0x10B4F1E0
+	template mgraph::OutputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>::~OutputPin();
+
+	// FUNCTION: ENGINE 0x10B32310
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<unsigned int>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<unsigned int>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<unsigned int>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B32390
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<unsigned __int64>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<unsigned __int64>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<unsigned __int64>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B325A0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<Complex>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<Complex>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<Complex>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4CE50
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<float>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<float>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<float>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4CEA0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<float,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<float,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<float,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4CF30
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4CFD0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D080
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<String>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<String>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<String>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D0D0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D120
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<Vector>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<Vector>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<Vector>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D170
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<Vector,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<Vector,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<Vector,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D1C0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B4D260
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short> >> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B59670
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<mgraph::EnvelopeData>> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<mgraph::EnvelopeData>>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<mgraph::EnvelopeData>> >());
+	}
+
+	// FUNCTION: ENGINE 0x10B68AB0
+	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >>(static_cast<Graph*>(graph), *nodeName, CachedNodeType<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> >> >());
+	}
+
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

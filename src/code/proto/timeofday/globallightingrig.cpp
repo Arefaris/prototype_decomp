@@ -550,6 +550,47 @@ namespace container
 	}
 }
 
+namespace proto
+{
+	typedef TimeOfDayVarChannel<GlobalLightingRig::SkyParameters>::Key SkyKey;
+
+	void SortSkyKeys(SkyKey* first, SkyKey* last)
+	{
+		void (*sort)(SkyKey*, SkyKey*) = std::sort<SkyKey*>;
+		sort(first, last);
+		void (*sortHeap)(SkyKey*, SkyKey*) = std::sort_heap<SkyKey*>;
+		sortHeap(first, last);
+	}
+
+	typedef TimeOfDayVarChannel<GlobalLightingRig::GlobalLightParameters>::Key GlobalLightKey;
+	typedef TimeOfDayVarChannel<GlobalLightingRig::CloudParameters>::Key CloudKey;
+	typedef TimeOfDayVarChannel<GlobalLightingRig::Light::LightData>::Key LightKey;
+
+	void SortGlobalLightKeys(GlobalLightKey* first, GlobalLightKey* last)
+	{
+		void (*sort)(GlobalLightKey*, GlobalLightKey*) = std::sort<GlobalLightKey*>;
+		sort(first, last);
+		void (*sortHeap)(GlobalLightKey*, GlobalLightKey*) = std::sort_heap<GlobalLightKey*>;
+		sortHeap(first, last);
+	}
+
+	void SortCloudKeys(CloudKey* first, CloudKey* last)
+	{
+		void (*sort)(CloudKey*, CloudKey*) = std::sort<CloudKey*>;
+		sort(first, last);
+		void (*sortHeap)(CloudKey*, CloudKey*) = std::sort_heap<CloudKey*>;
+		sortHeap(first, last);
+	}
+
+	void SortLightKeys(LightKey* first, LightKey* last)
+	{
+		void (*sort)(LightKey*, LightKey*) = std::sort<LightKey*>;
+		sort(first, last);
+		void (*sortHeap)(LightKey*, LightKey*) = std::sort_heap<LightKey*>;
+		sortHeap(first, last);
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1053DCB0
 // FUNCTION: ENGINE 0x1053DD90
@@ -796,3 +837,65 @@ namespace container
 // FUNCTION: ENGINE 0x10549590
 // FUNCTION: ENGINE 0x105495E0
 // FUNCTION: ENGINE 0x1054C470
+// FUNCTION: ENGINE 0x1054B280
+// FUNCTION: ENGINE 0x1054A0D0
+// FUNCTION: ENGINE 0x10547080
+// FUNCTION: ENGINE 0x1054C4F0
+// FUNCTION: ENGINE 0x10546700
+// FUNCTION: ENGINE 0x10547150
+// FUNCTION: ENGINE 0x105470C0
+// FUNCTION: ENGINE 0x10546C10
+// FUNCTION: ENGINE 0x10547360
+// FUNCTION: ENGINE 0x10546C90
+// FUNCTION: ENGINE 0x10546650
+// FUNCTION: ENGINE 0x105471A0
+// FUNCTION: ENGINE 0x10546B20
+// FUNCTION: ENGINE 0x10547270
+// FUNCTION: ENGINE 0x10546F70
+// FUNCTION: ENGINE 0x1054AB30
+// FUNCTION: ENGINE 0x1054B9D0
+// FUNCTION: ENGINE 0x1054B270
+// FUNCTION: ENGINE 0x1054B290
+// FUNCTION: ENGINE 0x1054B2A0
+// FUNCTION: ENGINE 0x10549BB0
+// FUNCTION: ENGINE 0x1054A560
+// FUNCTION: ENGINE 0x1054A9F0
+// FUNCTION: ENGINE 0x10545FE0
+// FUNCTION: ENGINE 0x10547D60
+// FUNCTION: ENGINE 0x10548AB0
+// FUNCTION: ENGINE 0x10547550
+// FUNCTION: ENGINE 0x10548230
+// FUNCTION: ENGINE 0x10548080
+// FUNCTION: ENGINE 0x10548AF0
+// FUNCTION: ENGINE 0x10546180
+// FUNCTION: ENGINE 0x10547E80
+// FUNCTION: ENGINE 0x10548B80
+// FUNCTION: ENGINE 0x10546020
+// FUNCTION: ENGINE 0x10547970
+// FUNCTION: ENGINE 0x10548690
+// FUNCTION: ENGINE 0x1054AC60
+// FUNCTION: ENGINE 0x10548D80
+// FUNCTION: ENGINE 0x10546510
+// FUNCTION: ENGINE 0x105479E0
+// FUNCTION: ENGINE 0x105474B0
+// FUNCTION: ENGINE 0x10548190
+// FUNCTION: ENGINE 0x10548700
+// FUNCTION: ENGINE 0x10547BE0
+// FUNCTION: ENGINE 0x10548930
+// FUNCTION: ENGINE 0x10547DA0
+// FUNCTION: ENGINE 0x105478A0
+// FUNCTION: ENGINE 0x105485C0
+// FUNCTION: ENGINE 0x10547ED0
+// FUNCTION: ENGINE 0x10548BD0
+// FUNCTION: ENGINE 0x10547FA0
+// FUNCTION: ENGINE 0x10548CA0
+// FUNCTION: ENGINE 0x10547C60
+// FUNCTION: ENGINE 0x105489B0
+// FUNCTION: ENGINE 0x1054ACD0
+// FUNCTION: ENGINE 0x1054B850
+// FUNCTION: ENGINE 0x1054BB50
+// FUNCTION: ENGINE 0x1054BCD0
+// FUNCTION: ENGINE 0x1054A0F0
+// FUNCTION: ENGINE 0x1054A580
+// FUNCTION: ENGINE 0x10545320
+// FUNCTION: ENGINE 0x10545380
