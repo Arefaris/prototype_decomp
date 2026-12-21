@@ -3,6 +3,7 @@
 #define PROTO_FIGHTITEMS_PROPLOGIC_PROPLOGIC_ONCOLLISION_H
 
 #include "code/engine/fight/bitfieldproperty.h"
+#include "code/engine/physics/collisioncallback.h"
 #include "code/proto/fightitems/ai/aiaction.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/scenario/scenariodata.h"
@@ -101,10 +102,40 @@ namespace proto
 			class WaitOnCollisionAction : public fight::Action
 			{
 			public:
+				// RTTI: proto::fightitems::proplogic::WaitOnCollisionAction::WaitOnCollisionCallback: tells the action that the object collided
+				class WaitOnCollisionCallback : public engine::CollisionResponseCallback
+				{
+				public:
+					WaitOnCollisionCallback() : owner(0)
+					{
+					}
+					// vftable slot 0 (0x1025E350): the compiler's destructor
+					// vftable slot 1 (0x1025EB50)
+					virtual void OnCollision(int first, int second, int third);
+
+					WaitOnCollisionAction* owner;  // +0x14
+				};
+
 				// 0x1025E660
 				WaitOnCollisionAction(WaitOnCollisionTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x1025E4D0
+				virtual ~WaitOnCollisionAction();
 
-				unsigned char unknown1C[0x30];
+				// vftable slot 5 (0x1025E2C0)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x1025E2F0)
+				virtual void Slot6();
+				// vftable slot 7 (0x1025E2E0)
+				virtual bool Slot7(int arg, float value);
+
+				// 0x1025E750 (not reconstructed): a collision of the object (the arguments are not known)
+				void OnCollision(int first, int second, int third);
+
+				WaitOnCollisionCallback callback;  // +0x1C
+				float unknown34;  // +0x34
+				bool collided;  // +0x38
+				engine::GameObjectHandle target;  // +0x3A
+				core::Link<WaitOnCollisionTrack> link;  // +0x40
 			};
 
 			class OnCollisionAction : public fight::Action

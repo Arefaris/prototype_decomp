@@ -11,6 +11,7 @@ namespace engine
 {
 	// 0x1009E210 (the motion units' copy, another unit): stores a reference counted object in a slot, releasing the previous one
 	void AssignRefCountedCopy5(core::IRefCount** slot, core::IRefCount* value);
+	void SafeReleaseRefCopy5(core::IRefCount** slot);
 	// 0x112539D0: the name "HunterLandedMotionEvent" (another unit)
 	extern core::Name<core::CaseSensitiveKey> gHunterLandedMotionEvent;
 }
@@ -3208,6 +3209,24 @@ namespace proto
 				return true;
 			}
 
+
+			// FUNCTION: ENGINE 0x101FFBD0
+			DestinationGoToAction::~DestinationGoToAction()
+			{
+				engine::SafeReleaseRefCopy5(&event);
+			}
+
+			// FUNCTION: ENGINE 0x101FFC80
+			DestinationFlyToAction::~DestinationFlyToAction()
+			{
+				engine::SafeReleaseRefCopy5(&event);
+			}
+
+			// FUNCTION: ENGINE 0x101FFD30
+			DestinationJumpToAction::~DestinationJumpToAction()
+			{
+				engine::SafeReleaseRefCopy5(&event);
+			}
 
 			// FUNCTION: ENGINE 0x10201800
 			DestinationGoToAction::DestinationGoToAction(DestinationGoToTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), event(0), target(newTarget)
