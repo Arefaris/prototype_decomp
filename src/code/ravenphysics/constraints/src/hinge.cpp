@@ -436,6 +436,23 @@ template class VectorMemberGetSetter<ravenphysics::ConstraintBallInSocket>;
 template class VectorMemberGetSetter<ravenphysics::ConstraintAlign2Axes>;
 template class VectorMemberGetSetter<ravenphysics::ConstraintHinge>;
 
+namespace ravenphysics
+{
+	// FUNCTION: ENGINE 0x1065ADA0
+	int ConstraintContactJoint::GetOtherSide(const CollisionHandle* handle)
+	{
+		if (handle->value == first.value)
+		{
+			return 1;
+		}
+		if (handle->value == second.value)
+		{
+			return 0;
+		}
+		return -1;
+	}
+}
+
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the
 // annotations stand without a definition)
 // FUNCTION: ENGINE 0x1066B2E0
