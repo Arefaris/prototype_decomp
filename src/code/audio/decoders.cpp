@@ -75,15 +75,30 @@ namespace audio
 	{
 	}
 
+	// FUNCTION: ENGINE 0x10AAE550
+	RadicalAdpcmFileDecoder::~RadicalAdpcmFileDecoder()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10AAF4C0
 	WavFileDecoder::WavFileDecoder() :
 		FileDecoder(om::String::Wrap("wav"))
 	{
 	}
 
+	// FUNCTION: ENGINE 0x10AAF520
+	WavFileDecoder::~WavFileDecoder()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10AAFF30
 	P3dFileDecoder::P3dFileDecoder() :
 		FileDecoder(engine::gP3d)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AAFF70
+	P3dFileDecoder::~P3dFileDecoder()
 	{
 	}
 
