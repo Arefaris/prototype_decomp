@@ -926,3 +926,25 @@ namespace mgraph
 // FUNCTION: ENGINE 0x10B2EDB0
 // FUNCTION: ENGINE 0x10B30840
 // FUNCTION: ENGINE 0x10B4EEC0
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B38FA0
+	template DynamicArray<mgraph::Packet<DynamicArray<float,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F440
+	template DynamicArray<mgraph::Packet<DynamicArray<bool,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F5A0
+	template DynamicArray<mgraph::Packet<DynamicArray<unsigned int,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F5D0
+	template DynamicArray<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F600
+	template DynamicArray<mgraph::Packet<DynamicArray<String,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F740
+	template DynamicArray<mgraph::Packet<DynamicArray<Vector,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F880
+	template DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F8B0
+	template DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::~DynamicArray();
+	// FUNCTION: ENGINE 0x10B4F8E0
+	template DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::~DynamicArray();
+}
