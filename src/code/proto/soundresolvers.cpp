@@ -1,5 +1,7 @@
 // The audio system's dialogue resolvers (unit 0x1049B110 - 0x1049C2D0).
 #include "code/proto/soundresolvers.h"
+#include "code/proto/pausemenustate.h"
+#include "code/engine/audio/audiomanager.h"
 #include "code/engine/controller/inputsystem.h"
 #include "code/engine/frontend/fesubtitle.h"
 #include "code/engine/gameobject/gameobject.h"
@@ -26,6 +28,10 @@ namespace engine
 	extern core::Name<core::CaseSensitiveKey> gVehicle;
 	extern core::Name<core::CaseSensitiveKey> gDriverPlayer;
 	extern core::Name<core::CaseSensitiveKey> gNoDriver;
+	// 0x1126BE88 and 0x1126BFD0 (mixnames.cpp, audiosettings.cpp)
+	extern core::Name<core::CaseSensitiveKey> gFadeToBlack;
+	extern core::Name<core::CaseSensitiveKey> gTextbox;
+	extern core::Name<core::CaseSensitiveKey> gDuckName;
 }
 
 namespace proto
@@ -50,6 +56,33 @@ namespace proto
 		unsigned char unknown34[0xc];
 		om::String text;  // +0x40
 	};
+
+	// 0x1126BE60: the pause menu state (name guess)
+	PauseMenuState* gPauseMenuState;
+
+	// FUNCTION: ENGINE 0x1049B3D0
+	PauseMenuState* GetPauseMenuState()
+	{
+		return gPauseMenuState;
+	}
+
+	// FUNCTION: ENGINE 0x1049B450
+	void PauseMenuState::Unknown1049B450()
+	{
+		engine::gAudioEmitterSystem->MixEvent(engine::gTextbox, engine::gDuckName, true, 0, -1.0f, -1.0f);
+	}
+
+	// FUNCTION: ENGINE 0x1049B490
+	void PauseMenuState::Unknown1049B490()
+	{
+		engine::gAudioEmitterSystem->MixEvent(engine::gTextbox, engine::gDuckName, false, 0, -1.0f, -1.0f);
+	}
+
+	// FUNCTION: ENGINE 0x1049BAF0
+	void PauseMenuState::Unknown1049BAF0()
+	{
+		engine::gAudioEmitterSystem->MixEvent(engine::gFadeToBlack, engine::gDuckName, true, 1, -1.0f, -1.0f);
+	}
 
 	// FUNCTION: ENGINE 0x1049E0C0
 	void SoundDialogueResolver::Update(int first)

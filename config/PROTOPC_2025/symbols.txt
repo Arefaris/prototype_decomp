@@ -102175,6 +102175,7 @@ _sSlot11Value = 0x112536C0 ; data size:0x4 | the collision action unit's file st
 ?Unknown104B0D00@FrontEndHud@proto@@QAEPAVHudScreen@2@XZ = 0x104B0D00 ; function size:0x7 | proto::FrontEndHud::Unknown104B0D00 (name unknown)
 ?Unknown1049D610@PauseMenuState@proto@@QAEXXZ = 0x1049D610 ; function size:0xEF | proto::PauseMenuState::Unknown1049D610 (name unknown)
 ?GetPauseMenuState@proto@@YAPAVPauseMenuState@1@XZ = 0x1049B3D0 ; function size:0x6 | proto::GetPauseMenuState (name unknown)
+?gPauseMenuState@proto@@3PAVPauseMenuState@1@A = 0x1126BE60 ; data size:0x4 | proto::gPauseMenuState (name guess)
 ?Unknown1049B490@PauseMenuState@proto@@QAEXXZ = 0x1049B490 ; function size:0x2A | proto::PauseMenuState::Unknown1049B490 (name unknown)
 ?Unknown1049C780@PauseMenuState@proto@@QAEXXZ = 0x1049C780 ; function size:0x75 | proto::PauseMenuState::Unknown1049C780 (name unknown)
 ?Unknown104AC120@HudLayer@proto@@QAEXXZ = 0x104AC120 ; function size:0x12 | proto::HudLayer::Unknown104AC120 (name unknown)
