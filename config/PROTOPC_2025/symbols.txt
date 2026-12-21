@@ -116939,3 +116939,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?AddRagdollLOD@engine@@YAXVGameObjectHandle@1@HHH@Z = 0x1085C5A0 ; function size:0x7B | referred to by ragdolllodbehaviour.cpp (name guess)
 ?RemoveRagdollLOD@engine@@YAXVGameObjectHandle@1@_N@Z = 0x1085C620 ; function size:0x6A | referred to by ragdolllodbehaviour.cpp (name guess)
 ?RestoreFromRagdoll@engine@@YAXPAVPhysicsObject@ravenphysics@@@Z = 0x1084C690 ; function size:0x40E | referred to by ragdolllodbehaviour.cpp (name guess)
+?ReadRecord@GameDBStorage@engine@@QAEHIPBUProfileRecord@12@@Z = 0x108A5890 ; function size:0x35 | engine::GameDBStorage::ReadRecord (name guess)

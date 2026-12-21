@@ -2,6 +2,7 @@
 // assert path names it; the file name is a guess). Names are guesses.
 #include <string.h>
 #include "code/engine/database/gamedatabase.h"
+#include "code/engine/online/ols.h"
 
 // The engine's allocator with a heap kind (the kind is passed as 0x80 for the profile buffers)
 void* operator new[](unsigned int size, int heap);
@@ -25,6 +26,37 @@ namespace engine
 	// FUNCTION: ENGINE 0x108A56C0
 	GameDBStorage::~GameDBStorage()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x108A5890
+	int GameDBStorage::ReadRecord(unsigned int player, const ProfileRecord* record)
+	{
+		int size = record->size;
+		if (callback != 0)
+		{
+			callback->OnLoadValues(record->key, player, record->count, record + 1);
+		}
+		return size + sizeof(ProfileRecord);
+	}
+
+	// FUNCTION: ENGINE 0x108A58D0
+	void GameDBStorage::Slot8(int a, bool b)
+	{
+		if (unknown14 != 0)
+		{
+			operator delete[](unknown14);
+			unknown14 = 0;
+		}
+		OLSProfileStorageMessage message(2);
+		message.unknown10 = player;
+		*(bool*)&message.user = b;
+		OLS::Get()->SendMessage(&message);
+		player = -1;
+		state = 0;
+		if (callback != 0)
+		{
+			callback->OnSlot5((int&)b);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108A5E10

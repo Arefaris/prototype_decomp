@@ -244,6 +244,16 @@ namespace engine
 		void ObserveTimestamp();
 		// 0x108A5BE0: writes the values of player of subject at buffer, returns the bytes written
 		int WriteSubject(unsigned int player, DBSubject* subject, void* buffer);
+		// A block of values of a loaded profile: the key, the bytes of values that follow and how many there are
+		struct ProfileRecord
+		{
+			unsigned __int64 key;
+			int size;
+			int count;
+			int unknown10[2];
+		};
+		// 0x108A5890: tells the callback about a record; returns the bytes the record takes (name guess)
+		int ReadRecord(unsigned int player, const ProfileRecord* record);
 
 		virtual void OnDBSlot0(int a, int b);
 		virtual void OnDBSlot1(int a, int b);
