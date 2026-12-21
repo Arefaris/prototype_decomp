@@ -685,6 +685,9 @@ namespace proto
 		void Unknown104AB640();
 		// 0x104ABC60: the screen's step that brings the pause menu's sounds back (name unknown)
 		void Unknown104ABC60();
+		// 0x104AB660 (322 bytes) and 0x104AB550 (name unknown): the screen's step for its state and its step for the sounds
+		void Unknown104AB660();
+		void Unknown104AB550();
 
 		unsigned char unknown0[0xB];
 		bool unknownB;  // +0xB: the flag Unknown104ABC60 sets (name guess)
@@ -713,6 +716,18 @@ namespace engine
 	void Unknown104B1860(bool value)
 	{
 		proto::GetFrontEndHud()->Unknown104B0D00()->Unknown104AB820(value);
+	}
+
+	// FUNCTION: ENGINE 0x104B1880
+	void Unknown104B1880()
+	{
+		proto::GetFrontEndHud()->Unknown104B0D00()->Unknown104AB660();
+	}
+
+	// FUNCTION: ENGINE 0x104B18C0
+	void Unknown104B18C0()
+	{
+		proto::GetFrontEndHud()->Unknown104B0D00()->Unknown104AB550();
 	}
 }
 
