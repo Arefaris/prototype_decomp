@@ -259,6 +259,12 @@ namespace proto
 	{
 		return *(int*)((char*)this + 0xBC);
 	}
+
+// FUNCTION: ENGINE 0x104335C0
+void PedBehaviour::SetAlertState(int a0)
+{
+	*reinterpret_cast<int*>(unknown68 + 8) = a0;
+}
 }
 
 

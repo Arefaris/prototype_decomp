@@ -180,6 +180,31 @@ namespace engine
 		}
 	}
 #endif
+
+// FUNCTION: ENGINE 0x10887D80
+OLSGame::~OLSGame()
+{}
+
+// FUNCTION: ENGINE 0x10888A20
+void OLSGameSystemLink::Slot9()
+{
+	OLSGame::Slot9();
+	unknown24 = 4;
+}
+
+// FUNCTION: ENGINE 0x10888A50
+void OLSGameSystemLink::Slot7()
+{
+	OLSGame::Slot7();
+	unknown24 = 0;
+}
+
+// FUNCTION: ENGINE 0x10888A70
+void OLSGameSystemLink::Slot8()
+{
+	OLSGame::Slot8();
+	unknown24 = 0;
+}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

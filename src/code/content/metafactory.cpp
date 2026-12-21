@@ -201,4 +201,10 @@ namespace content
 	void Unknown105FF700()
 	{
 	}
+
+// FUNCTION: ENGINE 0x105FF6F0
+content::ClassMetaType* MetaInstanceCreator::GetType()
+{
+	return type;
+}
 }

@@ -541,6 +541,13 @@ namespace engine
 	{
 	}
 #endif
+
+// FUNCTION: ENGINE 0x10844450
+void OLSKeyTable::Set(int a0, int a1, int a2)
+{
+	entries[a0].id = a1;
+	entries[a0].kind = a2;
+}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

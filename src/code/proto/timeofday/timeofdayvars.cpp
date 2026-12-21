@@ -1303,3 +1303,30 @@ namespace proto
 // FUNCTION: ENGINE 0x1053C070
 // FUNCTION: ENGINE 0x1053C4F0
 // FUNCTION: ENGINE 0x1053C530
+
+
+namespace content
+{
+	// FUNCTION: ENGINE 0x102F38C0
+	math::Vector const* VectorMetaTypeGetSet::Get(void const* object)
+	{
+	if (MetaType::IsDirect(object))
+	{
+	return VectorMetaType::Get(object);
+	}
+	return getSetter->Get(object);
+	}
+
+// FUNCTION: ENGINE 0x102F3900
+void VectorMetaTypeGetSet::Set(void* a0, math::Vector const* a1)
+{
+	if (MetaType::IsDirect(a0))
+	{
+		VectorMetaType::Set(a0, a1);
+	}
+	else
+	{
+		getSetter->Set(a0, a1);
+	}
+}
+}

@@ -287,4 +287,23 @@ namespace pure3d
 	void UpdateNothing(float dt, unsigned int count, int unknown2, void* a, void* b, void* c, void* d)
 	{
 	}
+
+// FUNCTION: ENGINE 0x1078B520
+void UpdateKernel25(float a0, unsigned int a1, int a2, void* a3, void* a4)
+{
+	unsigned int* dst = reinterpret_cast<unsigned int*>(a4);
+	const unsigned int* src = reinterpret_cast<const unsigned int*>(a3);
+
+	for (unsigned int i = 0; i < a1; ++i)
+	{
+		dst[i] = src[i];
+		reinterpret_cast<unsigned char*>(&dst[i])[3] = 0;
+	}
+}
+
+// FUNCTION: ENGINE 0x10792120
+void* GetPngIoPointer(void* data)
+{
+	return *reinterpret_cast<void**>(reinterpret_cast<char*>(data) + 0x54);
+}
 }

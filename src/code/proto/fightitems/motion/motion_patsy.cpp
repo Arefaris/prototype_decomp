@@ -1090,3 +1090,11 @@ namespace proto
 // FUNCTION: ENGINE 0x10101C10
 // FUNCTION: ENGINE 0x10101DC0
 // FUNCTION: ENGINE 0x100AFCC0
+
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x107FC790
+	GameObjectParams::~GameObjectParams()
+	{}
+}

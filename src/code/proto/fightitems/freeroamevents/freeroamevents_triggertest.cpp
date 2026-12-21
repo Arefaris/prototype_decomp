@@ -71,6 +71,12 @@ namespace proto
 			template class fight::PropertyString<FREventTriggerTestCondition>;
 			template class fight::ConditionFactoryTemplate<FREventTriggerTestCondition>;
 			template class fight::ConditionFactoryCasterTemplate<FREventTriggerTestCondition>;
+
+// FUNCTION: ENGINE 0x1027E120
+void RegisterFREventTriggerTestFactories(fight::TrackRegistry* L)
+{
+	RegisterFREventTriggerTestConditionFactory(L, "freTriggerTest");
+}
 		}
 	}
 }

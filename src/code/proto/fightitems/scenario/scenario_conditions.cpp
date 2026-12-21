@@ -615,6 +615,16 @@ namespace proto
 			template class fight::PropertyIntConstRange<MissionCondition>;
 			template class fight::ConditionFactoryTemplate<MissionCondition>;
 			template class fight::ConditionFactoryCasterTemplate<MissionCondition>;
+
+// FUNCTION: ENGINE 0x101D8DB0
+void RegisterAlertStatusFactories(fight::TrackRegistry* a0)
+{
+	RegisterAlertStatusConditionFactory(a0, "alertStatus");
+	RegisterIsPlayerCharacterConditionFactory(a0, "isPlayerCharacter");
+	RegisterMissionConditionFactory(a0, "mission");
+	RegisterInMissionConditionFactory(a0, "inMission");
+	RegisterTransformationDescriptionNameConditionFactory(a0, "transformationDescriptionName");
+}
 		}
 	}
 }

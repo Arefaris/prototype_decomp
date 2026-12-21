@@ -1440,6 +1440,12 @@ namespace pure3d
 	{
 		return *(int*)((char*)this + 0x18);
 	}
+
+// FUNCTION: ENGINE 0x10B8C030
+PrimGroupLoader::~PrimGroupLoader()
+{
+	core::SafeRelease(shader);
+}
 }
 
 namespace pure3d

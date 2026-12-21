@@ -197,6 +197,22 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new SupportingLimbExtraLengthAction(this, handle);
 	}
+
+// FUNCTION: ENGINE 0x1005E140
+engine::CharacterIntention* GetCharacterIntention(engine::GameObject* a0)
+{
+	engine::CharacterQueryIntentionMessage message;
+	a0->SendMessage(&message);
+	return *reinterpret_cast<engine::CharacterIntention**>(
+		reinterpret_cast<char*>(&message) + 0xc);
+}
+
+// FUNCTION: ENGINE 0x1005E1D0
+void SetStickToSupportingSurface(engine::GameObject* a0, bool a1)
+{
+	engine::StickToSupportingSurfaceMessage message(a1);
+	a0->SendMessage(&message);
+}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

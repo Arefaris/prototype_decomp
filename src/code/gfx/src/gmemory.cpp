@@ -99,3 +99,8 @@ void GMemory::FreeAligned(void* block)
 void Unknown109594D0()
 {
 }
+
+
+// FUNCTION: ENGINE 0x10965830
+void GDebugAllocator::Unknown1C()
+{}

@@ -67,6 +67,18 @@ namespace proto
 		}
 		return false;
 	}
+
+// FUNCTION: ENGINE 0x10433A50
+void PedBehaviour::SetCloudState(int value)
+{
+	unknown60 = value;
+}
+
+// FUNCTION: ENGINE 0x10433AF0
+int PedBehaviour::GetCloudState()
+{
+	return unknown60;
+}
 }
 
 

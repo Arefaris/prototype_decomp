@@ -160,6 +160,10 @@ namespace engine
 			}
 		}
 	}
+
+// FUNCTION: ENGINE 0x108D6710
+void Unknown108D6710(engine::UpdateContext a0)
+{}
 }
 
 // ---- annotations of the functions mapped in symbols.txt (generated) ----

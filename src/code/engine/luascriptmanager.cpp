@@ -3406,4 +3406,12 @@ namespace proto
 		lua_settop(L, -2);
 		return result;
 	}
+
+// FUNCTION: ENGINE 0x10367640
+bool GetFloatField(lua_State* a0, char const* a1, float* a2)
+{
+	lua_pushstring(a0, a1);
+	lua_rawget(a0, -2);
+	return proto::GetNumber(a0, a2);
+}
 }

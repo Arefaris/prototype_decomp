@@ -28,4 +28,17 @@ namespace engine
 		sList.count = 1;
 		return &sList;
 	}
+
+	namespace animation
+	{
+		// FUNCTION: ENGINE 0x1083BB60
+		content::ClassInfo* AttachmentPhysicsProperties::GetClassInfo()
+		{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "engine::animation::AttachmentPhysicsProperties";
+		sInfo.code = "p";
+		return &sInfo;
+		}
+	}
 }

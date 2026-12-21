@@ -167,6 +167,13 @@ namespace audio
 		}
 		return 0;
 	}
+
+// FUNCTION: ENGINE 0x105D10E0
+audio::RendererDriver* Renderer::GetDriver()
+{
+	return *reinterpret_cast<RendererDriver**>(
+		reinterpret_cast<char*>(*reinterpret_cast<void**>(this)) + 0x4c);
+}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

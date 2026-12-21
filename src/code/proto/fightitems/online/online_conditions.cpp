@@ -398,6 +398,16 @@ namespace proto
 				return handle == engine::GetObjectHandle(ai::AsOwner(c));
 			}
 #endif
+
+// FUNCTION: ENGINE 0x10264F90
+void RegisterOnlineTestForRespawnStateFactories(fight::TrackRegistry* a0)
+{
+	RegisterOnlineTestForRespawnStateConditionFactory(a0, "onlineTestForRespawnState");
+	RegisterOnlinePlayerTypeConditionFactory(a0, "onlinePlayerType");
+	RegisterOnlineTestForPlayerDeathConditionFactory(a0, "onlineTestForPlayerDeath");
+	RegisterDistanceToPlayerConditionFactory(a0, "distanceToPlayer");
+	RegisterPlayerConditionGroupConditionFactory(a0, "playerConditionGroup");
+}
 		}
 	}
 }
