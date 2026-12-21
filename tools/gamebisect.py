@@ -1,8 +1,9 @@
 """Find what breaks the hybrid DLL in the game: relink without some units (or with some functions left to the engine),
 launch the test copy, teleport and fight, and tell whether the game survived.
 
-	python tools/gamebisect.py try [--exclude LIST] [--keep-game] [--no-equivalent]
-	                                                            # relink without the units in LIST (one .cpp per line)
+	python tools/gamebisect.py try [--exclude LIST] [--keep-game] [--leave-to-engine FILE]
+	                                                            # relink without the units in LIST (one .cpp per line);
+	                                                            # EQUIVALENT functions are always left to the engine
 	python tools/gamebisect.py units LIST                           # exclude each half of LIST in turn, then narrow down
 	python tools/gamebisect.py wrap FILE.cpp [0xADDRESS ...]        # put these definitions (default: every EQUIVALENT)
 	                                                            # under #ifdef NONMATCHING, so the engine's code runs
@@ -59,9 +60,9 @@ def lastFault():
 	return "\n".join(faults[-2:])
 
 
-def tryBuild(excluded, keepGame=False, noEquivalent=False, leaveToEngine=None):
-	"""Relinks without the excluded sources (and with the engine's code for every EQUIVALENT function when
-	noEquivalent), plays the test; True when the game survived."""
+def tryBuild(excluded, keepGame=False, noEquivalent=True, leaveToEngine=None):
+	"""Relinks without the excluded sources (relink.py always keeps the engine's code for every EQUIVALENT function),
+	plays the test; True when the game survived."""
 	if "OP_ORIGINAL_DIR" not in os.environ:
 		sys.exit("set OP_ORIGINAL_DIR to the test copy")
 	keep = [o for o in relinkObjects() if sourceOf(o) not in excluded]
@@ -69,7 +70,7 @@ def tryBuild(excluded, keepGame=False, noEquivalent=False, leaveToEngine=None):
 	objectList = OUT / "objects.rsp"
 	objectList.write_text("\n".join(keep) + "\n", encoding="utf-8")
 	relink = subprocess.run([sys.executable, str(ROOT / "tools" / "delink" / "relink.py"), "--version", VERSION, "--out",
-		str(OUT), f"@{objectList}"] + (["--no-equivalent"] if noEquivalent else [])
+		str(OUT), f"@{objectList}"]
 		+ (["--leave-to-engine", str(leaveToEngine)] if leaveToEngine else []), cwd=ROOT, capture_output=True, text=True)
 	if relink.returncode != 0:
 		sys.exit("relink failed: " + (relink.stdout + relink.stderr)[-2000:])
@@ -181,7 +182,7 @@ def main():
 	t = sub.add_parser("try")
 	t.add_argument("--exclude")
 	t.add_argument("--keep-game", action="store_true")
-	t.add_argument("--no-equivalent", action="store_true", help="only 100 % matches replace the engine's code")
+	t.add_argument("--no-equivalent", action="store_true", help="deprecated: relink.py always leaves EQUIVALENT functions to the engine")
 	t.add_argument("--leave-to-engine", help="a file of addresses (one per line) whose engine code stays")
 	u = sub.add_parser("units")
 	u.add_argument("list")

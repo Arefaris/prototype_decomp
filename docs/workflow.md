@@ -53,8 +53,8 @@ the `symbols.txt` append conflicts, runs `ninja check` and `ninja report progres
    `// PERMUTE_LINES_BEGIN/END`, `PERMUTE_SUM(...)`, `PERMUTE_MUL(...)`). A function that will not match after real
    effort gets one of:
    - `// EQUIVALENT: <why>`: same operations in the same order, different register or scheduling choices. It is
-     compiled and replaces the original in the hybrid DLL (callers in the same unit may rely on its register use),
-     but does not count as matched. Floating-point operations must keep the original's order.
+     shelved: `relink.py` always leaves `EQUIVALENT` functions to the engine (only 100 % matches replace engine code,
+     and there is no build flag to enable them). Floating-point operations must keep the original's order.
    - A function only its own unit calls (a helper, a report) that takes an argument in a register such as `eax`,
      `esi` or `edi` is file-local in the original: declare it `static` (or in an unnamed namespace). VS2005 gives a
      function with internal linkage its own register convention without any link-time code generation; declared
@@ -99,8 +99,8 @@ the `symbols.txt` append conflicts, runs `ninja check` and `ninja report progres
 
 ## Checking an EQUIVALENT function (tools/difftest)
 
-An EQUIVALENT function replaces the engine's code in the hybrid DLL, so it must behave exactly like it; objcmp says
-nothing about behaviour at 20 % byte similarity. `tools/difftest/difftest.py` replays real states on both:
+An EQUIVALENT function is shelved and always left to the engine by `relink.py`, so it does not run in the hybrid DLL;
+to verify its behaviour before promoting it to a 100 % match, `tools/difftest/difftest.py` replays real states on both:
 
 1. **Capture** real entry states from the game running the ORIGINAL DLL in the test copy (`python tools/re/testcopy.py
    --original`, `OP_ORIGINAL_DIR='D:\PrototypeRecomp' python tools/re/gamectl.py launch 1`), in free roam:

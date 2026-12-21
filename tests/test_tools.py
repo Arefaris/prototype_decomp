@@ -244,5 +244,44 @@ class AbtestSummaryTest(unittest.TestCase):
 			self.assertEqual(iniPath.read_bytes(), original)
 
 
+class RelinkEquivalentTest(unittest.TestCase):
+	def testHiddenSymbolsAlwaysIncludesEquivalent(self):
+		symbols = {
+			"?matched@@YAXXZ": 0x10001000,
+			"?equiv@@YAXXZ": 0x10002000,
+			"?equivAlias@@YAXXZ": 0x10002000,
+			"?chosen@@YAXXZ": 0x10003000,
+		}
+		self.assertEqual(
+			relink.hiddenSymbols(symbols, {0x10002000}),
+			{"?equiv@@YAXXZ", "?equivAlias@@YAXXZ"},
+		)
+		self.assertEqual(
+			relink.hiddenSymbols(symbols, {0x10002000}, {0x10003000}),
+			{"?equiv@@YAXXZ", "?equivAlias@@YAXXZ", "?chosen@@YAXXZ"},
+		)
+
+	def testPatchObjectStripsHiddenEquivalentSymbols(self):
+		writer = coff.CoffWriter()
+		text = writer.addSection(".text", b"\xc3\xc3", coff.CODE)
+		writer.sectionSymbol(text)
+		writer.define("?matched@@YAXXZ", text, 0, function=True)
+		writer.define("?equiv@@YAXXZ", text, 1, function=True)
+		with tempfile.TemporaryDirectory() as directory:
+			srcObj = pathlib.Path(directory) / "unit.obj"
+			outObj = pathlib.Path(directory) / "patched.obj"
+			writer.write(srcObj)
+			hidden = relink.hiddenSymbols({"?matched@@YAXXZ": 0x10001000, "?equiv@@YAXXZ": 0x10002000}, {0x10002000})
+			patched = relink.patchObject(srcObj, hidden, set(), outObj)
+			defined = relink.definedSymbols([patched])
+			self.assertIn("?matched@@YAXXZ", defined)
+			self.assertNotIn("?equiv@@YAXXZ", defined)
+
+	def testNoCliFlagToReenableEquivalent(self):
+		source = (ROOT / "tools" / "delink" / "relink.py").read_text(encoding="utf-8")
+		self.assertNotIn("--with-equivalent", source)
+		self.assertNotIn("--include-equivalent", source)
+
+
 if __name__ == "__main__":
 	unittest.main()

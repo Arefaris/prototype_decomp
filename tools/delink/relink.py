@@ -10,8 +10,9 @@ the original addresses, and appends our objects.
 A function is replaced when one of OBJs defines a symbol that config/<VERSION>/symbols.txt maps to an address: every
 reference to that address in the image (absolute pointers, and rel32 calls and jumps, which with the original's
 incremental link table are mostly the table's own jmp) is redirected to the symbol, so the linker binds it to our
-code. The original bytes stay in the image as dead code. Other names of symbols.txt are defined in the image object so
-our code can call and read what is not reconstructed yet.
+code. The original bytes stay in the image as dead code. `// EQUIVALENT` functions are always left to the engine
+(only 100 % matches replace engine code). Other names of symbols.txt are defined in the image object so our code can
+call and read what is not reconstructed yet.
 
 Output: <out>/prototypeenginef.dll (+ .map), and the generated image object, import libraries, .def and .res.
 """
@@ -385,6 +386,13 @@ def buildImageObject(pe, slots, exports, symbols, replaced, path, dataSizes=None
 	return stats, redirects
 
 
+def hiddenSymbols(symbols, equivalent, leaveToEngine=None):
+	excluded = set(equivalent)
+	if leaveToEngine:
+		excluded |= set(leaveToEngine)
+	return {name for name, address in symbols.items() if address in excluded}
+
+
 def main():
 	# @file reads the arguments from a file, one per line: the object list outgrows the Windows command line
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -393,7 +401,7 @@ def main():
 	parser.add_argument("--version", default="PROTOPC_2025")
 	parser.add_argument("--out")
 	parser.add_argument("--no-equivalent", action="store_true",
-		help="keep the engine's code for every EQUIVALENT function: only 100 %% matches replace it")
+		help="deprecated: EQUIVALENT functions are always left to the engine")
 	parser.add_argument("--leave-to-engine", metavar="FILE",
 		help="keep the engine's code for the functions at these addresses (one per line), e.g. to bisect a fault")
 	args = parser.parse_args()
@@ -404,19 +412,17 @@ def main():
 	dllName = "prototypeenginef.dll"
 	pe = pefile.PE(str(ROOT / "orig" / args.version / dllName))
 	symbols = loadSymbols(args.version)
-	hidden = set()
-	if args.no_equivalent:
-		equivalent = equivalentAddresses()
-		hidden = {name for name, address in symbols.items() if address in equivalent}
-		print(f"{len(equivalent)} EQUIVALENT functions keep the engine's code ({len(hidden)} names)")
+	equivalent = equivalentAddresses()
+	chosen = None
 	if args.leave_to_engine:
 		chosen = {int(line, 16) for line in pathlib.Path(args.leave_to_engine).read_text(encoding="utf-8").split() if line}
-		hidden |= {name for name, address in symbols.items() if address in chosen}
+	hidden = hiddenSymbols(symbols, equivalent, chosen)
+	print(f"{len(equivalent)} EQUIVALENT functions keep the engine's code ({len(hidden)} names)")
+	if chosen:
 		print(f"{len(chosen)} chosen functions keep the engine's code")
 	statics = set(loadDataSizes(args.version, sized=False))
 	patched = [patchObject(o, hidden, statics, out / "patched" / f"{k}_{o.name}") for k, o in enumerate(objects)]
-	print(f"{sum(1 for a, b in zip(objects, patched) if a != b)} objects patched (statics shared with the engine"
-		+ (", EQUIVALENT functions left to it)" if hidden else ")"))
+	print(f"{sum(1 for a, b in zip(objects, patched) if a != b)} objects patched (statics shared with the engine, EQUIVALENT functions left to it)")
 	objects = patched
 	ours = definedSymbols(objects)
 	replaced = {name: symbols[name] for name in ours if name in symbols}
@@ -428,6 +434,11 @@ def main():
 		for address, name in leaked:
 			print(f"error: 0x{address:08X} {name} is NONMATCHING but our objects define it; put the whole definition"
 				" inside #ifdef NONMATCHING")
+		sys.exit(1)
+	leakedEq = sorted((address, name) for name, address in replaced.items() if address in equivalent)
+	if leakedEq:
+		for address, name in leakedEq:
+			print(f"error: 0x{address:08X} {name} is EQUIVALENT but our objects still define it")
 		sys.exit(1)
 
 	slots, libraries = buildImportLibraries(pe, out)

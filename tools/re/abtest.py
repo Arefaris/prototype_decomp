@@ -1,6 +1,6 @@
 """Non-intrusive background A/B test runner: compares original vs relinked prototypeenginef.dll on the same save.
 
-    python tools/re/abtest.py [--copy D:/PrototypeRecomp] [--dll build/PROTOPC_2025/relink_noeq/prototypeenginef.dll]
+    python tools/re/abtest.py [--copy D:/PrototypeRecomp] [--dll build/PROTOPC_2025/relink/prototypeenginef.dll]
                               [--out local/scratch/abtest] [--save 0] [--skip-baseline] [--visible]
 
 Runs in the background without stealing focus, mouse, or keyboard (by pushing the window off-screen with
@@ -225,7 +225,7 @@ def formatBehavioralSummary(runs):
 def main(argv=None):
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument("--copy", default=r"D:\PrototypeRecomp")
-	parser.add_argument("--dll", default=str(ROOT / "build" / "PROTOPC_2025" / "relink_noeq" / "prototypeenginef.dll"))
+	parser.add_argument("--dll", default=str(ROOT / "build" / "PROTOPC_2025" / "relink" / "prototypeenginef.dll"))
 	parser.add_argument("--out", default=str(ROOT / "local" / "scratch" / "abtest"))
 	parser.add_argument("--save", type=int, default=0)
 	parser.add_argument("--skip-baseline", action="store_true")

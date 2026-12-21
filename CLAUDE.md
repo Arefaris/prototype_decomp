@@ -17,7 +17,8 @@ drop-in `prototypeenginef.dll`.
 - **Annotations:** each reconstructed function carries `// FUNCTION: ENGINE 0x1008D450` above it (reccmp style),
   plus `// STUB`/`// GLOBAL`/`// VTABLE` as needed.
 - **Matching first:** a function counts as done when objdiff shows 100 % against the original object. Otherwise
-  `// EQUIVALENT: reason` (same operations in the same order, compiled into the hybrid DLL, not counted) or
+  `// EQUIVALENT: reason` (same operations in the same order, shelved: `relink.py` always leaves it to the engine and
+  provides no flag to enable it, not counted) or
   `// NONMATCHING: reason` with the body inside `#ifdef NONMATCHING` (not compiled). See `docs/workflow.md`.
 - **Reading the original:** through the persistent Ghidra database (`tools/ghidra/ghidra.py run DecompileRange.java`,
   `tools/disasm.py`); it is analysed once and carries our names. REA re-analyses the DLL every session (~10 min) and
