@@ -19,8 +19,11 @@ namespace engine
 	// A message to the stream system (RTTI name; 0x10 bytes): an id and a word
 	struct StreamMessage : public IntrusiveMessage
 	{
-		// 0x10854080
-		StreamMessage(short newId, int newValue);
+		// 0x10854080 (the engine kept an out-of-line copy as well, worldstreammanager.cpp)
+		StreamMessage(short newId, int newValue) : IntrusiveMessage(0x18, newId)
+		{
+			value = newValue;
+		}
 
 		int value;
 	};

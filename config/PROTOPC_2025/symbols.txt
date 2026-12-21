@@ -116943,3 +116943,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??0PhysicsSetCollisionObjectEnabledMessage@engine@@QAE@H_N@Z = 0x108AB160 ; function size:0x38 | engine::PhysicsSetCollisionObjectEnabledMessage constructor
 ?GetPhysicsObject@engine@@YAPAVPhysicsObject@ravenphysics@@PAVGameObject@1@@Z = 0x108AB590 ; function size:0x47 | engine::GetPhysicsObject (file-local, name guess)
 ??_R0?AUPhysicsSetCollisionObjectEnabledMessage@engine@@@8 = 0x111D662C ; data | data RTTI type descriptor of engine::PhysicsSetCollisionObjectEnabledMessage
+?ReleaseInventoryResources@engine@@YAXPAVLoadInventory@content@@@Z = 0x10861900 ; function size:0x1CB | referred to by streampackagestates.cpp (name guess)
