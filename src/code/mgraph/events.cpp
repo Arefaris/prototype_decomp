@@ -9,6 +9,7 @@ namespace mgraph
 	// 0x11327700
 	int ContextEvent::liveEvents = 0;
 
+	// FUNCTION: ENGINE 0x10AC6430
 	inline BarrierEvent::~BarrierEvent()
 	{
 	}
