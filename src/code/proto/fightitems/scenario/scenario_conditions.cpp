@@ -189,7 +189,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x101DBB90
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void InMissionCondition::RegisterProperties()
 			{
 				if (gInMissionConditionProperties == 0)

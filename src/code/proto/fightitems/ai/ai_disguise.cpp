@@ -104,7 +104,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x102276C0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void AreDisguiseActionsEnabledCondition::RegisterProperties()
 			{
 				if (gAreDisguiseActionsEnabledConditionProperties == 0)
@@ -296,7 +295,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x10227870
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void ClearMarkersTrack::RegisterProperties()
 			{
 				if (gClearMarkersTrackProperties == 0)
@@ -358,7 +356,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x10227950
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void DumpAlertCharactersTrack::RegisterProperties()
 			{
 				if (gDumpAlertCharactersTrackProperties == 0)

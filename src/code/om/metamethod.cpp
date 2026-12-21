@@ -144,7 +144,6 @@ namespace om
 	}
 
 	// FUNCTION: ENGINE 0x105E43D0
-	// EQUIVALENT: scheduling: the engine stores the second half of the name behind three of the other members (83.8 %)
 	MetaPropertyBase::MetaPropertyBase(MetaTypeBase* newValueType, MetaClassBase* newOwner, const ClassName& newName,
 		MetaMethodBase* newSetter, MetaMethodBase* newGetter, unsigned int newFlags) :
 		name(newName),

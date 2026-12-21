@@ -28,7 +28,6 @@ namespace om
 namespace mgraph
 {
 	// FUNCTION: ENGINE 0x10AC7730
-	// EQUIVALENT: scheduling (81.7 %): the engine computes the address of the node tree after the first stores of the members, ours before the first of them; the same stores and the same call
 	Graph::Graph(const om::ClassName& newName) :
 		Entity(newName),
 		group(0),

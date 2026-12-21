@@ -42,7 +42,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022DBD0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void CanGunButtCondition::RegisterProperties()
 			{
 				if (gCanGunButtConditionProperties == 0)

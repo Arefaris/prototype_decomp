@@ -825,8 +825,11 @@ class Context:
 				return -1.0, False, 0.0, 0, self.sizes.get(address, 0)
 			return self.scoreObject(obj, address)
 		finally:
-			cpp.unlink(missing_ok=True)
-			obj.unlink(missing_ok=True)
+			for p in (cpp, obj):
+				try:
+					p.unlink(missing_ok=True)
+				except OSError:
+					pass
 
 
 def searchFunction(ctx, sourcePath, address, budget=80, workers=8, seed=1, beamWidth=4):

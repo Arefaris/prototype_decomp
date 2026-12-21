@@ -211,14 +211,13 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105A7A90
-	// EQUIVALENT: the engine compares the index with the position (cmp index, position / jl), ours the other way round (cmp position, index / jg); 94.6 %
 	Condition* ConditionList::GetAt(int index)
 	{
 		int position = 0;
 		Condition* item = head;
 		while (item != 0 && position <= index)
 		{
-			if (position == index)
+			if (index == position)
 			{
 				return item;
 			}
@@ -229,14 +228,13 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105A7AC0
-	// EQUIVALENT: the engine compares the index with the position (cmp index, position / jl), ours the other way round (cmp position, index / jg); 94.6 %
 	const Condition* ConditionList::GetAtConst(int index) const
 	{
 		int position = 0;
 		const Condition* item = head;
 		while (item != 0 && position <= index)
 		{
-			if (position == index)
+			if (index == position)
 			{
 				return item;
 			}
@@ -395,14 +393,13 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105A7F40
-	// EQUIVALENT: the engine compares the index with the position (cmp index, position / jl), ours the other way round (cmp position, index / jg); 94.6 %
 	Track* TrackGroup::GetAt(int index)
 	{
 		int position = 0;
 		Track* item = head;
 		while (item != 0 && position <= index)
 		{
-			if (position == index)
+			if (index == position)
 			{
 				return item;
 			}
@@ -413,14 +410,13 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105A7F70
-	// EQUIVALENT: the engine compares the index with the position (cmp index, position / jl), ours the other way round (cmp position, index / jg); 94.6 %
 	const Track* TrackGroup::GetAtConst(int index) const
 	{
 		int position = 0;
 		const Track* item = head;
 		while (item != 0 && position <= index)
 		{
-			if (position == index)
+			if (index == position)
 			{
 				return item;
 			}

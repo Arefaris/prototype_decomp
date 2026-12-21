@@ -567,7 +567,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1023C8C0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void HaveDestinationCondition::RegisterProperties()
 			{
 				if (gHaveDestinationConditionProperties == 0)
@@ -685,7 +684,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1023C9F0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void DestinationHaveArrivedCondition::RegisterProperties()
 			{
 				if (gDestinationHaveArrivedConditionProperties == 0)

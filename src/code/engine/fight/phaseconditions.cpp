@@ -44,8 +44,6 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x108B8E50
-	// EQUIVALENT: the engine saves esi in the entry block, before the guard's branch (cmp, push esi, jne); ours sinks
-	// the push behind the branch and leaves the early exit without the pop; every other instruction is the engine's
 	void PCKeyboardCondition::RegisterProperties()
 	{
 		if (gPCKeyboardConditionProperties == 0)

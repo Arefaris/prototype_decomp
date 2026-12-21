@@ -508,7 +508,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1026E9B0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void HostileWithMilitaryCondition::RegisterProperties()
 			{
 				if (gHostileWithMilitaryConditionProperties == 0)
@@ -1161,7 +1160,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1026EE50
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void MilitaryDisguiseCondition::RegisterProperties()
 			{
 				if (gMilitaryDisguiseConditionProperties == 0)

@@ -396,7 +396,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022AD80
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestCheckBodyCondition::RegisterProperties()
 			{
 				if (gRequestCheckBodyConditionProperties == 0)
@@ -446,7 +445,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022AE40
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestPlayerDiversionCondition::RegisterProperties()
 			{
 				if (gRequestPlayerDiversionConditionProperties == 0)
@@ -496,7 +494,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022AF00
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestDenyPatsyCondition::RegisterProperties()
 			{
 				if (gRequestDenyPatsyConditionProperties == 0)
@@ -605,7 +602,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022B030
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestRecognizePatsyCondition::RegisterProperties()
 			{
 				if (gRequestRecognizePatsyConditionProperties == 0)
@@ -655,7 +651,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022B0F0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestPointingCondition::RegisterProperties()
 			{
 				if (gRequestPointingConditionProperties == 0)
@@ -705,7 +700,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022B1B0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestLostHimCondition::RegisterProperties()
 			{
 				if (gRequestLostHimConditionProperties == 0)
@@ -755,7 +749,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022B270
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestSuspicionCondition::RegisterProperties()
 			{
 				if (gRequestSuspicionConditionProperties == 0)
@@ -805,7 +798,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1022B330
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void RequestRadioHQCondition::RegisterProperties()
 			{
 				if (gRequestRadioHQConditionProperties == 0)

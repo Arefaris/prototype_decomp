@@ -677,7 +677,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1024FDE0
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void TargetIsTankCondition::RegisterProperties()
 			{
 				if (gTargetIsTankConditionProperties == 0)
@@ -854,7 +853,6 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x1024FF70
-			// EQUIVALENT: shrink-wrap; the engine saves esi in the entry block before the guard's branch, ours after it; every other instruction is the engine's
 			void TargetIsHelicopterCondition::RegisterProperties()
 			{
 				if (gTargetIsHelicopterConditionProperties == 0)
