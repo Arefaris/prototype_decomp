@@ -114,3 +114,87 @@ namespace content
 // FUNCTION: ENGINE 0x10071740
 // FUNCTION: ENGINE 0x100737A0
 // FUNCTION: ENGINE 0x1007AA50
+
+namespace content
+{
+	struct Unknown10060B00
+	{
+		void WriteValue(const void* value);
+
+		BinaryWriter* writer;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x10060B00
+	void Unknown10060B00::WriteValue(const void* value)
+	{
+		writer->Write(value, 1, 4);
+	}
+
+	struct Unknown10064D30
+	{
+		void WriteValue(const void* value);
+
+		BinaryWriter* writer;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x10064D30
+	void Unknown10064D30::WriteValue(const void* value)
+	{
+		writer->Write(value, 1, 4);
+	}
+
+	struct Unknown10071420
+	{
+		void WriteValue(const void* value);
+
+		BinaryWriter* writer;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x10071420
+	void Unknown10071420::WriteValue(const void* value)
+	{
+		writer->Write(value, 1, 4);
+	}
+
+	struct Unknown1007A920
+	{
+		bool EqualValue(const unsigned int* other) const;
+
+		unsigned int value;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x1007A920
+	bool Unknown1007A920::EqualValue(const unsigned int* other) const
+	{
+		return *other == value;
+	}
+
+	struct Unknown1007A940
+	{
+		bool EqualValue(const unsigned int* other) const;
+
+		unsigned int value;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x1007A940
+	bool Unknown1007A940::EqualValue(const unsigned int* other) const
+	{
+		return *other == value;
+	}
+
+	struct Unknown1007A9A0
+	{
+		Unknown1007A9A0* SetPair(const unsigned int* first, const unsigned int* second);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x1007A9A0
+	Unknown1007A9A0* Unknown1007A9A0::SetPair(const unsigned int* newFirst, const unsigned int* newSecond)
+	{
+		first = *newFirst;
+		second = *newSecond;
+		return this;
+	}
+}

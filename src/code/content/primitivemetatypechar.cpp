@@ -29,3 +29,32 @@ namespace content
 // FUNCTION: ENGINE 0x103C7F90
 // FUNCTION: ENGINE 0x103C7FB0
 // FUNCTION: ENGINE 0x103C8280
+
+namespace content
+{
+	struct Unknown103C7C80
+	{
+		void ReadValue(void* value);
+
+		BinaryReader* reader;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x103C7C80
+	void Unknown103C7C80::ReadValue(void* value)
+	{
+		reader->Read(value, 1, 1);
+	}
+
+	struct Unknown103C7CA0
+	{
+		void WriteValue(const void* value);
+
+		BinaryWriter* writer;  // 0
+	};
+
+	// FUNCTION: ENGINE 0x103C7CA0
+	void Unknown103C7CA0::WriteValue(const void* value)
+	{
+		writer->Write(value, 1, 1);
+	}
+}

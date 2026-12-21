@@ -113,6 +113,26 @@ namespace content
 	void Unknown106456C0()
 	{
 	}
+	// FUNCTION: ENGINE 0x10606BB0
+	Unknown10606BB0::Unknown10606BB0()
+	{
+		unknown0 = 0x10;
+		unknown4 = 0x80;
+		unknown8 = 0x20;
+		unknownC = 0x10000;
+		unknown10 = 0;
+		unknown14 = 0;
+		unknown18 = 0;
+		unknown1C = 0;
+		unknown20 = 0x80;
+		unknown24 = 0x80;
+		unknown28 = 0;
+		unknown2C = 0;
+		unknown30 = 0;
+		unknown34 = 0;
+		unknown38 = 0;
+	}
+
 }
 
 // Kept copies (compiler-generated functions of this unit):

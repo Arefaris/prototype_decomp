@@ -469,6 +469,113 @@ namespace compress
 		core::RegisterAsyncTaskFunction("Decompressor_Zlib", Decompressor_Zlib::RunStep, &id);
 		return id;
 	}
+
+	struct Unknown106DB290
+	{
+		Unknown106DB290& operator=(const Unknown106DB290& other);
+
+		float first;  // 0
+		float second;  // 4
+		float third;  // 8
+		unsigned int fourth;  // 0xC
+	};
+
+	// FUNCTION: ENGINE 0x106DB290
+	Unknown106DB290& Unknown106DB290::operator=(const Unknown106DB290& other)
+	{
+		first = other.first;
+		second = other.second;
+		third = other.third;
+		fourth = other.fourth;
+		return *this;
+	}
+
+	struct Unknown106DB2B0
+	{
+		Unknown106DB2B0& operator=(const Unknown106DB2B0& other);
+
+		float first;  // 0
+		float second;  // 4
+		float third;  // 8
+		unsigned int fourth;  // 0xC
+	};
+
+	// FUNCTION: ENGINE 0x106DB2B0
+	Unknown106DB2B0& Unknown106DB2B0::operator=(const Unknown106DB2B0& other)
+	{
+		first = other.first;
+		second = other.second;
+		third = other.third;
+		fourth = other.fourth;
+		return *this;
+	}
+
+	struct Unknown106DB2D0
+	{
+		void* Next();
+
+		void* begin;  // 0
+		int index;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x106DB2D0
+	void* Unknown106DB2D0::Next()
+	{
+		index++;
+		return static_cast<char*>(begin) + index * 16 - 0x10;
+	}
+
+	struct Unknown106DB360
+	{
+		Unknown106DB360* SetPair(unsigned int first, unsigned int second);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x106DB360
+	Unknown106DB360* Unknown106DB360::SetPair(unsigned int newFirst, unsigned int newSecond)
+	{
+		first = newFirst;
+		second = newSecond;
+		return this;
+	}
+
+	struct Unknown106DBAD0
+	{
+		Unknown106DBAD0(unsigned int newFirst, unsigned int newThird);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+		unsigned int third;  // 8
+	};
+
+	// FUNCTION: ENGINE 0x106DBAD0
+	Unknown106DBAD0::Unknown106DBAD0(unsigned int newFirst, unsigned int newThird) :
+		first(newFirst),
+		second(0),
+		third(newThird)
+	{
+	}
+
+	struct Unknown106DBAF0
+	{
+		Unknown106DBAF0(unsigned int newFourth);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+		unsigned int third;  // 8
+		unsigned int fourth;  // 0xC
+	};
+
+	// FUNCTION: ENGINE 0x106DBAF0
+	Unknown106DBAF0::Unknown106DBAF0(unsigned int newFourth) :
+		first(0),
+		second(0),
+		third(0),
+		fourth(newFourth)
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

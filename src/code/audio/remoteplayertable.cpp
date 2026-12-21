@@ -53,6 +53,64 @@ namespace audio
 		return "";
 	}
 
+	// FUNCTION: ENGINE 0x105BA8B0
+	void Unknown105BA8B0(void* memory)
+	{
+		om::Release(memory, 0x24, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105BA920
+	void* Unknown105BA920(unsigned int size)
+	{
+		return gEventQueue->Allocate(size);
+	}
+
+	// FUNCTION: ENGINE 0x105BA940
+	void* Unknown105BA940(unsigned int size)
+	{
+		return gEventQueue->Allocate(size);
+	}
+
+	// FUNCTION: ENGINE 0x105BA980
+	void Unknown105BA980(void* memory)
+	{
+		gEventQueue->Free(memory, 8);
+	}
+
+	// FUNCTION: ENGINE 0x105BAA40
+	void Unknown105BAA40(void* memory)
+	{
+		gEventQueue->Free(memory, 0xA0);
+	}
+
+	// FUNCTION: ENGINE 0x105BABD0
+	void* Unknown105BABD0()
+	{
+		return om::Allocate(Unknown105BAA90(), 0x24, 4);
+	}
+
+	struct Unknown105BABF0
+	{
+		Unknown105BABF0();
+
+		unsigned char flag;  // 0
+		char unknown1[3];
+		unsigned int unknown4;  // 4
+		float unknown8;  // 8
+		unsigned int time;  // 0xC
+		float unknown10;  // 0x10
+	};
+
+	// FUNCTION: ENGINE 0x105BABF0
+	Unknown105BABF0::Unknown105BABF0()
+	{
+		flag = 0;
+		unknown4 = 0;
+		unknown8 = 0.0f;
+		time = core::GetMilliseconds();
+		unknown10 = 0.0f;
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

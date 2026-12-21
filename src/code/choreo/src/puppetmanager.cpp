@@ -292,4 +292,52 @@ namespace choreo
 	void Unknown10955900()
 	{
 	}
+
+	struct Unknown10955580
+	{
+		Unknown10955580();
+
+		unsigned int unknown0;
+		unsigned int unknown4;
+	};
+
+	// FUNCTION: ENGINE 0x10955580
+	Unknown10955580::Unknown10955580()
+	{
+		unknown0 = 0;
+		unknown4 = 0;
+	}
+
+	struct Unknown10955600
+	{
+		Unknown10955600(void* value);
+
+		unsigned int unknown0;
+		unsigned int unknown4;
+	};
+
+	// FUNCTION: ENGINE 0x10955600
+	Unknown10955600::Unknown10955600(void*)
+	{
+		unknown0 = 0;
+		unknown4 = 0;
+	}
+
+	struct Unknown10955A60
+	{
+		void ClearArray();
+
+		void* data;  // 0
+		void* end;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10955A60
+	void Unknown10955A60::ClearArray()
+	{
+		if (data != 0)
+		{
+			delete[] static_cast<char*>(data);
+		}
+		data = 0;
+		end = 0;}
 }

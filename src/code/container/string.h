@@ -91,6 +91,7 @@ namespace container
 		{
 			text = newText;
 		}
+		StringLiteral(const StringLiteral& other);
 		virtual char* Data();
 		virtual const char* ConstData() const;
 		virtual int Capacity() const;

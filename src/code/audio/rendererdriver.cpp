@@ -614,6 +614,93 @@ namespace om
 	void Unknown105E8F80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105E6BC0
+	bool Unknown105E6BC0(om::BinaryStream* stream, audio::FoldDownType* value)
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<audio::FoldDownType>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(audio::FoldDownType));
+		}
+		return cache->WriteBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105E6E70
+	bool Unknown105E6E70(const om::TextValue* text, audio::FoldDownType* value)
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<audio::FoldDownType>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(audio::FoldDownType));
+		}
+		return cache->ReadText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x105E6EA0
+	void Unknown105E6EA0(om::TextValue* text, const audio::FoldDownType* value)
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<audio::FoldDownType>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(audio::FoldDownType));
+		}
+		cache->WriteText(text, value);
+	}
+
+	// FUNCTION: ENGINE 0x105E7C50
+	bool Unknown105E7C50(om::BinaryStream* stream, audio::FoldDownType* value)
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<audio::FoldDownType>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(audio::FoldDownType));
+		}
+		return cache->ReadBinary(stream, value);
+	}
+
+	// FUNCTION: ENGINE 0x105E7C80
+	bool Unknown105E7C80(om::BinaryStream* stream, audio::FoldDownType value)
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<audio::FoldDownType>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(audio::FoldDownType));
+		}
+		return cache->WriteBinary(stream, &value);
+	}
+
+	struct Unknown105E8790
+	{
+		Unknown105E8790& operator=(const Unknown105E8790& other);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x105E8790
+	Unknown105E8790& Unknown105E8790::operator=(const Unknown105E8790& other)
+	{
+		first = other.first;
+		second = other.second;
+		return *this;
+	}
+
+	struct Unknown105E8820
+	{
+		Unknown105E8820& operator=(const Unknown105E8820& other);
+
+		unsigned int first;  // 0
+		unsigned int second;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x105E8820
+	Unknown105E8820& Unknown105E8820::operator=(const Unknown105E8820& other)
+	{
+		first = other.first;
+		second = other.second;
+		return *this;
+	}
 }
 
 namespace om

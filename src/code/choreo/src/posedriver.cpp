@@ -86,6 +86,22 @@ namespace choreo
 		PartitionDriver::Bind(info);
 		SetPose(reinterpret_cast<pure3d::Pose*>(const_cast<DriverInfo*>(&info)));
 	}
+
+	struct Unknown10951890Target
+	{
+		virtual void Slot0();
+		virtual void Slot1();
+	};
+
+	// FUNCTION: ENGINE 0x10951890
+	void Unknown10951890(void** holder)
+	{
+		if (*holder != 0)
+		{
+			static_cast<Unknown10951890Target*>(*holder)->Slot1();
+			*holder = 0;
+		}
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

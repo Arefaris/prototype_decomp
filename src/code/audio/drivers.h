@@ -294,6 +294,16 @@ namespace audio
 		bool closing;  // 0x1D4
 	};
 
+	// The model of the multimedia drivers (RTTI: audio::MmeRendererDriverModel)
+	class MmeRendererDriverModel : public RendererDriverModel
+	{
+	public:
+		// 0x10AB7720
+		MmeRendererDriverModel();
+		virtual void CreateDriver(RenderDriverModelHarness* harness);
+		virtual void Slot1();
+	};
+
 	// The driver of an ASIO device (RTTI: audio::AsioRendererDriver); only the parts the slots below use are described
 	class AsioRendererDriver : public RendererDriver
 	{
@@ -364,6 +374,8 @@ namespace audio
 		class Thread : public om::Thread
 		{
 		public:
+			// 0x10ABA850
+			explicit Thread(WdmKsRendererDriver* newDriver);
 			virtual void Run();
 
 			WdmKsRendererDriver* driver;  // 0xCC
@@ -395,6 +407,16 @@ namespace audio
 
 	public:
 		int Unknown10ABA6A0();
+	};
+
+	// The model of the kernel streaming drivers (RTTI: audio::WdmKsRendererDriverModel)
+	class WdmKsRendererDriverModel : public RendererDriverModel
+	{
+	public:
+		// 0x10ABA650
+		WdmKsRendererDriverModel();
+		virtual void CreateDriver(RenderDriverModelHarness* harness);
+		virtual void Slot1();
 	};
 
 	// The interface the DirectSound driver implements besides the driver base (at 0x7C of the object; RTTI:

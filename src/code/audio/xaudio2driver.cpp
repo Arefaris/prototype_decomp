@@ -445,6 +445,25 @@ namespace audio
 		return &unknownStatic;
 	}
 #endif
+
+	struct Unknown10AC2710
+	{
+		Unknown10AC2710(RendererDriver* newDriver);
+
+		RendererDriver* driver;  // 0
+		unsigned int userData;  // 4
+	};
+
+	// FUNCTION: ENGINE 0x10AC2710
+	Unknown10AC2710::Unknown10AC2710(RendererDriver* newDriver)
+	{
+		driver = newDriver;
+		userData = newDriver->GetUserData();
+		if (userData != 0)
+		{
+			driver->ClearUserData();
+		}
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
