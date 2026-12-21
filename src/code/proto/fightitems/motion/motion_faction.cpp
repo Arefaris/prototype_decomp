@@ -1,5 +1,15 @@
 // Fight items of the motion group: FactionTypeCondition, FactionCondition, FactionSetTrack, FactionDefaultTrack (unit 0x1015D620 - 0x1015E4B0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_faction.h"
+#include "code/engine/fight/fightcommon.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/proto/faction.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace proto
+{
+	// 0x103C1EF0 (another unit): the faction of an object
+	Faction GetObjectFaction(engine::GameObject* object);
+}
 
 namespace proto
 {
@@ -311,6 +321,53 @@ namespace proto
 			// FUNCTION: ENGINE 0x100BB7F0
 			FactionDefaultAction::~FactionDefaultAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100BB820
+			bool FactionCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				Faction objectFaction = GetObjectFaction(object);
+				core::Name<core::CaseSensitiveKey> factionName = objectFaction.name;
+				return fight::CompareNames(compare, &factionName, &faction);
+			}
+
+			// FUNCTION: ENGINE 0x100BB8E0
+			bool FactionTypeCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				int type = factionType;
+				Faction objectFaction = GetObjectFaction(object);
+				bool result;
+				switch (type)
+				{
+				case 0:
+					result = objectFaction.IsMilitary();
+					break;
+				case 1:
+					result = objectFaction.IsInfected();
+					break;
+				case 2:
+					return false;
+				default:
+					return false;
+				}
+				switch (compare)
+				{
+				case 0:
+					return result;
+				case 1:
+					return !result;
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x100BBE60
