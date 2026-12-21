@@ -1,5 +1,18 @@
 // Fight items of the motion group: GrabSlotUpdateAttachmentWithRestoreTrack, GrabSlotDetachThrowTrack, GrabSlotDetachTrack, GrabSetGrabbingTimerTrack, GrabSlotSwapTrack, GrabSlotReverseAttachmentTrack, GrabbedExecuteUsingParentTrack, GrabbedSwapGrabberSlotsTrack, GrabButtonStruggleTrack, GrabbedDetachTrack, GrabObjectFromChildGrabSlotTrack, GrabSlotExecuteTrack, GrabTargetClearTrack, GrabSlotDeathTrack, ReactionHitGrabTrack, SetGrabIntersectionPropertiesTrack, GrabbedPlaybackTrack, AllowGrabbingTrack, DelayCollisionWithGrabbedTrack, GrabObjectFromParentGrabSlotTrack, GrabSlotExecuteUsingChildTrack, GrabbedUpdateAttachmentTrack, GrabGrabTargetTrack, GrabSlotUpdateAttachmentTrack, GrabPlayerTrack, GrabbedExecuteOnParentTrack, GrabSlotEnableStuckTestTrack (unit 0x10169790 - 0x10173B80; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_grabtrack.h"
+#include "code/engine/gameobject/gameobjectparams.h"
+
+namespace engine
+{
+	// 0x1007F0B0: another copy of AssignRefCounted (name guess)
+	void AssignRefCountedCopy7(core::IRefCount** slot, core::IRefCount* value);
+}
+
+namespace core
+{
+	// 0x1007F0F0: another copy of SafeReleaseRef, taking the address of the pointer (name guess)
+	void SafeReleaseRefCopy8(IRefCount** object);
+}
 #include "code/proto/fightitems/motion/motionmessages3.h"
 #include "code/proto/fightitems/motion/motionmessages5.h"
 #include "code/proto/fightitems/motion/motionmessages.h"
@@ -3339,6 +3352,56 @@ namespace proto
 			// FUNCTION: ENGINE 0x100CAA00
 			GrabbedExecuteOnParentAction::GrabbedExecuteOnParentAction(GrabbedExecuteOnParentTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100CAB90
+			GrabbedExecuteUsingParentAction::GrabbedExecuteUsingParentAction(GrabbedExecuteUsingParentTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x740), link(newTrack), target(newTarget), params(0)
+			{
+				engine::AssignRefCountedCopy7(&params, new engine::GameObjectParams(0x10001));
+			}
+
+			// FUNCTION: ENGINE 0x100C69F0
+			GrabbedExecuteUsingParentAction::~GrabbedExecuteUsingParentAction()
+			{
+				core::SafeReleaseRefCopy8(&params);
+				sequencer.End();
+			}
+
+			// FUNCTION: ENGINE 0x100C4D20
+			fight::Sequencer* GrabbedExecuteUsingParentAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100C4D30
+			void GrabbedExecuteUsingParentAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100CADB0
+			GrabSlotExecuteUsingChildAction::GrabSlotExecuteUsingChildAction(GrabSlotExecuteUsingChildTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x740), link(newTrack), target(newTarget), params(0)
+			{
+				engine::AssignRefCountedCopy7(&params, new engine::GameObjectParams(0x10001));
+			}
+
+			// FUNCTION: ENGINE 0x100C6A60
+			GrabSlotExecuteUsingChildAction::~GrabSlotExecuteUsingChildAction()
+			{
+				core::SafeReleaseRefCopy8(&params);
+				sequencer.End();
+			}
+
+			// FUNCTION: ENGINE 0x100C4D40
+			fight::Sequencer* GrabSlotExecuteUsingChildAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100C4D50
+			void GrabSlotExecuteUsingChildAction::Slot6()
+			{
+				sequencer.Reset();
 			}
 
 			// FUNCTION: ENGINE 0x100C69A0

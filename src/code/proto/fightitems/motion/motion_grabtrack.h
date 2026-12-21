@@ -1656,7 +1656,19 @@ namespace proto
 				// 0x100CAB90
 				GrabbedExecuteUsingParentAction(GrabbedExecuteUsingParentTrack* newTrack, engine::GameObjectHandle newTarget);
 
-				unsigned char unknown1C[0x5C];
+				// 0x100C69F0
+				virtual ~GrabbedExecuteUsingParentAction();
+				// vftable slot 3 (0x100C4D20)
+				virtual fight::Sequencer* GetChild();
+				// vftable slot 5 (0x100CAC90)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x100C4D30)
+				virtual void Slot6();
+
+				core::Link<GrabbedExecuteUsingParentTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				core::IRefCount* params;  // +0x2C
+				fight::Sequencer sequencer;  // +0x30
 			};
 
 			// RTTI: proto::fightitems::motion::GrabSlotExecuteUsingChildAction (0x78 bytes); its constructor stays the engine's
@@ -1666,7 +1678,19 @@ namespace proto
 				// 0x100CADB0
 				GrabSlotExecuteUsingChildAction(GrabSlotExecuteUsingChildTrack* newTrack, engine::GameObjectHandle newTarget);
 
-				unsigned char unknown1C[0x5C];
+				// 0x100C6A60
+				virtual ~GrabSlotExecuteUsingChildAction();
+				// vftable slot 3 (0x100C4D40)
+				virtual fight::Sequencer* GetChild();
+				// vftable slot 5 (0x100CAEB0)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x100C4D50)
+				virtual void Slot6();
+
+				core::Link<GrabSlotExecuteUsingChildTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				core::IRefCount* params;  // +0x2C
+				fight::Sequencer sequencer;  // +0x30
 			};
 
 			// ---- actions end
