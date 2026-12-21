@@ -100,6 +100,8 @@ namespace ravenphysics
 			CollisionVolume* CreateVolume() const;
 			void SetOnObject(CollisionObject* object, int index) const;
 			void GetBounds(math::AABB* bounds) const;
+			// Deletes the factory it owns and takes this one (0x1066C9D0)
+			void SetFactory(CollisionVolumeFactory* newFactory);
 
 			CollisionVolumeFactory* factory;
 		};

@@ -213,6 +213,16 @@ namespace ravenphysics
 		}
 	}
 
+	// FUNCTION: ENGINE 0x1066C9D0
+	void PhysicsObjectFactory::VolumeDescription::SetFactory(CollisionVolumeFactory* newFactory)
+	{
+		if (factory != 0)
+		{
+			delete factory;
+		}
+		factory = newFactory;
+	}
+
 	// FUNCTION: ENGINE 0x1066C940
 	CollisionVolume* PhysicsObjectFactory::VolumeDescription::CreateVolume() const
 	{
