@@ -104,3 +104,27 @@ template void engine::LuaScriptManager::RegisterMethod<proto::PatrolManager, voi
 void Unknown1042AB60()
 {
 }
+
+
+// FUNCTION: ENGINE 0x10428F30
+void Unknown10428F30()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10429030
+void Unknown10429030()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10429A90
+void Unknown10429A90()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1042B330
+void Unknown1042B330()
+{
+}

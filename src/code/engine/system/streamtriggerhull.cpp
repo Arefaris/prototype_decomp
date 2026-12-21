@@ -10,4 +10,14 @@ namespace engine
 	{
 		return gStreamHullPool;
 	}
+
+	// FUNCTION: ENGINE 0x108C7A00
+	void Unknown108C7A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108C7A10
+	void Unknown108C7A10()
+	{
+	}
 }

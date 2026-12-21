@@ -175,6 +175,21 @@ namespace engine
 			sList.count = 1;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x1032ACA0
+		void Unknown1032ACA0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1032ACF0
+		void Unknown1032ACF0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1032AD00
+		void Unknown1032AD00()
+		{
+		}
 	}
 }
 

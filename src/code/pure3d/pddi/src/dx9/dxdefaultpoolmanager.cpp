@@ -592,6 +592,11 @@ namespace pure3d
 			gDefaultPoolManager->released = false;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10625770
+	void Unknown10625770()
+	{
+	}
 }
 
 namespace container

@@ -34,6 +34,18 @@ namespace engine
 		RegisterMetaBehaviourCreator<AudioUDOBehaviour>();
 		RegisterMetaBehaviourCreator<AudioZoneBehaviour>();
 	}
+
+	// FUNCTION: ENGINE 0x1092B5F0
+	int Unknown1092B5F0()
+	{
+		return 224;
+	}
+
+	// FUNCTION: ENGINE 0x1092B640
+	int Unknown1092B640()
+	{
+		return 228;
+	}
 }
 
 // Kept copies (template instances of this unit):

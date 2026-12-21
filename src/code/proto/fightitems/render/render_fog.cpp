@@ -317,6 +317,11 @@ namespace proto
 				return 0;
 			}
 #endif
+
+			// FUNCTION: ENGINE 0x10D82310
+			void Unknown10D82310()
+			{
+			}
 		}
 	}
 }

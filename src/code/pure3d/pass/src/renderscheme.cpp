@@ -108,6 +108,11 @@ namespace pure3d
 	void Unknown1074DB00()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1074D850
+	void Unknown1074D850()
+	{
+	}
 }
 
 // ---- the instances of the tree of passes ----

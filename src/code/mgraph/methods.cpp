@@ -279,6 +279,24 @@ namespace om
 	template DynamicArray<mgraph::EnvelopeData,unsigned short>* om::ReadArgument<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >(BinaryStream*, GarbageList*);
 	// FUNCTION: ENGINE 0x10B63E00
 	template void om::MetaMethod1<mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >,mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >,void,DynamicArray<mgraph::EnvelopeData,unsigned short> const&>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+	// FUNCTION: ENGINE 0x10B41310
+	const char* Unknown10B41310()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B53640
+	const char* Unknown10B53640()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B63B80
+	const char* Unknown10B63B80()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

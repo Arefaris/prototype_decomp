@@ -385,4 +385,14 @@ namespace pure3d
 		return reinterpret_cast<FrameController*>(buffer);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1072DD80
+	void Unknown1072DD80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1072DD90
+	void Unknown1072DD90()
+	{
+	}
 }

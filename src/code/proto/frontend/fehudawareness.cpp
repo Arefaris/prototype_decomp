@@ -89,6 +89,16 @@ namespace proto
 			SetWatched(IsWatched());
 		}
 	}
+
+	// FUNCTION: ENGINE 0x104CA290
+	void Unknown104CA290()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104CAED0
+	void Unknown104CAED0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

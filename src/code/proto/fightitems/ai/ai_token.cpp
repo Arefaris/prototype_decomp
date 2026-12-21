@@ -30,6 +30,12 @@ namespace proto
 		}
 		return gPlayerHandles[index];
 	}
+
+	// FUNCTION: ENGINE 0x101E3940
+	bool Unknown101E3940()
+	{
+		return false;
+	}
 }
 
 namespace engine

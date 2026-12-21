@@ -574,4 +574,10 @@ namespace choreo
 			break;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10945800
+	int Unknown10945800()
+	{
+		return 0;
+	}
 }

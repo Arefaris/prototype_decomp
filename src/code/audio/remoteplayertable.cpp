@@ -41,6 +41,18 @@ namespace audio
 	{
 		return *(unsigned short*)((char*)this + 0x4);
 	}
+	// FUNCTION: ENGINE 0x105BAA90
+	const char* Unknown105BAA90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BABC0
+	const char* Unknown105BABC0()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

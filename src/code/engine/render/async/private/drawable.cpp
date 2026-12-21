@@ -2513,6 +2513,11 @@ namespace pure3d
 	void Unknown107E80F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1005F170
+	void Unknown1005F170()
+	{
+	}
 }
 
 namespace engine

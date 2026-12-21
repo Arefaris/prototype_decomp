@@ -44,4 +44,19 @@ namespace pure3d
 	void Unknown107756D0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10775910
+	void Unknown10775910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10775920
+	void Unknown10775920()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10775930
+	void Unknown10775930()
+	{
+	}
 }

@@ -140,6 +140,36 @@ namespace engine
 		return 0;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1087D9C0
+	void Unknown1087D9C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1087DAC0
+	const char* Unknown1087DAC0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1087DAD0
+	const char* Unknown1087DAD0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1087DAF0
+	const char* Unknown1087DAF0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x1087DB00
+	const char* Unknown1087DB00()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -474,4 +474,22 @@ namespace om
 		String rest(text, true);
 		return String(rest);
 	}
+
+	// FUNCTION: ENGINE 0x105CA070
+	void Unknown105CA070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105CA400
+	const char* Unknown105CA400()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105CA4B0
+	const char* Unknown105CA4B0()
+	{
+		return "";
+	}
+
 }

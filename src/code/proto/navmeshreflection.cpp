@@ -60,6 +60,27 @@ namespace content
 	void Unknown1056A040()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10568E00
+	bool Unknown10568E00()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10568E10
+	void Unknown10568E10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10568E20
+	void Unknown10568E20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10568E30
+	void Unknown10568E30()
+	{
+	}
 }
 
 namespace proto

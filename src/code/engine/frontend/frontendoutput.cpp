@@ -22,4 +22,14 @@ namespace engine
 		gFrontEndHeapSetting = heap;
 		return previous;
 	}
+
+	// FUNCTION: ENGINE 0x10884B20
+	void Unknown10884B20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088A390
+	void Unknown1088A390()
+	{
+	}
 }

@@ -42,6 +42,11 @@ namespace content
 	void Unknown10596A80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105961E0
+	void Unknown105961E0()
+	{
+	}
 }
 
 namespace proto

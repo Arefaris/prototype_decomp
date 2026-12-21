@@ -54,6 +54,11 @@ namespace content
 	template ClassMetaType* GetClassMetaType<proto::CollectibleBehaviour>();
 	template ClassMetaType* GetClassMetaType<proto::HealthShaderBehaviour>();
 	template ClassMetaType* GetClassMetaType<proto::CollisionSqueezeBehaviour>();
+
+	// FUNCTION: ENGINE 0x10290620
+	void Unknown10290620()
+	{
+	}
 }
 
 namespace engine

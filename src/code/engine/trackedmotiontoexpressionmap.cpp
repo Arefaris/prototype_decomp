@@ -37,6 +37,16 @@ namespace content
 	void Unknown10912330()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10731840
+	void Unknown10731840()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10731850
+	void Unknown10731850()
+	{
+	}
 }
 
 namespace engine

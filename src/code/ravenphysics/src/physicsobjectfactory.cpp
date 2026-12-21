@@ -134,6 +134,11 @@ namespace ravenphysics
 		}
 		core::SafeRelease(massProperties);
 	}
+
+	// FUNCTION: ENGINE 0x10433F50
+	void Unknown10433F50()
+	{
+	}
 }
 
 namespace ravenphysics

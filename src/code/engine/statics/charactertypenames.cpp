@@ -389,6 +389,31 @@ namespace engine
 	void Unknown10D82DB0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D82B80
+	void Unknown10D82B80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82B90
+	void Unknown10D82B90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82BA0
+	void Unknown10D82BA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82BB0
+	void Unknown10D82BB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82C10
+	void Unknown10D82C10()
+	{
+	}
 }
 
 namespace proto

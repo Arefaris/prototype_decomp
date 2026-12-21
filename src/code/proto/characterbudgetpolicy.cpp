@@ -18,6 +18,26 @@ namespace container
 			p->needsLoadedCell = value.needsLoadedCell;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10387DA0
+	void Unknown10387DA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10388690
+	void Unknown10388690()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103886A0
+	void Unknown103886A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103886B0
+	void Unknown103886B0()
+	{
+	}
 }
 
 namespace proto

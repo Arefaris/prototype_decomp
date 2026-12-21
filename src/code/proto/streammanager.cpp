@@ -14,6 +14,16 @@ namespace proto
 	{
 		gProtoStreamManager = 0;
 	}
+
+	// FUNCTION: ENGINE 0x1056F7D0
+	void Unknown1056F7D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1056F800
+	void Unknown1056F800()
+	{
+	}
 }
 
 // Kept copies (template instances and wrappers of this unit):

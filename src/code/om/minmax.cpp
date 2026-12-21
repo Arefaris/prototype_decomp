@@ -19,4 +19,16 @@ namespace om
 	{
 		return first < second ? first : second;
 	}
+	// FUNCTION: ENGINE 0x105BC900
+	const char* Unknown105BC900()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BC990
+	const char* Unknown105BC990()
+	{
+		return "";
+	}
+
 }

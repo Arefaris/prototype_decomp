@@ -436,6 +436,11 @@ namespace engine
 		template class fight::PropertyFloatConstRange<VelocityCondition>;
 		template class fight::ConditionFactoryTemplate<VelocityCondition>;
 		template class fight::ConditionFactoryCasterTemplate<VelocityCondition>;
+
+		// FUNCTION: ENGINE 0x10D89CF0
+		void Unknown10D89CF0()
+		{
+		}
 	}
 
 	namespace animation

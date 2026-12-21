@@ -34,6 +34,18 @@ namespace engine
 	{
 		map = newMap;
 	}
+	// FUNCTION: ENGINE 0x108CF060
+	const char* Unknown108CF060()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x108CF2D0
+	const char* Unknown108CF2D0()
+	{
+		return "";
+	}
+
 }
 
 namespace om

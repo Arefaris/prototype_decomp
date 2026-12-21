@@ -714,4 +714,19 @@ namespace engine
 	void Unknown107E6F10()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107E3190
+	void Unknown107E3190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E31A0
+	void Unknown107E31A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E31B0
+	void Unknown107E31B0()
+	{
+	}
 }

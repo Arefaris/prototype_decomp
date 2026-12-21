@@ -184,6 +184,11 @@ namespace engine
 	void Unknown10D82810()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D82270
+	void Unknown10D82270()
+	{
+	}
 }
 
 namespace proto

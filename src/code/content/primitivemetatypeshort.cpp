@@ -17,6 +17,22 @@ namespace content
 	void Unknown103F2BB0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x103F08B0
+	int Unknown103F08B0()
+	{
+		return 5;
+	}
+
+	// FUNCTION: ENGINE 0x103F0A30
+	void Unknown103F0A30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103F0A40
+	void Unknown103F0A40()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -66,6 +66,12 @@ namespace mgraph
 	{
 		return new mgraph::EmbeddedGraph(static_cast<Graph*>(graph), *nodeName);
 	}
+	// FUNCTION: ENGINE 0x10ACDE20
+	const char* Unknown10ACDE20()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

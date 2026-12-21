@@ -270,4 +270,14 @@ namespace pure3d
 	void Unknown1062B5B0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1062B0F0
+	void Unknown1062B0F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1062B130
+	void Unknown1062B130()
+	{
+	}
 }

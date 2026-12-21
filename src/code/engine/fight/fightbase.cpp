@@ -411,6 +411,12 @@ namespace fight
 		delete[] old;
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x105A9CD0
+	bool Unknown105A9CD0()
+	{
+		return false;
+	}
 }
 
 namespace engine

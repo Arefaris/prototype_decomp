@@ -108,6 +108,11 @@ namespace content
 		return &sInfo;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x106456C0
+	void Unknown106456C0()
+	{
+	}
 }
 
 // Kept copies (compiler-generated functions of this unit):

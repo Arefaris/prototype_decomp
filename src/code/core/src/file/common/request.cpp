@@ -1154,6 +1154,11 @@ namespace core
 	// FUNCTION: ENGINE 0x1064C480
 	void ShutdownMountsHook()
 	{}
+
+	// FUNCTION: ENGINE 0x1064C460
+	void Unknown1064C460()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

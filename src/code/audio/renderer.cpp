@@ -39,6 +39,25 @@ namespace om
 	void Unknown105D1220()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105D10B0
+	float Unknown105D10B0()
+	{
+		return 0.0f;
+	}
+
+	// FUNCTION: ENGINE 0x105D1270
+	const char* Unknown105D1270()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105D1290
+	const char* Unknown105D1290()
+	{
+		return "";
+	}
+
 }
 
 namespace audio

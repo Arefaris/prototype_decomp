@@ -263,6 +263,16 @@ namespace proto
 	template class fight::PropertyName<NISExcludeVolumeTrack>;
 	template class fight::TrackFactoryTemplate<NISExcludeVolumeTrack>;
 	template class fight::TrackFactoryCasterTemplate<NISExcludeVolumeTrack>;
+
+	// FUNCTION: ENGINE 0x10576240
+	void Unknown10576240()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10576310
+	void Unknown10576310()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

@@ -15,4 +15,24 @@ namespace proto
 			begin[i]->UpdatePose(dt);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10479A60
+	void Unknown10479A60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10479AB0
+	void Unknown10479AB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10479B00
+	void Unknown10479B00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10479D40
+	void Unknown10479D40()
+	{
+	}
 }

@@ -245,4 +245,14 @@ namespace fight
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x105A7A00
+	void Unknown105A7A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105A7A10
+	void Unknown105A7A10()
+	{
+	}
 }

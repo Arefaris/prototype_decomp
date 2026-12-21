@@ -122,6 +122,16 @@ namespace proto
 			{
 				return *(int*)((char*)this + 0x4);
 			}
+
+			// FUNCTION: ENGINE 0x10D81B90
+			void Unknown10D81B90()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10D81BA0
+			void Unknown10D81BA0()
+			{
+			}
 		}
 	}
 }

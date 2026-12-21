@@ -117,4 +117,20 @@ namespace proto
 		engine::GameObjectHandle handle = GetPlayerHandle(index);
 		return GetLinkedObject(handle.Get());
 	}
+
+	// FUNCTION: ENGINE 0x104D59D0
+	int Unknown104D59D0()
+	{
+		return 4;
+	}
+
+	// FUNCTION: ENGINE 0x104D5A60
+	void Unknown104D5A60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104D5A70
+	void Unknown104D5A70()
+	{
+	}
 }

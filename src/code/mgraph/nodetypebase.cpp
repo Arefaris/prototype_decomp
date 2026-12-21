@@ -97,6 +97,12 @@ namespace mgraph
 		}
 		return 0;
 	}
+	// FUNCTION: ENGINE 0x10AD0480
+	const char* Unknown10AD0480()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

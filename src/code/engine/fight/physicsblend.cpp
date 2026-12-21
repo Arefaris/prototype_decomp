@@ -373,6 +373,11 @@ namespace engine
 	template class fight::TrackFactoryTemplate<PhysicsJointBlendFactorTrack>;
 	template class fight::TrackFactoryCasterTemplate<PhysicsPoseBlendFactorTrack>;
 	template class fight::TrackFactoryCasterTemplate<PhysicsJointBlendFactorTrack>;
+
+	// FUNCTION: ENGINE 0x10D8B2C0
+	void Unknown10D8B2C0()
+	{
+	}
 }
 
 namespace engine

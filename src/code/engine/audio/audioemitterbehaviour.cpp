@@ -180,6 +180,21 @@ namespace engine
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1093BC00
+	void Unknown1093BC00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1093BC60
+	void Unknown1093BC60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1093BF50
+	void Unknown1093BF50()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

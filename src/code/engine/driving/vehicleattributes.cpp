@@ -45,6 +45,26 @@ namespace engine
 			sList.count = 7;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x10933C70
+		void Unknown10933C70()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10933FA0
+		void Unknown10933FA0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10933FB0
+		void Unknown10933FB0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10934090
+		void Unknown10934090()
+		{
+		}
 	}
 }
 

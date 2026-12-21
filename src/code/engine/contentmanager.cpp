@@ -320,6 +320,11 @@ namespace engine
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x108E6B00
+	void Unknown108E6B00()
+	{
+	}
 }
 
 namespace container

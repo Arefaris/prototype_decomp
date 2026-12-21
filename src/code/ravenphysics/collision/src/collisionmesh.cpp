@@ -50,4 +50,9 @@ namespace ravenphysics
 	{
 		return &materials;
 	}
+
+	// FUNCTION: ENGINE 0x10663DE0
+	void Unknown10663DE0()
+	{
+	}
 }

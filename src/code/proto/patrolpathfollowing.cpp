@@ -112,6 +112,26 @@ namespace proto
 	void SimpleTransformFollower::LookAt(const math::Vector* direction)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x103A82F0
+	void Unknown103A82F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103A8300
+	void Unknown103A8300()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103A8E90
+	void Unknown103A8E90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103A8EE0
+	void Unknown103A8EE0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

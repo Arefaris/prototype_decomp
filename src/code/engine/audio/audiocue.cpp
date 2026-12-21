@@ -38,6 +38,18 @@ namespace engine
 	{
 		return "";
 	}
+
+	// FUNCTION: ENGINE 0x1087E510
+	void Unknown1087E510()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1087E520
+	const char* Unknown1087E520()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies (inline members of this unit):

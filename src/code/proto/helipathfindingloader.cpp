@@ -59,6 +59,26 @@ namespace proto
 	{
 		return nextNodeNumber++;
 	}
+
+	// FUNCTION: ENGINE 0x10382340
+	void Unknown10382340()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10382450
+	void Unknown10382450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10382460
+	void Unknown10382460()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103824A0
+	void Unknown103824A0()
+	{
+	}
 }
 
 template void core::RefAssign<proto::HeliPathfindingLoader>(proto::HeliPathfindingLoader*&, proto::HeliPathfindingLoader*);

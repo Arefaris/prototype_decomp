@@ -127,6 +127,11 @@ namespace proto
 	{
 		gAmbientManager->Unknown104124B0(this);
 	}
+
+	// FUNCTION: ENGINE 0x1047BE30
+	void Unknown1047BE30()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

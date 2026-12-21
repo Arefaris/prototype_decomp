@@ -896,6 +896,10 @@ namespace engine
 	template class fight::TrackFactoryTemplate<EffectLODBiasTrack>;
 	template class fight::TrackFactoryCasterTemplate<EffectLODBiasTrack>;
 
+	// FUNCTION: ENGINE 0x10D89FF0
+	void Unknown10D89FF0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

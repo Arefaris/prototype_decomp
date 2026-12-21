@@ -200,6 +200,16 @@ namespace engine
 	void Unknown107E21C0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107E2B20
+	void Unknown107E2B20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E2B30
+	void Unknown107E2B30()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

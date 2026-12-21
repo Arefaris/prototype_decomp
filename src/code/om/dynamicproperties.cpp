@@ -1618,6 +1618,30 @@ namespace engine
 		CameraHistory::~CameraHistory()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x108D4400
+		void Unknown108D4400()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108D3710
+		const char* Unknown108D3710()
+		{
+			return "";
+		}
+
+		// FUNCTION: ENGINE 0x108D3740
+		const char* Unknown108D3740()
+		{
+			return "";
+		}
+
+		// FUNCTION: ENGINE 0x108D3760
+		const char* Unknown108D3760()
+		{
+			return "";
+		}
+
 	}
 
 	// FUNCTION: ENGINE 0x108D4410

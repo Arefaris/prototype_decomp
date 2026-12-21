@@ -832,6 +832,16 @@ namespace engine
 		void Unknown10829DD0()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x10826E70
+		void Unknown10826E70()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827570
+		void Unknown10827570()
+		{
+		}
 	}
 }
 

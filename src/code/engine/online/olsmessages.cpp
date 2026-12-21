@@ -36,6 +36,16 @@ namespace engine
 	{
 		return *(unsigned short*)((char*)this + 0x8);
 	}
+
+	// FUNCTION: ENGINE 0x1088A990
+	void Unknown1088A990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088AA30
+	void Unknown1088AA30()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

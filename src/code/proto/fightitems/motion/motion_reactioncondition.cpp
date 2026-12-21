@@ -2201,6 +2201,11 @@ namespace proto
 			template class fight::PropertyFloatConstRange<ReactionHitImpulseYAngleCondition>;
 			template class fight::ConditionFactoryTemplate<ReactionHitImpulseYAngleCondition>;
 			template class fight::ConditionFactoryCasterTemplate<ReactionHitImpulseYAngleCondition>;
+
+			// FUNCTION: ENGINE 0x10D81BF0
+			void Unknown10D81BF0()
+			{
+			}
 		}
 	}
 }

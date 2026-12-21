@@ -1418,6 +1418,11 @@ namespace engine
 		manager->ClearOwner();
 		CreateLuaGOHMetatable();
 	}
+
+	// FUNCTION: ENGINE 0x1040C480
+	void Unknown1040C480()
+	{
+	}
 }
 
 namespace engine

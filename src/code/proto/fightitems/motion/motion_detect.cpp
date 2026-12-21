@@ -894,6 +894,16 @@ namespace proto
 			{
 				return *(int*)((char*)this + 0x0);
 			}
+
+			// FUNCTION: ENGINE 0x10D81AC0
+			void Unknown10D81AC0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10D81AE0
+			void Unknown10D81AE0()
+			{
+			}
 		}
 	}
 }

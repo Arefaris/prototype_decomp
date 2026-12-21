@@ -122,4 +122,14 @@ namespace math
 		char table[16] = { 0, 0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3 };
 		return table[v] | shift;
 	}
+
+	// FUNCTION: ENGINE 0x107C9550
+	void Unknown107C9550()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107CB810
+	void Unknown107CB810()
+	{
+	}
 }

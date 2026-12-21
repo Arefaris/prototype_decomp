@@ -334,6 +334,11 @@ namespace proto
 	void Unknown105883D0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105881E0
+	void Unknown105881E0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

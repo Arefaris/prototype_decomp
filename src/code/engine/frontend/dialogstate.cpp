@@ -133,6 +133,11 @@ namespace engine
 			selected = (unsigned int)call->argument;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10884450
+	void Unknown10884450()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

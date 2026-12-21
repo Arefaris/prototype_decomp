@@ -579,6 +579,16 @@ namespace proto
 	{
 		audio::gRemotePlayers->SetMixBuses(player, value);
 	}
+
+	// FUNCTION: ENGINE 0x104A2EB0
+	void Unknown104A2EB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104A2EC0
+	void Unknown104A2EC0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

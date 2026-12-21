@@ -1438,6 +1438,11 @@ namespace proto
 			template class fight::PropertyEnumConstList<CharacterCloudStateTrack>;
 			template class fight::TrackFactoryTemplate<CharacterCloudStateTrack>;
 			template class fight::TrackFactoryCasterTemplate<CharacterCloudStateTrack>;
+
+			// FUNCTION: ENGINE 0x10D844D0
+			void Unknown10D844D0()
+			{
+			}
 		}
 	}
 }

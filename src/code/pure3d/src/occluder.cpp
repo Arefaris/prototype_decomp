@@ -230,6 +230,11 @@ namespace pure3d
 		return "1.2.3.0-ATG";
 	}
 
+	// FUNCTION: ENGINE 0x107816C0
+	int Unknown107816C0()
+	{
+		return 85;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

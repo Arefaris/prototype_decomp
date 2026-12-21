@@ -314,6 +314,12 @@ namespace proto
 			budgets[i].Update(delta);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10381DF0
+	int Unknown10381DF0()
+	{
+		return 3;
+	}
 }
 
 template class container::ArrayDynamic<proto::CombatBudget::Token, container::AllocatorNew>;

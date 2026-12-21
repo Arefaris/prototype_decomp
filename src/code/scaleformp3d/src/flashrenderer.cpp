@@ -372,4 +372,9 @@ namespace scaleformp3d
 	void FlashRenderer::Unknown1095CF20(int a0, int a1, int a2, int a3, int a4)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1095F580
+	void Unknown1095F580()
+	{
+	}
 }

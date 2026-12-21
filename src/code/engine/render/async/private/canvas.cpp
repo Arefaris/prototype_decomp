@@ -80,6 +80,21 @@ namespace engine
 		// FUNCTION: ENGINE 0x108274D0
 		// FUNCTION: ENGINE 0x108274F0
 		template class ObjRenderEvent1<Canvas, bool>;
+
+		// FUNCTION: ENGINE 0x10827100
+		void Unknown10827100()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827110
+		void Unknown10827110()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827470
+		void Unknown10827470()
+		{
+		}
 	}
 }
 

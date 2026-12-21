@@ -159,6 +159,12 @@ namespace proto
 	{
 		return *(int*)((char*)this + 0x0);
 	}
+
+	// FUNCTION: ENGINE 0x1059EFE0
+	bool Unknown1059EFE0()
+	{
+		return false;
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

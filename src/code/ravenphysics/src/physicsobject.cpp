@@ -929,6 +929,11 @@ namespace ravenphysics
 // FUNCTION: ENGINE 0x1065F530
 BroadPhaseObject::~BroadPhaseObject()
 {}
+
+	// FUNCTION: ENGINE 0x1065F800
+	void Unknown1065F800()
+	{
+	}
 }
 
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the

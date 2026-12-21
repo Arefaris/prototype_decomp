@@ -30,4 +30,19 @@ namespace pure3d
 		constant[2] = z;
 		constant[3] = 0.0f;
 	}
+
+	// FUNCTION: ENGINE 0x107A91A0
+	void Unknown107A91A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107A9270
+	void Unknown107A9270()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107A9280
+	void Unknown107A9280()
+	{
+	}
 }

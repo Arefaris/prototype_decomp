@@ -185,6 +185,11 @@ namespace engine
 			sList.count = 5;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x104E80B0
+		void Unknown104E80B0()
+		{
+		}
 	}
 }
 

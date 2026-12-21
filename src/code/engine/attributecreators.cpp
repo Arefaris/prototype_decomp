@@ -16,6 +16,11 @@ namespace engine
 	extern const bool gDefaultBoolAttribute;
 	extern const int gDefaultIntAttribute;
 	extern const float gDefaultFloatAttribute;
+
+	// FUNCTION: ENGINE 0x10591E60
+	void Unknown10591E60()
+	{
+	}
 }
 
 namespace content

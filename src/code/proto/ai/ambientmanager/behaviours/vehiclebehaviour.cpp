@@ -124,6 +124,21 @@ namespace proto
 	{
 		return maxSpeed * 3.5999999046325684f;
 	}
+
+	// FUNCTION: ENGINE 0x10441B20
+	void Unknown10441B20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10442320
+	void Unknown10442320()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10442330
+	void Unknown10442330()
+	{
+	}
 }
 
 

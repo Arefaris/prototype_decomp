@@ -56,6 +56,11 @@ namespace pure3d
 	core::Name<core::CaseSensitiveKey> gRadialBlurSource("radialBlurSource", 0);
 	core::Name<core::CaseSensitiveKey> gRadialBlurSize("radialBlurSize", 0);
 	core::Name<core::CaseSensitiveKey> gRadialBlurFalloff("radialBlurFalloff", 0);
+
+	// FUNCTION: ENGINE 0x10D89A30
+	void Unknown10D89A30()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

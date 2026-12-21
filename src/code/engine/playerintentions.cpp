@@ -54,6 +54,11 @@ namespace engine
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x1085BFE0
+	void Unknown1085BFE0()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x1085B940

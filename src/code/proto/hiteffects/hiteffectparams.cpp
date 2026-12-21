@@ -254,6 +254,11 @@ namespace proto
 		{
 			return (void*)((char*)this + 0x98);
 		}
+
+		// FUNCTION: ENGINE 0x104F39D0
+		void Unknown104F39D0()
+		{
+		}
 	}
 }
 

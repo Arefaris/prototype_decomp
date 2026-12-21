@@ -68,6 +68,11 @@ namespace engine
 		void Unknown10860FE0()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x10860230
+		void Unknown10860230()
+		{
+		}
 	}
 }
 

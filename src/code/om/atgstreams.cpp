@@ -140,6 +140,12 @@ namespace om
 	{
 		return target->GetName() + String("(ErrorLogging)", 0);
 	}
+	// FUNCTION: ENGINE 0x10B69D20
+	const char* Unknown10B69D20()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

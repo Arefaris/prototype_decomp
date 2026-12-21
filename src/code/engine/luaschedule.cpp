@@ -11,4 +11,10 @@ namespace engine
 	{
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x108A6D90
+	bool Unknown108A6D90()
+	{
+		return false;
+	}
 }

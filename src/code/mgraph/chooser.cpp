@@ -51,6 +51,12 @@ namespace mgraph
 	void Unknown10B6D2F0()
 	{
 	}
+	// FUNCTION: ENGINE 0x10B6D450
+	const char* Unknown10B6D450()
+	{
+		return "";
+	}
+
 }
 
 using namespace om;

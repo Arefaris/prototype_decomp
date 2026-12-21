@@ -1419,6 +1419,11 @@ namespace pure3d
 	void Drawable::Unknown106DF6E0(int a0)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10433D80
+	void Unknown10433D80()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -86,6 +86,11 @@ namespace engine
 		core::HeapScope scope(0xc);
 		gWorldStreamManager = new WorldStreamManager(config);
 	}
+
+	// FUNCTION: ENGINE 0x10854070
+	void Unknown10854070()
+	{
+	}
 }
 
 namespace engine

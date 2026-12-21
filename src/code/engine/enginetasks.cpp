@@ -185,6 +185,16 @@ namespace engine
 		UpdateExceptionManager(*(core::Time*)&context);
 		UpdateMovieState();
 	}
+
+	// FUNCTION: ENGINE 0x1085DBB0
+	void Unknown1085DBB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1085DBC0
+	void Unknown1085DBC0()
+	{
+	}
 }
 
 // The entry points the game's executable calls (the exports 73 and 74 of the engine): the keyboard and mouse messages

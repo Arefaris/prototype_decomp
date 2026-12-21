@@ -372,6 +372,11 @@ namespace pure3d
 		return width;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10752120
+	void Unknown10752120()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

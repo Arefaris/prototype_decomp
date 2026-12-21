@@ -272,5 +272,15 @@ namespace engine
 			script->RegisterMethod("fe_UnlockAllControllers", this, &DefaultControllerHandler::UnlockAllControllers);
 			UnlockAllControllers();
 		}
+
+		// FUNCTION: ENGINE 0x108959F0
+		void Unknown108959F0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10896410
+		void Unknown10896410()
+		{
+		}
 	}
 }

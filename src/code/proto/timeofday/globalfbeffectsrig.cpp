@@ -516,6 +516,11 @@ namespace proto
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x1052E4E0
+	void Unknown1052E4E0()
+	{
+	}
 }
 
 namespace container
@@ -542,6 +547,11 @@ namespace container
 
 	// FUNCTION: ENGINE 0x1052F080
 	void Unknown1052F080()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10530120
+	void Unknown10530120()
 	{
 	}
 }

@@ -159,6 +159,11 @@ namespace engine
 				gKeyboard = 0;
 			}
 		}
+
+		// FUNCTION: ENGINE 0x108D5B80
+		void Unknown108D5B80()
+		{
+		}
 	}
 
 // FUNCTION: ENGINE 0x108D6710

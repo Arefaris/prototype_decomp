@@ -20,3 +20,9 @@ template void engine::LuaScriptManager::RegisterMethod<engine::ConsoleManager, b
 // FUNCTION: ENGINE 0x108C5390
 // The wrappers and registrations this unit instantiates, in address order:
 // FUNCTION: ENGINE 0x108C5580
+
+
+// FUNCTION: ENGINE 0x108C3EF0
+void Unknown108C3EF0()
+{
+}

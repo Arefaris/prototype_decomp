@@ -15,6 +15,11 @@ namespace proto
 		delete new GetMarkerCallerTypeMessage;
 	}
 #pragma inline_depth()
+
+	// FUNCTION: ENGINE 0x104B5D10
+	void Unknown104B5D10()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

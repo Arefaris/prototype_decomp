@@ -924,6 +924,17 @@ namespace engine
 	void Unknown10D8A830()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105A7A40
+	bool Unknown105A7A40()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10878C40
+	void Unknown10878C40()
+	{
+	}
 }
 
 namespace om

@@ -1812,6 +1812,21 @@ namespace proto
 			void Unknown100F89E0()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x10D81BB0
+			void Unknown10D81BB0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10D81BD0
+			void Unknown10D81BD0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10D81BE0
+			void Unknown10D81BE0()
+			{
+			}
 		}
 	}
 }

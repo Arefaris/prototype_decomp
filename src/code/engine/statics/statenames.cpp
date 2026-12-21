@@ -13,6 +13,11 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gStatemachineKey(gStatemachineText, 0);
 	core::Name<core::CaseSensitiveKey> gTransitionKey(gTransitionText, 0);
 	core::Name<core::CaseSensitiveKey> gCameraInventoryKey(gCameraInventoryText, 0);
+
+	// FUNCTION: ENGINE 0x10D82E10
+	void Unknown10D82E10()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

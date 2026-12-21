@@ -59,4 +59,9 @@ namespace proto
 	{
 		return unknown7C;
 	}
+
+	// FUNCTION: ENGINE 0x103512E0
+	void Unknown103512E0()
+	{
+	}
 }

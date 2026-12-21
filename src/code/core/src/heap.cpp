@@ -518,6 +518,16 @@ namespace core
 	{
 		RegisterHeap(index, allocator);
 	}
+
+	// FUNCTION: ENGINE 0x10D86830
+	void Unknown10D86830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D86840
+	void Unknown10D86840()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

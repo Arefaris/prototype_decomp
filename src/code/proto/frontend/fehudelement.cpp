@@ -140,6 +140,11 @@ namespace proto
 			changed = true;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x104C27D0
+	void Unknown104C27D0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

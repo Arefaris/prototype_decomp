@@ -7,6 +7,12 @@ namespace content
 {
 	template class PrimitiveMetaType<char>;
 	template class PrimitiveMetaTypeImpl<char>;
+
+	// FUNCTION: ENGINE 0x103C7FE0
+	bool Unknown103C7FE0()
+	{
+		return false;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

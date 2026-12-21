@@ -702,6 +702,11 @@ namespace om
 	void Unknown105D75F0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104951C0
+	void Unknown104951C0()
+	{
+	}
 }
 
 namespace om

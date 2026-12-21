@@ -47,5 +47,11 @@ namespace proto
 		{
 			return faction->name == name;
 		}
+
+		// FUNCTION: ENGINE 0x103B9F90
+		bool Unknown103B9F90()
+		{
+			return false;
+		}
 	}
 }

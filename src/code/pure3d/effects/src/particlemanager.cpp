@@ -512,6 +512,11 @@ namespace pure3d
 	{
 		return *(unsigned char*)((char*)this + 0x4BA);
 	}
+
+	// FUNCTION: ENGINE 0x106EFC10
+	void Unknown106EFC10()
+	{
+	}
 }
 
 // The streams of vectors and of four-component vectors the particle module's buffers are written through (the

@@ -820,6 +820,12 @@ namespace engine
 	void Unknown107FB350()
 	{
 	}
+	// FUNCTION: ENGINE 0x107FBE40
+	const char* Unknown107FBE40()
+	{
+		return "fightBranch";
+	}
+
 }
 
 namespace engine

@@ -34,6 +34,21 @@ namespace proto
 	class InGameState : public InGameStateBase0, public InGameStateBase1
 	{
 	};
+
+	// FUNCTION: ENGINE 0x104E0890
+	void Unknown104E0890()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E8CC0
+	void Unknown104E8CC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104F3B80
+	void Unknown104F3B80()
+	{
+	}
 }
 
 template class Function3<void, const char*, int, const char*>;

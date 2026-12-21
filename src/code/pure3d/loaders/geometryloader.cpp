@@ -181,6 +181,11 @@ namespace pure3d
 		drawable->Release();
 		*name = content::ObjectName(text, 1);
 	}
+
+	// FUNCTION: ENGINE 0x10B9BCE0
+	void Unknown10B9BCE0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

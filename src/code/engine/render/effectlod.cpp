@@ -240,6 +240,11 @@ namespace engine
 	EffectLODDisable::~EffectLODDisable()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10820040
+	void Unknown10820040()
+	{
+	}
 }
 
 // The unit's template instances (the property and factory classes of its tracks and conditions), mapped in symbols.txt:

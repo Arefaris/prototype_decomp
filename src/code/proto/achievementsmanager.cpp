@@ -293,6 +293,11 @@ namespace container
 	template const proto::AchievementsManager::Achievement& ArrayDynamic<proto::AchievementsManager::Achievement, AllocatorNew>::operator[](int) const;
 	template proto::AchievementsManager::Achievement* ArrayDynamic<proto::AchievementsManager::Achievement, AllocatorNew>::Insert(
 		proto::AchievementsManager::Achievement*, const proto::AchievementsManager::Achievement&);
+
+	// FUNCTION: ENGINE 0x10594340
+	void Unknown10594340()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

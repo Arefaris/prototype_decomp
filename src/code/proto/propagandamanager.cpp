@@ -142,6 +142,16 @@ namespace proto
 		manager->Unregister(this);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1056EEB0
+	void Unknown1056EEB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1056EEC0
+	void Unknown1056EEC0()
+	{
+	}
 }
 
 // The render thread event of the texture upload and the function that queues it (explicit instances)

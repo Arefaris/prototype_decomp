@@ -1228,6 +1228,12 @@ namespace proto
 			void Unknown10141C50()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x10098E50
+			int Unknown10098E50()
+			{
+				return 1;
+			}
 		}
 	}
 }

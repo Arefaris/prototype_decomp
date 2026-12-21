@@ -556,6 +556,16 @@ namespace proto
 		void Unknown104895F0()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x10489620
+		void Unknown10489620()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10489C20
+		void Unknown10489C20()
+		{
+		}
 	}
 }
 

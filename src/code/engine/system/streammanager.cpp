@@ -669,6 +669,11 @@ namespace engine
 	void Unknown1082C320()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1056FC00
+	void Unknown1056FC00()
+	{
+	}
 }
 
 namespace container

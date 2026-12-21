@@ -81,6 +81,11 @@ namespace proto
 				}
 				return shot->shot == event + 0x17;
 			}
+
+			// FUNCTION: ENGINE 0x10D82300
+			void Unknown10D82300()
+			{
+			}
 		}
 	}
 }

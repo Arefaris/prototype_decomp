@@ -216,3 +216,15 @@ template void engine::LuaScriptManager::RegisterMethod<proto::WebOfIntrigueManag
 // FUNCTION: ENGINE 0x10561260
 // FUNCTION: ENGINE 0x105612D0
 // FUNCTION: ENGINE 0x10561330
+
+
+// FUNCTION: ENGINE 0x1055C740
+void Unknown1055C740()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1055C750
+void Unknown1055C750()
+{
+}

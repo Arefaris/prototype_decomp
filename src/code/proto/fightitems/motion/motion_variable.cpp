@@ -1125,6 +1125,16 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<VariableIntTemporarySetTrack>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x100B38D0
+	void Unknown100B38D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x100B3920
+	void Unknown100B3920()
+	{
+	}
 }
 
 namespace proto

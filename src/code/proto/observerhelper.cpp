@@ -95,4 +95,14 @@ namespace proto
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x104DF560
+	void Unknown104DF560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104DF570
+	void Unknown104DF570()
+	{
+	}
 }

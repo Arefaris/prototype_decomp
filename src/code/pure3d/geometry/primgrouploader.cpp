@@ -1446,6 +1446,26 @@ PrimGroupLoader::~PrimGroupLoader()
 {
 	core::SafeRelease(shader);
 }
+
+	// FUNCTION: ENGINE 0x1009D2F0
+	void Unknown1009D2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1009D370
+	void Unknown1009D370()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1009D4D0
+	void Unknown1009D4D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1009D4F0
+	void Unknown1009D4F0()
+	{
+	}
 }
 
 namespace pure3d

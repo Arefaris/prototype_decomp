@@ -91,6 +91,11 @@ namespace engine
 		template class fight::PropertyFloatConstRange<DisableMotionTrackedExpressionTrack>;
 		template class fight::TrackFactoryTemplate<DisableMotionTrackedExpressionTrack>;
 		template class fight::TrackFactoryCasterTemplate<DisableMotionTrackedExpressionTrack>;
+
+		// FUNCTION: ENGINE 0x10D8AED0
+		void Unknown10D8AED0()
+		{
+		}
 	}
 
 	namespace animation

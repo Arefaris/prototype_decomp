@@ -1500,6 +1500,12 @@ namespace fight
 		reader->ExitChild();
 		return true;
 	}
+	// FUNCTION: ENGINE 0x105A5190
+	const char* Unknown105A5190()
+	{
+		return "/";
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

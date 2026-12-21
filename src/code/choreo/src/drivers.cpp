@@ -385,6 +385,27 @@ namespace choreo
 	// FUNCTION: ENGINE 0x10956B50
 	// FUNCTION: ENGINE 0x10956C80
 	// FUNCTION: ENGINE 0x10956DA0
+
+	// FUNCTION: ENGINE 0x10956000
+	void Unknown10956000()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10956010
+	void Unknown10956010()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10956020
+	void Unknown10956020()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10956030
+	int Unknown10956030()
+	{
+		return 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

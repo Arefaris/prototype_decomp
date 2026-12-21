@@ -180,6 +180,16 @@ namespace proto
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102EE8D0
+	void Unknown102EE8D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102EE8E0
+	void Unknown102EE8E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

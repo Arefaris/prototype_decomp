@@ -1758,6 +1758,11 @@ namespace proto
 			template class fight::PropertyBool<AdjustHydraMovementTrack>;
 			template class fight::TrackFactoryTemplate<AdjustHydraMovementTrack>;
 			template class fight::TrackFactoryCasterTemplate<AdjustHydraMovementTrack>;
+
+			// FUNCTION: ENGINE 0x10D82260
+			void Unknown10D82260()
+			{
+			}
 		}
 	}
 }

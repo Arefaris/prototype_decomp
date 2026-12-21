@@ -41,6 +41,26 @@ namespace proto
 	void Unknown10554BD0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105526F0
+	void Unknown105526F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10552820
+	void Unknown10552820()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10554F50
+	void Unknown10554F50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10554F60
+	void Unknown10554F60()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

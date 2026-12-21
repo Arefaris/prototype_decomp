@@ -708,6 +708,21 @@ namespace pure3d
 	void Unknown10D86EB0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D86D40
+	void Unknown10D86D40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D894A0
+	void Unknown10D894A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D894B0
+	void Unknown10D894B0()
+	{
+	}
 }
 
 namespace pure3d

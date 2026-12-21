@@ -30,6 +30,16 @@ namespace engine
 	void Unknown104E7E10()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102A7670
+	void Unknown102A7670()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E7CB0
+	void Unknown104E7CB0()
+	{
+	}
 }
 
 namespace content

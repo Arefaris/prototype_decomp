@@ -132,6 +132,18 @@ namespace om
 	template AtgContentEntityBase* AtgContentEntityLoader<audio::AudioFile>::CreateContent(Entity*);
 	// FUNCTION: ENGINE 0x10AAD220
 	template AtgContentEntityBase* AtgContentEntityLoader<music::Cue>::CreateContent(Entity*);
+	// FUNCTION: ENGINE 0x10AAD2B0
+	const char* Unknown10AAD2B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AAD2C0
+	const char* Unknown10AAD2C0()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

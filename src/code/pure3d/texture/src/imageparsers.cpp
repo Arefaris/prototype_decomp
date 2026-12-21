@@ -279,4 +279,9 @@ namespace pure3d
 	void Unknown1073CCE0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1073DA00
+	void Unknown1073DA00()
+	{
+	}
 }

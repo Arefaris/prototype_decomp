@@ -167,6 +167,21 @@ namespace pure3d
 			mWeights.begin[i] = 0.0f;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10730970
+	void Unknown10730970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10730A80
+	void Unknown10730A80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10730A90
+	void Unknown10730A90()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

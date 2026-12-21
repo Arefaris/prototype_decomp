@@ -309,6 +309,16 @@ namespace om
 	void Unknown108C9020()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x108EB350
+	void Unknown108EB350()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108EB360
+	void Unknown108EB360()
+	{
+	}
 }
 
 // The attribute accessors: the engine adds the offset to the object in registers of its own (the same operations)

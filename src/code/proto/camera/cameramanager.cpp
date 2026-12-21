@@ -795,6 +795,12 @@ namespace proto
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x1032C570
+	int Unknown1032C570()
+	{
+		return 3;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

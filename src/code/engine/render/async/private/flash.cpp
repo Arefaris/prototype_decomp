@@ -196,6 +196,11 @@ namespace engine
 		void Unknown10885190()
 		{
 		}
+
+		// FUNCTION: ENGINE 0x10884DA0
+		void Unknown10884DA0()
+		{
+		}
 	}
 }
 

@@ -387,6 +387,11 @@ namespace proto
 			void Unknown10265E20()
 			{
 			}
+
+			// FUNCTION: ENGINE 0x102657A0
+			void Unknown102657A0()
+			{
+			}
 		}
 	}
 }

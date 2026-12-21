@@ -770,6 +770,11 @@ namespace engine
 	void Unknown10D8AD80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D8ADA0
+	void Unknown10D8ADA0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

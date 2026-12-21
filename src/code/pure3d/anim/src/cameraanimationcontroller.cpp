@@ -84,6 +84,28 @@ namespace pure3d
 	{
 		SetCamera(dynamic_cast<Camera*>(target));
 	}
+
+	// FUNCTION: ENGINE 0x104E8190
+	void Unknown104E8190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E81A0
+	void Unknown104E81A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E8280
+	int Unknown104E8280()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x104E8290
+	int Unknown104E8290()
+	{
+		return 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -262,6 +262,11 @@ namespace om
 		return true;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105C1210
+	void Unknown105C1210()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

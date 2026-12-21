@@ -183,6 +183,11 @@ namespace proto
 	void Unknown102F2670()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D82C20
+	void Unknown10D82C20()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

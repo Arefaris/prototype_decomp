@@ -62,4 +62,19 @@ namespace proto
 	{
 		engine::PlayMovie(path, true, -1, choreo::gMinusOne, true, false, 0, false);
 	}
+
+	// FUNCTION: ENGINE 0x104E7C30
+	void Unknown104E7C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E7C40
+	void Unknown104E7C40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E7C50
+	void Unknown104E7C50()
+	{
+	}
 }

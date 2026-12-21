@@ -452,6 +452,11 @@ namespace ravenphysics
 	void Unknown1065D220()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10661530
+	void Unknown10661530()
+	{
+	}
 }
 
 // The getter / setter helpers of the cone's reflection, kept as out-of-line instances

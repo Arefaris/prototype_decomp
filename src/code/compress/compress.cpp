@@ -196,6 +196,11 @@ namespace compress
 		core::EventDestroy(event);
 		core::CriticalSectionDelete(lock);
 	}
+
+	// FUNCTION: ENGINE 0x106DB310
+	void Unknown106DB310()
+	{
+	}
 }
 
 namespace content

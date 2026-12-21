@@ -473,6 +473,16 @@ namespace core
 	{
 		*out = new (heap) TimerList(count, heap);
 	}
+
+	// FUNCTION: ENGINE 0x1059F8A0
+	void Unknown1059F8A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1059F9F0
+	void Unknown1059F9F0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

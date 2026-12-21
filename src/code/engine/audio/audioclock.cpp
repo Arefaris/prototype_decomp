@@ -41,6 +41,12 @@ namespace audio
 	void Unknown10AA9C00()
 	{
 	}
+	// FUNCTION: ENGINE 0x10AA9CB0
+	const char* Unknown10AA9CB0()
+	{
+		return "";
+	}
+
 }
 
 namespace mgraph

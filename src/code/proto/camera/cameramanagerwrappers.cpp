@@ -311,3 +311,28 @@ template void engine::LuaScriptManager::RegisterMethod<CameraManager, bool, int,
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1032C650
 // FUNCTION: ENGINE 0x1032C6A0
+
+
+// FUNCTION: ENGINE 0x10334100
+void Unknown10334100()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10334210
+void Unknown10334210()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10334220
+void Unknown10334220()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10334230
+float Unknown10334230()
+{
+	return 1.0f;
+}

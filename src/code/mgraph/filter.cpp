@@ -58,6 +58,12 @@ namespace mgraph
 	{
 		return 0;
 	}
+	// FUNCTION: ENGINE 0x10B70C00
+	const char* Unknown10B70C00()
+	{
+		return "";
+	}
+
 }
 
 using namespace om;

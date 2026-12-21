@@ -245,6 +245,11 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new ChoreoTestsAction(this, handle);
 	}
+
+	// FUNCTION: ENGINE 0x10933AA0
+	void Unknown10933AA0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

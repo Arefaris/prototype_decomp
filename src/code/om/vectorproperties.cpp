@@ -84,6 +84,16 @@ namespace om
 	void Unknown10462100()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10461AD0
+	void Unknown10461AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10461CC0
+	void Unknown10461CC0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

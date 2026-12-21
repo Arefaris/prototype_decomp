@@ -134,6 +134,16 @@ namespace proto
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10403950
+	void Unknown10403950()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BEC0
+	void Unknown1040BEC0()
+	{
+	}
 }
 
 // The arrays of the threatened objects and of the threats: the engine keeps its out-of-line copies of their members

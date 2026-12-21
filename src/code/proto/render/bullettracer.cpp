@@ -829,6 +829,11 @@ namespace proto
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x102D2380
+	void Unknown102D2380()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

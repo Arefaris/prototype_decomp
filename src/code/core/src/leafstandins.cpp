@@ -986,4 +986,16 @@ namespace leaf
 
 	// FUNCTION: ENGINE 0x1061FF00
 	template struct LeafByte<0x1061FF00, 1664>;
+
+	// FUNCTION: ENGINE 0x1060F9D0
+	int Unknown1060F9D0()
+	{
+		return 32;
+	}
+
+	// FUNCTION: ENGINE 0x10613BD0
+	int Unknown10613BD0()
+	{
+		return 1;
+	}
 }

@@ -989,6 +989,11 @@ namespace proto
 			template class fight::PropertyFloatConstRange<TempRegenerationTrack>;
 			template class fight::TrackFactoryTemplate<TempRegenerationTrack>;
 			template class fight::TrackFactoryCasterTemplate<TempRegenerationTrack>;
+
+			// FUNCTION: ENGINE 0x100D29C0
+			void Unknown100D29C0()
+			{
+			}
 		}
 	}
 }

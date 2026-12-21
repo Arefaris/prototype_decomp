@@ -1600,6 +1600,11 @@ namespace proto
 			template class fight::PropertyVector<SupportingLimbSetDirectionTrack>;
 			template class fight::TrackFactoryTemplate<SupportingLimbSetDirectionTrack>;
 			template class fight::TrackFactoryCasterTemplate<SupportingLimbSetDirectionTrack>;
+
+			// FUNCTION: ENGINE 0x10D81C30
+			void Unknown10D81C30()
+			{
+			}
 		}
 	}
 }

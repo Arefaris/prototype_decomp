@@ -675,6 +675,11 @@ namespace pure3d
 	{
 		return *(int*)((char*)this + 0x54);
 	}
+
+	// FUNCTION: ENGINE 0x1072F7B0
+	void Unknown1072F7B0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

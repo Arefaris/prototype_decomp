@@ -32,4 +32,10 @@ namespace om
 		}
 		return result;
 	}
+	// FUNCTION: ENGINE 0x105B4C40
+	const char* Unknown105B4C40()
+	{
+		return "";
+	}
+
 }

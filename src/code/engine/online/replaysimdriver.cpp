@@ -246,6 +246,30 @@ namespace engine
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10901DD0
+	int Unknown10901DD0()
+	{
+		return 5;
+	}
+
+	// FUNCTION: ENGINE 0x10902730
+	int Unknown10902730()
+	{
+		return 17;
+	}
+
+	// FUNCTION: ENGINE 0x10902740
+	int Unknown10902740()
+	{
+		return 4;
+	}
+
+	// FUNCTION: ENGINE 0x10902750
+	int Unknown10902750()
+	{
+		return 305;
+	}
 }
 
 

@@ -84,3 +84,27 @@ GMatrix2D& GMatrix2D::operator=(const GMatrix2D& other)
 	M[1][2] = other.M[1][2];
 	return *this;
 }
+
+
+// FUNCTION: ENGINE 0x1095CBF0
+void Unknown1095CBF0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1095DD40
+void Unknown1095DD40()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1095DD70
+void Unknown1095DD70()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1095DDB0
+void Unknown1095DDB0()
+{
+}

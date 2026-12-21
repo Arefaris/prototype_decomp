@@ -501,6 +501,11 @@ namespace proto
 			template class fight::PropertyBool<HitSurfaceCondition>;
 			template class fight::ConditionFactoryTemplate<HitSurfaceCondition>;
 			template class fight::ConditionFactoryCasterTemplate<HitSurfaceCondition>;
+
+			// FUNCTION: ENGINE 0x10D81AB0
+			void Unknown10D81AB0()
+			{
+			}
 		}
 	}
 

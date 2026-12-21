@@ -76,3 +76,21 @@ template void engine::LuaScriptManager::RegisterMethod<proto::StreamManager, mat
 // FUNCTION: ENGINE 0x10570D70
 // FUNCTION: ENGINE 0x10570DE0
 // FUNCTION: ENGINE 0x10570E70
+
+
+// FUNCTION: ENGINE 0x1056F980
+void Unknown1056F980()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1056FA30
+void Unknown1056FA30()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1056FD00
+void Unknown1056FD00()
+{
+}

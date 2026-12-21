@@ -252,6 +252,21 @@ namespace core
 		pool->AddRef();
 		*out = pool;
 	}
+
+	// FUNCTION: ENGINE 0x1063D470
+	void Unknown1063D470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D480
+	void Unknown1063D480()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1063D700
+	void Unknown1063D700()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

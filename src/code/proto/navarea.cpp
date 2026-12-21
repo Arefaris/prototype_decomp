@@ -280,6 +280,11 @@ namespace proto
 			forwardClaims = 0;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10568380
+	void Unknown10568380()
+	{
+	}
 }
 
 // Kept copies (template instances and wrappers of this unit):

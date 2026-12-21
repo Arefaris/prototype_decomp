@@ -363,6 +363,16 @@ namespace proto
 			template class fight::PropertyBranch<EBrakeTrack>;
 			template class fight::TrackFactoryTemplate<EBrakeTrack>;
 			template class fight::TrackFactoryCasterTemplate<EBrakeTrack>;
+
+			// FUNCTION: ENGINE 0x10276590
+			void Unknown10276590()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x102765A0
+			void Unknown102765A0()
+			{
+			}
 		}
 	}
 }

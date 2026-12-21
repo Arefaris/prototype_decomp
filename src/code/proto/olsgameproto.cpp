@@ -95,6 +95,11 @@ namespace proto
 		SetGameDatabaseMode(0);
 		engine::OLSGameSystemLink::Slot8();
 	}
+
+	// FUNCTION: ENGINE 0x104DC4A0
+	void Unknown104DC4A0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -79,6 +79,12 @@ namespace proto
 		}
 		scaleformp3d::ClearFlashFiles(0x72);
 	}
+	// FUNCTION: ENGINE 0x104B0930
+	const char* Unknown104B0930()
+	{
+		return "RAD_FINAL";
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -71,6 +71,11 @@ namespace engine
 		unknown80 = 0;
 		detachMainThread = false;
 	}
+
+	// FUNCTION: ENGINE 0x10849090
+	void Unknown10849090()
+	{
+	}
 }
 
 // The kept copies of the members of the list of presentation tasks

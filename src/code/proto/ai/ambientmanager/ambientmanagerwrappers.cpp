@@ -127,3 +127,21 @@ template void engine::LuaScriptManager::RegisterMethod<AmbientManager, void, eng
 // FUNCTION: ENGINE 0x1041A590
 // FUNCTION: ENGINE 0x1041A600
 // FUNCTION: ENGINE 0x1041A660
+
+
+// FUNCTION: ENGINE 0x1040C200
+void Unknown1040C200()
+{
+}
+
+
+// FUNCTION: ENGINE 0x104161B0
+void Unknown104161B0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1041A6F0
+void Unknown1041A6F0()
+{
+}

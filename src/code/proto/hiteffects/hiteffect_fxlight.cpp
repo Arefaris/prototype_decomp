@@ -587,6 +587,10 @@ namespace proto
 			return new FXLight_PointAction(this, owner);
 		}
 
+		// FUNCTION: ENGINE 0x105013F0
+		void Unknown105013F0()
+		{
+		}
 	}
 }
 

@@ -281,6 +281,12 @@ namespace proto
 	void Unknown103A0AC0()
 	{
 	}
+	// FUNCTION: ENGINE 0x1038CBE0
+	const char* Unknown1038CBE0()
+	{
+		return "";
+	}
+
 }
 
 template class container::ArrayDynamic<proto::FlyingPathPoint, container::AllocatorNew>;

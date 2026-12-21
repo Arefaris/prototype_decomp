@@ -218,6 +218,21 @@ namespace engine
 	{
 		return *(int*)((char*)this + 0x8);
 	}
+
+	// FUNCTION: ENGINE 0x1007EC90
+	void Unknown1007EC90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007F330
+	void Unknown1007F330()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007F340
+	void Unknown1007F340()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

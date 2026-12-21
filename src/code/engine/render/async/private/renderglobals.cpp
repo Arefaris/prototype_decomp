@@ -933,6 +933,16 @@ namespace engine
 		template ControllerSlot* HandleTable<ControllerSlot>::Get(const HandleParts& handle) const;
 		// FUNCTION: ENGINE 0x10818500
 		template ControllerSlot* HandleTable<ControllerSlot>::GetByIndex(unsigned int index) const;
+
+		// FUNCTION: ENGINE 0x10817970
+		void Unknown10817970()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10817980
+		void Unknown10817980()
+		{
+		}
 	}
 }
 

@@ -229,6 +229,11 @@ namespace music
 	{
 		return *(int*)((char*)this + 0x0);
 	}
+
+	// FUNCTION: ENGINE 0x105F9BC0
+	void Unknown105F9BC0()
+	{
+	}
 }
 
 namespace om
@@ -262,6 +267,17 @@ namespace om
 	template void MetaEnum<music::CellPlayer::State>::WriteText(TextValue*, const void*);
 	// FUNCTION: ENGINE 0x105D4690
 	template bool MetaEnum<music::CellPlayer::State>::ReadText(const TextValue*, void*);
+
+	// FUNCTION: ENGINE 0x105D2DF0
+	void Unknown105D2DF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D2E00
+	int Unknown105D2E00()
+	{
+		return 0;
+	}
 }
 
 namespace om

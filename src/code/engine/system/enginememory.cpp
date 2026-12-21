@@ -299,4 +299,9 @@ namespace engine
 	void Unknown107DEF40()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107DEAC0
+	void Unknown107DEAC0()
+	{
+	}
 }

@@ -158,3 +158,9 @@ void Unknown1057B290()
 void Unknown1057BAF0()
 {
 }
+
+
+// FUNCTION: ENGINE 0x1057A580
+void Unknown1057A580()
+{
+}

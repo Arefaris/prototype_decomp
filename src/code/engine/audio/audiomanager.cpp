@@ -78,4 +78,22 @@ namespace engine
 		}
 		link->next->previous = link->previous;
 	}
+	// FUNCTION: ENGINE 0x10844DE0
+	const char* Unknown10844DE0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10844DF0
+	const char* Unknown10844DF0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10844E00
+	const char* Unknown10844E00()
+	{
+		return "";
+	}
+
 }

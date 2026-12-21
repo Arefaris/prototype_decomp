@@ -206,6 +206,26 @@ namespace engine
 	void Unknown10D89500()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10D861F0
+	void Unknown10D861F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D867C0
+	void Unknown10D867C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D867D0
+	void Unknown10D867D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D894C0
+	void Unknown10D894C0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

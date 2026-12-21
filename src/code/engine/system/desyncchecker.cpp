@@ -185,4 +185,9 @@ namespace engine
 	{
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x108BFD10
+	void Unknown108BFD10()
+	{
+	}
 }

@@ -286,3 +286,27 @@ template void engine::LuaScriptManager::RegisterMethod<proto::FREventManager, co
 // FUNCTION: ENGINE 0x1058CDF0
 // FUNCTION: ENGINE 0x1058CE60
 // FUNCTION: ENGINE 0x1058CED0
+
+
+// FUNCTION: ENGINE 0x10588240
+void Unknown10588240()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10588250
+void Unknown10588250()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10588290
+void Unknown10588290()
+{
+}
+
+
+// FUNCTION: ENGINE 0x105889E0
+void Unknown105889E0()
+{
+}

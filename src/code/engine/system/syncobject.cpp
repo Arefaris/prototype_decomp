@@ -358,6 +358,21 @@ namespace engine
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10832EA0
+	void Unknown10832EA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10832F20
+	void Unknown10832F20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10832F30
+	void Unknown10832F30()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

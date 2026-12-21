@@ -948,6 +948,10 @@ namespace engine
 	template class fight::TrackFactoryTemplate<TimeDilationTrack>;
 	template class fight::TrackFactoryCasterTemplate<TimeDilationTrack>;
 
+	// FUNCTION: ENGINE 0x10D8AE90
+	void Unknown10D8AE90()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

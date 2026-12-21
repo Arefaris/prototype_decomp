@@ -136,6 +136,16 @@ namespace proto
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x103B20B0
+	void Unknown103B20B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B20C0
+	void Unknown103B20C0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

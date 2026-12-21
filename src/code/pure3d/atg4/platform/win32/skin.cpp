@@ -2437,6 +2437,16 @@ namespace pure3d
 		return state;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10721210
+	void Unknown10721210()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10721290
+	void Unknown10721290()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

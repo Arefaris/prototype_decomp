@@ -878,6 +878,16 @@ namespace fight
 			return 10;
 		}
 #endif
+
+	// FUNCTION: ENGINE 0x103EE4E0
+	void Unknown103EE4E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103EE550
+	void Unknown103EE550()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

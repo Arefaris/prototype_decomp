@@ -245,6 +245,27 @@ namespace proto
 			template class fight::PropertyVector<DistanceToJointCondition>;
 			template class fight::ConditionFactoryTemplate<DistanceToJointCondition>;
 			template class fight::ConditionFactoryCasterTemplate<DistanceToJointCondition>;
+
+			// FUNCTION: ENGINE 0x100B7930
+			int Unknown100B7930()
+			{
+				return 0;
+			}
+
+			// FUNCTION: ENGINE 0x100B7A40
+			void Unknown100B7A40()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100B7A50
+			void Unknown100B7A50()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100B7A60
+			void Unknown100B7A60()
+			{
+			}
 		}
 	}
 }

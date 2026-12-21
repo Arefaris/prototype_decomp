@@ -418,6 +418,11 @@ namespace engine
 		template class fight::PropertyName<ShaderAnimationTrack>;
 		template class fight::TrackFactoryTemplate<ShaderAnimationTrack>;
 		template class fight::TrackFactoryCasterTemplate<ShaderAnimationTrack>;
+
+		// FUNCTION: ENGINE 0x10D8A010
+		void Unknown10D8A010()
+		{
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108AC940

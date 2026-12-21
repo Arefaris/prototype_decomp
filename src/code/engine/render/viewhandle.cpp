@@ -91,4 +91,14 @@ namespace engine
 		return false;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x108267C0
+	void Unknown108267C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10826860
+	void Unknown10826860()
+	{
+	}
 }

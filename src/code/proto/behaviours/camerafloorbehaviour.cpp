@@ -91,6 +91,16 @@ namespace proto
 		sList.count = 3;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x103B44F0
+	void Unknown103B44F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B4500
+	void Unknown103B4500()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

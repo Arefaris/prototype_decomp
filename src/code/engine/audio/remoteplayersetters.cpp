@@ -51,6 +51,18 @@ namespace audio
 	{
 		channelVolumes[channel] = value;
 	}
+	// FUNCTION: ENGINE 0x1087F310
+	const char* Unknown1087F310()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10880800
+	const char* Unknown10880800()
+	{
+		return "";
+	}
+
 }
 
 template class audio::RemotePlayerEvent_Param2<audio::MixBin, float>;

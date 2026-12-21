@@ -268,6 +268,11 @@ namespace engine
 		template class fight::PropertyFloatConstRange<PuppetPhaseCondition>;
 		template class fight::ConditionFactoryTemplate<PuppetPhaseCondition>;
 		template class fight::ConditionFactoryCasterTemplate<PuppetPhaseCondition>;
+
+		// FUNCTION: ENGINE 0x10D8AEE0
+		void Unknown10D8AEE0()
+		{
+		}
 	}
 
 }

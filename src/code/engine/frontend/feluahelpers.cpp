@@ -72,6 +72,12 @@ namespace engine
 	void FELuaHelper::Unknown108E1C30(int a0, int a1)
 	{
 	}
+	// FUNCTION: ENGINE 0x108E1C90
+	const char* Unknown108E1C90()
+	{
+		return "RAD_FINAL";
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

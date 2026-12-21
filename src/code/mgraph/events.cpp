@@ -579,6 +579,28 @@ namespace mgraph
 	{
 		postEvaluateCommands.Remove(command);
 	}
+
+	// FUNCTION: ENGINE 0x10AAAE90
+	void Unknown10AAAE90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC3360
+	void Unknown10AC3360()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC6580
+	void Unknown10AC6580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC5ED0
+	const char* Unknown10AC5ED0()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

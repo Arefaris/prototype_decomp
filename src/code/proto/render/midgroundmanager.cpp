@@ -53,6 +53,12 @@ namespace proto
 	void Unknown102DDA10()
 	{
 	}
+	// FUNCTION: ENGINE 0x102DD4A0
+	const char* Unknown102DD4A0()
+	{
+		return "";
+	}
+
 }
 
 namespace engine

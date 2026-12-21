@@ -1032,4 +1032,30 @@ namespace core
 		}
 		return Resize(start, length);
 	}
+
+	// FUNCTION: ENGINE 0x10B85BE0
+	void Unknown10B85BE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B85C30
+	void Unknown10B85C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B87260
+	float Unknown10B87260()
+	{
+		return 1.0f;
+	}
+
+	// FUNCTION: ENGINE 0x10B87470
+	void Unknown10B87470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B88800
+	void Unknown10B88800()
+	{
+	}
 }

@@ -279,6 +279,11 @@ namespace pure3d
 	void Unknown10717AF0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107178E0
+	void Unknown107178E0()
+	{
+	}
 }
 
 // The sort of the selected vertex lights is the toolchain's <algorithm> for LightDistance*; the unit keeps every instance of

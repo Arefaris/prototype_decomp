@@ -220,6 +220,12 @@ namespace proto
 	void Unknown10073E40()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10071770
+	int Unknown10071770()
+	{
+		return 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -494,6 +494,24 @@ namespace audio
 	void Unknown105BB4B0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105BC290
+	void Unknown105BC290()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105BB600
+	const char* Unknown105BB600()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BB610
+	const char* Unknown105BB610()
+	{
+		return "";
+	}
+
 }
 
 // FUNCTION: ENGINE 0x105C4040

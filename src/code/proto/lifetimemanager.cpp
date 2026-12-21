@@ -17,6 +17,21 @@ namespace proto
 	{
 		gLifetimeManager = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10498450
+	void Unknown10498450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104984C0
+	void Unknown104984C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104984D0
+	void Unknown104984D0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

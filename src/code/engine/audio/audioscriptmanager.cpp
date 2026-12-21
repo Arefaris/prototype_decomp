@@ -261,6 +261,11 @@ namespace engine
 	{
 		gAudioScriptManager = new AudioScriptManager;
 	}
+
+	// FUNCTION: ENGINE 0x108D1130
+	void Unknown108D1130()
+	{
+	}
 }
 
 template class Method0<engine::AudioScriptManager, void>;

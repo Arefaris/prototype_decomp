@@ -172,4 +172,16 @@ namespace ravenphysics
 	// FUNCTION: ENGINE 0x10678750
 	// FUNCTION: ENGINE 0x10678790
 	// FUNCTION: ENGINE 0x106787D0
+
+	// FUNCTION: ENGINE 0x10678A20
+	int Unknown10678A20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10678A30
+	int Unknown10678A30()
+	{
+		return 0;
+	}
 }

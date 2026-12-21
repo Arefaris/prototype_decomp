@@ -153,6 +153,16 @@ namespace pure3d
 	void Unknown107AC220()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x107A9F30
+	void Unknown107A9F30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107A9F40
+	void Unknown107A9F40()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

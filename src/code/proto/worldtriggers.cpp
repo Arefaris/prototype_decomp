@@ -26,6 +26,21 @@ namespace proto
 		box->max.y = 6000.0f;
 		box->max.z = 6000.0f;
 	}
+
+	// FUNCTION: ENGINE 0x103B4480
+	void Unknown103B4480()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B6B30
+	void Unknown103B6B30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B6D50
+	void Unknown103B6D50()
+	{
+	}
 }
 
 namespace content

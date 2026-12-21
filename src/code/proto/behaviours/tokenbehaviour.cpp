@@ -367,6 +367,11 @@ namespace proto
 			DistributeTokens();
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1040BDD0
+	void Unknown1040BDD0()
+	{
+	}
 }
 
 // The arrays of the token holders and of the weights: the engine keeps its out-of-line copies of their members

@@ -315,6 +315,36 @@ namespace mgraph
 	template void mgraph::PacketBlock<DynamicArray<Complex,unsigned short> >::operator delete(void*, om::Allocator*);
 	// FUNCTION: ENGINE 0x10B0B130
 	template void mgraph::PacketBlock<DynamicArray<mgraph::EnvelopeData,unsigned short> >::operator delete(void*, om::Allocator*);
+	// FUNCTION: ENGINE 0x10B05640
+	const char* Unknown10B05640()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B06A70
+	const char* Unknown10B06A70()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B07740
+	const char* Unknown10B07740()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B08F90
+	const char* Unknown10B08F90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B0B410
+	const char* Unknown10B0B410()
+	{
+		return "";
+	}
+
 }
 
 namespace om

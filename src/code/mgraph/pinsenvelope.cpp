@@ -108,6 +108,11 @@ namespace mgraph
 	template mgraph::AbstractToConcreteGraphConnection<mgraph::Packet<DynamicArray<float, unsigned short> > >::AbstractToConcreteGraphConnection(mgraph::Pin*, mgraph::Pin*);
 	// FUNCTION: ENGINE 0x10AB5110
 	template mgraph::GraphConnectionBase* mgraph::InputPin<mgraph::Packet<DynamicArray<float, unsigned short> > >::MakeConnection(mgraph::Pin*);
+
+	// FUNCTION: ENGINE 0x10AC3340
+	void Unknown10AC3340()
+	{
+	}
 }
 
 namespace om

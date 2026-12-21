@@ -408,6 +408,18 @@ namespace om
 	void Unknown10AB0830()
 	{
 	}
+	// FUNCTION: ENGINE 0x10AB0970
+	const char* Unknown10AB0970()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10AB1580
+	const char* Unknown10AB1580()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

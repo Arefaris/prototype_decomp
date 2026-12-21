@@ -77,6 +77,21 @@ void RegisterFREventTriggerTestFactories(fight::TrackRegistry* L)
 {
 	RegisterFREventTriggerTestConditionFactory(L, "freTriggerTest");
 }
+
+			// FUNCTION: ENGINE 0x1027E580
+			void Unknown1027E580()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1027E590
+			void Unknown1027E590()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1027E5B0
+			void Unknown1027E5B0()
+			{
+			}
 		}
 	}
 }

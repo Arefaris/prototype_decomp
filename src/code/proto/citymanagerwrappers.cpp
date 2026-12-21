@@ -26,3 +26,21 @@ template void engine::LuaScriptManager::RegisterMethod<proto::CityManager, void,
 // FUNCTION: ENGINE 0x10567040
 // FUNCTION: ENGINE 0x105670B0
 // FUNCTION: ENGINE 0x10567370
+
+
+// FUNCTION: ENGINE 0x10565B80
+void Unknown10565B80()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10565BB0
+void Unknown10565BB0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10565BC0
+void Unknown10565BC0()
+{
+}

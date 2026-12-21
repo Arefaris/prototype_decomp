@@ -640,4 +640,24 @@ namespace pure3d
 	{
 		return *(int*)((char*)this + 0x1C);
 	}
+
+	// FUNCTION: ENGINE 0x102E8930
+	void Unknown102E8930()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E89D0
+	void Unknown102E89D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E8B60
+	void Unknown102E8B60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102E8B70
+	void Unknown102E8B70()
+	{
+	}
 }

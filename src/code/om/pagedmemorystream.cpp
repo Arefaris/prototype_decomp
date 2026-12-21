@@ -216,6 +216,24 @@ namespace om
 	{
 		return String("PagedMemoryStream (unknown name)", 0);
 	}
+	// FUNCTION: ENGINE 0x105BF6F0
+	const char* Unknown105BF6F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BF730
+	const char* Unknown105BF730()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x105BF870
+	const char* Unknown105BF870()
+	{
+		return "";
+	}
+
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
