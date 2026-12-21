@@ -1414,10 +1414,4 @@ namespace core
 		new (heap) ControllerSystemDirectInput(listener, heap);
 		UpdateDirectInput();
 	}
-
-	// FUNCTION: ENGINE 0x106425D0
-	long RefCount::GetCount()
-	{
-		return _InterlockedAnd(&count, -1);
-	}
 }

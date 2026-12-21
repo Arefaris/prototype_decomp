@@ -382,11 +382,6 @@ namespace om
 		root = end;
 	}
 
-	// FUNCTION: ENGINE 0x105B7910
-	TextNodeTree::~TextNodeTree()
-	{
-	}
-
 	// FUNCTION: ENGINE 0x105B8C40
 	TextNode::TextNode(TextValue* newParent) :
 		TextValue(newParent)
