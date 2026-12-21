@@ -99,6 +99,8 @@ namespace audio
 		RadicalAdpcmFileDecoder();
 		// Slot 0 (0x10AAEBC0)
 		virtual void Create(DecoderFile** result, void* stream, void* source);
+		// 0x10AAE550 (the deleting form is the scalar deleting destructor)
+		virtual ~RadicalAdpcmFileDecoder();
 		OM_ALLOCATION(RadicalAdpcmFileDecoder);
 
 		// 0x10AAEA10 / 0x10AAEA70: makes the decoder and enters it with the manager, and takes it out and deletes it again
@@ -114,6 +116,8 @@ namespace audio
 		WavFileDecoder();
 		// Slot 0 (0x10AAFB80)
 		virtual void Create(DecoderFile** result, void* stream, void* source);
+		// 0x10AAF520 (the deleting form is the scalar deleting destructor)
+		virtual ~WavFileDecoder();
 		OM_ALLOCATION(WavFileDecoder);
 
 		// 0x10AAF6F0 / 0x10AAF750
@@ -129,6 +133,8 @@ namespace audio
 		P3dFileDecoder();
 		// Slot 0 (0x10AB0200)
 		virtual void Create(DecoderFile** result, void* stream, void* source);
+		// 0x10AAFF70 (the deleting form is the scalar deleting destructor)
+		virtual ~P3dFileDecoder();
 		OM_ALLOCATION(P3dFileDecoder);
 
 		// 0x10AB0070 / 0x10AB00D0
