@@ -18,6 +18,11 @@ namespace mgraph
 {
 	using namespace om;
 
+	// FUNCTION: ENGINE 0x10B3D280
+	template mgraph::PropertyPropertyDelegate<mgraph::Packet<DynamicArray<String,unsigned short> > >::PropertyPropertyDelegate(mgraph::PropertyNode<mgraph::Packet<DynamicArray<String,unsigned short> > >*, unsigned int);
+	// FUNCTION: ENGINE 0x10B3D2C0
+	template mgraph::PropertyPropertyDelegate<mgraph::Packet<DynamicArray<String,unsigned short> > >::~PropertyPropertyDelegate();
+
 	// FUNCTION: ENGINE 0x10B00600
 	void PropertyNodeBase::PostPropertyValue(unsigned int channel, EventQueue* queue, const om::DynamicPropertyBase* property)
 	{
@@ -1338,3 +1343,4 @@ namespace om
 // FUNCTION: ENGINE 0x10B4FE70
 // FUNCTION: ENGINE 0x10B62A70
 // FUNCTION: ENGINE 0x10B62AA0
+// FUNCTION: ENGINE 0x10B3D350

@@ -5,6 +5,7 @@
 // enumerations the arguments name are nested in classes, which the mangled names of the instances spell). The classes with
 // several bases have method pointers of two words, which the declarations below ask for.
 #include "code/engine/function.h"
+#include "code/engine/gamestate.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/math/vector.h"
 
@@ -675,6 +676,17 @@ template void engine::LuaScriptManager::RegisterMethod<proto::FrontEndState, voi
 
 namespace proto
 {
+	// The head-up display's layer, as far as its real-time task registration needs it (names are guesses)
+	class HudLayer : public engine::IRealTimeTask
+	{
+	public:
+		void Unknown104AC0F0();
+		void Unknown104AC120();
+
+		unsigned char unknown4[12];
+		bool unknown10;  // +0x10: whether the layer is registered as a real-time task
+	};
+
 	// The head-up display's screen, as far as the unit's calls need it (the names are guesses)
 	class HudScreen
 	{
@@ -718,6 +730,10 @@ namespace proto
 
 namespace engine
 {
+	void AddRealTimeTask(IRealTimeTask* task, unsigned int mask, int priority, unsigned int data);
+	void RemoveRealTimeTask(IRealTimeTask* task);
+
+
 	// FUNCTION: ENGINE 0x104B1860
 	void Unknown104B1860(bool value)
 	{
@@ -824,6 +840,34 @@ namespace proto
 		state->Unknown1049BAF0();
 		unknownB = true;
 		Unknown104AB640();
+	}
+
+	// FUNCTION: ENGINE 0x104AB550
+	void HudScreen::Unknown104AB550()
+	{
+		GetPauseMenuState()->Unknown1049BAF0();
+		unknownB = true;
+		Unknown104AAF60(9);
+	}
+
+	// FUNCTION: ENGINE 0x104AC0F0
+	void HudLayer::Unknown104AC0F0()
+	{
+		if (!unknown10)
+		{
+			unknown10 = true;
+			engine::AddRealTimeTask(this, 1, 1, (unsigned int)"FECellManager Task");
+		}
+	}
+
+	// FUNCTION: ENGINE 0x104AC120
+	void HudLayer::Unknown104AC120()
+	{
+		if (unknown10)
+		{
+			unknown10 = false;
+			engine::RemoveRealTimeTask(this);
+		}
 	}
 }
 
