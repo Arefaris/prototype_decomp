@@ -121,12 +121,9 @@ namespace proto
 	// RTTI: proto::SetFloatDelayTokenMsg: sets the delay of the object's token
 	struct SetFloatDelayTokenMsg : public TokenMessage
 	{
-		explicit SetFloatDelayTokenMsg(float newDelay) : TokenMessage(2), delay(newDelay)
-		{
-		}
-		virtual ~SetFloatDelayTokenMsg()
-		{
-		}
+		// Defined in motion_reactionfloat.cpp (only that unit makes these)
+		explicit SetFloatDelayTokenMsg(float newDelay);
+		virtual ~SetFloatDelayTokenMsg();
 
 		float delay;  // +0xC
 	};
