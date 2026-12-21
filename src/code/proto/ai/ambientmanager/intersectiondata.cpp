@@ -76,6 +76,52 @@ namespace proto
 }
 
 
+namespace content
+{
+	// FUNCTION: ENGINE 0x10431D00
+	void ArrayDynamicHelper<container::ArrayDynamic<proto::IntersectionData::State, container::AllocatorNew> >::Insert(
+		void* array, int index, int unused)
+	{
+		A* a = (A*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		T* position = a->begin + index;
+		T* from = a->end;
+		if (from + 1 <= a->capacity)
+		{
+			T* to = from + 1;
+			a->end = to;
+			while (from != position)
+			{
+				from--;
+				to--;
+				if (to != 0)
+				{
+					*to = *from;
+				}
+			}
+			static T sDefault;
+			if (position != 0)
+			{
+				*position = sDefault;
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10432850
+	void ArrayDynamicHelper<container::ArrayDynamic<proto::IntersectionData, container::AllocatorNew> >::Erase(
+		void* array, int index, int unused)
+	{
+		A* a = (A*)array;
+		T* position = a->begin + index;
+		container::CopyRangeEnd(position + 1, a->end, position);
+		a->end--;
+		container::Destroy(a->end);
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x10430730
 // FUNCTION: ENGINE 0x10430740
