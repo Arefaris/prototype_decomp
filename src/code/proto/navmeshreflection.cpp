@@ -285,6 +285,135 @@ namespace content
 	PROTO_NAV_HELPER_SLOTS(proto::HackVectorArray)
 }
 
+namespace container
+{
+	template<> struct ArrayEraseInline<proto::LaneData>
+	{
+		enum
+		{
+			value = 3
+		};
+	};
+
+	template<> struct ArrayEraseInline<proto::HackVector>
+	{
+		enum
+		{
+			value = 3
+		};
+	};
+
+	template<> struct ArrayEraseInline<proto::Edge>
+	{
+		enum
+		{
+			value = 4
+		};
+	};
+
+	template<> struct ArrayEraseInline<proto::Area>
+	{
+		enum
+		{
+			value = 4
+		};
+	};
+
+	// The insertion of these two calls the engine's own ShiftUp
+	template<> void ArrayDynamic<proto::HackVector, AllocatorNew>::ShiftUp(proto::HackVector* position, int count);
+	template<> void ArrayDynamic<proto::Edge, AllocatorNew>::ShiftUp(proto::Edge* position, int count);
+
+	// The engine's own copy loops of the edges
+	template<> proto::Edge* CopyRangeEnd<proto::Edge>(proto::Edge* first, proto::Edge* last, proto::Edge* dest);
+	template<> proto::Edge* ConstructFill<proto::Edge>(proto::Edge* first, unsigned int count, const proto::Edge& value);
+}
+
+namespace content
+{
+#define PROTO_NAV_HELPER_ERASE(ArrayType) \
+	void ArrayDynamicHelper<ArrayType>::Erase(void* array, int index, int unused) \
+	{ \
+		ArrayType* a = (ArrayType*)array; \
+		a->Erase(a->begin + index); \
+	}
+
+	// FUNCTION: ENGINE 0x1056BCF0
+	PROTO_NAV_HELPER_ERASE(proto::LaneDataArray)
+
+	// FUNCTION: ENGINE 0x1056C840
+	PROTO_NAV_HELPER_ERASE(proto::HackVectorArray)
+
+	// FUNCTION: ENGINE 0x1056E0F0
+	PROTO_NAV_HELPER_ERASE(proto::EdgeArray)
+
+	// FUNCTION: ENGINE 0x1056EA30
+	void ArrayDynamicHelper<proto::AreaArray>::Erase(void* array, int index, int unused)
+	{
+		proto::AreaArray* a = (proto::AreaArray*)array;
+		proto::Area* position = a->begin + index;
+		container::CopyRangeEnd(position + 1, a->end, position);
+		a->end--;
+		container::Destroy(a->end);
+	}
+
+	// FUNCTION: ENGINE 0x1056D520
+	void ArrayDynamicHelper<proto::LaneDataArray>::Insert(void* array, int index, int unused)
+	{
+		proto::LaneDataArray* a = (proto::LaneDataArray*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		proto::LaneData* position = a->begin + index;
+		static proto::LaneData sDefault;
+		proto::LaneData* from = a->end;
+		if (from + 1 <= a->capacity)
+		{
+			proto::LaneData* to = from + 1;
+			a->end = to;
+			while (from != position)
+			{
+				from--;
+				to--;
+				if (to != 0)
+				{
+					*to = *from;
+				}
+			}
+			if (position != 0)
+			{
+				*position = sDefault;
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1056DB00
+	void ArrayDynamicHelper<proto::HackVectorArray>::Insert(void* array, int index, int unused)
+	{
+		proto::HackVectorArray* a = (proto::HackVectorArray*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		proto::HackVector* position = a->begin + index;
+		static proto::HackVector sDefault;
+		a->Insert(position, sDefault);
+	}
+
+	// FUNCTION: ENGINE 0x1056E680
+	void ArrayDynamicHelper<proto::EdgeArray>::Insert(void* array, int index, int unused)
+	{
+		proto::EdgeArray* a = (proto::EdgeArray*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		proto::Edge* position = a->begin + index;
+		static proto::Edge sDefault;
+		a->Insert(position, 1, sDefault);
+	}
+}
+
 // Kept copies (template instances and wrappers of this unit):
 // FUNCTION: ENGINE 0x10569E60
 // FUNCTION: ENGINE 0x10569EA0
@@ -367,3 +496,7 @@ namespace content
 // FUNCTION: ENGINE 0x102ECE00
 // FUNCTION: ENGINE 0x102ED230
 // FUNCTION: ENGINE 0x102ED5A0
+// Kept copies of inline, template and compiler-generated functions of this unit:
+// FUNCTION: ENGINE 0x10568950
+// FUNCTION: ENGINE 0x1056E4F0
+// FUNCTION: ENGINE 0x1056DAC0

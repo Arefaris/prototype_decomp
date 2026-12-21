@@ -3446,3 +3446,6 @@ bool GetFloatField(lua_State* a0, char const* a1, float* a2)
 	return proto::GetNumber(a0, a2);
 }
 }
+// Kept copies of inline, template and compiler-generated functions of this unit:
+// FUNCTION: ENGINE 0x107FE860
+// FUNCTION: ENGINE 0x107FEC10

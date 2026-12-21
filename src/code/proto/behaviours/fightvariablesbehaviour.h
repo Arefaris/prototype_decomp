@@ -115,6 +115,9 @@ namespace proto
 		// 0x1047D880 / 0x1047D8A0 (names guessed): one byte
 		void WriteBool(bool* value);
 		void ReadBool(bool* value);
+		// 0x1047D3A0 / 0x1047D3D0 (names guessed): copy the bytes into or out of the stream
+		void Write(const void* data, int size);
+		void Read(void* data, int size);
 	};
 
 	// RTTI: proto::CheckpointMessage: the base of the messages that save and load the state of an object in a

@@ -1,4 +1,5 @@
 #include "code/proto/frontend/hudenums.h"
+#include "code/proto/frontend/fehudscreen.h"
 
 namespace content
 {
@@ -85,6 +86,102 @@ namespace proto
 		return "RAD_FINAL";
 	}
 
+	class HudSettings;
+	class HudLayer;
+	class HudScreen;
+	class PopupController;
+
+	// The markers of the head-up display (the rest of the class belongs to the marker unit)
+	class MarkerList
+	{
+	public:
+		// 0x104B5760: stores the flag (name unknown)
+		void Unknown104B5760(bool value);
+	};
+
+	// The head-up display object GetFrontEndHud returns (only the offsets of the members it hands out are known)
+	class FrontEndHud
+	{
+	public:
+		MarkerList* GetMarkers();
+		HudSettings* Unknown104B0CB0();
+		PopupController* GetPopups();
+		HudLayer* Unknown104B0CF0();
+		HudScreen* Unknown104B0D00();
+		void SetVisible(bool visible);
+		void HideElements(int mask);
+		void ShowElements(int mask);
+
+		char unknown00[0x08];
+		char markers[0x98];		// +0x08
+		char settings[0x18];	// +0xA0
+		char screen[0xC8];		// +0xB8
+		char popups[0x50];		// +0x180
+		char layer[4];			// +0x1D0
+	};
+
+	// FUNCTION: ENGINE 0x104B0A00
+	FrontEndHud* GetFrontEndHud()
+	{
+		return reinterpret_cast<FrontEndHud*>(gHudFlashTarget);
+	}
+
+	// FUNCTION: ENGINE 0x104B0CB0
+	HudSettings* FrontEndHud::Unknown104B0CB0()
+	{
+		return reinterpret_cast<HudSettings*>(settings);
+	}
+
+	// FUNCTION: ENGINE 0x104B0CC0
+	MarkerList* FrontEndHud::GetMarkers()
+	{
+		return reinterpret_cast<MarkerList*>(markers);
+	}
+
+	// FUNCTION: ENGINE 0x104B0CE0
+	PopupController* FrontEndHud::GetPopups()
+	{
+		return reinterpret_cast<PopupController*>(popups);
+	}
+
+	// FUNCTION: ENGINE 0x104B0CF0
+	HudLayer* FrontEndHud::Unknown104B0CF0()
+	{
+		return reinterpret_cast<HudLayer*>(layer);
+	}
+
+	// FUNCTION: ENGINE 0x104B0D00
+	HudScreen* FrontEndHud::Unknown104B0D00()
+	{
+		return reinterpret_cast<HudScreen*>(screen);
+	}
+
+	// FUNCTION: ENGINE 0x104B1090
+	void FrontEndHud::SetVisible(bool visible)
+	{
+		reinterpret_cast<FEHudScreen*>(popups)->ShowAll(visible);
+		reinterpret_cast<FEHudElement*>(GetMarkers())->Show(visible);
+	}
+
+	// FUNCTION: ENGINE 0x104B10D0
+	void FrontEndHud::ShowElements(int mask)
+	{
+		if (mask & 0x800)
+		{
+			GetMarkers()->Unknown104B5760(false);
+		}
+		reinterpret_cast<FEHudScreen*>(popups)->Show(true, mask);
+	}
+
+	// FUNCTION: ENGINE 0x104B1110
+	void FrontEndHud::HideElements(int mask)
+	{
+		if (mask & 0x800)
+		{
+			GetMarkers()->Unknown104B5760(true);
+		}
+		reinterpret_cast<FEHudScreen*>(popups)->Show(false, mask);
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

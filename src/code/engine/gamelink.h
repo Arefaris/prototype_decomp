@@ -25,8 +25,11 @@ namespace engine
 		void Finish();
 		// 0x108D5D80: the data the packet holds and its length
 		const char* GetData(unsigned int* length);
+		// 0x108D5C80: the bytes after the header
+		char* GetBuffer();
 
 		int type;  // +0
+		int length;  // +4
 	};
 
 	// One connection of the net library's session (another unit; names guessed)
@@ -85,7 +88,23 @@ namespace engine
 		// 0x108D58C0: the function that is told about the packets that come in, and its context
 		void SetReceiver(void (*receiver)(void*, NetPacket*, GameLinkManager*), GameLinkManager* context);
 
-		unsigned char unknown0[0x190];
+		// 0x108D5950 / 0x108D5990 / 0x108D5A30 / 0x108D5AA0 (names unknown): closing the link and the steps of
+		// Poll by state
+		void Close();
+		void Unknown108D5990();
+		void Unknown108D5A30();
+		void Unknown108D5AA0();
+
+		int capacity;  // +0
+		char* buffer4;  // +4
+		NetPacket* packet;  // +8
+		unsigned char sectionC[0x18];  // +0xC
+		unsigned char section24[0x18];  // +0x24
+		int state;  // +0x3C
+		unsigned char unknown40[0x184 - 0x40];
+		int unknown184;
+		void (*receiver)(void*, NetPacket*, GameLinkManager*);  // +0x188
+		GameLinkManager* receiverContext;  // +0x18C
 	};
 
 	// The game link: its ends exchange Lua commands and text (RTTI: engine::GameLinkManager, base ISimulationTask;

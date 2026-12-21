@@ -268,6 +268,12 @@ namespace proto
 		Listen(7, true);
 	}
 
+	// FUNCTION: ENGINE 0x102CA590
+	GrabSelectionBehaviour::~GrabSelectionBehaviour()
+	{
+		core::SafeRelease(grabbableIntersectionProperties);
+	}
+
 	// FUNCTION: ENGINE 0x102CA3B0
 	void GrabSelectionBehaviour::ClearTarget()
 	{

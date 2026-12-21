@@ -876,6 +876,13 @@ namespace proto
 		}
 	}
 
+	// FUNCTION: ENGINE 0x104BD0D0
+	void Unknown104BD0D0()
+	{
+		delete gMissionObjectivesManager;
+		gMissionObjectivesManager = 0;
+	}
+
 	// FUNCTION: ENGINE 0x104BDB70
 	void CreateMissionObjectivesManager()
 	{

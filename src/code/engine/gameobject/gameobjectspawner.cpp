@@ -253,3 +253,5 @@ namespace engine
 // FUNCTION: ENGINE 0x10493BB0
 // FUNCTION: ENGINE 0x10602200
 // FUNCTION: ENGINE 0x107E44F0
+// Kept copies of inline, template and compiler-generated functions of this unit:
+// FUNCTION: ENGINE 0x1007F110

@@ -222,7 +222,8 @@ namespace engine
 		core::Name<core::CaseSensitiveKey>* GetStateName();
 		void SetStateName(const core::Name<core::CaseSensitiveKey>& newName);
 
-		unsigned char unknown0[0x10];
+		unsigned char unknown0[8];
+		core::Name<core::CaseSensitiveKey> stateName;  // +8
 		CharacterIntentionButton* buttons;  // +0x10
 		unsigned char unknown14[8];
 		CharacterIntentionAxis* axes;  // +0x1C
