@@ -1898,6 +1898,36 @@ namespace mgraph
 
 namespace mgraph
 {
+	template<class P> unsigned int Switch<P>::GetNumCases() const
+	{
+		return numCases;
+	}
+	template<class P> void Switch<P>::Channel::Evaluate(Switch* node, EvaluationFrame* frame)
+	{
+		unsigned int count = node->GetNumCases();
+		if (count > 0)
+		{
+			bool changed = false;
+			unsigned int index = frame->GetInputs<unsigned int>(0)->entries[0]->value;
+			if (index > count - 1)
+			{
+				index = count - 1;
+			}
+			if (index != selected)
+			{
+				changed = true;
+				selected = index;
+			}
+			typedef typename PacketValue<P>::Type Value;
+			P* output = reinterpret_cast<P*>(static_cast<FrameOutput<Value>*>(frame->outputs)->entry);
+			output->Assign(*reinterpret_cast<P*>(frame->GetInputs<Value>(selected + 1)->entries[0]), frame->id,
+				reinterpret_cast<om::Allocator*>(frame->unknown18));
+			if (changed)
+			{
+				output->unknown4 = frame->id;
+			}
+		}
+	}
 	template<class P> Switch<P>::Channel::Channel() :
 		selected(0)
 	{
@@ -1985,6 +2015,22 @@ namespace mgraph
 	template void mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::SetNumChannels(unsigned int);
 	// FUNCTION: ENGINE 0x10B53830
 	template void mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B457C0
+	template void mgraph::Switch<mgraph::Packet<unsigned int> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<unsigned int> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B45C80
+	template void mgraph::Switch<mgraph::Packet<unsigned __int64> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<unsigned __int64> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B46190
+	template void mgraph::Switch<mgraph::Packet<String> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<String> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B46E90
+	template void mgraph::Switch<mgraph::Packet<Complex> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<Complex> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B52970
+	template void mgraph::Switch<mgraph::Packet<bool> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<bool> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B52DE0
+	template void mgraph::Switch<mgraph::Packet<float> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<float> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B53260
+	template void mgraph::Switch<mgraph::Packet<Vector> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<Vector> >*, mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B536E0
+	template void mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel::Evaluate(mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >*, mgraph::EvaluationFrame*);
 	// FUNCTION: ENGINE 0x10B456D0
 	template mgraph::Switch<mgraph::Packet<unsigned int> >::Channel::Channel();
 	// FUNCTION: ENGINE 0x10B45B90

@@ -234,6 +234,9 @@ namespace mgraph
 	template<class Op> class __declspec(align(8)) Operator2 : public Node
 	{
 		MGRAPH_NODE_BODY_PLAIN(Operator2);
+
+	public:
+		virtual void Slot16(EvaluationFrame* frame);
 	};
 	template<class Op> const char* Operator2<Op>::AllocationTag()
 	{
@@ -242,6 +245,9 @@ namespace mgraph
 	template<class Op> class __declspec(align(8)) UnaryMath : public Node
 	{
 		MGRAPH_NODE_BODY_PLAIN(UnaryMath);
+
+	public:
+		virtual void Slot16(EvaluationFrame* frame);
 	};
 	template<class Op> const char* UnaryMath<Op>::AllocationTag()
 	{
@@ -537,6 +543,7 @@ namespace mgraph
 		OM_ALLOCATION(Switch);
 
 		void SetNumCases(unsigned int count);
+		unsigned int GetNumCases() const;
 
 		// What the node keeps for each channel: the case it put out last
 		struct Channel
