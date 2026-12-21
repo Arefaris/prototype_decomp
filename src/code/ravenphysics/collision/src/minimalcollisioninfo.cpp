@@ -189,6 +189,26 @@ namespace ravenphysics
 		return &properties;
 	}
 
+	// FUNCTION: ENGINE 0x10653640
+	content::ClassInfo* IntersectionPropertiesLoader::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "ravenphysics::IntersectionPropertiesLoader";
+		sInfo.code = "pr";
+		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10653680
+	content::ClassInfo* ColliderTypeNames::GetClassInfo()
+	{
+		static content::ClassInfo sInfo;
+		sInfo.version = 1;
+		sInfo.name = "ravenphysics::ColliderTypeNames";
+		sInfo.code = "pr";
+		return &sInfo;
+	}
+
 	// FUNCTION: ENGINE 0x106536D0
 	IntersectionPropertiesEntry* FindIntersectionProperty(const IntersectionProperties& properties)
 	{
@@ -542,4 +562,10 @@ namespace ravenphysics
 			handle->value = 0xffffffff;
 		}
 	}
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x10653800
+	template void RefAssign<ravenphysics::ColliderTypeNames>(ravenphysics::ColliderTypeNames*&, ravenphysics::ColliderTypeNames*);
 }
