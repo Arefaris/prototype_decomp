@@ -99,3 +99,11 @@ namespace engine
 		scenario::SortListers();
 	}
 }
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1082FDB0
+	GameObject* GetMasterScenarioObject()
+	{
+		return gScenarioObject;
+	}
+}
