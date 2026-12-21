@@ -46,6 +46,11 @@ namespace content
 		*values = sWorldTriggerTypeValues;
 		*count = 3;
 	}
+
+	// FUNCTION: ENGINE 0x103B5F30
+	void Unknown103B5F30()
+	{
+	}
 }
 
 namespace content

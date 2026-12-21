@@ -180,4 +180,9 @@ namespace proto
 			unlocked = false;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10585C00
+	void Unknown10585C00()
+	{
+	}
 }

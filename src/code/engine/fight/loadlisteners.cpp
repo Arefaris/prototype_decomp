@@ -317,6 +317,11 @@ namespace fight
 	{
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105A5250
+	void Unknown105A5250()
+	{
+	}
 }
 
 namespace engine

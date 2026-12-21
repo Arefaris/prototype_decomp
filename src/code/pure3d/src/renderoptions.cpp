@@ -184,6 +184,21 @@ namespace pure3d
 		handler->AddBool(&core::Name<core::CaseSensitiveKey>("EnableShaderLOD", 1), &RenderOptions::SetEnableShaderLOD, 0);
 		return handler;
 	}
+
+	// FUNCTION: ENGINE 0x1074DF90
+	void Unknown1074DF90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074E050
+	void Unknown1074E050()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074E060
+	void Unknown1074E060()
+	{
+	}
 }
 
 // ---- the instances of the parameter handler ----

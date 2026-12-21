@@ -1499,6 +1499,11 @@ namespace proto
 			template class fight::PropertyEnumConstList<DevastatorTargetHitTrack>;
 			template class fight::TrackFactoryTemplate<DevastatorTargetHitTrack>;
 			template class fight::TrackFactoryCasterTemplate<DevastatorTargetHitTrack>;
+
+			// FUNCTION: ENGINE 0x100B3110
+			void Unknown100B3110()
+			{
+			}
 		}
 	}
 }

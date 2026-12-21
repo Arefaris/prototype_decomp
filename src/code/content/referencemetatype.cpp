@@ -366,4 +366,9 @@ namespace content
 		Set(object, none, &ObjectName());
 		core::FreeAligned(object);
 	}
+
+	// FUNCTION: ENGINE 0x105FF360
+	void Unknown105FF360()
+	{
+	}
 }

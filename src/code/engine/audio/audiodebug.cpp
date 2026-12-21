@@ -32,4 +32,14 @@ namespace engine
 	void SetAudioGroupVisible(const om::String& group, bool visible)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10895660
+	void Unknown10895660()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108956F0
+	void Unknown108956F0()
+	{
+	}
 }

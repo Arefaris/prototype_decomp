@@ -760,6 +760,61 @@ namespace engine
 	{
 		sync = value;
 	}
+
+	// FUNCTION: ENGINE 0x107FA250
+	void Unknown107FA250()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA270
+	void Unknown107FA270()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA290
+	void Unknown107FA290()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA2C0
+	void Unknown107FA2C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA2D0
+	void Unknown107FA2D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA2E0
+	void Unknown107FA2E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA2F0
+	void Unknown107FA2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA550
+	void Unknown107FA550()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FA560
+	void Unknown107FA560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FAEF0
+	void Unknown107FAEF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107FB010
+	void Unknown107FB010()
+	{
+	}
 }
 
 namespace engine

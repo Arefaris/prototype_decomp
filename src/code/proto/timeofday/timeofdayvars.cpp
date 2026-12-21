@@ -25,6 +25,98 @@ namespace container
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<math::Vector>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<math::Colour128>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<math::Vector2>::Key, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x102A2DE0
+	int Unknown102A2DE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x102A2DF0
+	int Unknown102A2DF0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1051F940
+	void Unknown1051F940()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051F9A0
+	void Unknown1051F9A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051FB60
+	void Unknown1051FB60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051FBD0
+	void Unknown1051FBD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051FD60
+	void Unknown1051FD60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051FE00
+	void Unknown1051FE00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10521A40
+	void Unknown10521A40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10521AD0
+	void Unknown10521AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522C30
+	void Unknown10522C30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522C40
+	void Unknown10522C40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522C50
+	void Unknown10522C50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522C60
+	void Unknown10522C60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522DB0
+	void Unknown10522DB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10522FB0
+	void Unknown10522FB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105300B0
+	void Unknown105300B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105300C0
+	void Unknown105300C0()
+	{
+	}
 }
 
 namespace proto
@@ -725,6 +817,74 @@ namespace proto
 	template class TimeOfDayVarChannel<math::Vector>;
 	template class TimeOfDayVarChannel<math::Colour128>;
 	template class TimeOfDayVarChannel<math::Vector2>;
+
+	// FUNCTION: ENGINE 0x10521D30
+	void Unknown10521D30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10521D60
+	void Unknown10521D60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10521D70
+	void Unknown10521D70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10521D80
+	void Unknown10521D80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10525BC0
+	int Unknown10525BC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10525BD0
+	int Unknown10525BD0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105263F0
+	int Unknown105263F0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10526400
+	int Unknown10526400()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105272C0
+	int Unknown105272C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105272D0
+	int Unknown105272D0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105296A0
+	int Unknown105296A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105296B0
+	int Unknown105296B0()
+	{
+		return 0;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

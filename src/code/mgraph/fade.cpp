@@ -79,6 +79,17 @@ namespace mgraph
 	{
 		return new Fade(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B6F1E0
+	int Unknown10B6F1E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B6F1F0
+	void Unknown10B6F1F0()
+	{
+	}
 }
 
 using namespace om;

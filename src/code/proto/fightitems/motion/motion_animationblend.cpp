@@ -2103,6 +2103,41 @@ namespace proto
 			template class fight::PropertyIntConstRange<AnimationBlendDirectionalTrack>;
 			template class fight::TrackFactoryTemplate<AnimationBlendDirectionalTrack>;
 			template class fight::TrackFactoryCasterTemplate<AnimationBlendDirectionalTrack>;
+
+			// FUNCTION: ENGINE 0x1013DD50
+			void Unknown1013DD50()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013DD60
+			void Unknown1013DD60()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013DD70
+			void Unknown1013DD70()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013DD80
+			void Unknown1013DD80()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013DD90
+			void Unknown1013DD90()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013E790
+			void Unknown1013E790()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013E7A0
+			void Unknown1013E7A0()
+			{
+			}
 		}
 	}
 }

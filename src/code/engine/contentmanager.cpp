@@ -327,6 +327,16 @@ namespace container
 	template class ArrayDynamic<engine::ContentManager::FileName, AllocatorNew>;
 	template class ArrayDynamic<engine::ContentManager::ContentCementFileDefinition::Collection, AllocatorNew>;
 	template class ArrayDynamic<engine::ContentManager::ContentPackageDefinition::LocalizedName, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x108E4740
+	void Unknown108E4740()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108E62E0
+	void Unknown108E62E0()
+	{
+	}
 }
 
 

@@ -132,6 +132,61 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup53("Undefined_SlotGroup", 0);
 	core::Name<core::CaseSensitiveKey> gEmpty56("", 0);
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup54("Undefined_SlotGroup", 0);
+
+	// FUNCTION: ENGINE 0x10D89A60
+	void Unknown10D89A60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A300
+	void Unknown10D8A300()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A380
+	void Unknown10D8A380()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A390
+	void Unknown10D8A390()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A4B0
+	void Unknown10D8A4B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A4D0
+	void Unknown10D8A4D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A4E0
+	void Unknown10D8A4E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A5B0
+	void Unknown10D8A5B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A5C0
+	void Unknown10D8A5C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A5D0
+	void Unknown10D8A5D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A700
+	void Unknown10D8A700()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

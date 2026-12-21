@@ -564,6 +564,94 @@ namespace om
 	template void MetaMethod1<audio::DirectSoundRendererDriverImpl,audio::DirectSoundRendererDriverImpl,void,audio::Focus>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 	// FUNCTION: ENGINE 0x10AC1F90
 	template void MetaMethod1<audio::DirectSoundRendererDriverImpl,audio::DirectSoundRendererDriverImpl,void,audio::WAVEFORMAT>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+
+	// FUNCTION: ENGINE 0x10AB6580
+	int Unknown10AB6580()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AB6590
+	void Unknown10AB6590()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB65E0
+	int Unknown10AB65E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AB65F0
+	void Unknown10AB65F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB7A00
+	int Unknown10AB7A00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AB7A10
+	void Unknown10AB7A10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABAA40
+	int Unknown10ABAA40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABAA50
+	void Unknown10ABAA50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABD3B0
+	int Unknown10ABD3B0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD3C0
+	void Unknown10ABD3C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABD3D0
+	int Unknown10ABD3D0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD3E0
+	void Unknown10ABD3E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABD3F0
+	int Unknown10ABD3F0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD400
+	void Unknown10ABD400()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ABD410
+	int Unknown10ABD410()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ABD420
+	void Unknown10ABD420()
+	{
+	}
 }
 
 namespace audio

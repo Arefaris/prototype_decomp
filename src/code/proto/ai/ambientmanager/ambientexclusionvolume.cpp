@@ -140,6 +140,11 @@ namespace proto
 		sList.count = 5;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1040BBF0
+	void Unknown1040BBF0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

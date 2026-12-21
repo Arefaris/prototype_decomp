@@ -74,6 +74,16 @@ namespace content
 		*values = sTargetClassValues;
 		*count = proto::TARGET_CLASS_COUNT;
 	}
+
+	// FUNCTION: ENGINE 0x102B4910
+	void Unknown102B4910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102B4B60
+	void Unknown102B4B60()
+	{
+	}
 }
 
 namespace proto
@@ -206,6 +216,11 @@ namespace proto
 	AutoTargetPriorityList::~AutoTargetPriorityList()
 	{
 		core::SafeRelease(referenceList);
+	}
+
+	// FUNCTION: ENGINE 0x102B48F0
+	void Unknown102B48F0()
+	{
 	}
 }
 

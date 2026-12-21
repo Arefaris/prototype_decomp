@@ -29,4 +29,19 @@ namespace pure3d
 	{
 		return keysEnd - keysBegin;
 	}
+
+	// FUNCTION: ENGINE 0x107756B0
+	void Unknown107756B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107756C0
+	void Unknown107756C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107756D0
+	void Unknown107756D0()
+	{
+	}
 }

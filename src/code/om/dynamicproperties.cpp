@@ -1416,6 +1416,36 @@ namespace om
 	template DynamicPropertyBase* Factory<DynamicPropertyBase,DynamicProperty<String> >::Create(void*);
 	// FUNCTION: ENGINE 0x10AA4550
 	template DynamicPropertyBase* Factory<DynamicPropertyBase,DynamicProperty<Vector> >::Create(void*);
+
+	// FUNCTION: ENGINE 0x10A9E4B0
+	void Unknown10A9E4B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9E930
+	void Unknown10A9E930()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9E9A0
+	void Unknown10A9E9A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9EA20
+	void Unknown10A9EA20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9EAB0
+	void Unknown10A9EAB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9EB40
+	void Unknown10A9EB40()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

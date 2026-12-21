@@ -126,6 +126,26 @@ namespace engine
 	om::TreeHead gTreeHeadObject11;
 	core::Name<core::CaseInsensitiveKey32> gCaseInsensitiveKey32Object10;
 	math::Matrix gIdentityMatrix3 = math::Matrix::IDENTITY;
+
+	// FUNCTION: ENGINE 0x10D8B0A0
+	void Unknown10D8B0A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8B3A0
+	void Unknown10D8B3A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8B8F0
+	void Unknown10D8B8F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8B900
+	void Unknown10D8B900()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

@@ -57,4 +57,9 @@ namespace core
 			gTraceBuffer = new TraceBuffer;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x108A1D30
+	void Unknown108A1D30()
+	{
+	}
 }

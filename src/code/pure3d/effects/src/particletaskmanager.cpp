@@ -234,4 +234,19 @@ namespace pure3d
 		tasks[index].Setup(this, entry, index);
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1073BA40
+	void Unknown1073BA40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073BB50
+	void Unknown1073BB50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073BC80
+	void Unknown1073BC80()
+	{
+	}
 }

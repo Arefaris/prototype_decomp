@@ -113,6 +113,11 @@ namespace engine
 	void ConsoleManager::Callback::Slot5(int a)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x108BF5D0
+	void Unknown108BF5D0()
+	{
+	}
 }
 
 // Kept copies (inline members of this unit):

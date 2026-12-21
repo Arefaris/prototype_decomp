@@ -143,6 +143,41 @@ namespace om
 	template bool MetaSimpleType<NameDictionary>::ReadText(TextValue const*, void*);
 	// FUNCTION: ENGINE 0x10AA98B0
 	template bool MetaSimpleType<NameDictionary>::ReadBinary(BinaryStream*, void*);
+
+	// FUNCTION: ENGINE 0x10A9B7B0
+	void Unknown10A9B7B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9B7C0
+	void Unknown10A9B7C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9B840
+	void Unknown10A9B840()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9BFA0
+	void Unknown10A9BFA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9BFB0
+	void Unknown10A9BFB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9BFC0
+	void Unknown10A9BFC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C020
+	void Unknown10A9C020()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

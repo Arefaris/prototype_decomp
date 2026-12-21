@@ -24,6 +24,51 @@ namespace content
 		*values = sForceDistributionTypeValues;
 		*count = 3;
 	}
+
+	// FUNCTION: ENGINE 0x102F5A50
+	void Unknown102F5A50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F5AE0
+	void Unknown102F5AE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F6180
+	void Unknown102F6180()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F82E0
+	void Unknown102F82E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F8370
+	void Unknown102F8370()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102FA750
+	void Unknown102FA750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102FA760
+	void Unknown102FA760()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102FAF40
+	void Unknown102FAF40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103027D0
+	void Unknown103027D0()
+	{
+	}
 }
 
 namespace proto
@@ -1214,6 +1259,51 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 9;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x102F4E40
+	void Unknown102F4E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F5000
+	void Unknown102F5000()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F50A0
+	void Unknown102F50A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F5110
+	void Unknown102F5110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F5300
+	void Unknown102F5300()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F5380
+	void Unknown102F5380()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F55A0
+	void Unknown102F55A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F6400
+	void Unknown102F6400()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102F6410
+	void Unknown102F6410()
+	{
 	}
 }
 

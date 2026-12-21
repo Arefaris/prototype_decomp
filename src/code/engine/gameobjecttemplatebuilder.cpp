@@ -75,6 +75,41 @@ namespace container
 {
 	template class ArrayDynamic<content::MetaObjectTemplate*, AllocatorNew>;
 	template class ArrayDynamicNew<unsigned __int64>;
+
+	// FUNCTION: ENGINE 0x1090C370
+	void Unknown1090C370()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090C3D0
+	void Unknown1090C3D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090C820
+	void Unknown1090C820()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090CA10
+	void Unknown1090CA10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090CA20
+	void Unknown1090CA20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090CAE0
+	void Unknown1090CAE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090CAF0
+	void Unknown1090CAF0()
+	{
+	}
 }
 
 

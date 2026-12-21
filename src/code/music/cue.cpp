@@ -25,6 +25,17 @@ namespace om
 	template void* MetaClass<music::Cue>::operator new(size_t);
 	// FUNCTION: ENGINE 0x105DCFD0
 	template void MetaClass<music::Cue>::Create(const ClassName&, MetaClassBase*);
+
+	// FUNCTION: ENGINE 0x105DC0A0
+	int Unknown105DC0A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DC0B0
+	void Unknown105DC0B0()
+	{
+	}
 }
 
 namespace om

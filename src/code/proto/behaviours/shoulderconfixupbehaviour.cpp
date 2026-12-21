@@ -258,6 +258,17 @@ namespace proto
 	ShoulderConFixupProperties::~ShoulderConFixupProperties()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x100764D0
+	int Unknown100764D0()
+	{
+		return 2;
+	}
+
+	// FUNCTION: ENGINE 0x100773E0
+	void Unknown100773E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

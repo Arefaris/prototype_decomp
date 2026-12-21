@@ -37,6 +37,16 @@ namespace proto
 		}
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x102D3ED0
+	void Unknown102D3ED0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D40E0
+	void Unknown102D40E0()
+	{
+	}
 }
 
 namespace proto

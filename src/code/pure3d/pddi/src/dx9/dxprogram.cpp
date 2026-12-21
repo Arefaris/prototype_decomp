@@ -191,4 +191,14 @@ namespace pure3d
 	{
 		return unknown14;
 	}
+
+	// FUNCTION: ENGINE 0x10626AB0
+	void Unknown10626AB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10626D70
+	void Unknown10626D70()
+	{
+	}
 }

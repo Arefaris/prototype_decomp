@@ -224,6 +224,11 @@ namespace content
 	template ClassMetaType* GetClassMetaType<proto::BridgeCameraBehaviour>();
 	template ClassMetaType* GetClassMetaType<proto::DrivableVehicleHealthModifierBehaviour>();
 	template ClassMetaType* GetClassMetaType<proto::CameraFloorBehaviour>();
+
+	// FUNCTION: ENGINE 0x10292620
+	void Unknown10292620()
+	{
+	}
 }
 
 namespace engine
@@ -390,6 +395,11 @@ namespace engine
 	template void RegisterMetaBehaviourCreator<proto::DrivableVehicleHealthModifierBehaviour>();
 	template class MetaBehaviourCreatorImpl<proto::CameraFloorBehaviour>;
 	template void RegisterMetaBehaviourCreator<proto::CameraFloorBehaviour>();
+
+	// FUNCTION: ENGINE 0x1029E580
+	void Unknown1029E580()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

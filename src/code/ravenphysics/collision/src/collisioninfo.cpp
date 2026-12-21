@@ -156,6 +156,11 @@ namespace ravenphysics
 		}
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x10668D00
+	void Unknown10668D00()
+	{
+	}
 }
 
 namespace math

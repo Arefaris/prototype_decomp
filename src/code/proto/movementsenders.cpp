@@ -427,6 +427,11 @@ namespace proto
 		SetMotionRelativeMovementMessage message(speed, *motion, flag);
 		object->SendMessage(&message);
 	}
+
+	// FUNCTION: ENGINE 0x103A5750
+	void Unknown103A5750()
+	{
+	}
 }
 
 // A function that constructs each message with the expansion of inline functions off: the compiler keeps the out-of-line

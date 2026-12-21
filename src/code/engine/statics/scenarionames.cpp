@@ -176,6 +176,36 @@ namespace engine
 	math::Matrix gIdentityMatrix = math::Matrix::IDENTITY;
 	math::Matrix gIdentityMatrix2 = math::Matrix::IDENTITY;
 	pure3d::dxVertexDeclaration gdxVertexDeclarationObject;
+
+	// FUNCTION: ENGINE 0x10D86340
+	void Unknown10D86340()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D863A0
+	void Unknown10D863A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D863B0
+	void Unknown10D863B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D86780
+	void Unknown10D86780()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D894F0
+	void Unknown10D894F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D89500
+	void Unknown10D89500()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

@@ -22,6 +22,11 @@ namespace music
 		}
 		return result;
 	}
+
+	// FUNCTION: ENGINE 0x105DBF90
+	void Unknown105DBF90()
+	{
+	}
 }
 
 namespace om

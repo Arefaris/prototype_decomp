@@ -85,6 +85,16 @@ namespace proto
 		sList.count = 8;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10556CC0
+	void Unknown10556CC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105577D0
+	void Unknown105577D0()
+	{
+	}
 }
 
 template class container::ArrayFixed<engine::GameObjectHandle, 30>;

@@ -239,6 +239,26 @@ namespace proto
 		Listen(0x1f, true);
 		Listen2(4, true);
 	}
+
+	// FUNCTION: ENGINE 0x102BB6D0
+	void Unknown102BB6D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102BB6E0
+	void Unknown102BB6E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102BBC20
+	void Unknown102BBC20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102BBC30
+	void Unknown102BBC30()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

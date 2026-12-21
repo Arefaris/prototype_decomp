@@ -702,6 +702,16 @@ namespace proto
 		*(float*)((char*)message + 0x24) = result.maxLockOnTargetableDistance;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x102AB420
+	void Unknown102AB420()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102ABA30
+	void Unknown102ABA30()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

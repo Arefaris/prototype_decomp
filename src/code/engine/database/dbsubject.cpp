@@ -520,6 +520,16 @@ namespace engine
 			break;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x108432F0
+	void Unknown108432F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10843300
+	void Unknown10843300()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

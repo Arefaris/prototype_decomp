@@ -178,6 +178,11 @@ namespace proto
 		sList.count = 4;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102F2670
+	void Unknown102F2670()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

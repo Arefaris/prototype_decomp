@@ -597,6 +597,62 @@ namespace pure3d
 			return TestPlanes(planes, planeCount, viewer, minimumSize, true);
 		}
 #endif
+
+		// FUNCTION: ENGINE 0x107267A0
+		int Unknown107267A0()
+		{
+			return 6;
+		}
+
+		// FUNCTION: ENGINE 0x10726830
+		void Unknown10726830()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107268A0
+		void Unknown107268A0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107268B0
+		void Unknown107268B0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107268F0
+		void Unknown107268F0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107273C0
+		void Unknown107273C0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107273D0
+		void Unknown107273D0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10727420
+		void Unknown10727420()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107278B0
+		void Unknown107278B0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10728710
+		void Unknown10728710()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10728790
+		void Unknown10728790()
+		{
+		}
 	}
 
 

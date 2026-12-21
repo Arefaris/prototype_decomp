@@ -116,6 +116,21 @@ namespace engine
 	};
 	core::Name<core::CaseSensitiveKey> gEmpty81("", 0);
 	core::Name<core::CaseSensitiveKey> gNone("none", 0);
+
+	// FUNCTION: ENGINE 0x10D8A8D0
+	void Unknown10D8A8D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A8E0
+	void Unknown10D8A8E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D8A8F0
+	void Unknown10D8A8F0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

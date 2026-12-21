@@ -223,4 +223,9 @@ namespace pure3d
 			DumpVertexDeclaration(i);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1062B5B0
+	void Unknown1062B5B0()
+	{
+	}
 }

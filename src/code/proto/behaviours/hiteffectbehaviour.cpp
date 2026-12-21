@@ -249,6 +249,11 @@ namespace proto
 			OnHit(message);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10511520
+	void Unknown10511520()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

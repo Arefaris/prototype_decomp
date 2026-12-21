@@ -262,4 +262,34 @@ namespace choreo
 
 	// FUNCTION: ENGINE 0x10955720 ; choreo::CopyRange<unsignedint>
 	unsigned int* (*gKeepCopyIndices)(unsigned int*, unsigned int*, unsigned int*) = &CopyRange<unsigned int>;
+
+	// FUNCTION: ENGINE 0x109555F0
+	void Unknown109555F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x109556A0
+	void Unknown109556A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10955750
+	void Unknown10955750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10955760
+	void Unknown10955760()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x109558F0
+	void Unknown109558F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10955900
+	void Unknown10955900()
+	{
+	}
 }

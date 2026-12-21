@@ -163,6 +163,11 @@ namespace proto
 			reinterpret_cast<MissileShotOutput*>(unused)->missile = engine::GetHandle(spawned);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1046E970
+	void Unknown1046E970()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

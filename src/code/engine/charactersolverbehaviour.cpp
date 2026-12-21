@@ -50,6 +50,26 @@ namespace engine
 namespace container
 {
 	template class ArrayDynamic<engine::SupportingLimb, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x109082E0
+	void Unknown109082E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10908360
+	void Unknown10908360()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x109084A0
+	void Unknown109084A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x109096D0
+	void Unknown109096D0()
+	{
+	}
 }
 
 

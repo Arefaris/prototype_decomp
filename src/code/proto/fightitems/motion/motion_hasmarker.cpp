@@ -295,6 +295,11 @@ namespace proto
 			template class fight::PropertyBitfieldConstList<HideHUDTrack>;
 			template class fight::TrackFactoryTemplate<HideHUDTrack>;
 			template class fight::TrackFactoryCasterTemplate<HideHUDTrack>;
+
+			// FUNCTION: ENGINE 0x10162240
+			void Unknown10162240()
+			{
+			}
 		}
 	}
 }

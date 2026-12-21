@@ -415,6 +415,97 @@ namespace pure3d
 	{
 		return states.Capacity() - states.Size();
 	}
+
+	// FUNCTION: ENGINE 0x106EA220
+	int Unknown106EA220()
+	{
+		return 255;
+	}
+
+	// FUNCTION: ENGINE 0x106EA380
+	void Unknown106EA380()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EBB30
+	void Unknown106EBB30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EDB90
+	void Unknown106EDB90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE120
+	void Unknown106EE120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE1A0
+	void Unknown106EE1A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE210
+	void Unknown106EE210()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE280
+	void Unknown106EE280()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE2F0
+	void Unknown106EE2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE410
+	void Unknown106EE410()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE450
+	void Unknown106EE450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE460
+	void Unknown106EE460()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EE470
+	void Unknown106EE470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EF130
+	void Unknown106EF130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EF170
+	void Unknown106EF170()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EF180
+	void Unknown106EF180()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EF190
+	void Unknown106EF190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106EF1A0
+	void Unknown106EF1A0()
+	{
+	}
 }
 
 // The streams of vectors and of four-component vectors the particle module's buffers are written through (the

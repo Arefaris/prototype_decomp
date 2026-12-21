@@ -113,6 +113,16 @@ namespace engine
 			sList.count = 1;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x1091D0E0
+		void Unknown1091D0E0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1091D150
+		void Unknown1091D150()
+		{
+		}
 	}
 }
 

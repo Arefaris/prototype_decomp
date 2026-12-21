@@ -2075,6 +2075,130 @@ namespace engine
 		{
 		}
 
+		// FUNCTION: ENGINE 0x10819420
+		void Unknown10819420()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819580
+		void Unknown10819580()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819880
+		void Unknown10819880()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819900
+		void Unknown10819900()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819970
+		void Unknown10819970()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819BB0
+		void Unknown10819BB0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819C20
+		void Unknown10819C20()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819D70
+		void Unknown10819D70()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819D80
+		void Unknown10819D80()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819DB0
+		void Unknown10819DB0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819DC0
+		void Unknown10819DC0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819E80
+		void Unknown10819E80()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819E90
+		void Unknown10819E90()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819EC0
+		void Unknown10819EC0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10819FC0
+		void Unknown10819FC0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081A330
+		void Unknown1081A330()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081A7E0
+		void Unknown1081A7E0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081AA20
+		void Unknown1081AA20()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081AA30
+		void Unknown1081AA30()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081AA40
+		void Unknown1081AA40()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081AA50
+		void Unknown1081AA50()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081B360
+		void Unknown1081B360()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081B370
+		void Unknown1081B370()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081B380
+		void Unknown1081B380()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x1081C7A0
+		void Unknown1081C7A0()
+		{
+		}
 	}
 }
 

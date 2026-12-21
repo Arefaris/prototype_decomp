@@ -766,6 +766,10 @@ namespace engine
 	template class fight::TrackFactoryTemplate<CollisionEnableByNameTrack>;
 	template class fight::TrackFactoryCasterTemplate<CollisionEnableByNameTrack>;
 
+	// FUNCTION: ENGINE 0x10D8AD80
+	void Unknown10D8AD80()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

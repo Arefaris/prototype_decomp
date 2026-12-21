@@ -74,6 +74,16 @@ namespace om
 	template class CommandDelegate<Vector>;
 	template class Command0<Vector>;
 	template class Command1<void, Vector>;
+
+	// FUNCTION: ENGINE 0x104620F0
+	void Unknown104620F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10462100
+	void Unknown10462100()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

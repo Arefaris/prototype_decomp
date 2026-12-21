@@ -1725,6 +1725,11 @@ namespace pure3d
 		return mChannels[index];
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x106E8580
+	void Unknown106E8580()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x106E30C0

@@ -33,6 +33,21 @@ namespace engine
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1092A4F0
+	void Unknown1092A4F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1092A560
+	void Unknown1092A560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1092A5F0
+	void Unknown1092A5F0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

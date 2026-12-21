@@ -253,6 +253,11 @@ namespace proto
 			template class fight::PropertyVector<LaserTrack>;
 			template class fight::TrackFactoryTemplate<LaserTrack>;
 			template class fight::TrackFactoryCasterTemplate<LaserTrack>;
+
+			// FUNCTION: ENGINE 0x100E40A0
+			void Unknown100E40A0()
+			{
+			}
 		}
 	}
 }

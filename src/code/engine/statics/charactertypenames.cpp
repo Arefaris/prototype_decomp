@@ -359,6 +359,36 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gFriendlyFire("FriendlyFire", 0);
 	core::Name<core::CaseSensitiveKey> gCivilianFire("CivilianFire", 0);
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup184("Undefined_SlotGroup", 0);
+
+	// FUNCTION: ENGINE 0x10D828B0
+	void Unknown10D828B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D828C0
+	void Unknown10D828C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D828D0
+	void Unknown10D828D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82AC0
+	void Unknown10D82AC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82AD0
+	void Unknown10D82AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82DB0
+	void Unknown10D82DB0()
+	{
+	}
 }
 
 namespace proto

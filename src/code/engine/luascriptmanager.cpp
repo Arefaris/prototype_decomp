@@ -2935,6 +2935,17 @@ namespace engine
 		PopHeap(array, order);
 	}
 
+	// FUNCTION: ENGINE 0x107FEFC0
+	int Unknown107FEFC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x107FEFE0
+	bool Unknown107FEFE0()
+	{
+		return false;
+	}
 }
 
 template class Function0<const char*>;
@@ -3190,6 +3201,56 @@ namespace container
 	template class ArrayDynamicNew<engine::LuaEnumValue>;
 	template class ArrayDynamicNew<const char*>;
 	template class ArrayDynamicHeap<void*>;
+
+	// FUNCTION: ENGINE 0x10800A60
+	void Unknown10800A60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10800AF0
+	void Unknown10800AF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10800B30
+	void Unknown10800B30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10800D30
+	void Unknown10800D30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10800D40
+	void Unknown10800D40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10800D50
+	void Unknown10800D50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10802850
+	void Unknown10802850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10802860
+	void Unknown10802860()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10802870
+	void Unknown10802870()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10802880
+	void Unknown10802880()
+	{
+	}
 }
 
 namespace engine

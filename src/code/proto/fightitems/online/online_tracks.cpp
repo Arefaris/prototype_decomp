@@ -377,6 +377,16 @@ namespace proto
 			template class fight::PropertyFloatConstRange<OnlineSyncLocalWorldCellStreamingTrack>;
 			template class fight::TrackFactoryTemplate<OnlineSyncLocalWorldCellStreamingTrack>;
 			template class fight::TrackFactoryCasterTemplate<OnlineSyncLocalWorldCellStreamingTrack>;
+
+			// FUNCTION: ENGINE 0x10265AC0
+			void Unknown10265AC0()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x10265E20
+			void Unknown10265E20()
+			{
+			}
 		}
 	}
 }

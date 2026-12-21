@@ -416,6 +416,11 @@ namespace core
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x10B7F2C0
+	void Unknown10B7F2C0()
+	{
+	}
 }
 
 namespace core

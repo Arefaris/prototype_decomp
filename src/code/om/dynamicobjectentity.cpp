@@ -130,6 +130,17 @@ namespace om
 	template void* MetaClass<om::DynamicObjectEntity>::operator new(size_t);
 	// FUNCTION: ENGINE 0x105C1EA0
 	template void MetaClass<om::DynamicObjectEntity>::Create(const ClassName&, MetaClassBase*);
+
+	// FUNCTION: ENGINE 0x105C1C80
+	int Unknown105C1C80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105C1C90
+	void Unknown105C1C90()
+	{
+	}
 }
 
 namespace om

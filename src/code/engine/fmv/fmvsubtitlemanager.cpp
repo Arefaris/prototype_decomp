@@ -14,6 +14,16 @@
 namespace container
 {
 	template class ArrayDynamic<engine::FmvSubtitleManager::SubTitleEnty, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x108C0660
+	void Unknown108C0660()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108C06C0
+	void Unknown108C06C0()
+	{
+	}
 }
 
 namespace engine
@@ -182,6 +192,11 @@ namespace content
 	{
 		static StringMetaType sType(capacity, code);
 		return &sType;
+	}
+
+	// FUNCTION: ENGINE 0x108C07D0
+	void Unknown108C07D0()
+	{
 	}
 }
 

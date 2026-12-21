@@ -97,6 +97,11 @@ namespace content
 		engine::TagBehaviour::TagWrapper* position = a->begin + index;
 		a->Insert(position, Default());
 	}
+
+	// FUNCTION: ENGINE 0x10929AF0
+	void Unknown10929AF0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

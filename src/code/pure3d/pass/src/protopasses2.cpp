@@ -599,6 +599,46 @@ namespace pure3d
 	// FUNCTION: ENGINE 0x10765CB0
 	void LetterBoxPass::Unknown10765CB0(int a0, int a1, int a2, int a3)
 	{}
+
+	// FUNCTION: ENGINE 0x10764D30
+	void Unknown10764D30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10765320
+	void Unknown10765320()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10768580
+	void Unknown10768580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076FDF0
+	void Unknown1076FDF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10770AE0
+	void Unknown10770AE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107714A0
+	void Unknown107714A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10771680
+	void Unknown10771680()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10771E90
+	void Unknown10771E90()
+	{
+	}
 }
 
 // ---- the instances of the parameter handlers ----

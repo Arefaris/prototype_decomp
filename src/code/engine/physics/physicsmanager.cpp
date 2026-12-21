@@ -139,6 +139,21 @@ namespace container
 	template class ArrayDynamicNew<engine::CollisionItem>;
 	template class ArrayDynamicNew<engine::ConstraintItem>;
 	template class ArrayDynamicNew<engine::CollisionPair>;
+
+	// FUNCTION: ENGINE 0x107E45C0
+	void Unknown107E45C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E4640
+	void Unknown107E4640()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E59B0
+	void Unknown107E59B0()
+	{
+	}
 }
 
 // The four-argument script wrapper the pm_ListSelectedObjects registration builds (function.h), and the
@@ -678,5 +693,25 @@ namespace engine
 			substeps = 10;
 		}
 		gSubsteps = substeps;
+	}
+
+	// FUNCTION: ENGINE 0x107E3F80
+	void Unknown107E3F80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E4080
+	void Unknown107E4080()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E47E0
+	void Unknown107E47E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E6F10
+	void Unknown107E6F10()
+	{
 	}
 }

@@ -30,6 +30,16 @@ namespace container
 	// FUNCTION: ENGINE 0x107DE810
 	// FUNCTION: ENGINE 0x107DE830
 	template class ArrayDynamic<engine::camera::Camera*, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x107DDC30
+	void Unknown107DDC30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107DDC40
+	void Unknown107DDC40()
+	{
+	}
 }
 
 namespace engine
@@ -666,5 +676,35 @@ namespace engine
 		{
 		}
 #endif
+
+		// FUNCTION: ENGINE 0x107DDC50
+		void Unknown107DDC50()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107DDC60
+		void Unknown107DDC60()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107DE620
+		void Unknown107DE620()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107DE630
+		void Unknown107DE630()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107DE640
+		void Unknown107DE640()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x107DE650
+		void Unknown107DE650()
+		{
+		}
 	}
 }

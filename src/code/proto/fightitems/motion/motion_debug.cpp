@@ -337,6 +337,11 @@ namespace proto
 			template class fight::PropertyNameList<DebugAxisTrack>;
 			template class fight::TrackFactoryTemplate<DebugAxisTrack>;
 			template class fight::TrackFactoryCasterTemplate<DebugAxisTrack>;
+
+			// FUNCTION: ENGINE 0x10152600
+			void Unknown10152600()
+			{
+			}
 		}
 	}
 }

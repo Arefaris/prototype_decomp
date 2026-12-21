@@ -196,4 +196,9 @@ namespace content
 		unsigned __int64 key = core::Hash64(creator->name, creator->flag);
 		gLoaderMaps->creators->Insert(key, creator);
 	}
+
+	// FUNCTION: ENGINE 0x105FF700
+	void Unknown105FF700()
+	{
+	}
 }

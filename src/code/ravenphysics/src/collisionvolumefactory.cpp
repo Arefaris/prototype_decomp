@@ -985,6 +985,15 @@ namespace ravenphysics
 	// FUNCTION: ENGINE 0x1067C210
 	// FUNCTION: ENGINE 0x1067C260
 
+	// FUNCTION: ENGINE 0x1067C5B0
+	void Unknown1067C5B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067C620
+	void Unknown1067C620()
+	{
+	}
 }
 
 template class VectorMemberGetSetter<ravenphysics::CollisionCapsuleFactory>;

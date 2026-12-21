@@ -2369,6 +2369,11 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<WhipFistMakeTautTrack>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10134B90
+	void Unknown10134B90()
+	{
+	}
 }
 
 namespace proto

@@ -51,6 +51,11 @@ namespace proto
 		sList.count = 3;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x104DAF70
+	void Unknown104DAF70()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

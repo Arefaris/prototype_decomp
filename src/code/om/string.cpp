@@ -624,6 +624,11 @@ namespace om
 		String text(buffer, 1);
 		result = text;
 	}
+
+	// FUNCTION: ENGINE 0x105B38A0
+	void Unknown105B38A0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

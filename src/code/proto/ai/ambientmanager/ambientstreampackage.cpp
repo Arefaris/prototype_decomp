@@ -39,6 +39,87 @@ namespace proto
 		sList.count = 6;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x104213A0
+	void Unknown104213A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10421720
+	void Unknown10421720()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104217B0
+	void Unknown104217B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10421830
+	void Unknown10421830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10421880
+	void Unknown10421880()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104219E0
+	void Unknown104219E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104219F0
+	void Unknown104219F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10421A00
+	void Unknown10421A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10421B30
+	int Unknown10421B30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10421B40
+	int Unknown10421B40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10421B50
+	int Unknown10421B50()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10421B60
+	int Unknown10421B60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10421B70
+	int Unknown10421B70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10421B80
+	int Unknown10421B80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10422B30
+	void Unknown10422B30()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

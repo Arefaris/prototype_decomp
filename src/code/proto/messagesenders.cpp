@@ -33,6 +33,11 @@ namespace proto
 	// 0x103BDE30 / 0x103BE0E0 (another function of this file): the object turns towards a direction
 	void Unknown103BDE30(engine::GameObject* object, const math::Vector* direction, bool flag);
 	void Unknown103BE0E0(engine::GameObject* object, const math::Vector* direction);
+
+	// FUNCTION: ENGINE 0x103BDB50
+	void Unknown103BDB50()
+	{
+	}
 }
 
 namespace engine

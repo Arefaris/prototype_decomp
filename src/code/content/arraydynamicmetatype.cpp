@@ -955,5 +955,18 @@ namespace content
 		return same;
 	}
 
+	// FUNCTION: ENGINE 0x105FD740
+	void Unknown105FD740()
+	{
+	}
 
+	// FUNCTION: ENGINE 0x105FD7A0
+	void Unknown105FD7A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105FD7B0
+	void Unknown105FD7B0()
+	{
+	}
 }

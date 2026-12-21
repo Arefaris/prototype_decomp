@@ -546,6 +546,16 @@ namespace proto
 			script->RegisterMethod("stream_RestoreDynamicSlots", this, &ScenarioManager::RestoreDynamicSlots);
 			script->ClearOwner();
 		}
+
+		// FUNCTION: ENGINE 0x10489470
+		void Unknown10489470()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x104895F0
+		void Unknown104895F0()
+		{
+		}
 	}
 }
 

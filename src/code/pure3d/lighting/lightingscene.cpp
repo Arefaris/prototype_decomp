@@ -157,4 +157,36 @@ namespace pure3d
 		}
 		return 0;
 	}
+
+	// FUNCTION: ENGINE 0x10756EE0
+	void Unknown10756EE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10756F10
+	void Unknown10756F10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10757110
+	void Unknown10757110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107579D0
+	float Unknown107579D0()
+	{
+		return 0.0f;
+	}
+
+	// FUNCTION: ENGINE 0x107579E0
+	void Unknown107579E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10757A30
+	int Unknown10757A30()
+	{
+		return 32;
+	}
 }

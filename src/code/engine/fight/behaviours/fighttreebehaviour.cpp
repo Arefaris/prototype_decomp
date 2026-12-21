@@ -207,6 +207,11 @@ namespace engine
 			set->SetOwner(owner);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10863990
+	void Unknown10863990()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

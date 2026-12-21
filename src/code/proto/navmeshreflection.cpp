@@ -25,6 +25,41 @@ namespace content
 		*values = sAreaTypeValues;
 		*count = 10;
 	}
+
+	// FUNCTION: ENGINE 0x10568720
+	void Unknown10568720()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105687B0
+	void Unknown105687B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10568830
+	void Unknown10568830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105688B0
+	void Unknown105688B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1056A020
+	void Unknown1056A020()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1056A030
+	void Unknown1056A030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1056A040
+	void Unknown1056A040()
+	{
+	}
 }
 
 namespace proto
@@ -79,6 +114,11 @@ namespace proto
 		sInfo.name = "proto::Edge";
 		sInfo.code = "p";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10567F10
+	void Unknown10567F10()
+	{
 	}
 }
 

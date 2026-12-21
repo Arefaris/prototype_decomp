@@ -86,6 +86,11 @@ namespace proto
 		sList.baseCaster = &sCaster;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x103D7650
+	void Unknown103D7650()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

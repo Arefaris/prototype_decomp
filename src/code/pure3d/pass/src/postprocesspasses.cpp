@@ -19,6 +19,61 @@ namespace pure3d
 	const char* gShaderBloomAdd = "pp_bloom_add";
 	const char* gShaderColourMatrix = "pp_colourmatrix";
 	const char* gShaderRadialBlur = "pp_radialblur";
+
+	// FUNCTION: ENGINE 0x1075F560
+	void Unknown1075F560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10761680
+	void Unknown10761680()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10761E10
+	void Unknown10761E10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107624D0
+	void Unknown107624D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107634D0
+	void Unknown107634D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107637E0
+	void Unknown107637E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10763F40
+	void Unknown10763F40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10769920
+	void Unknown10769920()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10772520
+	void Unknown10772520()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10772DF0
+	void Unknown10772DF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10773560
+	void Unknown10773560()
+	{
+	}
 }
 
 namespace pure3d

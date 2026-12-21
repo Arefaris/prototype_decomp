@@ -230,6 +230,26 @@ namespace engine
 		fight::TrackFactoryCasterTemplate<PrimitiveDisplayTrack> caster;
 		registry->AddFactory(fight::FindTrackFactory(name, &caster));
 	}
+
+	// FUNCTION: ENGINE 0x108AEEF0
+	void Unknown108AEEF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108AEF20
+	void Unknown108AEF20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108AEF30
+	void Unknown108AEF30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108AF1C0
+	void Unknown108AF1C0()
+	{
+	}
 }
 
 // Kept copies (template instances and compiler-generated functions of this unit):

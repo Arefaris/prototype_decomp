@@ -365,6 +365,11 @@ namespace proto
 		Unknown102C8A50();
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x102C6B70
+	void Unknown102C6B70()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

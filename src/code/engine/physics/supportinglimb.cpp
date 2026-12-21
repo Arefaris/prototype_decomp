@@ -34,6 +34,11 @@ namespace content
 		*values = sOrientationAxisValues;
 		*count = 7;
 	}
+
+	// FUNCTION: ENGINE 0x107F2F40
+	void Unknown107F2F40()
+	{
+	}
 }
 
 namespace engine
@@ -1072,6 +1077,35 @@ namespace container
 	template class ArrayCDynamic<engine::SupportingLimb::RandomRay, 4>;
 	template class ArrayDynamicNew<engine::SupportingLimbDefinition*>;
 
+	// FUNCTION: ENGINE 0x107F31E0
+	void Unknown107F31E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F31F0
+	void Unknown107F31F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F3200
+	void Unknown107F3200()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F3CC0
+	void Unknown107F3CC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F3CD0
+	void Unknown107F3CD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F3CE0
+	void Unknown107F3CE0()
+	{
+	}
 }
 
 // the default element the reflection helper's Insert used; kept as the engine kept it

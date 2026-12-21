@@ -287,6 +287,28 @@ namespace om
 	template class Garbage<String>;
 	template class Garbage<DynamicArray<String, unsigned short> >;
 	template class Garbage<DynamicArray<engine::SoundGroup, unsigned short> >;
+
+	// FUNCTION: ENGINE 0x108C8F80
+	int Unknown108C8F80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x108C8F90
+	void Unknown108C8F90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108C9010
+	int Unknown108C9010()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x108C9020
+	void Unknown108C9020()
+	{
+	}
 }
 
 // The attribute accessors: the engine adds the offset to the object in registers of its own (the same operations)

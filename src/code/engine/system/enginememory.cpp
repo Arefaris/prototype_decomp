@@ -288,4 +288,15 @@ namespace engine
 	// FUNCTION: ENGINE 0x107DEAD0
 	void Unknown107DEAD0()
 	{}
+
+	// FUNCTION: ENGINE 0x107DEF30
+	int Unknown107DEF30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x107DEF40
+	void Unknown107DEF40()
+	{
+	}
 }

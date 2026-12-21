@@ -343,6 +343,11 @@ namespace container
 	template void WaveArray::Free();
 	template WaveGenerator* WaveArray::Insert(WaveGenerator*, const WaveGenerator&);
 	template WaveGenerator* WaveArray::Insert(WaveGenerator*, unsigned int, const WaveGenerator&);
+
+	// FUNCTION: ENGINE 0x10088E10
+	void Unknown10088E10()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -1926,4 +1926,21 @@ namespace ravenphysics
 		return &m54;
 	}
 
+	// FUNCTION: ENGINE 0x1068BD20
+	int Unknown1068BD20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1068BD30
+	int Unknown1068BD30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10690830
+	int Unknown10690830()
+	{
+		return 1024;
+	}
 }

@@ -44,4 +44,19 @@ namespace proto
 		sInfo.code = "pn";
 		return &sInfo;
 	}
+
+	// FUNCTION: ENGINE 0x103DA630
+	void Unknown103DA630()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103DA640
+	void Unknown103DA640()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103DB290
+	void Unknown103DB290()
+	{
+	}
 }

@@ -112,4 +112,14 @@ namespace engine
 			subject->unknown0 = -1;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10893BC0
+	void Unknown10893BC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10893BD0
+	void Unknown10893BD0()
+	{
+	}
 }

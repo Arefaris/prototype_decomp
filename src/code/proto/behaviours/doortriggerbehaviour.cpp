@@ -298,6 +298,28 @@ namespace proto
 		sList.count = 8;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10555C60
+	int Unknown10555C60()
+	{
+		return 10;
+	}
+
+	// FUNCTION: ENGINE 0x10555DE0
+	void Unknown10555DE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10555DF0
+	void Unknown10555DF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10555E00
+	int Unknown10555E00()
+	{
+		return 4;
+	}
 }
 
 template class container::ArrayFixed<engine::GameObjectHandle, 10>;

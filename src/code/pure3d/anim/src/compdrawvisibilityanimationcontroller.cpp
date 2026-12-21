@@ -116,6 +116,16 @@ namespace pure3d
 	{
 		return new CompDrawVisibilityAnimationController(*this);
 	}
+
+	// FUNCTION: ENGINE 0x10734880
+	void Unknown10734880()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10734910
+	void Unknown10734910()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

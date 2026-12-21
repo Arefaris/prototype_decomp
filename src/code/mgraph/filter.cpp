@@ -36,6 +36,11 @@ namespace mgraph
 	{
 		return new Filter(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B708F0
+	void Unknown10B708F0()
+	{
+	}
 }
 
 using namespace om;

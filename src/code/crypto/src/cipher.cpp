@@ -544,6 +544,11 @@ namespace crypto
 		Reset();
 		Expand((const char*)key, length);
 	}
+
+	// FUNCTION: ENGINE 0x1093FDD0
+	void Unknown1093FDD0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

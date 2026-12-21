@@ -744,6 +744,12 @@ namespace fight
 		RegisterStoreBranchFactory(registry);
 		RegisterReferenceBranchFactory(registry);
 	}
+
+	// FUNCTION: ENGINE 0x105AD6E0
+	bool Unknown105AD6E0()
+	{
+		return false;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

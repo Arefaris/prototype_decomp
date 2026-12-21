@@ -489,6 +489,11 @@ namespace audio
 	{
 		InitBuffers();
 	}
+
+	// FUNCTION: ENGINE 0x105BB4B0
+	void Unknown105BB4B0()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x105C4040

@@ -649,6 +649,26 @@ namespace engine
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1082C190
+	void Unknown1082C190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1082C1E0
+	void Unknown1082C1E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1082C310
+	void Unknown1082C310()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1082C320
+	void Unknown1082C320()
+	{
+	}
 }
 
 namespace container

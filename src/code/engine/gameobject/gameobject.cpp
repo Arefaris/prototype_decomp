@@ -510,6 +510,21 @@ namespace engine
 		return old;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x107E0B50
+	void Unknown107E0B50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E1080
+	void Unknown107E1080()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E1090
+	void Unknown107E1090()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

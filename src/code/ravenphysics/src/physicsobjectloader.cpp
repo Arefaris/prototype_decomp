@@ -154,6 +154,51 @@ namespace ravenphysics
 		*object = new ConstraintPerpendicular2Axes;
 		*type = GetPerpendicular2AxesMetaType();
 	}
+
+	// FUNCTION: ENGINE 0x1067C830
+	void Unknown1067C830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067C850
+	void Unknown1067C850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067C870
+	void Unknown1067C870()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D3D0
+	void Unknown1067D3D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D3E0
+	void Unknown1067D3E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D3F0
+	void Unknown1067D3F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D790
+	void Unknown1067D790()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D7A0
+	void Unknown1067D7A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1067D7B0
+	void Unknown1067D7B0()
+	{
+	}
 }
 
 namespace ravenphysics

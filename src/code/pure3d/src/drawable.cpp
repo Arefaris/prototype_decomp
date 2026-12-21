@@ -1359,6 +1359,61 @@ namespace pure3d
 	{
 		return new Drawable(this, options);
 	}
+
+	// FUNCTION: ENGINE 0x106DEB30
+	void Unknown106DEB30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DEC10
+	void Unknown106DEC10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DF3E0
+	void Unknown106DF3E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DF910
+	void Unknown106DF910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DF990
+	void Unknown106DF990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DFA20
+	void Unknown106DFA20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106DFBF0
+	void Unknown106DFBF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106E1390
+	void Unknown106E1390()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106E1A00
+	void Unknown106E1A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106E1A10
+	void Unknown106E1A10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106E1C70
+	void Unknown106E1C70()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

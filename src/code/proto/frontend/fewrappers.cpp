@@ -735,6 +735,17 @@ namespace engine
 	{
 		proto::GetFrontEndHud()->Unknown104B0D00()->Unknown104AB550();
 	}
+
+	// FUNCTION: ENGINE 0x104AC0C0
+	int Unknown104AC0C0()
+	{
+		return 20;
+	}
+
+	// FUNCTION: ENGINE 0x104AC140
+	void Unknown104AC140()
+	{
+	}
 }
 
 namespace proto

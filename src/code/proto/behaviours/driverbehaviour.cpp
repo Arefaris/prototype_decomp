@@ -33,6 +33,11 @@ namespace content
 		*values = sDriverStateValues;
 		*count = 4;
 	}
+
+	// FUNCTION: ENGINE 0x103D6360
+	void Unknown103D6360()
+	{
+	}
 }
 
 namespace proto

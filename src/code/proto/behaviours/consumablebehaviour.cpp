@@ -190,6 +190,16 @@ namespace proto
 			UpdateOther(dt);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1007A6C0
+	void Unknown1007A6C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007A740
+	void Unknown1007A740()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

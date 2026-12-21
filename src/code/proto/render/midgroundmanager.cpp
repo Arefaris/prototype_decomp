@@ -13,6 +13,46 @@ namespace proto
 	core::Name<core::CaseSensitiveKey> gLevelNameKey("Proto_Volatile_ActiveMission", 0);
 	// 0x104DF9E0: the name of the level a game database string stands for (name guess)
 	const char* FindLevelName(const char* text);
+
+	// FUNCTION: ENGINE 0x102DD310
+	void Unknown102DD310()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DD3A0
+	void Unknown102DD3A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DD510
+	void Unknown102DD510()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DD550
+	void Unknown102DD550()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DD580
+	void Unknown102DD580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DD8B0
+	void Unknown102DD8B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DDA00
+	void Unknown102DDA00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102DDA10
+	void Unknown102DDA10()
+	{
+	}
 }
 
 namespace engine

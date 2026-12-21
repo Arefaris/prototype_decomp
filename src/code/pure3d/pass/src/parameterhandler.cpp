@@ -776,6 +776,16 @@ namespace pure3d
 		}
 		return false;
 	}
+
+	// FUNCTION: ENGINE 0x107A1F40
+	void Unknown107A1F40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107A1F70
+	void Unknown107A1F70()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -13,6 +13,16 @@ namespace proto
 	extern content::ObjectName gDrawableAttributeName;
 	// 0x103BE3E0: the faction attribute of an object (name guess)
 	Faction GetObjectFaction(engine::GameObject* object);
+
+	// FUNCTION: ENGINE 0x102B3620
+	void Unknown102B3620()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102B4290
+	void Unknown102B4290()
+	{
+	}
 }
 
 namespace proto

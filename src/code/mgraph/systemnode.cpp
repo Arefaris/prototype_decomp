@@ -78,6 +78,17 @@ namespace mgraph
 	{
 		return new SystemNode(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B76F30
+	int Unknown10B76F30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B76F40
+	void Unknown10B76F40()
+	{
+	}
 }
 
 using namespace om;

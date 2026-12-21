@@ -53,6 +53,17 @@ namespace om
 	template class MetaProperty<const MaterialDictionary&>;
 	template class DelegateMetaProperty<const MaterialDictionary&>;
 	template class Garbage<MaterialDictionary>;
+
+	// FUNCTION: ENGINE 0x108CEDF0
+	int Unknown108CEDF0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x108CEE00
+	void Unknown108CEE00()
+	{
+	}
 }
 
 // The attribute accessors: the engine adds the offset to the object in registers of its own (the same operations)

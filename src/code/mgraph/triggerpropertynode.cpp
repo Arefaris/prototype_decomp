@@ -148,6 +148,17 @@ namespace mgraph
 	{
 		return new TriggerNode(static_cast<Graph*>(graph), *nodeName, CachedNodeType<TriggerNode>());
 	}
+
+	// FUNCTION: ENGINE 0x10B6ACA0
+	int Unknown10B6ACA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B6ACB0
+	void Unknown10B6ACB0()
+	{
+	}
 }
 
 

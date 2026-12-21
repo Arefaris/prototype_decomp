@@ -134,6 +134,16 @@ namespace engine
 	core::Name<core::CaseInsensitiveKey32> gUpVector2("upVector", 0);
 	core::Name<core::CaseSensitiveKey> gEmpty125("", 0);
 	MessageListeners gScenario35("scenario", 0);
+
+	// FUNCTION: ENGINE 0x10D811E0
+	void Unknown10D811E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D813A0
+	void Unknown10D813A0()
+	{
+	}
 }
 
 namespace proto

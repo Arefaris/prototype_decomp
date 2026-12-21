@@ -360,6 +360,11 @@ namespace proto
 			template class fight::PropertyNameList<FXLight_PointTrack>;
 			template class fight::TrackFactoryTemplate<FXLight_PointTrack>;
 			template class fight::TrackFactoryCasterTemplate<FXLight_PointTrack>;
+
+			// FUNCTION: ENGINE 0x100C1630
+			void Unknown100C1630()
+			{
+			}
 		}
 	}
 }

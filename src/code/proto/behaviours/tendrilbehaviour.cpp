@@ -136,6 +136,10 @@ namespace proto
 		return &sList;
 	}
 
+	// FUNCTION: ENGINE 0x10078530
+	void Unknown10078530()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

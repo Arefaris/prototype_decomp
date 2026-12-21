@@ -481,6 +481,54 @@ namespace proto
 	template class TimeOfDayVarChannel<GlobalLightingRig::GlobalLightParameters>;
 	template class TimeOfDayVarChannel<GlobalLightingRig::CloudParameters>;
 	template class TimeOfDayVarChannel<GlobalLightingRig::Light::LightData>;
+
+	// FUNCTION: ENGINE 0x10545720
+	int Unknown10545720()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10545730
+	int Unknown10545730()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10546630
+	int Unknown10546630()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10546640
+	int Unknown10546640()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10547490
+	int Unknown10547490()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105474A0
+	int Unknown105474A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10548170
+	int Unknown10548170()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10548180
+	int Unknown10548180()
+	{
+		return 0;
+	}
 }
 
 namespace container
@@ -490,6 +538,16 @@ namespace container
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<proto::GlobalLightingRig::CloudParameters>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<proto::GlobalLightingRig::Light::LightData>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::GlobalLightingRig::Light, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x1053DDD0
+	void Unknown1053DDD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053E0F0
+	void Unknown1053E0F0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

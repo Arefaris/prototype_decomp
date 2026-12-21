@@ -103,6 +103,16 @@ namespace pure3d
 		}
 		Blur(context->width, context->height, source, target);
 	}
+
+	// FUNCTION: ENGINE 0x1075DA30
+	void Unknown1075DA30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1075EB40
+	void Unknown1075EB40()
+	{
+	}
 }
 
 // ---- the instances of the parameter handler ----

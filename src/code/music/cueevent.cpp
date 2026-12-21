@@ -593,6 +593,36 @@ namespace music
 	om::String text("CueEventCellState", false);
 	om::MetaClass<CueEventCellState>::Create(om::MakeClassName(text), 0);
 }
+
+	// FUNCTION: ENGINE 0x105D2940
+	void Unknown105D2940()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D2B70
+	void Unknown105D2B70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D2CA0
+	void Unknown105D2CA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5140
+	void Unknown105D5140()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5150
+	void Unknown105D5150()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D5160
+	void Unknown105D5160()
+	{
+	}
 }
 
 namespace music

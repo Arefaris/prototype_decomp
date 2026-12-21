@@ -22,6 +22,21 @@ namespace content
 		*values = sBlendTypeValues;
 		*count = 4;
 	}
+
+	// FUNCTION: ENGINE 0x10911CB0
+	void Unknown10911CB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10911E20
+	void Unknown10911E20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10912330
+	void Unknown10912330()
+	{
+	}
 }
 
 namespace engine

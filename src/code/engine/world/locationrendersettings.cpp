@@ -88,6 +88,11 @@ namespace engine
 				sCurrent = this;
 			}
 		}
+
+		// FUNCTION: ENGINE 0x109148E0
+		void Unknown109148E0()
+		{
+		}
 	}
 }
 

@@ -190,6 +190,16 @@ namespace engine
 	{
 		freeList = 0;
 	}
+
+	// FUNCTION: ENGINE 0x107E1F30
+	void Unknown107E1F30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107E21C0
+	void Unknown107E21C0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

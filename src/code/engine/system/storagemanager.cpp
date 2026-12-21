@@ -321,6 +321,26 @@ namespace engine
 			FreeGameState(4);
 			delete gState;
 		}
+
+		// FUNCTION: ENGINE 0x108742A0
+		void Unknown108742A0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10874590
+		void Unknown10874590()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108746E0
+		void Unknown108746E0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108746F0
+		void Unknown108746F0()
+		{
+		}
 	}
 
 	// Lets the storage fiber work on the pending request (the engine's name for it is not known)

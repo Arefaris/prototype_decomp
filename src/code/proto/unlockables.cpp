@@ -587,6 +587,11 @@ namespace content
 		*values = sUnlockableMultiplierConfigValues;
 		*count = 2;
 	}
+
+	// FUNCTION: ENGINE 0x105798D0
+	void Unknown105798D0()
+	{
+	}
 }
 
 namespace proto
@@ -609,6 +614,16 @@ namespace proto
 		sInfo.name = "proto::UnlockablesList";
 		sInfo.code = "p";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x10579A60
+	void Unknown10579A60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10579A70
+	void Unknown10579A70()
+	{
 	}
 }
 

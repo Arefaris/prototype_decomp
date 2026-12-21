@@ -376,6 +376,38 @@ namespace om
 	template bool MetaProperty<DynamicArray<VectorT<float,2>,unsigned short> const&>::SetText(TextValue const*, void*);
 	// FUNCTION: ENGINE 0x10AB5560
 	template void MetaProperty<DynamicArray<VectorT<float,2>,unsigned short> const&>::GetText(TextValue*, void*);
+
+	// FUNCTION: ENGINE 0x10AB06B0
+	int Unknown10AB06B0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AB06C0
+	void Unknown10AB06C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB06D0
+	void Unknown10AB06D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB06F0
+	void Unknown10AB06F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AB0820
+	int Unknown10AB0820()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AB0830
+	void Unknown10AB0830()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -402,6 +402,11 @@ namespace engine
 namespace container
 {
 	template class ArrayDynamic<engine::SecondaryPhysicsPoweredJoint::ForceCurvePoint, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x10917480
+	void Unknown10917480()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

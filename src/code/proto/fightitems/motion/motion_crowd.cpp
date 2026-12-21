@@ -1154,6 +1154,11 @@ namespace proto
 			template class fight::PropertyConditionGroup<CrowdTestTrack>;
 			template class fight::TrackFactoryTemplate<CrowdTestTrack>;
 			template class fight::TrackFactoryCasterTemplate<CrowdTestTrack>;
+
+			// FUNCTION: ENGINE 0x1014FFE0
+			void Unknown1014FFE0()
+			{
+			}
 		}
 	}
 }

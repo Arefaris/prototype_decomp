@@ -245,6 +245,17 @@ namespace content
 		*values = proto::sNodeAmbientTypeValues;
 		*count = 3;
 	}
+
+	// FUNCTION: ENGINE 0x1055C4C0
+	int Unknown1055C4C0()
+	{
+		return 6;
+	}
+
+	// FUNCTION: ENGINE 0x1055C660
+	void Unknown1055C660()
+	{
+	}
 }
 
 namespace proto

@@ -114,6 +114,17 @@ namespace mgraph
 	{
 		return new Smoother(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B75AA0
+	int Unknown10B75AA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B75AB0
+	void Unknown10B75AB0()
+	{
+	}
 }
 
 using namespace om;

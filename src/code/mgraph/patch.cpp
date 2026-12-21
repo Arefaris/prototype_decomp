@@ -263,6 +263,17 @@ namespace om
 	template EntityType<mgraph::Patch>::~EntityType();
 	// FUNCTION: ENGINE 0x105BA4F0
 	template void EntityType<mgraph::Patch>::Register(const char*, int);
+
+	// FUNCTION: ENGINE 0x105B9420
+	int Unknown105B9420()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105B9430
+	void Unknown105B9430()
+	{
+	}
 }
 
 namespace audio

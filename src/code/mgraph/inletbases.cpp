@@ -97,6 +97,11 @@ namespace mgraph
 	{
 		return static_cast<AbstractInputPinBase*>(inputs[0]);
 	}
+
+	// FUNCTION: ENGINE 0x10B6A6C0
+	void Unknown10B6A6C0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

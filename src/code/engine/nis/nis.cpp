@@ -311,6 +311,96 @@ namespace container
 	{
 		return Insert(position, 1, value);
 	}
+
+	// FUNCTION: ENGINE 0x1088C8A0
+	void Unknown1088C8A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088CB50
+	void Unknown1088CB50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088CDE0
+	void Unknown1088CDE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088CF90
+	void Unknown1088CF90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D3E0
+	void Unknown1088D3E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D580
+	void Unknown1088D580()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D940
+	void Unknown1088D940()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D950
+	void Unknown1088D950()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D960
+	void Unknown1088D960()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D970
+	void Unknown1088D970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D980
+	void Unknown1088D980()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088D990
+	void Unknown1088D990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E6C0
+	void Unknown1088E6C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E6D0
+	void Unknown1088E6D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E6E0
+	void Unknown1088E6E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E6F0
+	void Unknown1088E6F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E700
+	void Unknown1088E700()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1088E710
+	void Unknown1088E710()
+	{
+	}
 }
 
 namespace container

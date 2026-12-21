@@ -147,6 +147,11 @@ namespace container
 {
 	template class ArrayDynamic<engine::AdvertisementMapping, AllocatorNew>;
 	template class ArrayCDynamic<math::Vector, 4>;
+
+	// FUNCTION: ENGINE 0x10917BB0
+	void Unknown10917BB0()
+	{
+	}
 }
 
 

@@ -2508,6 +2508,11 @@ namespace pure3d
 		// The function does nothing and returns immediately.
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x107E80F0
+	void Unknown107E80F0()
+	{
+	}
 }
 
 namespace engine

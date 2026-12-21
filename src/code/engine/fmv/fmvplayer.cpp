@@ -151,6 +151,11 @@ namespace container
 		Node* tail;
 		int count;
 	};
+
+	// FUNCTION: ENGINE 0x1082F180
+	void Unknown1082F180()
+	{
+	}
 }
 
 namespace engine
@@ -815,6 +820,11 @@ namespace engine
 			gRequests.PushBack(request);
 			core::CriticalSectionLeave(gMovieLock);
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1082F000
+	void Unknown1082F000()
+	{
 	}
 }
 

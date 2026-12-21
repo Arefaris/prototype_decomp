@@ -269,4 +269,14 @@ namespace pure3d
 		return texture;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1073CCD0
+	void Unknown1073CCD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073CCE0
+	void Unknown1073CCE0()
+	{
+	}
 }

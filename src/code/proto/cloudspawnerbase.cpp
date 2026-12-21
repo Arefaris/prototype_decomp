@@ -20,6 +20,16 @@ namespace engine
 		// 0x10D946E0 (symbols.txt)
 		extern const float gOne;
 	}
+
+	// FUNCTION: ENGINE 0x104E7E00
+	void Unknown104E7E00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104E7E10
+	void Unknown104E7E10()
+	{
+	}
 }
 
 namespace content
@@ -68,6 +78,11 @@ namespace content
 		*code = "pn";
 		*values = sDecayStateValues;
 		*count = 7;
+	}
+
+	// FUNCTION: ENGINE 0x104F2500
+	void Unknown104F2500()
+	{
 	}
 }
 
@@ -463,6 +478,26 @@ namespace proto
 
 	// FUNCTION: ENGINE 0x104F2F50
 	CloudSpawnerBase::~CloudSpawnerBase()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104F0720
+	void Unknown104F0720()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104F0730
+	void Unknown104F0730()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104F0740
+	void Unknown104F0740()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104F0750
+	void Unknown104F0750()
 	{
 	}
 }

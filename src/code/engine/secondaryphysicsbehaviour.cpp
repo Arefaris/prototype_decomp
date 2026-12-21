@@ -35,6 +35,11 @@ namespace engine
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x109281A0
+	void Unknown109281A0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

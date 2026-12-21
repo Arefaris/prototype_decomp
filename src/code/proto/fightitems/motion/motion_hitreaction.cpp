@@ -694,6 +694,11 @@ namespace proto
 			}
 
 			// ---- actions end
+
+			// FUNCTION: ENGINE 0x1017ADE0
+			void Unknown1017ADE0()
+			{
+			}
 		}
 	}
 }

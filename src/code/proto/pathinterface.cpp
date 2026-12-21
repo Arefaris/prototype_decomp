@@ -146,6 +146,56 @@ namespace proto
 		return true;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1038CB70
+	void Unknown1038CB70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1038CBA0
+	void Unknown1038CBA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1038CCC0
+	void Unknown1038CCC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1038CCD0
+	void Unknown1038CCD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10398C00
+	void Unknown10398C00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10398C10
+	void Unknown10398C10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10398C70
+	void Unknown10398C70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10398CC0
+	void Unknown10398CC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10399990
+	void Unknown10399990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103999A0
+	void Unknown103999A0()
+	{
+	}
 }
 
 template class container::ArrayDynamic<proto::FlyingPathPoint, container::AllocatorNew>;

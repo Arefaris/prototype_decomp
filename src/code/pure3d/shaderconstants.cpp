@@ -688,6 +688,26 @@ namespace pure3d
 	ConstantSlot gConstantSlot11280D90;
 	ConstantSlot gConstantSlot11280D38;
 	ConstantSlot gConstantSlot11281214;
+
+	// FUNCTION: ENGINE 0x10D86E80
+	void Unknown10D86E80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D86E90
+	void Unknown10D86E90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D86EA0
+	void Unknown10D86EA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D86EB0
+	void Unknown10D86EB0()
+	{
+	}
 }
 
 namespace pure3d

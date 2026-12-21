@@ -87,6 +87,11 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup244("Undefined_SlotGroup", 0);
 	core::Name<core::CaseSensitiveKey> gEmpty254("", 0);
 	om::String gAudioGlobalP3d43 = om::StringOfText("audio\\global.p3d");
+
+	// FUNCTION: ENGINE 0x10D854E0
+	void Unknown10D854E0()
+	{
+	}
 }
 
 namespace proto

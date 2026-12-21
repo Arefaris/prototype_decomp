@@ -468,6 +468,54 @@ namespace proto
 	template int TimeOfDayVarChannel<GlobalFBEffectsRig::ColourMatrixParameters>::FindNextKey(float time);
 	template int TimeOfDayVarChannel<GlobalFBEffectsRig::DOFParameters>::FindPreviousKey(float time);
 	template int TimeOfDayVarChannel<GlobalFBEffectsRig::DOFParameters>::FindNextKey(float time);
+
+	// FUNCTION: ENGINE 0x105343C0
+	int Unknown105343C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105343D0
+	int Unknown105343D0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10535110
+	int Unknown10535110()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10535120
+	int Unknown10535120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10536960
+	int Unknown10536960()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10536970
+	int Unknown10536970()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10537BA0
+	int Unknown10537BA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10537BB0
+	int Unknown10537BB0()
+	{
+		return 0;
+	}
 }
 
 namespace container
@@ -476,6 +524,26 @@ namespace container
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<proto::GlobalFBEffectsRig::TonemapParameters>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<proto::GlobalFBEffectsRig::ColourMatrixParameters>::Key, AllocatorNew>;
 	template class ArrayDynamic<proto::TimeOfDayVarChannel<proto::GlobalFBEffectsRig::DOFParameters>::Key, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x1052EFD0
+	void Unknown1052EFD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052F020
+	void Unknown1052F020()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052F030
+	void Unknown1052F030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052F080
+	void Unknown1052F080()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

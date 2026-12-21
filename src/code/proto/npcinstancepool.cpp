@@ -38,6 +38,11 @@ namespace proto
 	NPCInstancePool::~NPCInstancePool()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1047A3E0
+	void Unknown1047A3E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

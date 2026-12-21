@@ -503,6 +503,16 @@ namespace proto
 			template class fight::ConditionFactoryCasterTemplate<HitSurfaceCondition>;
 		}
 	}
+
+	// FUNCTION: ENGINE 0x100A3750
+	void Unknown100A3750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x100A3760
+	void Unknown100A3760()
+	{
+	}
 }
 
 namespace proto

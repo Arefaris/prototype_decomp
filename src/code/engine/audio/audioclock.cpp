@@ -29,6 +29,17 @@ namespace audio
 	void ShutdownStreams();  // 0x105C5370
 	// 0x113275F4: what FindMetaType answered for the trigger data (a word of this unit)
 	extern om::MetaTypeBase* gTriggerDataType;
+
+	// FUNCTION: ENGINE 0x10AA9BF0
+	int Unknown10AA9BF0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AA9C00
+	void Unknown10AA9C00()
+	{
+	}
 }
 
 namespace mgraph

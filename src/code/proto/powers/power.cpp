@@ -168,6 +168,11 @@ namespace proto
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1008A230
+	void Unknown1008A230()
+	{
+	}
 }
 
 // Members of the instance array that the engine's unit holds copies of (the code that uses them is not reconstructed)

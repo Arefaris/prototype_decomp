@@ -1437,6 +1437,51 @@ namespace engine
 		gSimulationDriver->Slot5();
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x10836FA0
+	void Unknown10836FA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837010
+	void Unknown10837010()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837080
+	void Unknown10837080()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108370D0
+	void Unknown108370D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837120
+	void Unknown10837120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837130
+	void Unknown10837130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837140
+	void Unknown10837140()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837150
+	void Unknown10837150()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10837160
+	void Unknown10837160()
+	{
+	}
 }
 
 // Kept copies (inline members of this unit's classes):

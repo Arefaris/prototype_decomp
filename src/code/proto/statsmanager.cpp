@@ -37,6 +37,11 @@ namespace content
 		*values = gVisualizationValues;
 		*count = 8;
 	}
+
+	// FUNCTION: ENGINE 0x10596A80
+	void Unknown10596A80()
+	{
+	}
 }
 
 namespace proto

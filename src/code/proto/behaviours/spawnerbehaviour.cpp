@@ -105,6 +105,12 @@ namespace proto
 		sList.count = 5;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10559D60
+	int Unknown10559D60()
+	{
+		return 50;
+	}
 }
 
 template class container::ArrayFixed<proto::SpawnedEntry, 50>;

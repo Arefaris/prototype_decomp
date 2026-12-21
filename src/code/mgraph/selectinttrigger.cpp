@@ -33,6 +33,17 @@ namespace mgraph
 	{
 		return new SelectIntFromTrigger(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B74940
+	int Unknown10B74940()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B74950
+	void Unknown10B74950()
+	{
+	}
 }
 
 using namespace om;

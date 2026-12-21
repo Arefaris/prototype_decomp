@@ -305,6 +305,17 @@ namespace om
 	{
 		delete static_cast<music::MGraphCell*>(object);
 	}
+
+	// FUNCTION: ENGINE 0x105DFD90
+	int Unknown105DFD90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105DFDA0
+	void Unknown105DFDA0()
+	{
+	}
 }
 
 namespace om

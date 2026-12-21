@@ -528,6 +528,11 @@ namespace pure3d
 		}
 		return (PrimGroupList*)index;
 	}
+
+	// FUNCTION: ENGINE 0x10625E20
+	void Unknown10625E20()
+	{
+	}
 }
 
 namespace pure3d

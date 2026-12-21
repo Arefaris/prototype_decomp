@@ -188,6 +188,17 @@ namespace mgraph
 	{
 		return new CastTriggerToBool(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B6BC20
+	int Unknown10B6BC20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B6BC30
+	void Unknown10B6BC30()
+	{
+	}
 }
 
 using namespace om;

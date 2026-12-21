@@ -220,6 +220,98 @@ namespace pure3d
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10710D60
+	void Unknown10710D60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710DD0
+	void Unknown10710DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710E40
+	void Unknown10710E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710EB0
+	void Unknown10710EB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710F20
+	void Unknown10710F20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710F90
+	void Unknown10710F90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10710FF0
+	void Unknown10710FF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711000
+	void Unknown10711000()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711030
+	void Unknown10711030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711040
+	void Unknown10711040()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711120
+	void Unknown10711120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711130
+	void Unknown10711130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10711140
+	void Unknown10711140()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107111C0
+	int Unknown107111C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x107111D0
+	int Unknown107111D0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10712020
+	void Unknown10712020()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10712030
+	void Unknown10712030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10712040
+	void Unknown10712040()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x10714560

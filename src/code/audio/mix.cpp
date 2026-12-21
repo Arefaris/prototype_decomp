@@ -426,6 +426,33 @@ namespace om
 	template void MetaMethod1<audio::MixStrip, audio::MixStrip, void, bool>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 	// FUNCTION: ENGINE 0x105CFAB0
 	template void MetaMethod1<audio::MixStrip, audio::MixStrip, void, const Name<CaseSensitive64BitKey>&>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+
+	// FUNCTION: ENGINE 0x105CC310
+	int Unknown105CC310()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105CC320
+	void Unknown105CC320()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105CC3A0
+	int Unknown105CC3A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105CC3B0
+	void Unknown105CC3B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105CCEB0
+	void Unknown105CCEB0()
+	{
+	}
 }
 
 namespace om

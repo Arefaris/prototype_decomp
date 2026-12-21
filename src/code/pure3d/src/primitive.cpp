@@ -191,6 +191,31 @@ namespace pure3d
 		}
 		return opened;
 	}
+
+	// FUNCTION: ENGINE 0x106F3520
+	void Unknown106F3520()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106F37B0
+	void Unknown106F37B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106F37C0
+	void Unknown106F37C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106F37D0
+	void Unknown106F37D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x106F3A30
+	void Unknown106F3A30()
+	{
+	}
 }
 
 // FUNCTION: ENGINE 0x106F3740

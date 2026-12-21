@@ -546,6 +546,36 @@ namespace pure3d
 		}
 		arrays = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10740D70
+	void Unknown10740D70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10740D80
+	void Unknown10740D80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074A9A0
+	void Unknown1074A9A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074A9B0
+	void Unknown1074A9B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074A9C0
+	void Unknown1074A9C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074A9D0
+	void Unknown1074A9D0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

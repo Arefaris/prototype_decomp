@@ -239,6 +239,46 @@ namespace content
 	template ClassMetaType* GetClassMetaType<engine::TagBehaviour>();
 	template ClassMetaType* GetClassMetaType<engine::TouchBehaviour>();
 	template ClassMetaType* GetClassMetaType<engine::TrackedMotionToExpressionBehaviour>();
+
+	// FUNCTION: ENGINE 0x108D7680
+	void Unknown108D7680()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D8970
+	void Unknown108D8970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D8990
+	void Unknown108D8990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D89B0
+	void Unknown108D89B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D89D0
+	void Unknown108D89D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D89F0
+	void Unknown108D89F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D8A10
+	void Unknown108D8A10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108D8A30
+	void Unknown108D8A30()
+	{
+	}
 }
 
 namespace engine

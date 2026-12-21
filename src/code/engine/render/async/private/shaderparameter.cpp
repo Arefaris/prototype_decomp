@@ -742,6 +742,96 @@ namespace engine
 		template ParameterReference<math::Vector4>* BeginStructEvent<ParameterReference<math::Vector4> >(void (*function)(ParameterReference<math::Vector4>*));
 		// FUNCTION: ENGINE 0x108289C0
 		template ParameterReference<math::pddiColour>* BeginStructEvent<ParameterReference<math::pddiColour> >(void (*function)(ParameterReference<math::pddiColour>*));
+
+		// FUNCTION: ENGINE 0x10826A70
+		void Unknown10826A70()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826AE0
+		void Unknown10826AE0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826AF0
+		void Unknown10826AF0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826B20
+		void Unknown10826B20()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826B50
+		void Unknown10826B50()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826B80
+		void Unknown10826B80()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826BB0
+		void Unknown10826BB0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826BE0
+		void Unknown10826BE0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10826C10
+		void Unknown10826C10()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108276D0
+		void Unknown108276D0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827710
+		void Unknown10827710()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827750
+		void Unknown10827750()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827790
+		void Unknown10827790()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108277D0
+		void Unknown108277D0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827810
+		void Unknown10827810()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10827850
+		void Unknown10827850()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10829740
+		void Unknown10829740()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10829DD0
+		void Unknown10829DD0()
+		{
+		}
 	}
 }
 

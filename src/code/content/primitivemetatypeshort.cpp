@@ -7,6 +7,16 @@ namespace content
 {
 	template class PrimitiveMetaType<short>;
 	template class PrimitiveMetaTypeImpl<short>;
+
+	// FUNCTION: ENGINE 0x103F0E40
+	void Unknown103F0E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103F2BB0
+	void Unknown103F2BB0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

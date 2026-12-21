@@ -28,6 +28,16 @@ namespace content
 		*values = sCollisionTypeValues;
 		*count = 3;
 	}
+
+	// FUNCTION: ENGINE 0x1066CE60
+	void Unknown1066CE60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1066CED0
+	void Unknown1066CED0()
+	{
+	}
 }
 
 namespace ravenphysics

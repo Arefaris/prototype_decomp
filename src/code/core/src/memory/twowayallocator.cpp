@@ -400,6 +400,11 @@ namespace core
 		allocator->Init(memory, size, name, align);
 		return allocator;
 	}
+
+	// FUNCTION: ENGINE 0x10645720
+	void Unknown10645720()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

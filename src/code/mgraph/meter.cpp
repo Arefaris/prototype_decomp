@@ -76,6 +76,17 @@ namespace mgraph
 	{
 		return new Meter(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B73120
+	int Unknown10B73120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B73130
+	void Unknown10B73130()
+	{
+	}
 }
 
 using namespace om;

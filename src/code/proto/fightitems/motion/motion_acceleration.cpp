@@ -110,6 +110,21 @@ namespace proto
 			template class fight::PropertyFloatConstRange<AccelerationCondition>;
 			template class fight::ConditionFactoryTemplate<AccelerationCondition>;
 			template class fight::ConditionFactoryCasterTemplate<AccelerationCondition>;
+
+			// FUNCTION: ENGINE 0x1013C110
+			void Unknown1013C110()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013C150
+			void Unknown1013C150()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x1013C160
+			void Unknown1013C160()
+			{
+			}
 		}
 
 		// FUNCTION: ENGINE 0x1013C4E0

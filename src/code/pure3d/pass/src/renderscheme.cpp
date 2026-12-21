@@ -93,6 +93,21 @@ namespace pure3d
 		core::GetStringHeapCounter1();
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1074D990
+	void Unknown1074D990()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074D9E0
+	void Unknown1074D9E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074DB00
+	void Unknown1074DB00()
+	{
+	}
 }
 
 // ---- the instances of the tree of passes ----

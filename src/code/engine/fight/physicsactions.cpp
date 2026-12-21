@@ -407,6 +407,21 @@ namespace engine
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new PhysicsKeyframedEnableAction(handle);
 	}
+
+	// FUNCTION: ENGINE 0x108AB0A0
+	void Unknown108AB0A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108AB130
+	void Unknown108AB130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108AB520
+	void Unknown108AB520()
+	{
+	}
 }
 
 // Kept copies (template instances and compiler-generated functions of this unit):

@@ -28,6 +28,17 @@ namespace om
 	template void MetaClass<audio::Renderer>::Create(const ClassName&, MetaClassBase*);
 	// FUNCTION: ENGINE 0x105D1940
 	template MetaClassBase* GetRegisteredClass<audio::Renderer>();
+
+	// FUNCTION: ENGINE 0x105D1210
+	int Unknown105D1210()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D1220
+	void Unknown105D1220()
+	{
+	}
 }
 
 namespace audio

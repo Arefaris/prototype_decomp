@@ -1223,6 +1223,11 @@ namespace proto
 			template class fight::PropertyBool<AutoTargetPlayerTrack>;
 			template class fight::TrackFactoryTemplate<AutoTargetPlayerTrack>;
 			template class fight::TrackFactoryCasterTemplate<AutoTargetPlayerTrack>;
+
+			// FUNCTION: ENGINE 0x10141C50
+			void Unknown10141C50()
+			{
+			}
 		}
 	}
 }

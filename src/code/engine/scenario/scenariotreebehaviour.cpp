@@ -440,6 +440,12 @@ namespace engine
 		GameObject* object = owner;
 		GetHandle(object).RouterRemove(gScenarioTreeListeners);
 	}
+
+	// FUNCTION: ENGINE 0x10875F50
+	int Unknown10875F50()
+	{
+		return 75;
+	}
 }
 
 namespace engine

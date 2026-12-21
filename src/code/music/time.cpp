@@ -647,6 +647,61 @@ namespace om
 	template void MetaMethod1<music::FollowAction, music::FollowAction, void, const music::FollowAction::Type&>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 	// FUNCTION: ENGINE 0x105DBD90
 	template void MetaMethod1<music::Fade, music::Fade, void, const music::Time&>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
+
+	// FUNCTION: ENGINE 0x105D7560
+	int Unknown105D7560()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D7570
+	void Unknown105D7570()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D7580
+	int Unknown105D7580()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D7590
+	void Unknown105D7590()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D75A0
+	int Unknown105D75A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D75B0
+	void Unknown105D75B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D75C0
+	int Unknown105D75C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D75D0
+	void Unknown105D75D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105D75E0
+	int Unknown105D75E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105D75F0
+	void Unknown105D75F0()
+	{
+	}
 }
 
 namespace om

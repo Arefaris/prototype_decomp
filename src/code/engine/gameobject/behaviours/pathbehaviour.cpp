@@ -901,12 +901,78 @@ namespace engine
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x103EE6A0
+	void Unknown103EE6A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103EE7E0
+	void Unknown103EE7E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103EE7F0
+	void Unknown103EE7F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103EE830
+	int Unknown103EE830()
+	{
+		return 4;
+	}
+
+	// FUNCTION: ENGINE 0x10864DE0
+	void Unknown10864DE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10864E40
+	void Unknown10864E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10864E50
+	void Unknown10864E50()
+	{
+	}
 }
 
 namespace container
 {
 	template class ArrayDynamicNew<engine::PatrolPoint*>;
 	template class ArrayDynamicNew<engine::SplineCV*>;
+
+	// FUNCTION: ENGINE 0x10865030
+	void Unknown10865030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108650A0
+	void Unknown108650A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108651E0
+	void Unknown108651E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108651F0
+	void Unknown108651F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10865250
+	void Unknown10865250()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10865260
+	void Unknown10865260()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

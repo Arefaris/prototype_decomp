@@ -540,6 +540,11 @@ namespace core
 		allocator->Init(name, count, size, heap);
 		return allocator;
 	}
+
+	// FUNCTION: ENGINE 0x1063DBB0
+	void Unknown1063DBB0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

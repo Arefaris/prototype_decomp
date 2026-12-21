@@ -1784,6 +1784,34 @@ namespace proto
 			template class fight::PropertyConditionGroup<ObstacleTestTrack>;
 			template class fight::TrackFactoryTemplate<ObstacleTestTrack>;
 			template class fight::TrackFactoryCasterTemplate<ObstacleTestTrack>;
+
+			// FUNCTION: ENGINE 0x100F7650
+			int Unknown100F7650()
+			{
+				return 1024;
+			}
+
+			// FUNCTION: ENGINE 0x100F7790
+			void Unknown100F7790()
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100F77D0
+			int Unknown100F77D0()
+			{
+				return 0;
+			}
+
+			// FUNCTION: ENGINE 0x100F77E0
+			int Unknown100F77E0()
+			{
+				return 0;
+			}
+
+			// FUNCTION: ENGINE 0x100F89E0
+			void Unknown100F89E0()
+			{
+			}
 		}
 	}
 }

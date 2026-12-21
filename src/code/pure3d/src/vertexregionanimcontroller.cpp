@@ -300,6 +300,11 @@ namespace pure3d
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1072EF10
+	void Unknown1072EF10()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

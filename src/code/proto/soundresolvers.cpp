@@ -207,6 +207,11 @@ namespace proto
 	SoundDialogueResolver::SoundDialogueResolver()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1049B4E0
+	void Unknown1049B4E0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

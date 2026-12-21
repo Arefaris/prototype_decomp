@@ -32,6 +32,11 @@ namespace engine
 		extern const float gHalf;
 		extern const float gTwo;
 	}
+
+	// FUNCTION: ENGINE 0x102D97F0
+	void Unknown102D97F0()
+	{
+	}
 }
 
 namespace engine
@@ -1125,6 +1130,10 @@ namespace proto
 		core::Free(boneData);
 	}
 
+	// FUNCTION: ENGINE 0x102DAA80
+	void Unknown102DAA80()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

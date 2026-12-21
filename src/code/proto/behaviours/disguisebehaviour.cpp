@@ -609,6 +609,16 @@ namespace proto
 done:
 		return result;
 	}
+
+	// FUNCTION: ENGINE 0x103CA0F0
+	void Unknown103CA0F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103CC210
+	void Unknown103CC210()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

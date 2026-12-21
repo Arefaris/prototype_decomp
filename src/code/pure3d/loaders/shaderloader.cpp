@@ -392,6 +392,11 @@ namespace pure3d
 		*object = shader;
 		*name = content::ObjectName(shaderName, 1);
 	}
+
+	// FUNCTION: ENGINE 0x10705270
+	void Unknown10705270()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

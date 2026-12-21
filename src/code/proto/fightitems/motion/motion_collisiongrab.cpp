@@ -515,6 +515,11 @@ namespace proto
 			template class fight::PropertyEnumConstList<CollisionGrabTrack>;
 			template class fight::TrackFactoryTemplate<CollisionGrabTrack>;
 			template class fight::TrackFactoryCasterTemplate<CollisionGrabTrack>;
+
+			// FUNCTION: ENGINE 0x1014AC40
+			void Unknown1014AC40()
+			{
+			}
 		}
 	}
 }

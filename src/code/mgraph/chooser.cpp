@@ -40,6 +40,17 @@ namespace mgraph
 	{
 		return new Chooser(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B6D2E0
+	int Unknown10B6D2E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B6D2F0
+	void Unknown10B6D2F0()
+	{
+	}
 }
 
 using namespace om;

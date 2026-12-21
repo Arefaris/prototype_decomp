@@ -1061,6 +1061,21 @@ namespace engine
 		delete gGameDatabase;
 		gGameDatabase = 0;
 	}
+
+	// FUNCTION: ENGINE 0x107F7170
+	void Unknown107F7170()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F7180
+	void Unknown107F7180()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107F7190
+	void Unknown107F7190()
+	{
+	}
 }
 
 template class Method3<engine::GameDatabase, int, const char*, unsigned int, unsigned int>;

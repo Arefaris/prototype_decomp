@@ -74,6 +74,17 @@ namespace mgraph
 	{
 		return new MinMaxDistance(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B73A90
+	int Unknown10B73A90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B73AA0
+	void Unknown10B73AA0()
+	{
+	}
 }
 
 using namespace om;

@@ -55,6 +55,11 @@ namespace engine
 		sList.count = 2;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x1091C700
+	void Unknown1091C700()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

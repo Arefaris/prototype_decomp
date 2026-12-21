@@ -658,6 +658,81 @@ namespace container
 	template class ArrayDynamicNew<pure3d::DefaultPoolIndexBuffer*>;
 	template class ArrayDynamicNew<pure3d::DefaultPoolRenderTarget*>;
 	template class ArrayDynamicNew<pure3d::DefaultPoolDepthStencil*>;
+
+	// FUNCTION: ENGINE 0x10623AF0
+	void Unknown10623AF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623B60
+	void Unknown10623B60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623BD0
+	void Unknown10623BD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623C40
+	void Unknown10623C40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623CB0
+	void Unknown10623CB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623CE0
+	void Unknown10623CE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623D10
+	void Unknown10623D10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623D40
+	void Unknown10623D40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623D70
+	void Unknown10623D70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10623DA0
+	void Unknown10623DA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10624940
+	void Unknown10624940()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10624950
+	void Unknown10624950()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10624960
+	void Unknown10624960()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10624970
+	void Unknown10624970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10624980
+	void Unknown10624980()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

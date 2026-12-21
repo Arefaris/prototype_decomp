@@ -21,6 +21,41 @@ namespace content
 		*values = sDoorSideValues;
 		*count = 2;
 	}
+
+	// FUNCTION: ENGINE 0x102EA2A0
+	void Unknown102EA2A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103082C0
+	void Unknown103082C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103085B0
+	void Unknown103085B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10308640
+	void Unknown10308640()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103086D0
+	void Unknown103086D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10308760
+	void Unknown10308760()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103087E0
+	void Unknown103087E0()
+	{
+	}
 }
 
 namespace proto
@@ -400,6 +435,21 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 4;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10307800
+	void Unknown10307800()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10307A00
+	void Unknown10307A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10307AE0
+	void Unknown10307AE0()
+	{
 	}
 }
 

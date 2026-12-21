@@ -17,6 +17,11 @@ namespace engine
 	{
 		// 0x1128186A: passed to the texture uploader (another unit)
 		extern bool gTextureLoadFlag;
+
+		// FUNCTION: ENGINE 0x10567840
+		void Unknown10567840()
+		{
+		}
 	}
 }
 

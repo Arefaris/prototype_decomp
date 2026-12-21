@@ -1414,6 +1414,26 @@ namespace pure3d
 			core::SafeRelease(shader);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10B8BF30
+	void Unknown10B8BF30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B8C050
+	void Unknown10B8C050()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B8C240
+	void Unknown10B8C240()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B8C3C0
+	void Unknown10B8C3C0()
+	{
+	}
 }
 
 namespace pure3d

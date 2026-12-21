@@ -628,6 +628,41 @@ namespace pure3d
 	{
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1073A7B0
+	void Unknown1073A7B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073A8A0
+	void Unknown1073A8A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073A910
+	void Unknown1073A910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073A9A0
+	void Unknown1073A9A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073A9B0
+	void Unknown1073A9B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073B180
+	void Unknown1073B180()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1073B190
+	void Unknown1073B190()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

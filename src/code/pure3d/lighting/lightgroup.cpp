@@ -143,6 +143,16 @@ namespace pure3d
 			lights.Allocate(newCount, (Light*)0);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x107AC120
+	void Unknown107AC120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107AC220
+	void Unknown107AC220()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

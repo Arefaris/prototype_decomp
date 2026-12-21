@@ -562,6 +562,12 @@ namespace om
 	template const char* FixedArray<unsigned int, 8>::AllocationTag();
 	// FUNCTION: ENGINE 0x105E6110
 	template void* FixedArray<unsigned int, 8>::operator new(size_t);
+
+	// FUNCTION: ENGINE 0x105E55B0
+	int Unknown105E55B0()
+	{
+		return 8;
+	}
 }
 
 namespace om

@@ -312,6 +312,146 @@ namespace ravenphysics
 	sInfo.code = "p";
 	return &sInfo;
 }
+
+	// FUNCTION: ENGINE 0x1065CE60
+	void Unknown1065CE60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065CE70
+	void Unknown1065CE70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065CE80
+	void Unknown1065CE80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065CEF0
+	void Unknown1065CEF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065CF60
+	void Unknown1065CF60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065CF70
+	void Unknown1065CF70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D040
+	void Unknown1065D040()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D050
+	void Unknown1065D050()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D060
+	void Unknown1065D060()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D070
+	void Unknown1065D070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D0D0
+	void Unknown1065D0D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D100
+	void Unknown1065D100()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D110
+	void Unknown1065D110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D120
+	void Unknown1065D120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D130
+	void Unknown1065D130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D140
+	void Unknown1065D140()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D150
+	void Unknown1065D150()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D160
+	void Unknown1065D160()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D170
+	void Unknown1065D170()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1A0
+	void Unknown1065D1A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1B0
+	void Unknown1065D1B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1C0
+	void Unknown1065D1C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1D0
+	void Unknown1065D1D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1E0
+	void Unknown1065D1E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D1F0
+	void Unknown1065D1F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D200
+	void Unknown1065D200()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D210
+	void Unknown1065D210()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1065D220
+	void Unknown1065D220()
+	{
+	}
 }
 
 // The getter / setter helpers of the cone's reflection, kept as out-of-line instances

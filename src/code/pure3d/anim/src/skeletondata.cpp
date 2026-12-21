@@ -226,4 +226,9 @@ namespace pure3d
 		}
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x1072D6B0
+	void Unknown1072D6B0()
+	{
+	}
 }

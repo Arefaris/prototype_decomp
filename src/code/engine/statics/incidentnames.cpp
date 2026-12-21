@@ -243,6 +243,46 @@ namespace engine
 	om::ClassName gMaster42 = om::NameOfText("Master");
 	MessageListeners gScenario84("scenario", 0);
 	core::Name<core::CaseSensitiveKey> gAttacker2("Attacker", 0);
+
+	// FUNCTION: ENGINE 0x10D84280
+	void Unknown10D84280()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D84290
+	void Unknown10D84290()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842A0
+	void Unknown10D842A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842B0
+	void Unknown10D842B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842C0
+	void Unknown10D842C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842D0
+	void Unknown10D842D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842E0
+	void Unknown10D842E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D842F0
+	void Unknown10D842F0()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

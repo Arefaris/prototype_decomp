@@ -39,6 +39,11 @@ namespace content
 		static StringMetaType sType(capacity, code);
 		return &sType;
 	}
+
+	// FUNCTION: ENGINE 0x10892940
+	void Unknown10892940()
+	{
+	}
 }
 
 namespace engine

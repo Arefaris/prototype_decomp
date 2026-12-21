@@ -362,4 +362,9 @@ namespace scaleformp3d
 	// FUNCTION: ENGINE 0x1095EDB0 ; container::ArrayDynamicNew<classpure3d::dxVertexBuffer*>::Clear
 	void (container::ArrayDynamicNew<pure3d::dxVertexBuffer*>::*gKeepVertexRingClear)() =
 		&container::ArrayDynamicNew<pure3d::dxVertexBuffer*>::Clear;
+
+	// FUNCTION: ENGINE 0x1095E910
+	void Unknown1095E910()
+	{
+	}
 }

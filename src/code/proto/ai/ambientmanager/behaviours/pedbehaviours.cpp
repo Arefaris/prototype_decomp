@@ -231,6 +231,11 @@ namespace proto
 	// FUNCTION: ENGINE 0x104335D0
 	int PedBehaviour::GetAlertState()
 	{ return *(int*)((char*)this + 0x70); }
+
+	// FUNCTION: ENGINE 0x104332C0
+	void Unknown104332C0()
+	{
+	}
 }
 
 

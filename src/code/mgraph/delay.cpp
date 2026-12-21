@@ -164,6 +164,17 @@ namespace mgraph
 	{
 		return new Delay(static_cast<Graph*>(graph), *nodeName);
 	}
+
+	// FUNCTION: ENGINE 0x10B6E3F0
+	int Unknown10B6E3F0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B6E400
+	void Unknown10B6E400()
+	{
+	}
 }
 
 using namespace om;

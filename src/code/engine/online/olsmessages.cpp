@@ -25,6 +25,11 @@ namespace engine
 	OLSProfileStorageMessage::OLSProfileStorageMessage(short newId) : OLSMessageWords(0xB, newId)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1088AD10
+	void Unknown1088AD10()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

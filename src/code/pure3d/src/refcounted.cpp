@@ -98,4 +98,9 @@ namespace pure3d
 			core::StrFree((char*)text);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x106E29E0
+	void Unknown106E29E0()
+	{
+	}
 }

@@ -919,6 +919,11 @@ namespace engine
 	// FUNCTION: ENGINE 0x1087C5B0
 	// FUNCTION: ENGINE 0x1087C5D0
 	template class fight::PropertyName<SoundZoneTrack>;
+
+	// FUNCTION: ENGINE 0x10D8A830
+	void Unknown10D8A830()
+	{
+	}
 }
 
 namespace om

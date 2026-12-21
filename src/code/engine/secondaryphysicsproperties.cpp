@@ -45,6 +45,11 @@ namespace content
 		*values = sRotationTypeValues;
 		*count = 3;
 	}
+
+	// FUNCTION: ENGINE 0x1090EAB0
+	void Unknown1090EAB0()
+	{
+	}
 }
 
 namespace engine
@@ -356,6 +361,11 @@ namespace engine
 
 	// FUNCTION: ENGINE 0x1090E0D0
 	void Properties::SetName(const core::Name<core::CaseSensitiveKey>& name)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1090E470
+	void Unknown1090E470()
 	{
 	}
 }

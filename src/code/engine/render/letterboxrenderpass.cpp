@@ -89,6 +89,16 @@ namespace engine
 				parameters->SetBool(&name, value);
 			}
 		}
+
+		// FUNCTION: ENGINE 0x108BC820
+		void Unknown108BC820()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x108BC8A0
+		void Unknown108BC8A0()
+		{
+		}
 	}
 }
 

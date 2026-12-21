@@ -16,6 +16,11 @@ namespace engine
 {
 	// 0x111C17D4: the name of the scenario fight context
 	extern const char* const gScenarioContextName;
+
+	// FUNCTION: ENGINE 0x10495890
+	void Unknown10495890()
+	{
+	}
 }
 
 namespace proto
@@ -635,6 +640,16 @@ namespace proto
 
 	// FUNCTION: ENGINE 0x10495440
 	template content::ClassMetaType* content::GetClassMetaType<engine::ScenarioTreeBehaviour>();
+
+	// FUNCTION: ENGINE 0x10495330
+	void Unknown10495330()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104969C0
+	void Unknown104969C0()
+	{
+	}
 }
 
 // Kept copies (inline members and template instances of this unit):

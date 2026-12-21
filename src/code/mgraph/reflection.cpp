@@ -5159,6 +5159,1776 @@ namespace om
 	template Garbage<DynamicArray<Vector,unsigned short> >::~Garbage();
 	// FUNCTION: ENGINE 0x10AFFC30
 	template Garbage<DynamicArray<mgraph::TriggerData,unsigned short> >::~Garbage();
+
+	// FUNCTION: ENGINE 0x10AC2890
+	int Unknown10AC2890()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC28A0
+	void Unknown10AC28A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC5D80
+	int Unknown10AC5D80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC5D90
+	void Unknown10AC5D90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC8AB0
+	int Unknown10AC8AB0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC8AC0
+	void Unknown10AC8AC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AC8B40
+	int Unknown10AC8B40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AC8B50
+	void Unknown10AC8B50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACC060
+	int Unknown10ACC060()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ACC070
+	void Unknown10ACC070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ACD120
+	int Unknown10ACD120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ACD130
+	void Unknown10ACD130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD2B50
+	int Unknown10AD2B50()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD2B60
+	void Unknown10AD2B60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4290
+	int Unknown10AD4290()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD42A0
+	void Unknown10AD42A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4320
+	int Unknown10AD4320()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4330
+	void Unknown10AD4330()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4380
+	int Unknown10AD4380()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4390
+	void Unknown10AD4390()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD43E0
+	int Unknown10AD43E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD43F0
+	void Unknown10AD43F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4440
+	int Unknown10AD4440()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4450
+	void Unknown10AD4450()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD44A0
+	int Unknown10AD44A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD44B0
+	void Unknown10AD44B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4500
+	int Unknown10AD4500()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4510
+	void Unknown10AD4510()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4560
+	int Unknown10AD4560()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4570
+	void Unknown10AD4570()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD45C0
+	int Unknown10AD45C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD45D0
+	void Unknown10AD45D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4620
+	int Unknown10AD4620()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4630
+	void Unknown10AD4630()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4680
+	int Unknown10AD4680()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4690
+	void Unknown10AD4690()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD46E0
+	int Unknown10AD46E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD46F0
+	void Unknown10AD46F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4740
+	int Unknown10AD4740()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4750
+	void Unknown10AD4750()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD47A0
+	int Unknown10AD47A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD47B0
+	void Unknown10AD47B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4800
+	int Unknown10AD4800()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4810
+	void Unknown10AD4810()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD4860
+	int Unknown10AD4860()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD4870
+	void Unknown10AD4870()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A40
+	int Unknown10AD5A40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A50
+	void Unknown10AD5A50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A60
+	int Unknown10AD5A60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A70
+	void Unknown10AD5A70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A80
+	int Unknown10AD5A80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5A90
+	void Unknown10AD5A90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AA0
+	int Unknown10AD5AA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AB0
+	void Unknown10AD5AB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AC0
+	int Unknown10AD5AC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AD0
+	void Unknown10AD5AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AE0
+	int Unknown10AD5AE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5AF0
+	void Unknown10AD5AF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B00
+	int Unknown10AD5B00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B10
+	void Unknown10AD5B10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B20
+	int Unknown10AD5B20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B30
+	void Unknown10AD5B30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B70
+	int Unknown10AD5B70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B80
+	void Unknown10AD5B80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5B90
+	int Unknown10AD5B90()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5BA0
+	void Unknown10AD5BA0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5BD0
+	int Unknown10AD5BD0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5BE0
+	void Unknown10AD5BE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5BF0
+	int Unknown10AD5BF0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C00
+	void Unknown10AD5C00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C10
+	int Unknown10AD5C10()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C20
+	void Unknown10AD5C20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C30
+	int Unknown10AD5C30()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C40
+	void Unknown10AD5C40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C50
+	int Unknown10AD5C50()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C60
+	void Unknown10AD5C60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C70
+	int Unknown10AD5C70()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5C80
+	void Unknown10AD5C80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5CA0
+	int Unknown10AD5CA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5CB0
+	void Unknown10AD5CB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD5CC0
+	int Unknown10AD5CC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD5CD0
+	void Unknown10AD5CD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD63F0
+	void Unknown10AD63F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6470
+	void Unknown10AD6470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD64F0
+	int Unknown10AD64F0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6500
+	void Unknown10AD6500()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6550
+	int Unknown10AD6550()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6560
+	void Unknown10AD6560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD65B0
+	int Unknown10AD65B0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD65C0
+	void Unknown10AD65C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD66A0
+	int Unknown10AD66A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD66B0
+	void Unknown10AD66B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6700
+	int Unknown10AD6700()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6710
+	void Unknown10AD6710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6760
+	int Unknown10AD6760()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6770
+	void Unknown10AD6770()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD67C0
+	int Unknown10AD67C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD67D0
+	void Unknown10AD67D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6820
+	int Unknown10AD6820()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6830
+	void Unknown10AD6830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6880
+	int Unknown10AD6880()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6890
+	void Unknown10AD6890()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD68E0
+	int Unknown10AD68E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD68F0
+	void Unknown10AD68F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6940
+	int Unknown10AD6940()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6950
+	void Unknown10AD6950()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD69A0
+	int Unknown10AD69A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD69B0
+	void Unknown10AD69B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6A00
+	int Unknown10AD6A00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6A10
+	void Unknown10AD6A10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6A60
+	int Unknown10AD6A60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6A70
+	void Unknown10AD6A70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6AC0
+	int Unknown10AD6AC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6AD0
+	void Unknown10AD6AD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6B20
+	int Unknown10AD6B20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6B30
+	void Unknown10AD6B30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6B80
+	int Unknown10AD6B80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6B90
+	void Unknown10AD6B90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6BE0
+	int Unknown10AD6BE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6BF0
+	void Unknown10AD6BF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6C40
+	int Unknown10AD6C40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6C50
+	void Unknown10AD6C50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6CA0
+	int Unknown10AD6CA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6CB0
+	void Unknown10AD6CB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6D00
+	int Unknown10AD6D00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6D10
+	void Unknown10AD6D10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6D60
+	int Unknown10AD6D60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6D70
+	void Unknown10AD6D70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6DC0
+	int Unknown10AD6DC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6DD0
+	void Unknown10AD6DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6E20
+	int Unknown10AD6E20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6E30
+	void Unknown10AD6E30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6E80
+	int Unknown10AD6E80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6E90
+	void Unknown10AD6E90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6EE0
+	int Unknown10AD6EE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6EF0
+	void Unknown10AD6EF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6F40
+	int Unknown10AD6F40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6F50
+	void Unknown10AD6F50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD6FA0
+	int Unknown10AD6FA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD6FB0
+	void Unknown10AD6FB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7000
+	int Unknown10AD7000()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7010
+	void Unknown10AD7010()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7060
+	int Unknown10AD7060()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7070
+	void Unknown10AD7070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD70C0
+	int Unknown10AD70C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD70D0
+	void Unknown10AD70D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7120
+	int Unknown10AD7120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7130
+	void Unknown10AD7130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7180
+	int Unknown10AD7180()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7190
+	void Unknown10AD7190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD71E0
+	int Unknown10AD71E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD71F0
+	void Unknown10AD71F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7240
+	int Unknown10AD7240()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7250
+	void Unknown10AD7250()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD72A0
+	int Unknown10AD72A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD72B0
+	void Unknown10AD72B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7300
+	int Unknown10AD7300()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7310
+	void Unknown10AD7310()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD7360
+	int Unknown10AD7360()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD7370
+	void Unknown10AD7370()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10AD73C0
+	int Unknown10AD73C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10AD73D0
+	void Unknown10AD73D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA2E0
+	int Unknown10ADA2E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA2F0
+	void Unknown10ADA2F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA340
+	int Unknown10ADA340()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA350
+	void Unknown10ADA350()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA3A0
+	int Unknown10ADA3A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA3B0
+	void Unknown10ADA3B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA400
+	int Unknown10ADA400()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA410
+	void Unknown10ADA410()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA460
+	int Unknown10ADA460()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA470
+	void Unknown10ADA470()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA4C0
+	int Unknown10ADA4C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA4D0
+	void Unknown10ADA4D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA520
+	int Unknown10ADA520()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA530
+	void Unknown10ADA530()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA580
+	int Unknown10ADA580()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA590
+	void Unknown10ADA590()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA5E0
+	int Unknown10ADA5E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA5F0
+	void Unknown10ADA5F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA640
+	int Unknown10ADA640()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA650
+	void Unknown10ADA650()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA6A0
+	int Unknown10ADA6A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA6B0
+	void Unknown10ADA6B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA700
+	int Unknown10ADA700()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA710
+	void Unknown10ADA710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA760
+	int Unknown10ADA760()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA770
+	void Unknown10ADA770()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA7C0
+	int Unknown10ADA7C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA7D0
+	void Unknown10ADA7D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA820
+	int Unknown10ADA820()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA830
+	void Unknown10ADA830()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA880
+	int Unknown10ADA880()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA890
+	void Unknown10ADA890()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA8E0
+	int Unknown10ADA8E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA8F0
+	void Unknown10ADA8F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA940
+	int Unknown10ADA940()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA950
+	void Unknown10ADA950()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADA9A0
+	int Unknown10ADA9A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADA9B0
+	void Unknown10ADA9B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAA00
+	int Unknown10ADAA00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAA10
+	void Unknown10ADAA10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAA60
+	int Unknown10ADAA60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAA70
+	void Unknown10ADAA70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAAC0
+	int Unknown10ADAAC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAAD0
+	void Unknown10ADAAD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAB20
+	int Unknown10ADAB20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAB30
+	void Unknown10ADAB30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAB80
+	int Unknown10ADAB80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAB90
+	void Unknown10ADAB90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADABE0
+	int Unknown10ADABE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADABF0
+	void Unknown10ADABF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAC40
+	int Unknown10ADAC40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAC50
+	void Unknown10ADAC50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADACA0
+	int Unknown10ADACA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADACB0
+	void Unknown10ADACB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAD00
+	int Unknown10ADAD00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAD10
+	void Unknown10ADAD10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAD60
+	int Unknown10ADAD60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAD70
+	void Unknown10ADAD70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADADC0
+	int Unknown10ADADC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADADD0
+	void Unknown10ADADD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAE20
+	int Unknown10ADAE20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAE30
+	void Unknown10ADAE30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAE80
+	int Unknown10ADAE80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAE90
+	void Unknown10ADAE90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAEE0
+	int Unknown10ADAEE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAEF0
+	void Unknown10ADAEF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAF40
+	int Unknown10ADAF40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAF50
+	void Unknown10ADAF50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADAFA0
+	int Unknown10ADAFA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADAFB0
+	void Unknown10ADAFB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB000
+	int Unknown10ADB000()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB010
+	void Unknown10ADB010()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB060
+	int Unknown10ADB060()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB070
+	void Unknown10ADB070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB0C0
+	int Unknown10ADB0C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB0D0
+	void Unknown10ADB0D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB120
+	int Unknown10ADB120()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB130
+	void Unknown10ADB130()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB180
+	int Unknown10ADB180()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB190
+	void Unknown10ADB190()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB1E0
+	int Unknown10ADB1E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB1F0
+	void Unknown10ADB1F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB240
+	int Unknown10ADB240()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB250
+	void Unknown10ADB250()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB2A0
+	int Unknown10ADB2A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB2B0
+	void Unknown10ADB2B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB300
+	int Unknown10ADB300()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB310
+	void Unknown10ADB310()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB360
+	int Unknown10ADB360()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB370
+	void Unknown10ADB370()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB3C0
+	int Unknown10ADB3C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB3D0
+	void Unknown10ADB3D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB420
+	int Unknown10ADB420()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB430
+	void Unknown10ADB430()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB480
+	int Unknown10ADB480()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB490
+	void Unknown10ADB490()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB4E0
+	int Unknown10ADB4E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB4F0
+	void Unknown10ADB4F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB540
+	int Unknown10ADB540()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB550
+	void Unknown10ADB550()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB5A0
+	int Unknown10ADB5A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB5B0
+	void Unknown10ADB5B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB600
+	int Unknown10ADB600()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB610
+	void Unknown10ADB610()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB660
+	int Unknown10ADB660()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB670
+	void Unknown10ADB670()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB6C0
+	int Unknown10ADB6C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB6D0
+	void Unknown10ADB6D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB720
+	int Unknown10ADB720()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB730
+	void Unknown10ADB730()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB780
+	int Unknown10ADB780()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB790
+	void Unknown10ADB790()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB7E0
+	int Unknown10ADB7E0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB7F0
+	void Unknown10ADB7F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB840
+	int Unknown10ADB840()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB850
+	void Unknown10ADB850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB8A0
+	int Unknown10ADB8A0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB8B0
+	void Unknown10ADB8B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB900
+	int Unknown10ADB900()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB910
+	void Unknown10ADB910()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB960
+	int Unknown10ADB960()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB970
+	void Unknown10ADB970()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADB9C0
+	int Unknown10ADB9C0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADB9D0
+	void Unknown10ADB9D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBA20
+	int Unknown10ADBA20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBA30
+	void Unknown10ADBA30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBA80
+	int Unknown10ADBA80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBA90
+	void Unknown10ADBA90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBAE0
+	int Unknown10ADBAE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBAF0
+	void Unknown10ADBAF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBB40
+	int Unknown10ADBB40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBB50
+	void Unknown10ADBB50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBBA0
+	int Unknown10ADBBA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBBB0
+	void Unknown10ADBBB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBC00
+	int Unknown10ADBC00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBC10
+	void Unknown10ADBC10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBC60
+	int Unknown10ADBC60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBC70
+	void Unknown10ADBC70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBCC0
+	int Unknown10ADBCC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBCD0
+	void Unknown10ADBCD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBD20
+	int Unknown10ADBD20()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBD30
+	void Unknown10ADBD30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBD80
+	int Unknown10ADBD80()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBD90
+	void Unknown10ADBD90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBDE0
+	int Unknown10ADBDE0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBDF0
+	void Unknown10ADBDF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBE40
+	int Unknown10ADBE40()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBE50
+	void Unknown10ADBE50()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBEA0
+	int Unknown10ADBEA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBEB0
+	void Unknown10ADBEB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBF00
+	int Unknown10ADBF00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBF10
+	void Unknown10ADBF10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBF60
+	int Unknown10ADBF60()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBF70
+	void Unknown10ADBF70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADBFC0
+	int Unknown10ADBFC0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADBFD0
+	void Unknown10ADBFD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADC020
+	int Unknown10ADC020()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADC030
+	void Unknown10ADC030()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10ADC080
+	int Unknown10ADC080()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10ADC090
+	void Unknown10ADC090()
+	{
+	}
 }
 
 namespace mgraph

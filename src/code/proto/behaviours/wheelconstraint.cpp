@@ -187,6 +187,11 @@ namespace proto
 		sList.count = 3;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x103134A0
+	void Unknown103134A0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

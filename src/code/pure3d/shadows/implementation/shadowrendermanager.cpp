@@ -585,4 +585,10 @@ namespace pure3d
 		unknown0 = 0x100000;
 		unknown4 = 0;
 	}
+
+	// FUNCTION: ENGINE 0x107151A0
+	int Unknown107151A0()
+	{
+		return 1104;
+	}
 }

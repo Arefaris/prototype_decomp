@@ -257,6 +257,16 @@ namespace engine
 namespace container
 {
 	template class ArrayDynamic<engine::SplinePathCV*, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x109107C0
+	void Unknown109107C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10910830
+	void Unknown10910830()
+	{
+	}
 }
 
 

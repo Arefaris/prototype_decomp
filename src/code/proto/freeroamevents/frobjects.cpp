@@ -332,6 +332,16 @@ namespace proto
 	FREventTrigger::~FREventTrigger()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x105906E0
+	void Unknown105906E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10590960
+	void Unknown10590960()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

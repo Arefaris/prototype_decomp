@@ -97,6 +97,41 @@ namespace pure3d
 			operator delete[](shaderStack);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x107AD380
+	void Unknown107AD380()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107AE1C0
+	void Unknown107AE1C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107AF2E0
+	void Unknown107AF2E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107AF530
+	void Unknown107AF530()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107B0200
+	void Unknown107B0200()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107B25F0
+	void Unknown107B25F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x107B26D0
+	void Unknown107B26D0()
+	{
+	}
 }
 
 

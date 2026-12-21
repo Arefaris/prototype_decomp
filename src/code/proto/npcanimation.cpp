@@ -291,6 +291,16 @@ namespace proto
 			newAnimation->AddRef();
 		}
 	}
+
+	// FUNCTION: ENGINE 0x10476C90
+	void Unknown10476C90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10476CA0
+	void Unknown10476CA0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

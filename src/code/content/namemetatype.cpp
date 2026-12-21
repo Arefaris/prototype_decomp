@@ -99,6 +99,11 @@ namespace content
 			}
 		}
 	}
+
+	// FUNCTION: ENGINE 0x105FCE70
+	void Unknown105FCE70()
+	{
+	}
 }
 
 namespace scaleformp3d

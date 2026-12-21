@@ -415,6 +415,66 @@ namespace container
 	template class ArrayDynamic<engine::CharacterIntentionInputMap::AxisToButtonMapEntry, AllocatorNew>;
 	template class ArrayDynamic<engine::CharacterIntentionInputMap::AxisPairToButtonMapEntry, AllocatorNew>;
 	template class ArrayDynamic<engine::CharacterIntentionInputMap::PlayerSpaceTranslationMapEntry, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x10821C80
+	void Unknown10821C80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10821CF0
+	void Unknown10821CF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10821D60
+	void Unknown10821D60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10821DD0
+	void Unknown10821DD0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10821E40
+	void Unknown10821E40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10821EB0
+	void Unknown10821EB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108230E0
+	void Unknown108230E0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x108230F0
+	void Unknown108230F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10823100
+	void Unknown10823100()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10823110
+	void Unknown10823110()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10823120
+	void Unknown10823120()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10823130
+	void Unknown10823130()
+	{
+	}
 }
 // the default elements the reflection inserts into the arrays, kept as the engine kept them
 template engine::CharacterIntentionInputMap::ButtonMapEntry& content::ArrayDynamicHelper<

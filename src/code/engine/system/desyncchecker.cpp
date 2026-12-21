@@ -173,4 +173,16 @@ namespace engine
 		}
 		return size;
 	}
+
+	// FUNCTION: ENGINE 0x108BFBA0
+	int Unknown108BFBA0()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x108BFBB0
+	int Unknown108BFBB0()
+	{
+		return 0;
+	}
 }

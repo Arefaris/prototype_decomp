@@ -165,6 +165,11 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gEmpty24("", 0);
 	MessageListeners gScenario9("scenario", 0);
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup29("Undefined_SlotGroup", 0);
+
+	// FUNCTION: ENGINE 0x10D86080
+	void Unknown10D86080()
+	{
+	}
 }
 
 // The dynamic initialisers and atexit stubs of the unit's globals:

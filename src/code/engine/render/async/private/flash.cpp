@@ -146,6 +146,56 @@ namespace engine
 		{
 			QueueRenderEvent(DestroyMovie, movie);
 		}
+
+		// FUNCTION: ENGINE 0x10884EB0
+		void Unknown10884EB0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10884EC0
+		void Unknown10884EC0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10884ED0
+		void Unknown10884ED0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10884EE0
+		void Unknown10884EE0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10884EF0
+		void Unknown10884EF0()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10885150
+		void Unknown10885150()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10885160
+		void Unknown10885160()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10885170
+		void Unknown10885170()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10885180
+		void Unknown10885180()
+		{
+		}
+
+		// FUNCTION: ENGINE 0x10885190
+		void Unknown10885190()
+		{
+		}
 	}
 }
 

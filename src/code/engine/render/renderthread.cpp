@@ -63,6 +63,11 @@ namespace engine
 		{
 			PushRenderEvent(new (AllocRenderEvent(sizeof(RenderThreadCallbackAdapter))) RenderThreadCallbackAdapter(event));
 		}
+
+		// FUNCTION: ENGINE 0x10860FE0
+		void Unknown10860FE0()
+		{
+		}
 	}
 }
 

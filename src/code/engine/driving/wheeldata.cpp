@@ -46,5 +46,11 @@ namespace engine
 			sList.count = 1;
 			return &sList;
 		}
+
+		// FUNCTION: ENGINE 0x109375B0
+		float Unknown109375B0()
+		{
+			return 0.200000003f;
+		}
 	}
 }

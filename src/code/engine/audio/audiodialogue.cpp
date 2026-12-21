@@ -177,6 +177,11 @@ namespace engine
 		}
 		return new AudioDialoguePersonalityLoader;
 	}
+
+	// FUNCTION: ENGINE 0x108565F0
+	void Unknown108565F0()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

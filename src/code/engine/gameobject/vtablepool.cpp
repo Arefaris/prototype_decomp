@@ -149,4 +149,9 @@ namespace engine
 		delete gVTablePool;
 		gVTablePool = 0;
 	}
+
+	// FUNCTION: ENGINE 0x10897F00
+	void Unknown10897F00()
+	{
+	}
 }

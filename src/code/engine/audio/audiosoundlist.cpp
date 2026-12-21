@@ -146,4 +146,19 @@ namespace engine
 			system->Adopt(this);
 		}
 	}
+
+	// FUNCTION: ENGINE 0x1086E140
+	void Unknown1086E140()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1086E4F0
+	void Unknown1086E4F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1086E500
+	void Unknown1086E500()
+	{
+	}
 }

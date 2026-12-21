@@ -169,6 +169,31 @@ namespace proto
 			"VehGameObjectPool", 0, 2, 0);
 		engine::CreateBlockHeap(0xAB, newConfig->physicsCount, 0x4000, 0, 0x10, "VehiclePhysicsObjectPool", 0xA8, 2, 0);
 	}
+
+	// FUNCTION: ENGINE 0x1040BE30
+	void Unknown1040BE30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BE40
+	void Unknown1040BE40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BE70
+	void Unknown1040BE70()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BE80
+	void Unknown1040BE80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040BE90
+	void Unknown1040BE90()
+	{
+	}
 }
 
 namespace proto

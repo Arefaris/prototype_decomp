@@ -175,6 +175,26 @@ namespace dsp
 		*stepIndex = InlineMaskSelect(InlineGreaterMask(index, 0), index, 0);
 		return *sample;
 	}
+
+	// FUNCTION: ENGINE 0x105E9A10
+	void Unknown105E9A10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105E9A20
+	void Unknown105E9A20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EAC80
+	void Unknown105EAC80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105EACA0
+	void Unknown105EACA0()
+	{
+	}
 }
 
 #ifdef NONMATCHING

@@ -32,6 +32,28 @@ namespace engine
 	{
 		core::RefAssign(gPlayerIntentionMaps[playerIndex], map);
 	}
+
+	// FUNCTION: ENGINE 0x1085B920
+	void Unknown1085B920()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1085B9C0
+	void Unknown1085B9C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1085BA00
+	int Unknown1085BA00()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1085BA10
+	int Unknown1085BA10()
+	{
+		return 0;
+	}
 }
 
 // FUNCTION: ENGINE 0x1085B940

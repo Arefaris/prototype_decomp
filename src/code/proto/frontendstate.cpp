@@ -209,6 +209,16 @@ namespace proto
 	{
 		engine::SkipMovie();
 	}
+
+	// FUNCTION: ENGINE 0x104DD040
+	void Unknown104DD040()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x104DD050
+	void Unknown104DD050()
+	{
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

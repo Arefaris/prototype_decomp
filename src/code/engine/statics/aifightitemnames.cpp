@@ -159,6 +159,31 @@ namespace engine
 	core::Name<core::CaseSensitiveKey> gMotherTargeting("motherTargeting", 0);
 	core::Name<core::CaseSensitiveKey> gUndefinedSlotGroup151("Undefined_SlotGroup", 0);
 	core::Name<core::CaseSensitiveKey> gEmpty160("", 0);
+
+	// FUNCTION: ENGINE 0x10D823A0
+	void Unknown10D823A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D823B0
+	void Unknown10D823B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D823C0
+	void Unknown10D823C0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D823D0
+	void Unknown10D823D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10D82810
+	void Unknown10D82810()
+	{
+	}
 }
 
 namespace proto

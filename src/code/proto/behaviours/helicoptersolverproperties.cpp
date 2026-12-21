@@ -1356,6 +1356,16 @@ namespace proto
 		lowspeedDrag = lowspeedDragMaxVelocity / lowSpeedDragTimeToStopFromMaxVelocity;
 		dragCoefficient = maxYawAcceleration / (maxVelocity * maxVelocity);
 	}
+
+	// FUNCTION: ENGINE 0x1031E540
+	void Unknown1031E540()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1031F950
+	void Unknown1031F950()
+	{
+	}
 }
 
 // The engine's copies of the offset and class meta type helpers of the groups, and of the meta types of the members

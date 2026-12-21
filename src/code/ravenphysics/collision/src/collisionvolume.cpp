@@ -649,6 +649,21 @@ namespace ravenphysics
 		world.Transform(local, object->transform);
 		bounds.SetTransformed(matrix, localBox);
 	}
+
+	// FUNCTION: ENGINE 0x10663270
+	void Unknown10663270()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10663300
+	void Unknown10663300()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10663380
+	void Unknown10663380()
+	{
+	}
 }
 
 namespace ravenphysics

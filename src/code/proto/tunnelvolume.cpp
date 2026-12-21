@@ -232,6 +232,21 @@ namespace proto
 		delete gTunnelVolumeManager;
 		gTunnelVolumeManager = 0;
 	}
+
+	// FUNCTION: ENGINE 0x103B26F0
+	void Unknown103B26F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B28B0
+	void Unknown103B28B0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x103B28C0
+	void Unknown103B28C0()
+	{
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

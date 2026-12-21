@@ -68,6 +68,11 @@ namespace engine
 namespace container
 {
 	template class ArrayDynamic<engine::driving::WheelData, AllocatorNew>;
+
+	// FUNCTION: ENGINE 0x10907130
+	void Unknown10907130()
+	{
+	}
 }
 
 

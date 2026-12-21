@@ -211,4 +211,19 @@ namespace pure3d
 	{
 		return IsKind254() ? 1 : 2;
 	}
+
+	// FUNCTION: ENGINE 0x1074EF40
+	void Unknown1074EF40()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074F070
+	void Unknown1074F070()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1074F080
+	void Unknown1074F080()
+	{
+	}
 }
