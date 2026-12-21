@@ -117,6 +117,81 @@ namespace container
 	void Unknown105300C0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10291810
+	void Unknown10291810()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10291820
+	void Unknown10291820()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102A2810
+	void Unknown102A2810()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102A2850
+	void Unknown102A2850()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052E4F0
+	void Unknown1052E4F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052E500
+	void Unknown1052E500()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1052E510
+	void Unknown1052E510()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10530040
+	void Unknown10530040()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053DE90
+	void Unknown1053DE90()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053DF60
+	void Unknown1053DF60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053E020
+	void Unknown1053E020()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053EE10
+	void Unknown1053EE10()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053EE20
+	void Unknown1053EE20()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053EE30
+	void Unknown1053EE30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1053EE40
+	void Unknown1053EE40()
+	{
+	}
 }
 
 namespace proto
@@ -884,6 +959,16 @@ namespace proto
 	int Unknown105296B0()
 	{
 		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x1051B560
+	void Unknown1051B560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1051B570
+	void Unknown1051B570()
+	{
 	}
 }
 

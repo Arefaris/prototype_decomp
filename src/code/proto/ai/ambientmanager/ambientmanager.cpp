@@ -36,6 +36,46 @@ namespace proto
 	// FUNCTION: ENGINE 0x1040B720
 	// FUNCTION: ENGINE 0x1040B840
 
+	// FUNCTION: ENGINE 0x1040B440
+	void Unknown1040B440()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B4D0
+	void Unknown1040B4D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B560
+	void Unknown1040B560()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B5F0
+	void Unknown1040B5F0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B680
+	void Unknown1040B680()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B710
+	void Unknown1040B710()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B7A0
+	void Unknown1040B7A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1040B830
+	void Unknown1040B830()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1041FA40
 	// The pools take their heap from an AllocatorCoreAligned member, which is what makes the engine's `mov eax, esi`
 	// before the push of the heap and the register choices of the whole body come out the same; the member at +0x604

@@ -526,6 +526,102 @@ namespace mgraph
 	template mgraph::Throw<mgraph::Packet<DynamicArray<float,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10B693E0
 	template mgraph::Throw<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::Throw(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
+
+	// FUNCTION: ENGINE 0x10B32F70
+	const char* Unknown10B32F70()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B336B0
+	const char* Unknown10B336B0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B34DB0
+	const char* Unknown10B34DB0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B35640
+	const char* Unknown10B35640()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B35DC0
+	const char* Unknown10B35DC0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B362F0
+	const char* Unknown10B362F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B59850
+	const char* Unknown10B59850()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B59D20
+	const char* Unknown10B59D20()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5A1F0
+	const char* Unknown10B5A1F0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5A6C0
+	const char* Unknown10B5A6C0()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5AB90
+	const char* Unknown10B5AB90()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5B060
+	const char* Unknown10B5B060()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5B530
+	const char* Unknown10B5B530()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B5BA20
+	const char* Unknown10B5BA20()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B69540
+	const char* Unknown10B69540()
+	{
+		return "";
+	}
+
+	// FUNCTION: ENGINE 0x10B69940
+	const char* Unknown10B69940()
+	{
+		return "";
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

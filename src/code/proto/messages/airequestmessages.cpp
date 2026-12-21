@@ -823,3 +823,101 @@ namespace
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x1027FB50
 // FUNCTION: ENGINE 0x1027ED10
+
+
+// FUNCTION: ENGINE 0x10360DA0
+void Unknown10360DA0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10360DB0
+void Unknown10360DB0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10360E00
+int Unknown10360E00()
+{
+	return 50;
+}
+
+
+// FUNCTION: ENGINE 0x10360E60
+int Unknown10360E60()
+{
+	return 10;
+}
+
+
+// FUNCTION: ENGINE 0x103610B0
+void Unknown103610B0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x103610C0
+void Unknown103610C0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10361160
+void Unknown10361160()
+{
+}
+
+
+// FUNCTION: ENGINE 0x103611D0
+void Unknown103611D0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10364F40
+void Unknown10364F40()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10364F50
+void Unknown10364F50()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10366C40
+void Unknown10366C40()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10366C80
+void Unknown10366C80()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367CF0
+void Unknown10367CF0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x10367D00
+void Unknown10367D00()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1036FCF0
+void Unknown1036FCF0()
+{
+}
+
+
+// FUNCTION: ENGINE 0x1037C150
+void Unknown1037C150()
+{
+}

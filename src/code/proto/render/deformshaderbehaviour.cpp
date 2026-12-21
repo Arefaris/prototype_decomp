@@ -47,6 +47,66 @@ namespace proto
 	void Unknown102D40E0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x100A85D0
+	void Unknown100A85D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x100A8620
+	void Unknown100A8620()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x100A89D0
+	void Unknown100A89D0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5980
+	void Unknown102D5980()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5A00
+	void Unknown102D5A00()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5A80
+	void Unknown102D5A80()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5AB0
+	void Unknown102D5AB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5AE0
+	void Unknown102D5AE0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D5AF0
+	void Unknown102D5AF0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D6390
+	void Unknown102D6390()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D63A0
+	void Unknown102D63A0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x102D63B0
+	void Unknown102D63B0()
+	{
+	}
 }
 
 namespace proto

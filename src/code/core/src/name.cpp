@@ -60,6 +60,31 @@ namespace core
 		hash = (unsigned int)newHash;
 		index = (unsigned int)(newHash >> 32);
 	}
+
+	// FUNCTION: ENGINE 0x10061E60
+	void Unknown10061E60()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1006A160
+	void Unknown1006A160()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007ED30
+	void Unknown1007ED30()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007EDB0
+	void Unknown1007EDB0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1007EE70
+	void Unknown1007EE70()
+	{
+	}
 }
 
 namespace pure3d
