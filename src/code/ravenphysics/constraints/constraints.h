@@ -706,6 +706,14 @@ namespace ravenphysics
 		ConstraintBallInSocket ball;  // 0x24
 		ConstraintPerpendicular2Axes perp;  // 0x88
 	};
+
+	// A contact joint: the constraint a contact between two objects makes (RTTI: ravenphysics::ConstraintContactJoint)
+	class ConstraintContactJoint : public Constraint
+	{
+	public:
+		// Slot 1 (0x1065ADA0): 1 for the first handle, 0 for the second, -1 for another
+		virtual int GetOtherSide(const CollisionHandle* handle);
+	};
 }
 
 #endif

@@ -49,6 +49,19 @@ namespace pure3d
 				virtual void Advance(float dt, bool update);
 				virtual void Unknown5();
 				virtual bool IsSupported(Animation* animation);
+
+				// The effect's own steps (names guessed; addresses are the engine's)
+				void Unknown10722880();
+				void Unknown107228C0();
+				void Unknown10722C80(float dt);
+				void Unknown10724600();
+
+				unsigned char unknown40[0x9C - 0x40];
+				bool unknown9C;  // +0x9C
+				bool unknown9D;  // +0x9D
+				bool unknown9E;  // +0x9E
+				bool unknown9F;  // +0x9F
+				unsigned int unknownA0;  // +0xA0: frames left to consume
 			};
 
 			class ConsumeEffect2 : public SimpleFrameController
