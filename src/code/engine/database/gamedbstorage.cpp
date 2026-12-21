@@ -58,12 +58,14 @@ namespace engine
 		return state != 0;
 	}
 
-	// FUNCTION: ENGINE 0x108A5830
 	namespace StorageManager
 	{
 		void Request4(int a, int b);
 	}
 
+	// FUNCTION: ENGINE 0x108A5830
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool GameDBStorage::Slot7(int a, int b)
 	{
 		if (state != 0)
@@ -75,8 +77,11 @@ namespace engine
 		state = 6;
 		return true;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x108A5A10
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GameDBStorage::Slot10(int a, bool b)
 	{
 		if (unknown14 != 0)
@@ -91,8 +96,11 @@ namespace engine
 			callback->OnSlot2((int&)b);
 		}
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x108A5AD0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GameDBStorage::Slot12(int a, bool b)
 	{
 		player = -1;
@@ -102,4 +110,5 @@ namespace engine
 			callback->OnSlot4((int&)b);
 		}
 	}
+#endif
 }

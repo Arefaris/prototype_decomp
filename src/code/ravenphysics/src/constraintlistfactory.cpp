@@ -61,6 +61,8 @@ namespace ravenphysics
 #endif
 
 	// FUNCTION: ENGINE 0x106A56F0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	content::ClassInfo* ConstraintListFactory::GetClassInfo()
 	{
 		static content::ClassInfo sClassInfo;
@@ -69,4 +71,5 @@ namespace ravenphysics
 		sClassInfo.code = "";
 		return &sClassInfo;
 	}
+#endif
 }

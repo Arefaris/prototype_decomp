@@ -101,12 +101,15 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x10888CD0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void OLSProfile::SetSlot(int index, const OLSProfileSlot* slot)
 	{
 		slots[index] = *slot;
 		((OLSKeyTable*)((char*)this + 0x124))->Set(index, slot->unknownC, slot->unknown8);
 		unknown20[0] = 1;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

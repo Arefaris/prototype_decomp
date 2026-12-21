@@ -332,14 +332,20 @@ namespace proto
 	// FUNCTION: ENGINE 0x10D829B0
 
 	// FUNCTION: ENGINE 0x100610E0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void DeformShaderBehaviour::Slot0()
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x102D3DD0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void DeformShaderBehaviour::Slot1()
 	{
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

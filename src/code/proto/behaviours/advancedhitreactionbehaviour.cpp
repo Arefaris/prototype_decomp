@@ -199,6 +199,8 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x102B85C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 		bool AdvancedHitReactionBehaviour::IsInterruptible(const void* hit)
 		{
 			if (uninterruptible > 0)
@@ -215,13 +217,17 @@ namespace proto
 			}
 			return false;
 		}
+#endif
 
 	// FUNCTION: ENGINE 0x102B85A0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float AdvancedHitReactionBehaviour::GetImpulseScale(const void* hit)
 	{
 		int index = *(int*)((const char*)hit + 0x48);
 		return impulseScale[index] * engine::HitReactionBehaviour::impulseScale;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -17,6 +17,8 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x1083BBA0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	content::ClassInfo* animation::AttachableBehaviour::GetClassInfo()
 	{
 		static content::ClassInfo sClassInfo;
@@ -25,4 +27,5 @@ namespace engine
 		sClassInfo.code = "";
 		return &sClassInfo;
 	}
+#endif
 }

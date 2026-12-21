@@ -325,26 +325,37 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x1065F500
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	PhysicsObject* ObjectHandle::GetObjectSecond() const
 	{
 		return (PhysicsObject*)gCollisionObjectTable->entries.begin[index].object;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x1065F510
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ObjectHandle::DestroyObject()
 	{
 		GetObjectSecond()->Release();
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10686DB0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PlacementTracker::SetPosition(const math::Vector& position)
 	{
 		this->position.x = position.x;
 		this->position.y = position.y;
 		this->position.z = position.z;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x106848C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void BroadPhaseDetector::RemoveAll()
 	{
 		unsigned short* head = reinterpret_cast<unsigned short*>(this);
@@ -354,8 +365,11 @@ namespace ravenphysics
 			Remove(*records);
 		}
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10688470
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	extern "C" void* __cdecl memset(void*, int, unsigned int);
 
 	void PlacementTracker::ResetTables()
@@ -368,10 +382,14 @@ namespace ravenphysics
 		unsigned int* other = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 0x0c);
 		reinterpret_cast<unsigned int*>(*other)[1] = 0;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10686DA0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	PlacementTracker* PlacementTracker::Reset()
 	{
 		return this;
 	}
+#endif
 }

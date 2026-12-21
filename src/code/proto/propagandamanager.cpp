@@ -129,11 +129,14 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x1056EED0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PropagandaManager::ReleaseScript()
 	{
 		engine::LuaScriptManager* manager = engine::GetScriptManager();
 		manager->Unregister(this);
 	}
+#endif
 }
 
 // The render thread event of the texture upload and the function that queues it (explicit instances)

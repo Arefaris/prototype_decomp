@@ -1417,8 +1417,11 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10B8BD80
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PrimGroupLoader::SetIndex(int index)
 	{
 		unknown18 = index;
 	}
+#endif
 }

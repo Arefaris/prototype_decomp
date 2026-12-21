@@ -42,16 +42,22 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x102BEB20
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float HitReactionBehaviour::GetImpulseScale(const void* hit)
 	{
 		return impulseScale;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x102BEB30
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool HitReactionBehaviour::IsInterruptible(const void* hit)
 	{
 		return uninterruptible > 0;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

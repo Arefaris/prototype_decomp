@@ -122,11 +122,16 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x10887FB0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void OLSGame::Slot10()
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10887FC0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void OLSGame::OnMessage(OLSMessage* message)
 	{
 		if (message->type == 4 && message->id == 0 && unknown14 > 0)
@@ -158,8 +163,11 @@ namespace engine
 			}
 		}
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x108880C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void OLSGame::OnFinished(int state, bool aborted)
 	{
 		if (!aborted)
@@ -171,4 +179,5 @@ namespace engine
 			OLS::Get()->SendMessage(&message);
 		}
 	}
+#endif
 }

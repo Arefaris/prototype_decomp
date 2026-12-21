@@ -853,22 +853,31 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x1013E5C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	int PropertyTypeBitfield::GetType() const
 	{
 		return 0xe;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x1014AF00
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	int PropertyTypeBranch::GetType() const
 	{
 		return 9;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x101504B0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 		int PropertyTypeConditionGroup::GetType() const
 		{
 			return 10;
 		}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

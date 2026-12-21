@@ -129,6 +129,8 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x108589A0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	AudioObjectPart* AudioObject::GetPart()
 	{
 		om::TreeHead* head = reinterpret_cast<om::TreeHead*>(reinterpret_cast<char*>(this)+0x18);
@@ -137,5 +139,6 @@ namespace engine
 			return reinterpret_cast<AudioObjectPart*>(reinterpret_cast<char*>(node)-0x8C);
 		return 0;
 	}
+#endif
 }
 

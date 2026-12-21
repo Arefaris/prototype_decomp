@@ -148,10 +148,13 @@ namespace math
 	}
 
 	// FUNCTION: ENGINE 0x100ECF10
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float Vector::DistanceSquaredTo(const Vector* other) const
 	{
 		Vector d;
 		d.Sub(*this, *other);
 		return d.Dot(d);
 	}
+#endif
 }

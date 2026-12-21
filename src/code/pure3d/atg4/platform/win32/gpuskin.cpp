@@ -369,14 +369,20 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10B87050
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GpuSkinState::Unknown10B87050(float value)
 	{
 		*reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x24) = value;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10B87040
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	FrameController* GpuSkinState::GetController()
 	{
 		return reinterpret_cast<FrameController*>(buffer);
 	}
+#endif
 }

@@ -139,6 +139,108 @@ namespace pure3d
 		AssignRef(&info, newInfo);
 	}
 
+#ifdef NONMATCHING
+	// 0x10729CD0 / 0x10729F00: the readers of a legacy image chunk and of an image chunk (names guessed; the
+	// signatures are those of the calls FindTexture makes)
+	Texture* Unknown10729CD0(content::ChunkReader* reader, int type, int levels, int depth, Texture* texture,
+		int level, int slice);
+	Texture* Unknown10729F00(content::ChunkReader* reader, unsigned int format, bool flag, Texture* texture);
+
+	// FUNCTION: ENGINE 0x1072A1E0
+	// NONMATCHING: callees 0x10729CD0 and 0x10729F00 not mapped in symbols.txt
+	Texture* TextureLoader::FindTexture(content::ChunkReader* reader, bool flag, int unknown)
+	{
+		content::ChunkStream* stream = reader->stream;
+		unsigned char nameLength;
+		char name[256];
+		stream->Read(&nameLength, 1, 1, 1);
+		unsigned int length = nameLength;
+		stream->Read(name, length, 1, 1);
+		name[length] = 0;
+		unsigned int field0;
+		unsigned int field1;
+		unsigned int format;
+		int levels;
+		unsigned int field3;
+		unsigned int field4;
+		// The texture chunk header: the fields that are read and not kept use the same stack slots in the
+		// engine's copy, because their values are never looked at.
+		stream->Read(&field0, 1, 4, 1);
+		stream->Read(&field1, 1, 4, 1);
+		stream->Read(&field0, 1, 4, 1);
+		stream->Read(&format, 1, 4, 1);
+		stream->Read(&format, 1, 4, 1);
+		stream->Read(&levels, 1, 4, 1);
+		stream->Read(&format, 1, 4, 1);
+		stream->Read(&field3, 1, 4, 1);
+		stream->Read(&field4, 1, 4, 1);
+		int index = 0;
+		Texture* texture = 0;
+		Texture* existing = 0;
+		if (reader->HasChunk())
+		{
+			do
+			{
+				int chunkLevels = levels;
+				if (levels <= index)
+				{
+					break;
+				}
+				reader->BeginChunk();
+				unsigned int id = reader->GetChunkId();
+				if (id == 0x19001)
+				{
+					int level = index;
+					bool skip = false;
+					if (flag && 1 < chunkLevels)
+					{
+						if ((int)field1 % 8 == 0 && (int)field0 % 8 == 0)
+						{
+							if (index != 0)
+							{
+								chunkLevels = chunkLevels - 1;
+								level = index - 1;
+							}
+							else
+							{
+								skip = true;
+							}
+						}
+					}
+					if (!skip)
+					{
+						texture = Unknown10729CD0(reader, 1, chunkLevels, 1, texture, level, 0);
+					}
+					index = index + 1;
+				}
+				else if (id == 0x19006)
+				{
+					texture = Unknown10729F00(reader, format, flag, existing);
+				}
+				else if (id == 0x19008)
+				{
+					unsigned char referenceLength;
+					char referenceName[256];
+					reader->stream->Read(&referenceLength, 1, 1, 1);
+					unsigned int size = referenceLength;
+					reader->stream->Read(referenceName, size, 1, 1);
+					referenceName[size] = 0;
+					content::LoadInventory* inventory = (content::LoadInventory*)unknown;
+					content::LoadInventory::DynamicCaster<Texture> caster;
+					existing = (Texture*)inventory->FindObject(&caster, content::ObjectName(referenceName, 1), true);
+				}
+				reader->EndChunk();
+			}
+			while (reader->HasChunk());
+			if (texture != 0)
+			{
+				texture->SetNameText(name);
+			}
+		}
+		return texture;
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x1072A470
 	void TextureLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)

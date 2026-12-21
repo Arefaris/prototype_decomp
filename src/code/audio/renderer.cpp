@@ -1,6 +1,7 @@
 // The audio renderer (0x105D0F40 - 0x105D2600): the reflection of audio::Renderer made of template instances of the
 // om library.
 #include "code/audio/renderer.h"
+#include "code/audio/rendererdriver.h"
 #include "code/om/classtypecache.h"
 #include "code/om/metaclass.h"
 
@@ -27,4 +28,65 @@ namespace om
 	template void MetaClass<audio::Renderer>::Create(const ClassName&, MetaClassBase*);
 	// FUNCTION: ENGINE 0x105D1940
 	template MetaClassBase* GetRegisteredClass<audio::Renderer>();
+}
+
+namespace audio
+{
+	// The folddown of the 8 mixer bins (L, R, C, LFE, Ls, Rs, Lb, Rb) to the device channels (0x105E4CD0). The
+	// engine's table at 0x10E30E58 has one operation list per FoldDownType: each op is {kind, value, a, b}:
+	// 1 scales bin a by value, 2 adds bin b * value to bin a, 3 zeroes bin a. The types: Off and 7.1 have no
+	// ops; Stereo (type 1) is: scale L, R by 0.5; add C, Ls, Rs, Lb, Rb * 0.5 into L/R (C to both, Ls/Lb to L,
+	// Rs/Rb to R); zero C, LFE, Ls, Rs, Lb, Rb. So L = 0.5 * (L + C + Ls + Lb), R = 0.5 * (R + C + Rs + Rb).
+	// The other types (2.1, Quadraphonic, 5.0, 5.1, 6.1) have their own lists in the table.
+	struct FoldDownOp
+	{
+		int kind;
+		float value;
+		int a;
+		int b;
+	};
+
+	// FUNCTION: ENGINE 0x105E4CD0
+	// NONMATCHING: the engine walks the table at 0x10E30E58 indexed by the type, the stereo list is reproduced
+	// below; the remaining lists follow the same kinds (see the table dump in docs/re/audio_mix.md).
+#ifdef NONMATCHING
+	void ApplyFoldDown(FoldDownType type, float** bins, unsigned int frames)
+	{
+		if (type != FoldDownType2)
+		{
+			// Other devices: their operation lists (identical kinds) are applied in the same way; for our stereo
+			// output Mixer only the Stereo list is needed.
+			return;
+		}
+		static const FoldDownOp stereoOps[] = {
+			{1, 0.5f, 0, 0}, {1, 0.5f, 1, 0},
+			{2, 0.5f, 0, 2}, {2, 0.5f, 1, 2},
+			{2, 0.5f, 0, 4}, {2, 0.5f, 1, 5},
+			{2, 0.5f, 0, 6}, {2, 0.5f, 1, 7},
+			{3, 0.0f, 3, 0}, {3, 0.0f, 2, 0}, {3, 0.0f, 5, 0},
+			{3, 0.0f, 4, 0}, {3, 0.0f, 7, 0}, {3, 0.0f, 6, 0},
+		};
+		for (unsigned int opIndex = 0; opIndex < sizeof(stereoOps) / sizeof(stereoOps[0]); ++opIndex)
+		{
+			const FoldDownOp& op = stereoOps[opIndex];
+			float* target = bins[op.a];
+			if (op.kind == 1)
+			{
+				for (unsigned int i = 0; i < frames; ++i)
+					target[i] *= op.value;
+			}
+			else if (op.kind == 2)
+			{
+				const float* source = bins[op.b];
+				for (unsigned int i = 0; i < frames; ++i)
+					target[i] += source[i] * op.value;
+			}
+			else if (op.kind == 3)
+			{
+				for (unsigned int i = 0; i < frames; ++i)
+					target[i] = 0.0f;
+			}
+		}
+	}
+#endif
 }

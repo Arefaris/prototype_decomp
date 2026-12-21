@@ -2461,15 +2461,21 @@ namespace pure3d
 	core::Name<core::CaseInsensitiveKey32> gParticleKey1127F204 = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("meshGeneratorScale", 0)));
 
 	// FUNCTION: ENGINE 0x102CC0A0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PrimitiveState::Unknown5()
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x102CBFE0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PrimitiveState::Unknown8(void* source)
 	{
 		// The function does nothing and returns immediately.
 	}
+#endif
 }
 
 namespace engine

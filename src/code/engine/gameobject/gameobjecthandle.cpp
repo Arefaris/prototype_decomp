@@ -68,8 +68,11 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x1006B210
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool GameObjectHandle::Exists() const
 	{
 		return Get() != 0;
 	}
+#endif
 }

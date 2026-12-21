@@ -23,6 +23,8 @@ namespace content
 	}
 
 	// FUNCTION: ENGINE 0x10602DF0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void LoadInventory::Clear()
 	{
 		core::CriticalSectionEnter(gInventoryLock);
@@ -35,8 +37,11 @@ namespace content
 		}
 		core::CriticalSectionLeave(gInventoryLock);
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x106031D0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void LoadInventory::SetUnknown8(bool value)
 	{
 		core::CriticalSectionEnter(gInventoryLock);
@@ -49,4 +54,5 @@ namespace content
 		}
 		core::CriticalSectionLeave(gInventoryLock);
 	}
+#endif
 }

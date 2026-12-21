@@ -389,12 +389,15 @@ namespace proto
 			}
 
 			// FUNCTION: ENGINE 0x10264FF0
+			// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 			bool OnlinePlayerTypeCondition::Evaluate(int a, int b, int c, int d)
 			{
 				int playerType = player;
 				engine::GameObjectHandle handle = FindPlayerHandle(engine::GetObjectHandle(ai::AsOwner(c)), playerType);
 				return handle == engine::GetObjectHandle(ai::AsOwner(c));
 			}
+#endif
 		}
 	}
 }

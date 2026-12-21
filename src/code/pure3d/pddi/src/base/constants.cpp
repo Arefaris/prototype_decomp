@@ -96,6 +96,8 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x102D5390
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void pddiBaseContext::Constants::SetSamplerFilters(ConstantSlot* slot, int minFilter, int magFilter, int mipFilter, unsigned int anisotropy)
 	{
 		unsigned int* entry = (unsigned int*)values + slot->index;
@@ -110,4 +112,5 @@ namespace pure3d
 		}
 		entry[1] = (value & 0xf87fffff) | 0x400000;
 	}
+#endif
 }

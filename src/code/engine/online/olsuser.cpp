@@ -535,7 +535,10 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x104DCCF0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void OLSUserList::Slot4()
 	{
 	}
+#endif
 }

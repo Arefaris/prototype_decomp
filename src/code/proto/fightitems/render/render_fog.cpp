@@ -310,10 +310,13 @@ namespace proto
 			template class fight::TrackFactoryCasterTemplate<FogTrack>;
 
 			// FUNCTION: ENGINE 0x10261270
+			// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 			fight::Action* FogTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
 				return 0;
 			}
+#endif
 		}
 	}
 }

@@ -104,6 +104,8 @@ namespace engine
 		}
 
 		// FUNCTION: ENGINE 0x108601C0
+		// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 				RenderQueueWaiter* RenderQueue::GetWaiter()
 				{
 					int thread = core::GetThreadData();
@@ -124,5 +126,6 @@ namespace engine
 					}
 					return 0;
 				}
+#endif
 	}
 }

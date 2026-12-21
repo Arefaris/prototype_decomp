@@ -86,10 +86,13 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1074D920
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void RenderScheme::Unknown6()
 	{
 		core::GetStringHeapCounter1();
 	}
+#endif
 }
 
 // ---- the instances of the tree of passes ----

@@ -672,3 +672,56 @@ namespace proto
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D74C80
 // FUNCTION: ENGINE 0x10D8A0A0
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1082D0B0
+	// NONMATCHING: reconstructed from Ghidra's 0x1082D0B0 (CollectPackages): walks the triggers last to first; while
+	// collect->count <= depth appends each package not already in the list (setting its centre from the trigger's
+	// box), and descends into the trigger's neighbours while depth < collect->budget (a duplicate skips the descent
+	// too). Not verified against the original.
+#ifdef NONMATCHING
+	void CollectPackages(StreamCollect* collect, StreamTriggerArray* triggers, int depth)
+	{
+		for (unsigned int index = triggers->Size(); index != 0;)
+		{
+			StreamTrigger* trigger = (*triggers)[--index];
+			StreamPackage* package = trigger->FindPackage(*collect->tags);
+			if (package == 0)
+			{
+				continue;
+			}
+			if ((unsigned int)collect->count <= (unsigned int)depth)
+			{
+				bool present = false;
+				for (unsigned int i = 0; i < collect->packages->Size(); i++)
+				{
+					if ((*collect->packages)[i] == package)
+					{
+						present = true;
+						break;
+					}
+				}
+				if (present)
+				{
+					continue;
+				}
+				math::Vector centre;
+				trigger->boundingBox.GetCentre(&centre);
+				package->unknown4C = centre;
+				collect->packages->PushBack(package);
+			}
+			if ((unsigned int)depth < (unsigned int)collect->budget)
+			{
+				CollectPackages(collect, trigger->neighbourTriggers, depth + 1);
+			}
+		}
+	}
+#endif
+
+	// FUNCTION: ENGINE 0x1082BF40
+	void Unknown1082BF40()
+	{
+		gStreamManager->transitionPriority = 0xFFFF;
+	}
+}

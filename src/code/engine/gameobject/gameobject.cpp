@@ -501,10 +501,13 @@ namespace engine
 	// not inline
 
 	// FUNCTION: ENGINE 0x10963B90
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool GameObject::SetUnknown9C(bool value)
 	{
 		bool old = *reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x9c);
 		*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x9c) = value;
 		return old;
 	}
+#endif
 }

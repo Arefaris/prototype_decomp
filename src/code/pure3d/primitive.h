@@ -1795,6 +1795,8 @@ namespace pure3d
 		// global 0x11209CB4 (argument names guessed)
 		SkinState(Skin* skin, const ShaderParameters* stateStreams, const ShaderParameters* parameters,
 			const ShaderParameters* stateParameters, VertexOffsetList* offsets, bool flag);
+		// 0x10720A00: the copy a state's Unknown3 makes (its own buffers, not the other's)
+		SkinState(const SkinState& other);
 		// The callback the state's skinning task reports its result to (skin.cpp)
 		class AsyncTaskAdaptor : public core::AsyncTaskCallback
 		{

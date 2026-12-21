@@ -301,10 +301,13 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x102E5780
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool ShaderPalette::Slot5()
 	{
 		return true;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

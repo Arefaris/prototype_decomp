@@ -97,16 +97,22 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x10069F20
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GroundSpikeBehaviour::GetQueriedVector(engine::Message* message)
 	{
 		*(math::Vector*)((char*)message + 0xC) = *(math::Vector*)&((GroundSpikeShardBehaviour*)this)->maxEmergeOffset;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10069FB0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GroundSpikeShardBehaviour::GetQueriedVector(engine::Message* message)
 	{
 		*(math::Vector*)((char*)message + 0xC) = *reinterpret_cast<math::Vector*>((char*)this + 0x9c);
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

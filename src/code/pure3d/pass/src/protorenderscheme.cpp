@@ -287,6 +287,8 @@ namespace math
 	}
 
 	// FUNCTION: ENGINE 0x104C2630
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	pddiColour* pddiColour::CopyChannels(const pddiColour& other)
 	{
 		unsigned int alpha = other.a;
@@ -296,6 +298,7 @@ namespace math
 		*(unsigned int*)this = ((alpha << 8 | red) << 8 | green) << 8 | blue;
 		return this;
 	}
+#endif
 }
 
 // ---- the instances of the tree of passes ----

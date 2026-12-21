@@ -515,6 +515,8 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x107B0AA0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ShadowPass::SetViewport(const void* viewState)
 	{
 		const float* v = static_cast<const float*>(viewState);
@@ -524,6 +526,7 @@ namespace pure3d
 		float right = v[0x70 / 4];
 		pddi->SetViewUnknown14(left, top, right + left, bottom + top);
 	}
+#endif
 }
 	// FUNCTION: ENGINE 0x107AD390
 	template container::Map<core::Name<core::CaseSensitiveKey>, pure3d::ParameterHandler<pure3d::ProtoMotherPass>::Entry, pure3d::ParameterHandler<pure3d::ProtoMotherPass>::EntryAllocator>::Pair::Pair(const core::Name<core::CaseSensitiveKey>&, const pure3d::ParameterHandler<pure3d::ProtoMotherPass>::Entry&);

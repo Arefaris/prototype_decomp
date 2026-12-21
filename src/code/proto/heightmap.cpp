@@ -455,3 +455,86 @@ template class container::ArrayDynamic<unsigned short, container::AllocatorNew>;
 // FUNCTION: ENGINE 0x10394F90
 // FUNCTION: ENGINE 0x10395260
 // FUNCTION: ENGINE 0x103952B0
+
+namespace proto
+{
+	// FUNCTION: ENGINE 0x10394440
+	// NONMATCHING: reconstructed from Ghidra's 0x10394440 (the search over the cells around a cell, arguments guessed
+	// from the callers); not verified against the original.
+#ifdef NONMATCHING
+	float Heightmap::Unknown10394440(int* x, int* z, unsigned int size, float limit, float highest, int one, int arg, bool flag) const
+	{
+		int startX = *x;
+		int startZ = *z;
+		int endX = startX + 1 + one;
+		int endZ = startZ + one;
+		int left = startX - one;
+		int top = (startZ - one) + 1;
+		while (true)
+		{
+			int row = (startZ - startX) + left;
+			int col = left;
+			if (left < endX)
+			{
+				do
+				{
+					float value = GetWindowMax(col, row, size, flag);
+					if (value < limit)
+					{
+						*x = col;
+						*z = row;
+						return value;
+					}
+					col++;
+				} while (col < *x + 1 + one);
+			}
+			row = top;
+			if (top < endZ)
+			{
+				do
+				{
+					float value = GetWindowMax(left, row, size, flag);
+					if (value < limit)
+					{
+						*x = left;
+						*z = row;
+						return value;
+					}
+					value = GetWindowMax(left, row, size, flag);
+					if (value < limit)
+					{
+						*x = left;
+						*z = row;
+						return value;
+					}
+					row++;
+					col = left;
+				} while (row < *z + one);
+			}
+			if (col < endX)
+			{
+				do
+				{
+					float value = GetWindowMax(col, row, size, flag);
+					if (value < limit)
+					{
+						*x = col;
+						*z = row;
+						return value;
+					}
+					col++;
+				} while (col < *x + 1 + one);
+			}
+			if (arg <= one)
+			{
+				return highest;
+			}
+			endZ++;
+			one++;
+			top--;
+			left--;
+			endX++;
+		}
+	}
+#endif
+}

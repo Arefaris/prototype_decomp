@@ -23,10 +23,13 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10628400
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	dxProgram* dxTechniques::Unknown10628400()
 	{
 		int idx = Find(&gShaderZFill);
 		void* ptr = entries[idx];
 		return *reinterpret_cast<dxProgram**>(reinterpret_cast<char*>(ptr) + 0x14);
 	}
+#endif
 }

@@ -254,17 +254,25 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x104099A0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void AmbientManager::VehicleSpawnerReady(AmbientSpawner* spawner)
 	{
 		return;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x104099C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void AmbientManager::PedestrianSpawnerReady(AmbientSpawner* spawner)
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10411FF0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void AmbientManager::AddVehicle(VehicleBehaviourAmbient* vehicle)
 	{
 		int index = *(int*)((char*)vehicle + 0xb0);
@@ -278,6 +286,7 @@ namespace proto
 			}
 		}
 	}
+#endif
 }
 
 // The containers of the manager's members: the engine keeps its out-of-line copies of their members

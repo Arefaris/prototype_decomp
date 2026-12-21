@@ -1688,10 +1688,13 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x106E7900
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	Channel* AnimationGroup::GetChannel(int index)
 	{
 		return mChannels[index];
 	}
+#endif
 }
 
 // FUNCTION: ENGINE 0x106E30C0

@@ -796,11 +796,16 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1079CE70
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ParticleGridGenerator::Update(ParticleUpdateData* data)
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x107A0580
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ParticleSphereGenerator::Update(ParticleUpdateData* data)
 	{
 		if (animation != 0)
@@ -810,8 +815,11 @@ namespace pure3d
 		}
 		ParticleGenerator::Update(data);
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x107A0460
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ParticlePointGenerator::Update(ParticleUpdateData* data)
 	{
 		if (animation != 0)
@@ -822,8 +830,11 @@ namespace pure3d
 		}
 		ParticleGenerator::Update(data);
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x107A04D0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ParticlePlaneGenerator::Update(ParticleUpdateData* data)
 	{
 		if (animation != 0)
@@ -836,4 +847,5 @@ namespace pure3d
 		}
 		ParticleGenerator::Update(data);
 	}
+#endif
 }

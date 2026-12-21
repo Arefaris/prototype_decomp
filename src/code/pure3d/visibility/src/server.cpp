@@ -569,25 +569,34 @@ namespace pure3d
 		}
 
 		// FUNCTION: ENGINE 0x10779590
+		// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 		int Server::TestAtMost6(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
 			float minimumSize)
 		{
 			return TestPlanes(planes, planeCount, viewer, minimumSize, false);
 		}
+#endif
 
 		// FUNCTION: ENGINE 0x107795C0
+		// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 				int Server::TestAtMost4Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
 					float minimumSize)
 				{
 					return TestPlanes(planes, planeCount, viewer, minimumSize, true);
 				}
+#endif
 
 		// FUNCTION: ENGINE 0x107795F0
+		// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 		int Server::TestAtMost6Partial(const math::Plane* planes, unsigned int planeCount, const math::Vector* viewer,
 			float minimumSize)
 		{
 			return TestPlanes(planes, planeCount, viewer, minimumSize, true);
 		}
+#endif
 	}
 
 
@@ -602,9 +611,12 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10779560
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 			int visibility::Server::TestAtMost4(const math::Plane* planes, unsigned int planeCount,
 				const math::Vector* viewer, float minimumSize)
 			{
 				return TestPlanes(planes, planeCount, viewer, minimumSize, false);
 			}
+#endif
 }

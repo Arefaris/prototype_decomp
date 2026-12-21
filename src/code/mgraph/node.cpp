@@ -276,10 +276,13 @@ namespace mgraph
 	}
 
 	// FUNCTION: ENGINE 0x10AC88E0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float Node::GetSampleRate()
 	{
 		return context->owner->GetSampleRate();
 	}
+#endif
 }
 
 namespace om

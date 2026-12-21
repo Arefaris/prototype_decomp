@@ -176,3 +176,79 @@ namespace dsp
 		return *sample;
 	}
 }
+
+#ifdef NONMATCHING
+namespace audio
+{
+	// The level meter of a channel block (0x105E85B0): the root of the mean square of 256 floats (32 groups of 8)
+	// FUNCTION: ENGINE 0x105E85B0
+	// NONMATCHING: not mapped in symbols.txt
+	void ComputeChannelLevel(const float* block, float* level)
+	{
+		float sum = 0.0f;
+		for (int group = 0; group < 32; group++)
+		{
+			for (int i = 0; i < 8; i++)
+			{
+				float value = block[group * 8 + i];
+				sum += value * value;
+			}
+		}
+		// 0.00390625 = 1 / 256
+		*level = sqrtf(sum * 0.00390625f);
+	}
+
+	// The state of a voice's fade (the engine's fields at +0x50..+0x68): mode (1 fade in, 2 fade out), fade in
+	// and out in milliseconds, the sample rate, an unused float and the current gain; the byte at +0x18 is set
+	// when the fade has run its course (one block after reaching the end)
+	struct FadeState
+	{
+		int mode;
+		float fadeInMs;
+		float fadeOutMs;
+		float sampleRate;
+		float unknown10;
+		float gain;
+		bool done;
+	};
+
+	// FUNCTION: ENGINE 0x105E8650
+	// NONMATCHING: not mapped in symbols.txt
+	void AdvanceFade(FadeState* fade)
+	{
+		// 512 = the block length, 0.001 = milliseconds to seconds
+		float step = 1.0f;
+		float limit = 1.0f;
+		bool keep;
+		bool atEnd;
+		if (fade->mode == 1)
+		{
+			if (fade->fadeInMs > 0.0f)
+				step = 512.0f / (fade->fadeInMs * 0.001f * fade->sampleRate);
+			step = step + fade->gain;
+			atEnd = step == 1.0f;
+			keep = step < 1.0f;
+			limit = 1.0f;
+		}
+		else if (fade->mode == 2)
+		{
+			limit = 0.0f;
+			if (fade->fadeOutMs > 0.0f)
+				step = 512.0f / (fade->fadeOutMs * 0.001f * fade->sampleRate);
+			step = fade->gain - step;
+			atEnd = step == 0.0f;
+			keep = 0.0f < step;
+		}
+		else
+		{
+			fade->done = true;
+			return;
+		}
+		fade->gain = step;
+		if (keep || atEnd)
+			return;
+		fade->gain = limit;
+		fade->done = true;
+	}
+}
+#endif

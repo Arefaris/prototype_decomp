@@ -223,6 +223,43 @@ namespace choreo
 		mSampleCount++;
 	}
 
+	// FUNCTION: ENGINE 0x1094FDD0
+	// NONMATCHING: 25.1% match in objcmp; calls SetNone unconditionally
+#ifdef NONMATCHING
+	void LocomotionSteerDriver::FillNode(PoseBlendNode* node, PoseBlendSample* samples)
+	{
+		unsigned int first = mFirstJoint;
+		bool none = true;
+		if (first == 0)
+		{
+			none = false;
+			node->SetRotation(mDelta.GetQuaternion());
+			node->SetTranslation(mDelta.GetPosition());
+			mDelta.Transform::Reset();
+			first = 1;
+		}
+		if (mSampleCount != 0)
+		{
+			node->SetJoints(first, mLastJoint, const_cast<pure3d::JointMask*>(mJointMask));
+			node->Set(samples, samples + mSampleCount, false, false, false);
+			float total = 0.0f;
+			for (unsigned int i = 0; i < mSampleCount; i++)
+			{
+				SteerSample& sample = mSamples[i];
+				AnimationBinding& binding = mBindings[sample.mBinding];
+				float weight = sample.mWeight;
+				total += weight;
+				float last = binding.mClip.GetDuration() - 1.0f;
+				float frame = WrapFrame(0.0f, last, binding.mClip.Unknown10952350() + mUnknown40 * last);
+				binding.mClip.Unknown10952480(&samples[i]);
+				samples[i].Set(weight, total, frame, frame, true);
+				binding.mSource->Touch();
+			}
+		}
+		node->SetNone(none, none);
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x109500C0
 	LocomotionSteerDriver::~LocomotionSteerDriver()
 	{

@@ -303,14 +303,20 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105A51C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void TrackRegistry::Prepare()
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x105A51D0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void TrackRegistry::Complete()
 	{
 	}
+#endif
 }
 
 namespace engine
@@ -517,8 +523,11 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x100915F0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	fight::TrackRegistry* LoadListeners::FindContextByName(const char* name)
 	{
 		return FindContext(core::Name<core::CaseSensitiveKey>(name, 1));
 	}
+#endif
 }

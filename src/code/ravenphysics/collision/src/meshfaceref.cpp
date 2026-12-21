@@ -578,11 +578,16 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x106805C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void CollisionVolume6::DumpHull()
 	{
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x106855B0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ConvexMesh::AddVolume(CollisionVolume* volume)
 	{
 		if (geometry.end < geometry.capacity)
@@ -598,6 +603,7 @@ namespace ravenphysics
 		geometry.end[-1].unknown4 = 0;
 		static_cast<CollisionVolume6*>(volume)->SetUnknown120((int)this);
 	}
+#endif
 }
 
 namespace math

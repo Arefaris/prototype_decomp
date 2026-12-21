@@ -315,6 +315,8 @@ namespace core
 	}
 
 	// FUNCTION: ENGINE 0x10B7F4E0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void AsyncTaskNode::ClearChildren()
 	{
 		while (firstChild != 0)
@@ -326,4 +328,5 @@ namespace core
 		lastChild = 0;
 		childCount = 0;
 	}
+#endif
 }

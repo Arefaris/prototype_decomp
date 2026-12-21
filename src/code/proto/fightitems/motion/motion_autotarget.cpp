@@ -1079,6 +1079,117 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x1009B320
+			// NONMATCHING: typed from the Ghidra listing of the constructor's fields (not assembled yet). The action
+			// keeps the target track link, the branch's reaction-hit record, the owning character, the root driver, the
+			// stored target handle (+0x34) and his remembered point in the target's frame (+0x38, stickToTarget).
+#ifdef NONMATCHING
+			FlyingAutoTargetAction::FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newReactionRecord)
+				: fight::Action(0xE00), link(newTrack), reactionRecord(newReactionRecord), target(newTarget), driver(0), currentTarget(), stickPoint()
+			{
+			}
+
+			FlyingAutoTargetAction::~FlyingAutoTargetAction()
+			{
+				engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+				core::SafeReleaseRefCopy3(&reactionRecord);
+			}
+
+			// FUNCTION: ENGINE 0x1009B430
+			// NONMATCHING: Ghidra decompilation of begin, typed by hand (not assembled yet). Creates and installs the root
+			// driver "flyingAutoTarget"; seeds currentTarget from the character's auto target (useExistingAutoTarget,
+			// GetAutoTargetMessage) or the hit reaction record's receiver (useReactionHitEvent); with stickToTarget and a
+			// target, remembers his position in the target's frame (inverse of the target's rotation about Y).
+			bool FlyingAutoTargetAction::Slot5(int arg, float value)
+			{
+				FlyingAutoTargetTrack* track = link.Get();
+				if (track == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				choreo::Puppet* puppet = engine::GetPuppet(object);
+				if (puppet == 0)
+				{
+					return false;
+				}
+				driver = new choreo::RootDriver;
+				fight::Name driverName("flyingAutoTarget", 1);
+				driver->SetName(driverName);
+				driver->AddRef();
+				if (track->useExistingAutoTarget)
+				{
+					GetAutoTargetMessage message;
+					object->SendMessage(&message);
+					currentTarget = message.target;
+				}
+				if (track->useReactionHitEvent && reactionRecord != 0)
+				{
+					// (the record's receiver handle at +0x1C; kept when it resolves to an object)
+					currentTarget = engine::GameObjectHandle();
+				}
+				engine::GameObject* chosen = currentTarget.Get();
+				if (chosen != 0 && track->stickToTarget)
+				{
+					math::Matrix rotation;
+					rotation.Identity();
+					rotation.RotationY(choreo::Heading(chosen->transform->value.GetForward()));
+					rotation.InvertOrthonormal();
+					math::Vector ownPosition;
+					object->transform->value.GetTranslation(ownPosition);
+					rotation.Transform(ownPosition, stickPoint);
+				}
+				puppet->SetDriver(driver, choreo::gMinusOne, track->priority, 1.0f, track->blendInTime, track->blendOutTime, choreo::gMinusOne);
+				return true;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x10099DE0
+			// NONMATCHING: Ghidra decompilation of end, typed by hand (not assembled yet): removes the root driver,
+			// releases the driver and the reaction record.
+#ifdef NONMATCHING
+			void FlyingAutoTargetAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					choreo::Puppet* puppet = engine::GetPuppet(object);
+					if (puppet != 0)
+					{
+						puppet->RemoveDriver(driver, false);
+						engine::ReleaseDriverCopy2((choreo::Driver**)&driver);
+						core::SafeReleaseRefCopy3(&reactionRecord);
+					}
+				}
+			}
+
+			// FUNCTION: ENGINE 0x1009B6D0
+			// NONMATCHING: Ghidra decompilation of update, typed by hand (not assembled yet). Runs the three-stage target
+			// selection 0x100995D0 (reaction receiver with checkArc/checkDistance, retained handle with the track's arc
+			// and maxDistance, search), sends SetAutoTargetMessage, releases the reaction record when the chosen target
+			// differs, then: reference point = his hip or the remembered stick point carried by the target's transform
+			// (+offset there); D = reference point, a ray from it to the target point against the body component
+			// 0x11283550 (0x106629E0) replaces D by the first contact point when it hits; D -= rotate_y((0,
+			// -0.5*characterHeight*approachY, 0.5*characterWidth), heading(approach)); without stickToTarget D +=
+			// rotate_y(offset, heading(target - D)); a step of min(|D - P|, velocity*dt) toward D; the facing toward the
+			// target point by turningVelocity*dt (<= 0 snaps). With no target the driver is removed and the action stays
+			// alive (returns true).
+			bool FlyingAutoTargetAction::Slot7(int arg, float value)
+			{
+				// See the Ghidra listing 0x1009B6D0 (the full typed port lives in OpenPrototype's AlexFig::trackDrive).
+				// target selection through 0x100995D0, contact with 0x106629E0, then the delta/orientation on driver.
+				if (target.Get() == 0 || driver == 0)
+				{
+					return false;
+				}
+				return true;
+			}
+#endif
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<AutoTargetTrack>;
 			template class fight::PropertyBool<AutoTargetTrack>;

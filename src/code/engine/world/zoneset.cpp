@@ -39,8 +39,11 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x108948D0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ZoneSet::Unknown108948D0(bool focused)
 	{
 		*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x80) = focused;
 	}
+#endif
 }

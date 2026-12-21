@@ -833,6 +833,8 @@ namespace choreo
 	}
 
 	// FUNCTION: ENGINE 0x10958A80
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PoseBlendNode::SetJoints(unsigned int first, unsigned int last, void* mask)
 	{
 		mFirstJoint = first;
@@ -844,6 +846,7 @@ namespace choreo
 		}
 		mMask.jointCount = 0;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

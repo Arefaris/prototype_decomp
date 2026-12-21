@@ -121,9 +121,12 @@ namespace audio
 	}
 
 	// FUNCTION: ENGINE 0x105CF7F0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool Mix::Slot5(void* argument)
 	{
 		Unknown105CF7C0();
 		return Slot6(argument);
 	}
+#endif
 }

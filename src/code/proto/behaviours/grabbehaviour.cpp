@@ -358,10 +358,13 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x102C98E0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void GrabAutoSpawnBehaviour::Slot1()
 	{
 		Unknown102C8A50();
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

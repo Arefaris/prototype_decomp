@@ -11,6 +11,10 @@
 #include "code/engine/fight/rootcontrol.h"
 #include "code/engine/fight/supportinglimb.h"
 #include "code/engine/fight/supportingstick.h"
+#include "code/core/refptr.h"
+#include "code/engine/fight/chunk.h"
+#include "code/engine/fight/readers.h"
+#include "code/engine/fight/streamreaders.h"
 #include "code/engine/fight/supportingsurface.h"
 #include "code/engine/luascriptmanager.h"
 #include "code/math/random.h"
@@ -488,3 +492,101 @@ namespace fight
 		RegisterWaitTrackFactory(registry, "wait");
 	}
 }
+
+#ifdef NONMATCHING
+namespace fight
+{
+	// 0x112761D8: the name "chunk" the root of a loaded fight file is read under
+	extern core::Name<core::CaseSensitiveKey> gChunkKey;
+
+	// FUNCTION: ENGINE 0x10A9BF00
+	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
+	FightChunkP3DLoader::FightChunkP3DLoader()
+	{
+		chunkId = 0x20000701;
+		reader = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9BF50
+	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
+	LegacyFightChunkP3DLoader::LegacyFightChunkP3DLoader()
+	{
+		chunkId = 0x20000700;
+		reader = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9BC90
+	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
+	void FightChunkP3DLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
+		content::ChunkReader* reader, content::LoadInventory* inventory)
+	{
+		Chunk* chunk = 0;
+		if (!reader->HasChunk())
+		{
+			*object = 0;
+			return;
+		}
+		do
+		{
+			reader->BeginChunk();
+			if (reader->GetChunkId() == 0x20000702)
+			{
+				unsigned int version;
+				reader->Read(&version, 1, 4, 1);
+				content::ChunkStream* stream = reader->GetStream();
+				if (stream->IsOpen())
+				{
+					int previousHeap = core::SetCurrentHeap(GetHeapId(1));
+					StreamDataReader* dataReader = new StreamDataReader(stream, (const char*)reader);
+					dataReader->AddRef();
+					BinReader* binReader = new BinReader(dataReader);
+					binReader->AddRef();
+					core::SetCurrentHeap(previousHeap);
+					chunk = new Chunk();
+					// Slot 13 reads the chunk root: key, owner, reader and position
+					chunk->Slot13(&gChunkKey, 0, binReader, -1);
+					chunk->AddRef();
+					binReader->Release();
+					dataReader->Release();
+					*name = chunk->GetName();
+				}
+				reader->ReleaseStream(stream);
+			}
+			reader->EndChunk();
+		}
+		while (reader->HasChunk());
+		*object = chunk;
+	}
+
+	// FUNCTION: ENGINE 0x10A9BDF0
+	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
+	void LegacyFightChunkP3DLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
+		content::ChunkReader* reader, content::LoadInventory* inventory)
+	{
+		Chunk* chunk = 0;
+		if (reader->GetChunkId() == 0x20000700)
+		{
+			content::ChunkStream* stream = reader->GetStream();
+			if (stream->IsOpen())
+			{
+				int previousHeap = core::SetCurrentHeap(GetHeapId(1));
+				StreamDataReader* dataReader = new StreamDataReader(stream, (const char*)reader);
+				dataReader->AddRef();
+				BinReader* binReader = new BinReader(dataReader);
+				binReader->AddRef();
+				core::SetCurrentHeap(previousHeap);
+				chunk = new Chunk();
+				chunk->Slot13(&gChunkKey, 0, binReader, -1);
+				chunk->AddRef();
+				binReader->Release();
+				dataReader->Release();
+				*name = chunk->GetName();
+			}
+			reader->ReleaseStream(stream);
+			*object = chunk;
+			return;
+		}
+		*object = 0;
+	}
+}
+#endif

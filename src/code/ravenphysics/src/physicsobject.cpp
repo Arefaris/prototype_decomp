@@ -912,6 +912,8 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x1065F880
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PhysicsObject::Print()
 	{
 		math::Vector* bounds = &this->bounds.boundsMin;
@@ -922,6 +924,7 @@ namespace ravenphysics
 			objects[i]->Print();
 		}
 	}
+#endif
 }
 
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the

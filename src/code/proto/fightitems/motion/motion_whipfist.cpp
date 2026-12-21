@@ -2111,6 +2111,208 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x1013AB50
+			// NONMATCHING: Ghidra decompilation of the pull step helper, typed by hand (not assembled yet). It is the
+			// static step called by Slot5 (begin, 0x1013B220) and Slot7 (update, 0x1013B4C0): owner/target transforms,
+			// target velocity lead (0x10064A80/0x107E0850), parabolic arc, speed overshoot cap, per-update acceleration
+			// cap (max(acceleration, 0.1)) and the facing turn toward the un-led goal.
+#ifdef NONMATCHING
+			void WhipFistPullParentToTargetStep(WhipFistPullParentToTargetAction* action, float dt, engine::GameObject* owner, engine::GameObject* target, math::Vector* velocityOut, math::Vector* facingOut)
+			{
+				WhipFistPullParentToTargetTrack* track = action->link.Get();
+				math::Vector targetPoint;
+				target->transform->value.GetTranslation(targetPoint);
+				math::Vector ownerPoint;
+				owner->transform->value.GetTranslation(ownerPoint);
+				math::Vector goal;
+				target->transform->value.Transform(track->goalOffsetFromTarget, goal);
+				math::Vector direction;
+				direction.Sub(goal, ownerPoint);
+				math::Vector unit = direction;
+				float distance = unit.Normalize();
+				float speed = track->velocity;
+				if (speed < 1e-5f)
+				{
+					speed = 1e-5f;
+				}
+				float lead = distance / speed;
+				engine::PhysicsGetLinearVelocityMessage velocityQuery;
+				target->PostMessage(&velocityQuery);
+				math::Vector led;
+				led.x = direction.x + velocityQuery.velocity.x * lead;
+				led.y = direction.y + velocityQuery.velocity.y * lead;
+				led.z = direction.z + velocityQuery.velocity.z * lead;
+				float horizontal = std::sqrt(led.x * led.x + led.z * led.z) - track->parabolicOffset;
+				if (horizontal <= 0.0f)
+				{
+					horizontal = 0.0f;
+				}
+				led.y = horizontal * track->parabolicConstant + led.y;
+				math::Vector dir = led;
+				float ledLength = dir.Normalize();
+				if (1e-5f < dt && ledLength < speed * dt)
+				{
+					speed = ledLength / dt;
+				}
+				math::Vector wanted(dir.x * speed, dir.y * speed, dir.z * speed);
+				float maxAcceleration = track->acceleration;
+				if (0.1f > maxAcceleration)
+				{
+					maxAcceleration = 0.1f;
+				}
+				math::Vector delta(wanted.x - action->unknown34, wanted.y - action->unknown38, wanted.z - action->unknown3C);
+				float deltaSq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
+				if (deltaSq <= maxAcceleration * maxAcceleration)
+				{
+					velocityOut->x = wanted.x;
+					velocityOut->y = wanted.y;
+					velocityOut->z = wanted.z;
+				}
+				else
+				{
+					float scale = maxAcceleration / std::sqrt(deltaSq);
+					velocityOut->x = delta.x * scale + action->unknown34;
+					velocityOut->y = delta.y * scale + action->unknown38;
+					velocityOut->z = delta.z * scale + action->unknown3C;
+				}
+				// Facing: rotate his current forward (the owner's axis) toward the un-led, un-lifted direction
+				math::Matrix rotation;
+				rotation.RotationFromTo(math::Vector(owner->transform->value.m[2][0] * -1.0f, owner->transform->value.m[2][1] * -1.0f, owner->transform->value.m[2][2] * -1.0f), unit);
+				math::Vector axis;
+				float angle = 0.0f;
+				rotation.ToAxisAngle(axis, angle);
+				float maxTurn = track->faceTargetMaxTurnRate * dt;
+				if (std::fabs(angle) <= maxTurn)
+				{
+					*facingOut = unit;
+				}
+				else
+				{
+					float limited = angle;
+					if (maxTurn < 0.0f)
+					{
+						limited = -maxTurn;
+					}
+					if (limited > maxTurn)
+					{
+						limited = maxTurn;
+					}
+					math::Quaternion q;
+					q.FromAxisAngle(limited, axis);
+					q.Transform(unit, *facingOut);
+					facingOut->Normalize();
+				}
+				action->unknown34 = velocityOut->x;
+				action->unknown38 = velocityOut->y;
+				action->unknown3C = velocityOut->z;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x1013B220
+			// NONMATCHING: begin (Ghidra; not assembled): asks the power (target handle) for its PowerGetTarget, reads his
+			// locomotion velocity as v0 (0x1005EB60), makes the first step and installs the RootDriver
+			// "whipFistPullParentToTarget" with the track's priority and blend times.
+#ifdef NONMATCHING
+			bool WhipFistPullParentToTargetAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				choreo::Puppet* puppet = engine::GetPuppet(object);
+				if (puppet == 0)
+				{
+					return false;
+				}
+				// PowerGetTargetMessage (0x10098DE0): the handle goes to target2C; no target ends the action
+				// AnimationQueryLocomotionStateMessage (0x1005EB60): the current locomotion velocity to unknown34..3C
+				math::Vector velocity;
+				math::Vector facing;
+				WhipFistPullParentToTargetStep(this, value, object, nullptr, &velocity, &facing);
+				WhipFistPullParentToTargetTrack* track = link.Get();
+				driver = new choreo::RootDriver;
+				content::ObjectName driverName("whipFistPullParentToTarget", 1);
+				driver->SetName(driverName);
+				driver->AddRef();
+				choreo::Quaternion inverse;
+				choreo::InverseRotation(&inverse, object->transform->value);
+				driver->mDelta.SetVelocity(velocity, inverse);
+				driver->mDelta.SetDeltaFacing(facing, inverse);
+				puppet->SetDriver(driver, choreo::gMinusOne, track->priority, 1.0f, track->blendInTime, track->blendOutTime, choreo::gMinusOne);
+				return true;
+			}
+#endif
+
+			// FUNCTION: ENGINE 0x1013B4C0
+			// NONMATCHING: update (Ghidra; not assembled): stuck check first (|v0| >= 2 m/s and |real - v0|^2 > 0.49 |v0|^2
+			// starts the clock; past maxStuckTime ends the action), then the step and the driver's local velocity/facing
+#ifdef NONMATCHING
+			bool WhipFistPullParentToTargetAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0 || driver == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* targetObject = nullptr; // the handle at +0x2C resolved
+				if (targetObject == 0)
+				{
+					return false;
+				}
+				choreo::Puppet* puppet = engine::GetPuppet(object);
+				if (puppet == 0)
+				{
+					return false;
+				}
+				math::Vector realVelocity; // PhysicsGetLinearVelocityMessage (0x10064A80 / 0x107E0850)
+				float commandedSq = unknown34 * unknown34 + unknown38 * unknown38 + unknown3C * unknown3C;
+				bool stuck = false;
+				if (commandedSq >= 4.0f)
+				{
+					float dx = unknown34 - realVelocity.x;
+					float dy = unknown38 - realVelocity.y;
+					float dz = unknown3C - realVelocity.z;
+					stuck = dx * dx + dy * dy + dz * dz > 0.49f * commandedSq;
+				}
+				if (stuck)
+				{
+					if (unknown40 >= -1e-5f)
+					{
+						unknown40 = unknown40 + value;
+					}
+					else
+					{
+						unknown40 = 0.0f;
+					}
+					if (unknown40 > link.Get()->maxStuckTime)
+					{
+						return false;
+					}
+				}
+				else
+				{
+					unknown40 = -1.0f;
+				}
+				math::Vector velocity;
+				math::Vector facing;
+				WhipFistPullParentToTargetStep(this, value, object, targetObject, &velocity, &facing);
+				choreo::Quaternion inverse;
+				choreo::InverseRotation(&inverse, object->transform->value);
+				driver->mDelta.SetVelocity(velocity, inverse);
+				driver->mDelta.SetDeltaFacing(facing, inverse);
+				return true;
+			}
+#endif
+
 			// ---- actions end
 			template class fight::PropertyBool<WhipFistExtendBlockedOrNotCondition>;
 			template class fight::ConditionFactoryTemplate<WhipFistExtendBlockedOrNotCondition>;

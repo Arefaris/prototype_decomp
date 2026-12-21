@@ -365,6 +365,29 @@ namespace proto
 				engine::HandleBase unknown2C;  // +0x2C
 			};
 
+			// RTTI: proto::fightitems::motion::FlyingAutoTargetAction (9 vftable slots, 0x44 bytes)
+			class FlyingAutoTargetAction : public fight::Action
+			{
+			public:
+				// 0x1009B320
+				FlyingAutoTargetAction(FlyingAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newReactionRecord);
+				virtual ~FlyingAutoTargetAction();
+
+				// vftable slot 5 (0x1009B430): begin
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10099DE0): end
+				virtual void Slot6();
+				// vftable slot 7 (0x1009B6D0): update
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<FlyingAutoTargetTrack> link;  // +0x1C
+				core::IRefCount* reactionRecord;          // +0x28 (the branch's hit reaction record; receiver at +0x1C of it)
+				engine::GameObjectHandle target;          // +0x2C (the owning character)
+				choreo::RootDriver* driver;               // +0x30
+				engine::GameObjectHandle currentTarget;   // +0x34 (stored target handle)
+				math::Vector stickPoint;                  // +0x38 (his position in the target's frame, stickToTarget)
+			};
+
 			// ---- actions end
 		}
 	}

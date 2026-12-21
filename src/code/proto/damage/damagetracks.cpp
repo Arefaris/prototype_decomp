@@ -375,6 +375,8 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x104FB180
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	fight::Action* CauseDamageTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 	{
 		engine::HandleBase originator;
@@ -397,6 +399,7 @@ namespace proto
 		}
 		return 0;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

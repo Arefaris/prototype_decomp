@@ -2429,9 +2429,12 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10720C60
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	PrimitiveState* SkinState::Unknown3()
 	{
 		SkinState* state = new SkinState(*this);
 		return state;
 	}
+#endif
 }

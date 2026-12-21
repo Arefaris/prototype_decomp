@@ -1218,10 +1218,13 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1061B650
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	dxVertexBuffer* dxDevice::NewUnsupportedVertexBuffer(const VertexBufferDescription* description)
 	{
 		return 0;
 	}
+#endif
 }
 
 namespace container

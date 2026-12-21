@@ -809,13 +809,18 @@ namespace ravenphysics
 	}
 
 	// FUNCTION: ENGINE 0x1066F100
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	PhysicsObjectFactory::ObjectDescription* PhysicsObjectFactory::AddObject()
 	{
 		objects.PushBack(ObjectDescription());
 		return objects.end - 1;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x1066DFB0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PhysicsObjectFactory::ObjectDescription::ReserveVolumes(int count)
 	{
 		if (count != 0)
@@ -836,8 +841,11 @@ namespace ravenphysics
 		volumes.end = 0;
 		volumes.capacity = 0;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x1066E230
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void PhysicsObjectFactory::ReserveObjects(int count)
 	{
 		if (count != 0)
@@ -858,6 +866,7 @@ namespace ravenphysics
 		objects.end = 0;
 		objects.capacity = 0;
 	}
+#endif
 }
 
 namespace container

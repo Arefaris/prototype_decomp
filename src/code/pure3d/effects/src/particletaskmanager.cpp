@@ -225,10 +225,13 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1073BBD0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void ParticleTaskManager::AddEntry(ParticleEntry* entry)
 	{
 		ParticleManager* manager = GetParticleManager();
 		int index = manager->FindEntry(entry->name);
 		tasks[index].Setup(this, entry, index);
 	}
+#endif
 }

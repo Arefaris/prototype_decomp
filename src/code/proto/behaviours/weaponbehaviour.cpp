@@ -529,9 +529,12 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x104647B0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void WeaponBehaviour::Slot11(int a)
 	{
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

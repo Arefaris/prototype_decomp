@@ -110,11 +110,14 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x10567670
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void MidgroundTextureManager::ReleaseScript()
 	{
 		engine::LuaScriptManager* manager = engine::GetScriptManager();
 		manager->Unregister(this);
 	}
+#endif
 }
 
 // FUNCTION: ENGINE 0x10567920

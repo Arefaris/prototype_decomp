@@ -1735,6 +1735,8 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x104454E0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void VehicleBehaviourAmbient::OnActiveChanged(bool active)
 	{
 		VehicleBehaviour::OnActiveChanged(active);
@@ -1744,20 +1746,29 @@ namespace proto
 			sequencer.Reset();
 		}
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10442200
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool VehicleBehaviourAmbient::Unknown10442200()
 	{
 		return unknown74->IsCrossing();
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x104455B0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool VehicleBehaviourAmbient::Slot8()
 	{
 		return unknown9C;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10445790
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void VehicleBehaviourAmbient::Unknown10445790()
 	{
 		if (mode == 3)
@@ -1768,8 +1779,11 @@ namespace proto
 		}
 		unknownD9 = false;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10446A30
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float VehicleBehaviourAmbient::Unknown10446A30(float angle)
 	{
 		if (fabs(speed) < 0.1f)
@@ -1778,14 +1792,20 @@ namespace proto
 		}
 		return (unknownD0 / speed) * angle;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10445340
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void VehicleBehaviourAmbient::Slot1()
 	{
 		VehicleBehaviour::Slot1();
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10445A90
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool VehicleBehaviourAmbient::Unknown10445A90(float dt)
 	{
 		if (unknownA8 > 0.0f)
@@ -1824,16 +1844,22 @@ namespace proto
 		}
 		return false;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x104455C0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool VehicleBehaviourAmbient::IsBlocking()
 	{
 		if (unknownA4 != 2)
 			return false;
 		return mode;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x10431520
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	float VehicleBehaviourAmbient::Unknown10431520(engine::GameObjectHandle* handle, int lanes)
 	{
 		engine::GameObject* object = handle->Get();
@@ -1850,6 +1876,7 @@ namespace proto
 		}
 		return -1.0f;
 	}
+#endif
 }
 
 namespace proto

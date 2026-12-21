@@ -87,13 +87,18 @@ namespace content
 	}
 
 	// FUNCTION: ENGINE 0x10606A10
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	MemberList* MetaObjectTemplate::GetMembers()
 	{
 		static MemberList sMembers;
 		return &sMembers;
 	}
+#endif
 
 	// FUNCTION: ENGINE 0x106069D0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	ClassInfo* MetaObjectTemplate::GetClassInfo()
 	{
 		static ClassInfo sInfo;
@@ -102,6 +107,7 @@ namespace content
 		sInfo.code = "";
 		return &sInfo;
 	}
+#endif
 }
 
 // Kept copies (compiler-generated functions of this unit):

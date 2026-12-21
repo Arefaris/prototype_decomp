@@ -438,8 +438,11 @@ namespace audio
 #endif
 
 	// FUNCTION: ENGINE 0x10AC2130
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	char* XAudio2RendererDriver::GetDriverKey()
 	{
 		return &unknownStatic;
 	}
+#endif
 }

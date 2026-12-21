@@ -215,6 +215,129 @@ namespace choreo
 		return found;
 	}
 
+#ifdef NONMATCHING
+	// FUNCTION: ENGINE 0x10952ED0
+	// NONMATCHING: low objcmp match; left to the engine
+	int SampleChannels::GetRootRotation(pure3d::FrameTime to, pure3d::FrameTime from, bool forward, math::Quaternion* out)
+	{
+		if (mRotations[0] == 0)
+		{
+			out->x = 0.0f;
+			out->y = 0.0f;
+			out->z = 0.0f;
+			out->w = 1.0f;
+			return 0;
+		}
+		if (forward)
+		{
+			GetRotation(0)->mKeys.GetDelta(to, from, out);
+			return 1;
+		}
+		GetRotation(0)->mKeys.GetDelta(from, to, out);
+		out->x = -out->x;
+		out->y = -out->y;
+		out->z = -out->z;
+		return 1;
+	}
+
+	// FUNCTION: ENGINE 0x10952F90
+	// NONMATCHING: low objcmp match; left to the engine
+	bool SampleChannels::GetRootTranslation(pure3d::FrameTime to, pure3d::FrameTime from, bool forward, math::Vector* out)
+	{
+		bool found = false;
+		math::Vector delta;
+		delta.Set(0.0f, 0.0f, 0.0f);
+		if (mTranslations[0] != 0)
+		{
+			if (forward)
+				GetTranslation(0)->mKeys.GetDelta(to, from, &delta);
+			else
+			{
+				GetTranslation(0)->mKeys.GetDelta(from, to, &delta);
+				delta.x = -delta.x;
+				delta.y = -delta.y;
+				delta.z = -delta.z;
+			}
+			found = true;
+		}
+		if (mRotations[0] != 0)
+		{
+			math::Quaternion invRoot;
+			GetRotation(0)->mKeys.Evaluate(to, &invRoot);
+			invRoot.x = -invRoot.x;
+			invRoot.y = -invRoot.y;
+			invRoot.z = -invRoot.z;
+			invRoot.Transform(delta, *out);
+			return found;
+		}
+		*out = delta;
+		return found;
+	}
+
+	// FUNCTION: ENGINE 0x10954E00
+	// NONMATCHING: low objcmp match; left to the engine
+	void SampleChannels::BlendValue(pure3d::FrameTime time, float* value, float weight)
+	{
+		if (mUnknown920 != 0)
+		{
+			pure3d::Float2Channel* channel = reinterpret_cast<pure3d::Float2Channel*>(mUnknown920);
+			pure3d::ChannelKeys<pure3d::Float2> keys;
+			keys.Set(channel->mode, channel->count, channel->frames, channel->values);
+			pure3d::Float2 sampled;
+			keys.Evaluate(time, &sampled);
+			value[0] = (sampled.x - value[0]) * weight + value[0];
+			value[1] = (sampled.y - value[1]) * weight + value[1];
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10954C20
+	// NONMATCHING: low objcmp match; left to the engine
+	void SampleChannels::BlendMatrices(math::Matrix* matrices, const pure3d::JointMask* mask,
+		const pure3d::SkeletonData* skeleton, pure3d::FrameTime time, float weight)
+	{
+		for (unsigned int part = 0; part < skeleton->mLimbCount; part++)
+		{
+			const unsigned int joint = skeleton->mLimbs[part].joints[0];
+			if (mask != 0 && (mask->words[joint >> 5] & (1 << (joint & 31))) == 0)
+			{
+				continue;
+			}
+			math::Vector restTranslation(skeleton->mLimbTranslations[part].x, skeleton->mLimbTranslations[part].y,
+				skeleton->mLimbTranslations[part].z);
+			math::Vector translation;
+			if (mRootTranslations[part] == 0)
+			{
+				translation = restTranslation;
+			}
+			else
+			{
+				GetRootTranslation(part)->mKeys.Evaluate(time, &translation);
+			}
+			math::Matrix& matrix = matrices[part];
+			math::Vector current(matrix.m[3][0], matrix.m[3][1], matrix.m[3][2]);
+			math::Vector position;
+			position.x = (translation.x - current.x) * weight + current.x;
+			position.y = (translation.y - current.y) * weight + current.y;
+			position.z = (translation.z - current.z) * weight + current.z;
+			matrix.SetTranslation(position);
+			math::Quaternion rotation;
+			if (mRootRotations[part] == 0)
+			{
+				rotation = skeleton->mLimbRotations[part];
+			}
+			else
+			{
+				GetRootRotation(part)->mKeys.Evaluate(time, &rotation);
+			}
+			math::Quaternion currentRotation;
+			currentRotation.FromMatrix(matrix);
+			currentRotation.Slerp(currentRotation, rotation, weight);
+			matrix.FromQuaternion(currentRotation);
+			matrix.Orthonormalize();
+		}
+	}
+#endif
+
 	// FUNCTION: ENGINE 0x109554C0
 	void AnimationClip::BlendValue(float time, float* value, float weight)
 	{

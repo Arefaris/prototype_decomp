@@ -686,6 +686,8 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x102A8880
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	void AutoTargetingBehaviour::OnMessage7(engine::Message* message)
 	{
 		TargetClassPriority result;
@@ -699,6 +701,7 @@ namespace proto
 		*(unsigned int*)((char*)message + 0x1c) = result.targetPriority;
 		*(float*)((char*)message + 0x24) = result.maxLockOnTargetableDistance;
 	}
+#endif
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

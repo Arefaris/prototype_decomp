@@ -866,14 +866,20 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x10777590
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 		float BlendEntry::GetFrame()
 		{
 			return frame;
 		}
+#endif
 
 	// FUNCTION: ENGINE 0x10777AE0
+	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
+#ifdef NONMATCHING
 	bool BlendFrameController::GetUnknown108()
 	{
 		return unknown108;
 	}
+#endif
 }
