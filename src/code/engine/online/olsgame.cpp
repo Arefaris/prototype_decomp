@@ -185,9 +185,32 @@ namespace engine
 OLSGame::~OLSGame()
 {}
 
+// FUNCTION: ENGINE 0x10888960
+OLSGameSystemLink::OLSGameSystemLink(int newState) : OLSGame(newState)
+{
+	unknown24 = 0;
+}
+
 // FUNCTION: ENGINE 0x10888990
 OLSGameSystemLink::~OLSGameSystemLink()
 {
+}
+
+// FUNCTION: ENGINE 0x108889B0
+void OLSGameSystemLink::Slot11(bool a)
+{
+	RequestState(a);
+	unknown24 = 1;
+}
+
+// FUNCTION: ENGINE 0x108889D0
+void OLSGameSystemLink::OnFinished(int state, bool aborted)
+{
+	if (!aborted)
+	{
+		unknown24 = 0;
+	}
+	OLSGame::OnFinished(state, aborted);
 }
 
 // FUNCTION: ENGINE 0x10888A20

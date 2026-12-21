@@ -74,7 +74,7 @@ namespace engine
 		virtual void Slot7();
 		virtual void Slot8();
 		virtual void Slot9();
-		virtual void Slot11(int a);
+		virtual void Slot11(bool a);
 		// The state request callback's slot (0x108889D0)
 		virtual void OnFinished(int state, bool aborted);
 
