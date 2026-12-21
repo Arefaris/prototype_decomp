@@ -74,6 +74,26 @@ namespace pure3d
 		return count;
 	}
 
+	// FUNCTION: ENGINE 0x107565C0
+	int LightingScene::CollectUnboundedLights(LightList* out)
+	{
+		int count = 0;
+		for (Light** i = unbounded.begin; i != unbounded.end; i++)
+		{
+			Light* light = *i;
+			if (light->GetUnknown158())
+			{
+				if (out->end == out->capacity)
+				{
+					return out->end - out->begin;
+				}
+				out->PushBack(light);
+				count++;
+			}
+		}
+		return count;
+	}
+
 	int LightingScene::GetUnboundedCount()
 	{
 		return unbounded.Size();
