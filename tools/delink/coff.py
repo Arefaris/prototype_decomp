@@ -82,37 +82,52 @@ class CoffWriter:
 		blobs = []
 		offset = headerSize
 		layout = []
+		packReloc = struct.Struct("<IIH").pack_into
+		packSym = struct.Struct("<IhHBB").pack_into
+		packU32x2 = struct.Struct("<II").pack_into
 		for section in self.sections:
-			raw = bytes(section.data)
+			raw = section.data
 			relocs = sorted(section.relocations)
 			count = len(relocs)
 			flags = section.flags
-			relocBytes = bytearray()
-			if count > 0xFFFF:
+			overflow = 1 if count > 0xFFFF else 0
+			if overflow:
 				flags |= IMAGE_SCN_LNK_NRELOC_OVFL
-				relocBytes += struct.pack("<IIH", count + 1, 0, 0)
+			relocBytes = bytearray((count + overflow) * 10)
+			pos = 0
+			if overflow:
+				packReloc(relocBytes, 0, count + 1, 0, 0)
+				pos = 10
 			for at, symbol, kind in relocs:
-				relocBytes += struct.pack("<IIH", at, symbol, kind)
+				packReloc(relocBytes, pos, at, symbol, kind)
+				pos += 10
 			rawOffset = offset
 			relocOffset = rawOffset + len(raw) if relocs else 0
 			offset += len(raw) + len(relocBytes)
 			layout.append((section, rawOffset, relocOffset, min(count, 0xFFFF), flags, len(raw)))
-			blobs += [raw, bytes(relocBytes)]
+			blobs.append(raw)
+			blobs.append(relocBytes)
 		symtabOffset = offset
 		strings = bytearray(4)
-		symbolBytes = bytearray()
+		totalRecords = sum(1 + (1 if aux else 0) for _, _, _, _, _, aux in self.symbols)
+		symbolBytes = bytearray(totalRecords * 18)
+		pos = 0
 		for name, value, number, symType, storage, aux in self.symbols:
 			encoded = name.encode("latin-1")
 			if len(encoded) <= 8:
-				nameField = encoded.ljust(8, b"\0")
+				symbolBytes[pos:pos + len(encoded)] = encoded
 			else:
-				nameField = struct.pack("<II", 0, len(strings))
+				packU32x2(symbolBytes, pos, 0, len(strings))
 				strings += encoded + b"\0"
 			if aux:
 				section = self.sections[number - 1]
 				count = len(section.relocations)
-				aux = struct.pack("<IHHIHB", len(section.data), min(count, 0xFFFF), 0, 0, 0, section.selection).ljust(18, b"\0")
-			symbolBytes += nameField + struct.pack("<IhHBB", value, number, symType, storage, len(aux) // 18) + aux
+				packSym(symbolBytes, pos + 8, value, number, symType, storage, 1)
+				struct.pack_into("<IHHIHB", symbolBytes, pos + 18, len(section.data), min(count, 0xFFFF), 0, 0, 0, section.selection)
+				pos += 36
+			else:
+				packSym(symbolBytes, pos + 8, value, number, symType, storage, 0)
+				pos += 18
 		struct.pack_into("<I", strings, 0, len(strings))
 		numberOfSymbols = len(symbolBytes) // 18
 		with open(path, "wb") as f:

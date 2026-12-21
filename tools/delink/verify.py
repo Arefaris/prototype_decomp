@@ -16,7 +16,11 @@ import sys
 
 import pefile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import relink  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+MAP_LINE_RE = re.compile(r"\s*[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s")
 
 
 def imports(pe):
@@ -48,12 +52,57 @@ def classify(value, secs, slots, imageSecs):
 	return ("absolute", value)
 
 
+def loadPe(path):
+	pe = pefile.PE(str(path), fast_load=True)
+	pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+	return pe
+
+
+def diffMaskedBytes(a, b, maskedSites, limit=10):
+	"""Compare bytes a and b ignoring 4-byte spans starting at each offset in maskedSites.
+	Returns (totalDiffs, firstDiffs) where firstDiffs has up to `limit` (offset, byteA, byteB) tuples."""
+	ba = bytearray(a)
+	bb = bytearray(b)
+	size = len(ba)
+	zeros = b"\x00\x00\x00\x00"
+	for at in maskedSites:
+		if at + 4 <= size:
+			ba[at:at + 4] = zeros
+			bb[at:at + 4] = zeros
+		elif at < size:
+			n = size - at
+			ba[at:size] = bytes(n)
+			bb[at:size] = bytes(n)
+	if ba == bb:
+		return 0, []
+	total = 0
+	first = []
+	for start in range(0, size, 4096):
+		end = start + 4096
+		ca = ba[start:end]
+		cb = bb[start:end]
+		if ca == cb:
+			continue
+		for k in range(len(ca)):
+			if ca[k] != cb[k]:
+				total += 1
+				if len(first) < limit:
+					first.append((start + k, ca[k], cb[k]))
+	return total, first
+
+
 def mapAddresses(path):
 	"""Public symbol -> address from a link.exe /MAP file ("Publics by Value" lines)."""
 	addresses = {}
 	if path.exists():
+		inPublics = False
+		match = MAP_LINE_RE.match
 		for line in path.read_text(encoding="latin-1").splitlines():
-			m = re.match(r"\s*[0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s", line)
+			if not inPublics:
+				if "Publics by Value" in line:
+					inPublics = True
+				continue
+			m = match(line)
 			if m:
 				addresses[m.group(1)] = int(m.group(2), 16)
 	return addresses
@@ -65,18 +114,14 @@ def main():
 	parser.add_argument("--version", default="PROTOPC_2025")
 	parser.add_argument("--stamp", help="file to touch when the DLL verifies (for ninja)")
 	args = parser.parse_args()
-	ours = pefile.PE(args.dll or str(ROOT / "build" / args.version / "relink" / "prototypeenginef.dll"))
-	orig = pefile.PE(str(ROOT / "orig" / args.version / "prototypeenginef.dll"))
+	ours = loadPe(args.dll or str(ROOT / "build" / args.version / "relink" / "prototypeenginef.dll"))
+	orig = loadPe(str(ROOT / "orig" / args.version / "prototypeenginef.dll"))
 	origSecs, ourSecs = sections(orig), sections(ours)
 	origSlots, ourSlots = imports(orig), imports(ours)
 	origImage, ourImage = orig.get_memory_mapped_image(), ours.get_memory_mapped_image()
 	base = orig.OPTIONAL_HEADER.ImageBase
 	ok = True
-	sites = set()
-	for block in orig.DIRECTORY_ENTRY_BASERELOC:
-		for e in block.entries:
-			if e.type == 3:
-				sites.add(e.rva)
+	sites = relink.readBaseRelocRvas(orig)
 	imageSecs = {name: origSecs[name] for name in (".text", ".rdata", ".data")}
 	if ".o" not in ourSecs or ourSecs[".o"][0] != origSecs[".text"][0]:
 		sys.exit(f"the image section .o is not at 0x{origSecs['.text'][0]:08X}: {ourSecs.get('.o')}")
@@ -95,33 +140,35 @@ def main():
 	# References inside a replaced data object (relink.py: "offset"): the original's pointed at the member of its own
 	# object, ours must point at the same member of our copy
 	interior = {r["site"] - base: (r["symbol"], r["offset"]) for r in report["redirects"] if r.get("offset")}
+	unpackI32 = struct.Struct("<i").unpack_from
+	unpackU32 = struct.Struct("<I").unpack_from
+	replacedMap = report["replaced"]
 	badRedirects = 0
 	for name in (".text", ".rdata", ".data"):
 		start, size = origSecs[name]
 		rva = start - base
 		a = origImage[rva:rva + size]
 		b = ourImage[rva:rva + size]
-		masked = bytearray(len(a))
+		maskedSites = []
+		appendMask = maskedSites.append
 		badRelocs = 0
 		for siteRva, symbol in rel32.items():
 			at = siteRva - rva
 			if 0 <= at < size:
-				for k in range(4):
-					masked[at + k] = 1
-				destination = (base + siteRva + 4 + struct.unpack_from("<i", b, at)[0]) & 0xFFFFFFFF
+				appendMask(at)
+				destination = (base + siteRva + 4 + unpackI32(b, at)[0]) & 0xFFFFFFFF
 				if destination != mapped[symbol]:
 					badRedirects += 1
 					print(f"  rel32 at 0x{base + siteRva:08X} goes to 0x{destination:08X}, not {symbol}")
 		for site in sites:
 			at = site - rva
 			if 0 <= at < size:
-				for k in range(4):
-					masked[at + k] = 1
-				va = struct.unpack_from("<I", a, at)[0]
-				vb = struct.unpack_from("<I", b, at)[0]
+				appendMask(at)
+				va = unpackU32(a, at)[0]
+				vb = unpackU32(b, at)[0]
 				if site in interior:
 					symbol, offset = interior[site]
-					ca = ("replaced", symbol, offset) if va == report["replaced"][symbol] + offset else ("?", va)
+					ca = ("replaced", symbol, offset) if va == replacedMap[symbol] + offset else ("?", va)
 					cb = ("replaced", symbol, offset) if vb == mapped[symbol] + offset else ("?", vb)
 				else:
 					ca = ("replaced", min(origReplaced[va])) if va in origReplaced else classify(va, origSecs, origSlots, imageSecs)
@@ -132,11 +179,11 @@ def main():
 					badRelocs += 1
 					if badRelocs <= 10:
 						print(f"  {name} reloc at 0x{site + base:08X}: {ca} -> {cb}")
-		diffs = [k for k in range(size) if not masked[k] and a[k] != b[k]]
-		print(f"{name}: {size} bytes, {len(diffs)} differing bytes outside relocations, {badRelocs} relocations pointing elsewhere")
-		for k in diffs[:10]:
-			print(f"  0x{start + k:08X}: {a[k]:02X} -> {b[k]:02X}")
-		ok = ok and not diffs and not badRelocs
+		diffCount, firstDiffs = diffMaskedBytes(a, b, maskedSites)
+		print(f"{name}: {size} bytes, {diffCount} differing bytes outside relocations, {badRelocs} relocations pointing elsewhere")
+		for k, byteA, byteB in firstDiffs:
+			print(f"  0x{start + k:08X}: {byteA:02X} -> {byteB:02X}")
+		ok = ok and diffCount == 0 and not badRelocs
 	ok = ok and not badRedirects
 	print(f"{len(report['replaced'])} replaced functions, {len(report['redirects'])} references redirected to them")
 	print("IDENTICAL (modulo relocation targets and replaced functions)" if ok else "DIFFERENT")

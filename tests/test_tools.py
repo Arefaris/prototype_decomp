@@ -30,6 +30,7 @@ import objcmp  # noqa: E402
 import reloccheck  # noqa: E402
 import relink  # noqa: E402
 import simindex  # noqa: E402
+import verify  # noqa: E402
 import worklist  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "re"))
@@ -293,6 +294,120 @@ class RelinkEquivalentTest(unittest.TestCase):
 		source = (ROOT / "tools" / "delink" / "relink.py").read_text(encoding="utf-8")
 		self.assertNotIn("--with-equivalent", source)
 		self.assertNotIn("--include-equivalent", source)
+
+
+class RelinkFastPathsTest(unittest.TestCase):
+	def testFindInteriorMatchesLinearScanDisjointAndOverlapping(self):
+		def naive(value, interiors):
+			for start, end, name in interiors:
+				if start < value < end:
+					return name, value - start
+			return None, None
+
+		# Empty
+		starts, maxEnd = relink.buildInteriorIndex([])
+		self.assertEqual(relink.findInterior(0x100, [], starts, maxEnd), (None, None))
+
+		# Disjoint + overlapping + nested + identical starts
+		interiors = sorted([
+			(0x1000, 0x1010, "a"),
+			(0x1010, 0x1020, "b"),
+			(0x2000, 0x2050, "outer"),
+			(0x2010, 0x2020, "inner_short"),
+			(0x2010, 0x2040, "inner_long"),
+			(0x2025, 0x2030, "deep"),
+			(0x3000, 0x3008, "tail"),
+		])
+		starts, maxEnd = relink.buildInteriorIndex(interiors)
+		probes = [
+			0x0FFF, 0x1000, 0x1001, 0x100F, 0x1010, 0x1011, 0x101F, 0x1020,
+			0x1FFF, 0x2000, 0x2001, 0x2010, 0x2011, 0x201F, 0x2020, 0x2025,
+			0x2026, 0x2030, 0x203F, 0x2040, 0x204F, 0x2050,
+			0x2FFF, 0x3000, 0x3007, 0x3008, 0x9000,
+		]
+		for value in probes:
+			self.assertEqual(
+				relink.findInterior(value, interiors, starts, maxEnd),
+				naive(value, interiors),
+				msg=f"mismatch for value=0x{value:X}",
+			)
+
+	def testReadBaseRelocRvasParsesHighlowBlocks(self):
+		class FakeDir:
+			def __init__(self, rva, size):
+				self.VirtualAddress = rva
+				self.Size = size
+
+		class FakeOpt:
+			def __init__(self, dirs):
+				self.DATA_DIRECTORY = dirs
+
+		class FakePe:
+			def __init__(self, data, rva=0x5000):
+				self._data = data
+				dirs = [FakeDir(0, 0)] * 16
+				dirs[relink.pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_BASERELOC"]] = FakeDir(rva, len(data))
+				self.OPTIONAL_HEADER = FakeOpt(dirs)
+
+			def get_data(self, rva, size):
+				return self._data[:size]
+
+		# Empty table
+		self.assertEqual(relink.readBaseRelocRvas(FakePe(b"", rva=0)), [])
+
+		# Block 1: page 0x1000, entries: HIGHLOW +0x04, ABSOLUTE +0x00, DIR64(type 10) +0x08, HIGHLOW +0x20
+		entries1 = struct.pack("<HHHH", (3 << 12) | 0x04, (0 << 12) | 0x00, (10 << 12) | 0x08, (3 << 12) | 0x20)
+		block1 = struct.pack("<II", 0x1000, 8 + len(entries1)) + entries1
+		# Block 2: page 0x2000, entries: HIGHLOW +0xABC, ABSOLUTE padding +0x00
+		entries2 = struct.pack("<HH", (3 << 12) | 0xABC, 0)
+		block2 = struct.pack("<II", 0x2000, 8 + len(entries2)) + entries2
+		# Sentinel zero block terminator
+		sentinel = struct.pack("<II", 0, 0)
+
+		rvas = relink.readBaseRelocRvas(FakePe(block1 + block2 + sentinel))
+		self.assertEqual(rvas, [0x1004, 0x1020, 0x2ABC])
+
+	def testVerifyDiffMaskedBytes(self):
+		a = bytearray(range(256)) * 40  # 10240 bytes (> 2 chunks of 4096)
+		b = bytearray(a)
+
+		# Exact match
+		self.assertEqual(verify.diffMaskedBytes(a, b, []), (0, []))
+
+		# Diff inside masked 4-byte span is ignored
+		b[10:14] = b"\xFF\xEE\xDD\xCC"
+		self.assertEqual(verify.diffMaskedBytes(a, b, [10]), (0, []))
+
+		# Diff outside masked span is detected across chunk boundary
+		b[5000] ^= 0xFF
+		b[9000] ^= 0x01
+		count, first = verify.diffMaskedBytes(a, b, [10])
+		self.assertEqual(count, 2)
+		self.assertEqual(first, [(5000, a[5000], b[5000]), (9000, a[9000], b[9000])])
+
+		# Truncates firstDiffs to limit while counting all diffs
+		c = bytearray(a)
+		for idx in range(15):
+			c[100 + idx * 10] ^= 0x55
+		count, first = verify.diffMaskedBytes(a, c, [], limit=10)
+		self.assertEqual(count, 15)
+		self.assertEqual(len(first), 10)
+		self.assertEqual(first[0][0], 100)
+
+	def testVerifyMapAddressesSkipsHeaderBeforePublicsByValue(self):
+		mapText = (
+			" prototypeenginef\n"
+			" 0001:00000000 00000010 ?ShouldIgnore@@YAXXZ 10001000 f\n"
+			"\n"
+			"  Address         Publics by Value              Rva+Base       Lib:Object\n"
+			"\n"
+			" 0001:00000000       ?Kept@@YAXXZ              10001000 f   a.obj\n"
+		)
+		with tempfile.TemporaryDirectory() as td:
+			p = pathlib.Path(td) / "test.map"
+			p.write_text(mapText, encoding="latin-1")
+			addrs = verify.mapAddresses(p)
+		self.assertEqual(addrs, {"?Kept@@YAXXZ": 0x10001000})
 
 
 class AutoKeptTest(unittest.TestCase):
