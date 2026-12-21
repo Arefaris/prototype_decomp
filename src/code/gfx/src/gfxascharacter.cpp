@@ -137,6 +137,24 @@ void GFxASCharacter::CallCallback()
 	}
 }
 
+// FUNCTION: ENGINE 0x109B8D30
+bool GFxASCharacter::Object10(GASEnvironment* environment, void* name, void* value)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x109B8D40
+bool GFxASCharacter::Object28(void* argument0, void* argument1, void* argument2, void* argument3)
+{
+	return Object0C((GASStringContext*)Unknown5C(), argument1, argument2, argument3);
+}
+
+// FUNCTION: ENGINE 0x109B8D70
+bool GFxASCharacter::Object2C(GASStringContext* context, void* name, void* value)
+{
+	return Object10((GASEnvironment*)Unknown5C(), name, value);
+}
+
 // FUNCTION: ENGINE 0x109B8D20
 int GFxASCharacter::UnknownEC() const
 {
@@ -144,7 +162,7 @@ int GFxASCharacter::UnknownEC() const
 }
 
 // FUNCTION: ENGINE 0x109B8DA0
-int GFxASCharacter::Unknown94() const
+int GFxASCharacter::GetObjectType() const
 {
 	return 1;
 }
@@ -168,7 +186,7 @@ int GFxASCharacter::Unknown100() const
 }
 
 // FUNCTION: ENGINE 0x109B8DE0
-bool GFxASCharacter::Unknown104(int argument0, int argument1, int argument2)
+bool GFxASCharacter::Unknown104(const char* label, unsigned int* frame, bool translateNumbers)
 {
 	return false;
 }

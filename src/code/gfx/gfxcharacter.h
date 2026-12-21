@@ -28,13 +28,15 @@ public:
 	// 0x109F00B0
 	void Unknown9F00B0(GFxCharacter* character);
 	// 0x109E7230
-	void* Unknown9E7230();
+	GFxASCharacter* Unknown9E7230(int level);
 
 	unsigned char unknown000[0xE4];
 	bool mUnknownE4;            // 0xE4
 	unsigned char unknownE5[0xE8 - 0xE5];
 	bool mUnknownE8;            // 0xE8
-	unsigned char unknownE9[0x9D4 - 0xE9];
+	unsigned char unknownE9[0x9CA - 0xE9];
+	bool mUnknown9CA;           // 0x9CA
+	unsigned char unknown9CB[0x9D4 - 0x9CB];
 	LogPtr mLog;                // 0x9D4
 };
 
@@ -118,7 +120,7 @@ public:
 	// slots 18 - 21: what the parent answers
 	virtual void* Unknown48() const;
 	virtual void* Unknown4C() const;
-	virtual void Unknown50() const;
+	virtual GFxASCharacter* Unknown50(int level) const;
 	virtual GFxCharacter* Unknown54() const;
 	// slot 22
 	virtual GFxASCharacter* Unknown58() const;
@@ -137,7 +139,7 @@ public:
 	virtual bool Unknown88(const GFxEventId& event, int argument);
 	virtual void* Unknown8C() const;
 	virtual bool Unknown90() const;
-	virtual int Unknown94() const;
+	virtual int GetObjectType() const;
 	virtual bool Unknown98() const;
 	virtual void Unknown9C(int argument);
 	virtual unsigned char UnknownA0() const;

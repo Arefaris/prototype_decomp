@@ -47,6 +47,12 @@ void* GFxCharacter::Unknown4C() const
 	return mParent->Unknown4C();
 }
 
+// FUNCTION: ENGINE 0x109B8A60
+GFxASCharacter* GFxCharacter::Unknown50(int level) const
+{
+	return mParent->Unknown50(level);
+}
+
 // FUNCTION: ENGINE 0x109B8A70
 GFxCharacter* GFxCharacter::Unknown54() const
 {
@@ -111,7 +117,7 @@ bool GFxCharacter::Unknown88(const GFxEventId& event, int argument)
 }
 
 // FUNCTION: ENGINE 0x109B8B50
-int GFxCharacter::Unknown94() const
+int GFxCharacter::GetObjectType() const
 {
 	return 1;
 }

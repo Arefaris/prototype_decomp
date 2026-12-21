@@ -59,7 +59,7 @@ public:
 	virtual bool Unknown14();
 	virtual void Unknown1C(int argument);
 	virtual GFxASCharacter* Unknown58() const;
-	virtual int Unknown94() const;
+	virtual int GetObjectType() const;
 	virtual bool Unknown98() const;
 	virtual void Unknown9C(int argument);
 	virtual unsigned char UnknownA0() const;
@@ -89,7 +89,7 @@ public:
 	virtual bool UnknownF8(int argument0, int argument1);
 	virtual bool UnknownFC(int argument0, int argument1);
 	virtual int Unknown100() const;
-	virtual bool Unknown104(int argument0, int argument1, int argument2);
+	virtual bool Unknown104(const char* label, unsigned int* frame, bool translateNumbers);
 	virtual void Unknown108(int argument);
 	virtual void Unknown10C(int argument);
 	virtual bool Unknown110(int argument);
@@ -97,6 +97,24 @@ public:
 	virtual void Unknown118();
 	virtual void Unknown11C();
 	virtual int Unknown120() const;
+
+	virtual void Unknown04();
+	virtual void Unknown18(int argument);
+	virtual void Unknown24(int argument);
+	virtual void Unknown74();
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
+	virtual bool Object14(void* argument0, void* argument1, void* argument2);
+	virtual bool Object18(void* argument0, void* argument1);
+	virtual bool Object1C(void* argument0, void* argument1, void* argument2);
+	virtual bool Object20(void* argument0, void* argument1, void* argument2);
+	virtual bool Object24(void* argument0, void* argument1, void* argument2);
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual bool Object34(void* argument0, void* argument1);
+	virtual bool Object48(void* argument0, void* argument1, void* argument2);
+	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
+	virtual bool Object50(void* argument0, void* argument1);
 
 	// 0x10A0B560
 	void Unknown10A0B560();
