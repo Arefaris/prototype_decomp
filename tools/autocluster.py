@@ -57,6 +57,7 @@ PROBE_RE = re.compile(
 # A mangled name's scope components: "?Name@Class@ns@@QAE..." -> ["Name", "Class", "ns"]
 SCOPE_RE = re.compile(r"^\?{1,2}([A-Za-z0-9_]+(?:@[A-Za-z0-9_]+)*)@@")
 IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+TOP_NAMESPACE_RE = re.compile(r"(?m)^namespace\s+([A-Za-z_][A-Za-z0-9_]*)\s*$")
 SAFE_PATTERNS = ("empty_void", "const_zero", "const_int", "const_float", "vec_size")
 
 
@@ -168,8 +169,17 @@ def namespaceOf(chain, unitText, cache=None):
 	return result
 
 
+def unitNamespaces(unitText):
+	"""The namespaces the unit opens at the top level (the style puts the brace on the next line)."""
+	return sorted({m.group(1) for m in TOP_NAMESPACE_RE.finditer(unitText)})
+
+
 def inferNamespace(address, unitAddrs, namesByAddr, unitText, cache=None, neighbours=3):
-	"""The namespace to put a new function of `address` in, voted by its nearest annotated neighbours in the unit."""
+	"""The namespace to put a new function of `address` in, or None when the unit leaves it ambiguous.
+
+	First vote: the nearest annotated neighbours' own symbols, kept only where the unit opens that chain. When no
+	neighbour names one (their namespace is one the unit only uses, as a template argument), the unit's own single
+	top-level namespace stands in; "" is the answer for a unit that opens none at all (global scope)."""
 	near = sorted(unitAddrs, key=lambda a: abs(a - address))[:neighbours * 2]
 	votes = collections.Counter()
 	for neighbour in near:
@@ -181,9 +191,14 @@ def inferNamespace(address, unitAddrs, namesByAddr, unitText, cache=None, neighb
 			if namespace:
 				votes[namespace] += 1
 				break
-	if not votes:
+	if votes:
+		return max(votes.items(), key=lambda kv: (kv[1], len(kv[0])))[0]
+	opened = unitNamespaces(unitText)
+	if len(opened) == 1:
+		return opened[0]
+	if not opened:
 		return ""
-	return max(votes.items(), key=lambda kv: (kv[1], len(kv[0])))[0]
+	return None
 
 
 def functionBlock(address, retType, body, name, indent=0):
@@ -252,11 +267,19 @@ def annotatedAddresses(root=ROOT):
 	return everywhere, perUnit
 
 
+def readSource(path):
+	"""The source exactly as it is on disk: newline="" keeps the CRLF a unit of ours still has, so a restore is a
+	restore and not a reformatting."""
+	with path.open(encoding="utf-8", newline="") as handle:
+		return handle.read()
+
+
 def writeSource(path, text, attempts=6, delay=0.3):
-	"""Write a source file, retrying: on Windows a scanner can hold a file cl.exe has just read (OSError 22)."""
+	"""Write a source file back unchanged (no newline translation), retrying: on Windows a scanner can hold a file
+	cl.exe has just read (OSError 22)."""
 	for attempt in range(attempts):
 		try:
-			path.write_text(text, encoding="utf-8", newline="\n")
+			path.write_text(text, encoding="utf-8", newline="")
 			return
 		except OSError:
 			if attempt == attempts - 1:
@@ -338,10 +361,8 @@ def processUnit(relUnit, items, ctx, namesByAddr, relocated, tempRoot, apply, ba
 	if not path.exists():
 		result["error"] = "no such source"
 		return result
-	original = path.read_text(encoding="utf-8")
+	original = readSource(path)
 	backup = (backupRoot / relUnit.replace("/", "_")) if backupRoot is not None else None
-	if backup is not None:
-		backup.write_text(original, encoding="utf-8", newline="\n")
 	unitAddrs = [int(m.group(1), 16) for m in ANNOTATION_RE.finditer(original)]
 	objPath = tempRoot / (relUnit.replace("/", "_") + ".obj")
 
@@ -349,8 +370,9 @@ def processUnit(relUnit, items, ctx, namesByAddr, relocated, tempRoot, apply, ba
 	cache = {}
 	for item in sorted(items, key=lambda i: i["address"]):
 		namespace = inferNamespace(item["address"], unitAddrs, namesByAddr, original, cache)
-		if not namespace:
-			result["rejected"].append({**_brief(item), "reason": "no namespace of a neighbour the unit opens"})
+		if namespace is None:
+			result["rejected"].append({**_brief(item), "reason": "the unit opens several namespaces and no"
+				" neighbour names one of them"})
 			continue
 		pending.append({**item, "namespace": namespace, "name": f"Unknown{item['address']:08X}"})
 	if not pending:
@@ -358,6 +380,8 @@ def processUnit(relUnit, items, ctx, namesByAddr, relocated, tempRoot, apply, ba
 		return result
 
 	keep = list(pending)
+	if backup is not None:
+		backup.write_text(original, encoding="utf-8", newline="")
 	try:
 		for attempt in range(2):
 			text = original

@@ -786,8 +786,13 @@ class AutoClusterTest(unittest.TestCase):
 		names = {0x1000: ["?A@om@@YAHXZ"], 0x1010: ["?B@audio@@YAHXZ"], 0x1020: ["?C@audio@@YAHXZ"]}
 		self.assertEqual(autocluster.inferNamespace(0x1018, [0x1000, 0x1010, 0x1020], names, text), "audio")
 		self.assertEqual(autocluster.inferNamespace(0x900, [0x1000], names, text), "om")
-		# A neighbour whose namespace the unit does not open gives no vote
-		self.assertEqual(autocluster.inferNamespace(0x1018, [0x2000], {0x2000: ["?D@mgraph@@YAHXZ"]}, text), "")
+		# A neighbour whose namespace the unit only uses gives no vote: two opened namespaces leave it ambiguous
+		self.assertIsNone(autocluster.inferNamespace(0x1018, [0x2000], {0x2000: ["?D@mgraph@@YAHXZ"]}, text))
+		# With one opened namespace that one stands in, with none the global scope is the answer
+		single = "namespace proto\n{\n\tint A() { return 1; }\n}\n"
+		self.assertEqual(autocluster.inferNamespace(0x1018, [0x2000], {0x2000: ["?D@mgraph@@YAHXZ"]}, single), "proto")
+		self.assertEqual(autocluster.inferNamespace(0x1018, [0x2000], {0x2000: ["?D@mgraph@@YAHXZ"]}, "int A();\n"), "")
+		self.assertEqual(autocluster.unitNamespaces(text), ["audio", "om"])
 
 	def testFunctionBlockIsAllmanAndIndented(self):
 		block = autocluster.functionBlock(0x10AB6580, "int", "{ return 0; }", "Unknown10AB6580", indent=1)
