@@ -23,6 +23,7 @@ namespace core
 
 	struct ITimer : IRefCount
 	{
+		ITimer();
 		virtual void SetCallback(ITimerCallback* callback, void* userData) = 0;
 		virtual void ClearCallback(ITimerCallback* callback) = 0;
 		virtual unsigned int GetPeriod() = 0;
@@ -40,6 +41,7 @@ namespace core
 
 	struct ITimerList : IRefCount
 	{
+		ITimerList();
 		virtual void CreateTimer(ITimer** out, unsigned int period, ITimerCallback* callback, void* userData,
 			bool start, int mode) = 0;
 		// Overloads in reverse vftable order: Update(now) is slot 4, Update() (now = GetMilliseconds()) slot 5
