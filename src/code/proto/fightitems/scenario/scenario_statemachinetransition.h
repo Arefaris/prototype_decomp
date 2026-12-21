@@ -4,6 +4,8 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/scenario/scenariodata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/fightitems/scenario/scenario_statemachinestart.h"
 
 namespace proto
 {
@@ -45,6 +47,27 @@ namespace proto
 			extern fight::Property** gStateMachineTransitionTrackProperties;
 			fight::TrackFactory* CreateStateMachineTransitionTrackFactory(const char* name);
 			void RegisterStateMachineTransitionTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			// RTTI: proto::fightitems::scenario::StateMachineTransitionAction (9 vftable slots, 0x34 bytes)
+			class StateMachineTransitionAction : public fight::Action
+			{
+			public:
+				// 0x101D8140
+				StateMachineTransitionAction(StateMachineTransitionTrack* newTrack, core::IRefCount* newEffect, fight::Track* newListener, core::IRefCount* newOwner);
+				// 0x101D8080
+				virtual ~StateMachineTransitionAction();
+
+				// vftable slot 5 (0x101D8220)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x101D7FC0)
+				virtual void Slot6();
+
+				core::Link<StateMachineTransitionTrack> link;  // +0x1C
+				core::IRefCount* effect;                       // +0x28
+				core::IRefCount* ownerRef;                     // +0x2C
+				core::IRefCount* listenerRef;                  // +0x30
+			};
+
 
 		}
 	}

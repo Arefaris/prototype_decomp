@@ -4,6 +4,19 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/scenario/scenariodata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace engine
+{
+	// 0x101D78D0: the state machine units' copy of AssignRefCounted
+	void AssignRefCountedStateMachineCopy(core::IRefCount** slot, core::IRefCount* value);
+}
+
+namespace core
+{
+	// 0x101D7910: the state machine units' copy of SafeReleaseRef
+	void SafeReleaseRefStateMachineCopy(IRefCount** object);
+}
 
 namespace proto
 {
@@ -55,6 +68,26 @@ namespace proto
 			extern fight::Property** gStateMachineStartTrackProperties;
 			fight::TrackFactory* CreateStateMachineStartTrackFactory(const char* name);
 			void RegisterStateMachineStartTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			// RTTI: proto::fightitems::scenario::StateMachineStartAction (9 vftable slots, 0x30 bytes)
+			class StateMachineStartAction : public fight::Action
+			{
+			public:
+				// 0x101D7A90
+				StateMachineStartAction(StateMachineStartTrack* newTrack, fight::Track* newListener, core::IRefCount* newOwner);
+				// 0x101D79D0
+				virtual ~StateMachineStartAction();
+
+				// vftable slot 5 (0x101D7B60)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x101D78B0)
+				virtual void Slot6();
+
+				core::Link<StateMachineStartTrack> link;  // +0x1C
+				core::IRefCount* ownerRef;                // +0x28
+				core::IRefCount* listenerRef;             // +0x2C
+			};
+
 
 		}
 	}

@@ -4,6 +4,7 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/worlddamagedata.h"
+#include "code/proto/fightitems/motion/motionaction.h"
 
 namespace proto
 {
@@ -228,6 +229,39 @@ namespace proto
 			extern fight::Property** gExplicitWorldConeDamageTrackProperties;
 			fight::TrackFactory* CreateExplicitWorldConeDamageTrackFactory(const char* name);
 			void RegisterExplicitWorldConeDamageTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			// RTTI: proto::fightitems::motion::WorldDamageAction (9 vftable slots, 0x2C bytes)
+			class WorldDamageAction : public fight::Action
+			{
+			public:
+				// 0x10502720
+				WorldDamageAction(WorldDamageTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x10502220
+				virtual ~WorldDamageAction();
+
+				// vftable slot 7 (0x10502860)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<WorldDamageTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+			};
+
+			// RTTI: proto::fightitems::motion::WorldConeDamageAction (9 vftable slots, 0x2C bytes)
+			class WorldConeDamageAction : public fight::Action
+			{
+			public:
+				// 0x10502DA0
+				WorldConeDamageAction(WorldConeDamageTrack* newTrack, engine::GameObjectHandle newTarget);
+				// 0x10502630
+				virtual ~WorldConeDamageAction();
+
+				// vftable slot 7 (0x10502EE0)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<WorldConeDamageTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+			};
+
 
 		}
 	}
