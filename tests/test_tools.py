@@ -15,6 +15,8 @@ sys.path.insert(0, str(ROOT / "tools" / "delink"))
 
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
+import autokept  # noqa: E402
+import autopermute  # noqa: E402
 import coff  # noqa: E402
 import datacheck  # noqa: E402
 import objcmp  # noqa: E402
@@ -281,6 +283,82 @@ class RelinkEquivalentTest(unittest.TestCase):
 		source = (ROOT / "tools" / "delink" / "relink.py").read_text(encoding="utf-8")
 		self.assertNotIn("--with-equivalent", source)
 		self.assertNotIn("--include-equivalent", source)
+
+
+class AutoKeptTest(unittest.TestCase):
+	def testChooseOwnerPrefersClassAndAddressRange(self):
+		unitStats = {
+			"src/code/audio/other.cpp": {
+				"minAddr": 0x105D0000, "maxAddr": 0x105D1000, "medianAddr": 0x105D0500,
+				"stem": "other", "module": "audio", "text": "void foo() {}",
+			},
+			"src/code/music/cell.cpp": {
+				"minAddr": 0x105DF000, "maxAddr": 0x105E1000, "medianAddr": 0x105E0000,
+				"stem": "cell", "module": "music", "text": "class MGraphCell {};",
+			},
+		}
+		owner = autokept.chooseOwner(
+			["src/code/audio/other.cpp", "src/code/music/cell.cpp"],
+			"??_GMGraphCell@music@@UAEPAXI@Z",
+			0x105E0240,
+			unitStats,
+		)
+		self.assertEqual(owner, "src/code/music/cell.cpp")
+
+	def testAppendAnnotationsIdempotentAndLF(self):
+		with tempfile.TemporaryDirectory() as directory:
+			path = pathlib.Path(directory) / "unit.cpp"
+			path.write_text("void f() {}\n", encoding="utf-8", newline="\n")
+			added1 = autokept.appendAnnotations(path, [0x10002000, 0x10001000])
+			added2 = autokept.appendAnnotations(path, [0x10001000, 0x10003000])
+			self.assertEqual(added1, 2)
+			self.assertEqual(added2, 1)
+			raw = path.read_bytes()
+			self.assertNotIn(b"\r\n", raw)
+			self.assertTrue(raw.endswith(b"\n"))
+			text = raw.decode("utf-8")
+			self.assertEqual(text.count("// Kept copies"), 1)
+			self.assertIn("// FUNCTION: ENGINE 0x10001000", text)
+			self.assertIn("// FUNCTION: ENGINE 0x10002000", text)
+			self.assertIn("// FUNCTION: ENGINE 0x10003000", text)
+
+
+class AutoPermuteTest(unittest.TestCase):
+	def testExtractFunctionFindsBodyAndEquivComment(self):
+		src = (
+			"// FUNCTION: ENGINE 0x10123450\n"
+			"// EQUIVALENT: register scheduling\n"
+			"// continuation line\n"
+			"int Add(int a, int b)\n"
+			"{\n"
+			"\tif (a > 0) { return a + b; }\n"
+			"\treturn b;\n"
+			"}\n"
+		)
+		info = autopermute.extractFunction(src, 0x10123450)
+		self.assertIsNotNone(info)
+		self.assertIsNotNone(info["equivRange"])
+		body = src[info["bodyOpen"]:info["bodyClose"] + 1]
+		self.assertTrue(body.startswith("{"))
+		self.assertTrue(body.endswith("}"))
+		stripped = autopermute.stripEquivalentComments(src, info["equivRange"])
+		self.assertNotIn("EQUIVALENT", stripped)
+		self.assertNotIn("continuation line", stripped)
+		self.assertIn("// FUNCTION: ENGINE 0x10123450", stripped)
+
+	def testMutationOperatorsGenerateValidVariants(self):
+		body = "{\n\tint x = a + b;\n\tif (x != 0)\n\t{\n\t\treturn x < 10 ? 1 : 0;\n\t}\n\treturn 0;\n}"
+		self.assertTrue(any("+" in tag for tag, _ in autopermute.mutateCommuteBinops(body)))
+		self.assertTrue(any(tag == "split_decl" for tag, _ in autopermute.mutateDecls(body)))
+		self.assertTrue(any(tag == "neq0_to_bool" for tag, _ in autopermute.mutateBoolForms(body)))
+		self.assertTrue(any(tag == "flip_cmp" for tag, _ in autopermute.mutateComparisons(body)))
+		self.assertTrue(any(tag == "tern_ret_to_if" for tag, _ in autopermute.mutateTernary(body)))
+		self.assertTrue(any(tag == "int_to_uint" for tag, _ in autopermute.mutateIntTypes(body)))
+		idxBody = "{\n\tint c = s[i];\n\treturn c;\n}"
+		self.assertTrue(any(tag == "idx_to_deref_rev" for tag, _ in autopermute.mutateIndexing(idxBody)))
+		self.assertTrue(any(tag == "idx_swap" for tag, _ in autopermute.mutateIndexing(idxBody)))
+		self.assertTrue(any(tag == "inline_local" for tag, _ in autopermute.mutateLocalInline(idxBody)))
+		self.assertTrue(any(tag == "add_const" for tag, _ in autopermute.mutateLocalInline(idxBody)))
 
 
 if __name__ == "__main__":
