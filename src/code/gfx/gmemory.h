@@ -52,6 +52,10 @@ public:
 	virtual int Unknown10();
 	virtual void* AllocAligned(unsigned int size, unsigned int alignment, unsigned int extra);
 	virtual void FreeAligned(void* block);
+
+	// The shared alloc/free implementations behind the slots (names guessed)
+	void* Unknown10964DF0(unsigned int size, unsigned int alignment, unsigned int extra);
+	void Unknown10965020(void* block, int argument);
 };
 
 class GStandardBlockAllocator : public GAllocator

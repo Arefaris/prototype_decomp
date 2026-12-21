@@ -346,6 +346,16 @@ namespace proto
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x10587CF0
+	void FREventManager::OnDBSlot0(int a, int b)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10587D00
+	void FREventManager::OnDBSlot1(int a, int b)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10588520
 	void FREventManager::Unknown10588520()
 	{

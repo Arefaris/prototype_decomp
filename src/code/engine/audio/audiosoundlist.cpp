@@ -13,6 +13,17 @@ namespace engine
 		return gAudioSystem;
 	}
 
+	// FUNCTION: ENGINE 0x1086E030
+	void AudioSound::Slot1()
+	{
+		unknown50 = 2;
+	}
+
+	// FUNCTION: ENGINE 0x10870A30
+	void AudioSound::Slot2()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1086E000
 	void AudioSound::MarkReleased()
 	{

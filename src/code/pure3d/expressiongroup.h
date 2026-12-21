@@ -14,6 +14,10 @@ namespace pure3d
 	class Expression : public Entity
 	{
 	public:
+		// Slots 3 and 4 (names guessed)
+		virtual bool Slot3();
+		virtual Expression* Slot4();
+
 		unsigned int mKeyCount;
 		unsigned int* mTargets;
 		float* mTimes;
@@ -22,6 +26,10 @@ namespace pure3d
 	class ExpressionGroup : public Entity
 	{
 	public:
+		// Slots 3 and 4 (names guessed)
+		virtual bool Slot3();
+		virtual ExpressionGroup* Slot4();
+
 		// 0x10782E30: the index of the expression of that name, or 0xFFFF
 		int FindExpression(const core::Name<core::CaseSensitiveKey>& name) const;
 

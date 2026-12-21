@@ -130,6 +130,30 @@ namespace pure3d
 	{
 		return *(int*)((char*)this + 0x10);
 	}
+
+	// FUNCTION: ENGINE 0x10782B00
+	bool Expression::Slot3()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10782B10
+	Expression* Expression::Slot4()
+	{
+		return this;
+	}
+
+	// FUNCTION: ENGINE 0x10783050
+	bool ExpressionGroup::Slot3()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10783060
+	ExpressionGroup* ExpressionGroup::Slot4()
+	{
+		return this;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

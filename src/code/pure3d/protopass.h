@@ -313,6 +313,8 @@ namespace pure3d
 		explicit ProtoMidgroundPass(const PassDesc* desc);
 		// Slot 0 (the body is 0x1076F9A0, the deleting destructor 0x1076F9C0)
 		virtual ~ProtoMidgroundPass();
+		// Slot 3: nothing (0x1076F9B0)
+		virtual void VisitChildren(void* context);
 		// Slot 4 (0x1076F9E0)
 		virtual void Render(PassContext* context);
 	};

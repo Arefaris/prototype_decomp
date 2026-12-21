@@ -3,6 +3,7 @@
 // compiler emitted them (a guess: the translation unit of the dynamic properties).
 #include "code/om/dictionary.h"
 #include "code/om/dynamicproperty.h"
+#include "code/om/metaenum.h"
 #include "code/om/metaproperty.h"
 #include "code/om/metasimpletype.h"
 #include "code/om/vector.h"
@@ -11,6 +12,19 @@
 
 namespace om
 {
+	// The enumerations of the om library (RTTI: om::Endian and om::Platform, as in initialize.cpp)
+	enum Endian
+	{
+		EndianBig,
+		EndianLittle
+	};
+	enum Platform
+	{
+		PlatformWin32,
+		PlatformXenon = 2,
+		PlatformWin32Tools,
+		PlatformPs3
+	};
 	// Left to the engine: the slots whose instances differ from the engine's (the engine writes the 64-bit and boolean forms
 	// and the values of the types that cannot be made through their own code)
 	template<> bool MetaSimpleType<unsigned __int64>::ReadBinary(BinaryStream*, void*);
@@ -178,6 +192,56 @@ namespace om
 	void Unknown10A9C020()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10A9D820
+	template int MetaEnum<Endian>::Slot5();
+	// FUNCTION: ENGINE 0x10A9D830
+	template void MetaEnum<Endian>::Slot6(void*);
+	// FUNCTION: ENGINE 0x10A9C9D0
+	template const type_info* MetaEnum<Endian>::GetType();
+	// FUNCTION: ENGINE 0x10A9D880
+	template int MetaEnum<Platform>::Slot5();
+	// FUNCTION: ENGINE 0x10A9D890
+	template void MetaEnum<Platform>::Slot6(void*);
+	// FUNCTION: ENGINE 0x10A9CA50
+	template const type_info* MetaEnum<Platform>::GetType();
+	// FUNCTION: ENGINE 0x10AA6F30
+	template bool MetaEnum<Endian>::ReadText(const TextValue*, void*);
+	// FUNCTION: ENGINE 0x10A9D7F0
+	template void MetaEnum<Endian>::WriteText(TextValue*, void const*);
+	// FUNCTION: ENGINE 0x10A9D800
+	template bool MetaEnum<Endian>::ReadBinary(BinaryStream*, void*);
+	// FUNCTION: ENGINE 0x10A9C9F0
+	template bool MetaEnum<Endian>::WriteBinary(BinaryStream*, void const*);
+	// FUNCTION: ENGINE 0x10AA6FA0
+	template bool MetaEnum<Platform>::ReadText(const TextValue*, void*);
+	// FUNCTION: ENGINE 0x10A9D850
+	template void MetaEnum<Platform>::WriteText(TextValue*, void const*);
+	// FUNCTION: ENGINE 0x10A9D860
+	template bool MetaEnum<Platform>::ReadBinary(BinaryStream*, void*);
+	// FUNCTION: ENGINE 0x10A9CA70
+	template bool MetaEnum<Platform>::WriteBinary(BinaryStream*, void const*);
+
+	// FUNCTION: ENGINE 0x10A9D730
+	template<> void MetaSimpleType<Name<CaseInsensitive64BitKey> >::WriteText(TextValue* text, const void* value)
+	{
+	}
+	// FUNCTION: ENGINE 0x10A9D740
+	template int MetaSimpleType<Name<CaseInsensitive64BitKey> >::Slot5();
+	// FUNCTION: ENGINE 0x10A9D750
+	template void MetaSimpleType<Name<CaseInsensitive64BitKey> >::Slot6(void*);
+	// FUNCTION: ENGINE 0x10A9C8D0
+	template const type_info* MetaSimpleType<Name<CaseInsensitive64BitKey> >::GetType();
+	// FUNCTION: ENGINE 0x10A9D790
+	template<> void MetaSimpleType<Name<CaseSensitive32BitKey> >::WriteText(TextValue* text, const void* value)
+	{
+	}
+	// FUNCTION: ENGINE 0x10A9D7A0
+	template int MetaSimpleType<Name<CaseSensitive32BitKey> >::Slot5();
+	// FUNCTION: ENGINE 0x10A9D7B0
+	template void MetaSimpleType<Name<CaseSensitive32BitKey> >::Slot6(void*);
+	// FUNCTION: ENGINE 0x10A9C970
+	template const type_info* MetaSimpleType<Name<CaseSensitive32BitKey> >::GetType();
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

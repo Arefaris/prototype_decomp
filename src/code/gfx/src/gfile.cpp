@@ -1,6 +1,8 @@
 // GFile and GDelegatedFile of the Scaleform GFx library inside the engine DLL (the unit starting at 0x10959720; file name
 // guessed).
 #include "code/gfx/gfile.h"
+#include <errno.h>
+#include <stdio.h>
 
 // FUNCTION: ENGINE 0x10959720
 unsigned int GFile::ReadUInt32()
@@ -206,4 +208,352 @@ int GDelegatedFile::CopyFromStream(GFile* source, int count)
 bool GDelegatedFile::Close()
 {
 	return mFile->Close();
+}
+
+// FUNCTION: ENGINE 0x10965B10
+const char* GUnopenedFile::GetFilePath()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965B20
+bool GUnopenedFile::IsValid()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10965B30
+bool GUnopenedFile::IsWritable()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10965B40
+int GUnopenedFile::Tell()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965B50
+long long GUnopenedFile::LTell()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965B60
+int GUnopenedFile::GetLength()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965B70
+long long GUnopenedFile::LGetLength()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965B80
+int GUnopenedFile::GetErrorCode()
+{
+	return 0x1001;
+}
+
+// FUNCTION: ENGINE 0x10965B90
+int GUnopenedFile::Write(const unsigned char* buffer, int count)
+{
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x10965BA0
+int GUnopenedFile::Read(unsigned char* buffer, int count)
+{
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x10965BB0
+int GUnopenedFile::SkipBytes(int count)
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965BC0
+int GUnopenedFile::BytesAvailable()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x10965BD0
+bool GUnopenedFile::Flush()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10965BE0
+int GUnopenedFile::Seek(int offset, int origin)
+{
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x10965BF0
+long long GUnopenedFile::LSeek(long long offset, int origin)
+{
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x10965C00
+bool GUnopenedFile::ChangeSize(int size)
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10965C10
+int GUnopenedFile::CopyFromStream(GFile* source, int count)
+{
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x10965C20
+bool GUnopenedFile::Close()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10965C30
+bool GUnopenedFile::Unknown4C()
+{
+	return false;
+}
+
+// FUNCTION: ENGINE 0x1097ADD0
+int Unknown1097ADD0()
+{
+	if (errno == 2)
+	{
+		return 0x1001;
+	}
+	int result;
+	if (errno == 13 || errno == 1)
+	{
+		result = 0x1002;
+	}
+	else
+	{
+		result = (errno == 28) + 0x1003;
+	}
+	return result;
+}
+
+// FUNCTION: ENGINE 0x1097AE60
+const char* GFILEFile::GetFilePath()
+{
+	return mPath;
+}
+
+// FUNCTION: ENGINE 0x1097AE70
+bool GFILEFile::IsValid()
+{
+	return mValid;
+}
+
+// FUNCTION: ENGINE 0x1097AE80
+bool GFILEFile::IsWritable()
+{
+	return IsValid() && (mFlags & 2) != 0;
+}
+
+// FUNCTION: ENGINE 0x1097AEA0
+int GFILEFile::Tell()
+{
+	int position = ftell((FILE*)mFile);
+	if (position < 0)
+	{
+		mError = Unknown1097ADD0();
+	}
+	return position;
+}
+
+// FUNCTION: ENGINE 0x1097AED0
+long long GFILEFile::LTell()
+{
+	int position = ftell((FILE*)mFile);
+	if (position < 0)
+	{
+		mError = Unknown1097ADD0();
+	}
+	return position;
+}
+
+// FUNCTION: ENGINE 0x1097AF00
+int GFILEFile::GetLength()
+{
+	int position = Tell();
+	if (position >= 0)
+	{
+		Seek(0, 2);
+		int length = Tell();
+		Seek(position, 0);
+		return length;
+	}
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x1097AF50
+long long GFILEFile::LGetLength()
+{
+	return GetLength();
+}
+
+// FUNCTION: ENGINE 0x1097AF60
+int GFILEFile::GetErrorCode()
+{
+	return mError;
+}
+
+// FUNCTION: ENGINE 0x1097AF70
+int GFILEFile::Write(const unsigned char* buffer, int count)
+{
+	if (mUnknown24 != 0 && mUnknown24 != 2)
+	{
+		fflush((FILE*)mFile);
+	}
+	mUnknown24 = 2;
+	int written = fwrite(buffer, 1, count, (FILE*)mFile);
+	if (written < count)
+	{
+		mError = Unknown1097ADD0();
+	}
+	return written;
+}
+
+// FUNCTION: ENGINE 0x1097AFD0
+int GFILEFile::Read(unsigned char* buffer, int count)
+{
+	if (mUnknown24 != 0 && mUnknown24 != 1)
+	{
+		fflush((FILE*)mFile);
+	}
+	mUnknown24 = 1;
+	int got = fread(buffer, 1, count, (FILE*)mFile);
+	if (got < count)
+	{
+		mError = Unknown1097ADD0();
+	}
+	return got;
+}
+
+// FUNCTION: ENGINE 0x1097B030
+int GFILEFile::SkipBytes(int count)
+{
+	long long position = LTell();
+	long long target = LSeek(count, 1);
+	if (position != -1 && target != -1)
+	{
+		return (int)target - (int)position;
+	}
+	return -1;
+}
+
+// FUNCTION: ENGINE 0x1097B080
+int GFILEFile::BytesAvailable()
+{
+	long long position = LTell();
+	long long length = LGetLength();
+	if (position != -1 && length != -1)
+	{
+		mError = 0;
+		return (int)length - (int)position;
+	}
+	mError = Unknown1097ADD0();
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x1097B0D0
+bool GFILEFile::Flush()
+{
+	return fflush((FILE*)mFile) == 0;
+}
+
+// FUNCTION: ENGINE 0x1097B0F0
+int GFILEFile::Seek(int offset, int origin)
+{
+	int whence = 0;
+	switch (origin)
+	{
+	case 1:
+		whence = 1;
+		goto seek;
+	case 2:
+		whence = 2;
+		goto seek;
+	case 0:
+		whence = 0;
+		if (offset == Tell())
+		{
+			return Tell();
+		}
+		break;
+	default:
+		if (offset == Tell())
+		{
+			return Tell();
+		}
+		break;
+	}
+seek:
+	if (fseek((FILE*)mFile, offset, whence) != 0)
+	{
+		return -1;
+	}
+	return Tell();
+}
+
+// FUNCTION: ENGINE 0x1097B160
+long long GFILEFile::LSeek(long long offset, int origin)
+{
+	return Seek((int)offset, origin);
+}
+
+// FUNCTION: ENGINE 0x1097B180
+bool GFILEFile::ChangeSize(int size)
+{
+	mError = 0x1003;
+	return false;
+}
+
+// FUNCTION: ENGINE 0x1097B190
+int GFILEFile::CopyFromStream(GFile* source, int count)
+{
+	unsigned char buffer[0x4000];
+	int total = 0;
+	while (count != 0)
+	{
+		int chunk = count > 0x4000 ? 1 : count;
+		int got = source->Read(buffer, chunk);
+		int written = 0;
+		if (got > 0)
+		{
+			written = Write(buffer, got);
+		}
+		total += written;
+		count -= written;
+		if (written < chunk)
+		{
+			break;
+		}
+	}
+	return total;
+}
+
+// FUNCTION: ENGINE 0x1097B230
+bool GFILEFile::Close()
+{
+	if (fclose((FILE*)mFile) != 0)
+	{
+		mError = Unknown1097ADD0();
+		return false;
+	}
+	mValid = false;
+	mFile = 0;
+	mError = 0;
+	return true;
 }

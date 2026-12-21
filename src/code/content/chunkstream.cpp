@@ -55,6 +55,12 @@ namespace content
 		LoadObject((core::IRefCount**)object, (ObjectName*)name, reader, inventory);
 	}
 
+	// FUNCTION: ENGINE 0x105FFA40
+	int SimpleChunkHandler::GetChunkFlags()
+	{
+		return chunkId;
+	}
+
 	// FUNCTION: ENGINE 0x1060B8A0
 	bool ChunkReader::HasChunk()
 	{

@@ -87,6 +87,12 @@ namespace engine
 	class AudioSound
 	{
 	public:
+		virtual ~AudioSound();
+		// Slot 1 (0x1086E030): marks the sound with the value 2 at +0x50 (name guessed)
+		virtual void Slot1();
+		// Slot 2 (0x10870A30): nothing (name guessed)
+		virtual void Slot2();
+
 		// 0x108703A0: starts the event of the sound (name guessed)
 		void Trigger(const AudioName& event);
 		// 0x108714D0: lets the sound end (when it is not forced to stay) and moves it to the audio system's list
@@ -107,7 +113,6 @@ namespace engine
 			unknown24 = AudioSystem::Get()->GetUnknown28();
 		}
 
-		int unknown0;
 		int unknown4;
 		bool released;  // +8
 		AudioSoundList* list;  // +0xC
@@ -118,7 +123,9 @@ namespace engine
 		bool unknown20;
 		bool unknown21;
 		int unknown24;
-		unsigned char unknown28[0x78 - 0x28];
+		unsigned char unknown28[0x50 - 0x28];
+		int unknown50;  // +0x50: written by slot 1
+		unsigned char unknown54[0x78 - 0x54];
 		om::DynamicProperty<om::Vector>* positionProperty;  // +0x78
 		om::DynamicProperty<om::Vector>* velocityProperty;  // +0x7C
 		om::DynamicProperty<float>* distanceProperty;  // +0x80

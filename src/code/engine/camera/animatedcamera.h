@@ -28,8 +28,15 @@ namespace engine
 			// 0x108D5310: puts the camera where the matrix says (name guessed)
 			void SetTransform(const math::Matrix& matrix);
 
+			// vftable slot 4: the flag at 0x9D
+			virtual bool Slot4();
+			// vftable slot 5: the kind of camera (3 here)
+			virtual int GetType();
+
 			pure3d::CameraAnimationController* controller;  // +0x48
-			unsigned char unknown4C[0x9f - 0x4c];
+			unsigned char unknown4C[0x9d - 0x4c];
+			bool unknown9D;
+			unsigned char unknown9E;
 			// Read and cleared by the camera clipping plane action (name guessed)
 			bool unknown9F;
 		};

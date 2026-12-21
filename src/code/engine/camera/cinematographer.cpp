@@ -584,6 +584,24 @@ namespace engine
 	}
 }
 
+namespace engine
+{
+	namespace camera
+	{
+		// FUNCTION: ENGINE 0x108D5390
+		bool AnimatedCamera::Slot4()
+		{
+			return unknown9D;
+		}
+
+		// FUNCTION: ENGINE 0x108D5480
+		int AnimatedCamera::GetType()
+		{
+			return 3;
+		}
+	}
+}
+
 // Kept copies (template instances of this unit):
 // FUNCTION: ENGINE 0x1084E080
 // FUNCTION: ENGINE 0x1084E0E0

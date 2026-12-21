@@ -4,6 +4,18 @@
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x1047FEE0
+	bool SaveGameManager::Slot0(int argument0, int argument1, int argument2)
+	{
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x1047FEF0
+	bool SaveGameManager::Slot1(int argument)
+	{
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x10480000
 	void SaveGameManager::Slot3(bool result)
 	{
