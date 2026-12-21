@@ -5,11 +5,6 @@
 
 namespace om
 {
-	// FUNCTION: ENGINE 0x105B7420
-	inline Allocator::Allocator()
-	{
-	}
-
 	Allocator* gAllocator = (Allocator*)&gDefaultAllocator;
 
 	// FUNCTION: ENGINE 0x105B7600
