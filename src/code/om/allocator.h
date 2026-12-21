@@ -10,9 +10,7 @@ namespace om
 	class Allocator
 	{
 	public:
-		Allocator()
-		{
-		}
+		Allocator();
 		virtual ~Allocator()
 		{
 		}
