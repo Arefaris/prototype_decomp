@@ -81,15 +81,9 @@ namespace music
 		virtual ~MGraphCell()
 		{
 		}
-		// Slots 1 and 2 (0x105E0280 / 0x105E0290): the base class's
-		virtual bool ReadText(const om::TextValue* text)
-		{
-			return Cell::ReadText(text);
-		}
-		virtual void WriteText(om::TextValue* text)
-		{
-			Cell::WriteText(text);
-		}
+		// Slots 1 and 2 (0x105E0280 / 0x105E0290): the base class's, in cell.cpp
+		virtual bool ReadText(const om::TextValue* text);
+		virtual void WriteText(om::TextValue* text);
 		// Slots 3 and 4 (0x105E24A0 / 0x105E23F0)
 		virtual bool ReadBinary(om::BinaryStream* stream);
 		virtual bool WriteBinary(om::BinaryStream* stream);

@@ -198,6 +198,18 @@ namespace music
 		return cache;
 	}
 
+	// FUNCTION: ENGINE 0x105E0280
+	bool MGraphCell::ReadText(const om::TextValue* text)
+	{
+		return Cell::ReadText(text);
+	}
+
+	// FUNCTION: ENGINE 0x105E0290
+	void MGraphCell::WriteText(om::TextValue* text)
+	{
+		Cell::WriteText(text);
+	}
+
 	// FUNCTION: ENGINE 0x105E02E0
 	void MGraphCell::Slot6(const void* source)
 	{
