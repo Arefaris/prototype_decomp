@@ -16,6 +16,8 @@ sys.path.insert(0, str(ROOT / "tools" / "delink"))
 from capstone import Cs, CS_ARCH_X86, CS_MODE_32
 
 import autokept  # noqa: E402
+import autoclone  # noqa: E402
+import autoname  # noqa: E402
 import autopermute  # noqa: E402
 import autosynth  # noqa: E402
 import coff  # noqa: E402
@@ -24,6 +26,7 @@ import llmdecomp  # noqa: E402
 import objcmp  # noqa: E402
 import relink  # noqa: E402
 import simindex  # noqa: E402
+import worklist  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "tools" / "re"))
 import abtest  # noqa: E402
@@ -534,6 +537,224 @@ class LlmDecompTest(unittest.TestCase):
 		self.assertTrue(llmdecomp._isBetter(100.0, 95.0, 97.9, 99.5))
 		self.assertTrue(llmdecomp._isBetter(96.0, 97.0, 96.0, 96.5))
 		self.assertFalse(llmdecomp._isBetter(96.0, 96.0, 96.0, 96.5))
+
+
+class WorklistTest(unittest.TestCase):
+	def testAssignTierAllCategories(self):
+		self.assertEqual(worklist.assignTier({"symbol": "?Foo@@YAXXZ", "size": 4, "pattern": "empty_void", "synth_cpp": "{}"}), "T1_micro_named")
+		self.assertEqual(worklist.assignTier({"symbol": "?Bar@@YAXXZ", "size": 120, "twin_score": 0.95}), "T2_twin92_named")
+		self.assertEqual(worklist.assignTier({"symbol": "", "size": 80, "twin_score": 0.94}), "T3_twin92_unnamed")
+		self.assertEqual(worklist.assignTier({"symbol": "", "size": 8, "vft_class": "Foo", "pattern": "field_get_32"}), "T4_micro_vft")
+		self.assertEqual(worklist.assignTier({"symbol": "", "size": 8, "vft_class": "", "pattern": "const_zero"}), "T5_micro_free")
+		self.assertEqual(worklist.assignTier({"symbol": "?Big@@YAXXZ", "size": 300, "twin_score": 0.50}), "T6_named_other")
+		self.assertEqual(worklist.assignTier({"symbol": "", "size": 300, "vft_class": "Foo", "twin_score": 0.50}), "T7_vft_other")
+		self.assertEqual(worklist.assignTier({"symbol": "", "size": 300, "vft_class": "", "twin_score": 0.50}), "T8_unnamed_other")
+
+	def testFormatBatchMarkdownIncludesDisasmAndTwin(self):
+		simMeta = [{"addr": 0x10002000, "src": "src/code/a.cpp", "sig": "int Twin()", "body": "{ return 42; }"}]
+		items = [{
+			"address": "0x10001000", "size": 6, "tier": "T2_twin92_named",
+			"symbol": "?Foo@@YAHXZ", "demangled": "int Foo()",
+			"vft_class": "Cls", "vft_slot": "3", "pattern": "const_int",
+			"synth_cpp": "{ return 42; }", "notes": "42",
+			"twin_score": 0.98, "twin_addr": "0x10002000", "twin_size": 6,
+			"twin_src": "src/code/a.cpp", "_twinIdx": 0,
+		}]
+		mdText = worklist.formatBatchMarkdown(1, "src/code/a.cpp", items, simMeta, {"0x10001000": "  10001000  mov eax, 0x2a"})
+		self.assertIn("# Batch 001", mdText)
+		self.assertIn("0x10001000", mdText)
+		self.assertIn("mov eax, 0x2a", mdText)
+		self.assertIn("Matched twin reference:", mdText)
+		self.assertIn("return 42;", mdText)
+
+
+class AutoNameTest(unittest.TestCase):
+	def testShortClassNameStripsTemplates(self):
+		self.assertEqual(autoname._shortClassName("GImage"), "GImage")
+		self.assertEqual(autoname._shortClassName("proto::fightitems::Action"), "Action")
+		self.assertEqual(autoname._shortClassName("Closure4<class proto::TimeBubbleManager,int,float>"), "Closure4")
+		self.assertEqual(autoname._shortClassName("fight::PropertyBranch<class proto::scenario::Transition>"), "PropertyBranch")
+
+	def testExtractMethodNameFiltersPlaceholdersAndDestructors(self):
+		self.assertEqual(autoname._extractMethodName("public: virtual void __thiscall engine::Behaviour::Update(float)"), "Update")
+		self.assertIsNone(autoname._extractMethodName("public: virtual void __thiscall engine::Behaviour::Slot7(void)"))
+		self.assertIsNone(autoname._extractMethodName("public: virtual void * __thiscall Foo::`scalar deleting destructor'(unsigned int)"))
+		self.assertIsNone(autoname._extractMethodName("public: void __thiscall Foo::destructor'()"))
+
+	def testRecordKeepsHigherConfidenceAndPriority(self):
+		store = {}
+		autoname._record(store, 0x10001000, "vft_slot", 0.60, "Foo::Slot0", "low")
+		autoname._record(store, 0x10001000, "reg_table", 0.95, "appendText", "table")
+		autoname._record(store, 0x10001000, "vft_inherit", 0.95, "Foo::Other", "inherit")
+		self.assertEqual(store[0x10001000]["proposed_name"], "appendText")
+		self.assertEqual(store[0x10001000]["pass"], "reg_table")
+
+
+class AutoCloneTest(unittest.TestCase):
+	def testBuildSignatureFromDemangled(self):
+		sig1, ns1 = autoclone.buildSignatureFromDemangled("void __cdecl audio::SetToolMode(bool)")
+		self.assertEqual(sig1, "void SetToolMode(bool a0)")
+		self.assertEqual(ns1, "audio")
+		sig2, ns2 = autoclone.buildSignatureFromDemangled(
+			"public: void __thiscall audio::MixStrip::SetMuted(bool)",
+			twinSig="void MixStrip::SetMuted(bool muted)",
+		)
+		self.assertEqual(sig2, "void MixStrip::SetMuted(bool muted)")
+		self.assertEqual(ns2, "audio")
+		sig3, ns3 = autoclone.buildSignatureFromDemangled("public: virtual int __thiscall fight::Foo::Bar(void)const")
+		self.assertEqual(sig3, "int Foo::Bar() const")
+		self.assertEqual(ns3, "fight")
+
+	def testInsertIntoUnitPlacesInsideNamespace(self):
+		text = "namespace foo\n{\n\tint A() { return 1; }\n}\n"
+		updated = autoclone.insertIntoUnit(text, "foo", "\tint B() { return 2; }")
+		self.assertLess(updated.index("int B()"), updated.rindex("}"))
+		self.assertEqual(updated.count("{"), updated.count("}"))
+
+	def testAdaptTwinBodyReplacesDifferingImmediate(self):
+		# `mov eax, [ecx + 0x10]; ret` vs `mov eax, [ecx + 0x14]; ret`
+		twinBytes = b"\x8B\x41\x10\xC3"
+		targBytes = b"\x8B\x41\x14\xC3"
+		twinBody = "{ return *(int*)((char*)this + 0x10); }"
+		variants = autoclone.adaptTwinBody(twinBody, twinBytes, 0x1000, targBytes, 0x2000)
+		self.assertTrue(variants)
+		self.assertTrue(any("0x14" in body for _, body in variants))
+
+	def testBuildSignatureNestedNamespaces(self):
+		sig1, ns1 = autoclone.buildSignatureFromDemangled(
+			"public: virtual bool __thiscall proto::fightitems::motion::GrabButtonStruggleAction::Slot5(int,float)"
+		)
+		self.assertEqual(ns1, "proto::fightitems::motion")
+		self.assertEqual(sig1, "bool GrabButtonStruggleAction::Slot5(int a0, float a1)")
+
+		sig2, ns2 = autoclone.buildSignatureFromDemangled(
+			"public: void __thiscall pure3d::visibility::BitSet::CopyFrom(struct pure3d::visibility::BitSet const *)"
+		)
+		self.assertEqual(ns2, "pure3d::visibility")
+		self.assertEqual(sig2, "void BitSet::CopyFrom(pure3d::visibility::BitSet const* a0)")
+
+		sig3, ns3 = autoclone.buildSignatureFromDemangled(
+			"public: virtual __thiscall proto::fightitems::motion::Track::~Track(void)"
+		)
+		self.assertEqual(ns3, "proto::fightitems::motion")
+		self.assertEqual(sig3, "Track::~Track()")
+
+		sig4, ns4 = autoclone.buildSignatureFromDemangled(
+			"public: void __thiscall OuterClass::InnerClass::Run(void)"
+		)
+		self.assertEqual(ns4, "")
+		self.assertEqual(sig4, "void OuterClass::InnerClass::Run()")
+
+	def testInsertIntoUnitNestedNamespaces(self):
+		# Multiple sibling proto blocks: must pick the one containing fightitems::motion (ignoring comments)
+		text = (
+			"// namespace proto { namespace fightitems { namespace motion { } } }\n"
+			"namespace proto\n{\n\tnamespace other\n\t{\n\t\tint X() { return 0; }\n\t}\n}\n"
+			"namespace proto\n{\n\tnamespace fightitems\n\t{\n\t\tnamespace motion\n\t\t{\n\t\t\tint A() { return 1; }\n\t\t}\n\t}\n}\n"
+		)
+		updated = autoclone.insertIntoUnit(text, "proto::fightitems::motion", "\t\t\tint B() { return 2; }")
+		self.assertEqual(updated.count("{"), updated.count("}"))
+		self.assertGreater(updated.index("int B()"), updated.index("int A()"))
+		self.assertLess(updated.index("int B()"), updated.rindex("}"))
+
+		# Partially existing namespace: opens only missing innermost segment
+		partial = "namespace proto\n{\n\tnamespace fightitems\n\t{\n\t\tint A() { return 1; }\n\t}\n}\n"
+		updatedPartial = autoclone.insertIntoUnit(partial, "proto::fightitems::motion", "\tint B() { return 2; }")
+		self.assertEqual(updatedPartial.count("{"), updatedPartial.count("}"))
+		self.assertIn("namespace motion", updatedPartial)
+		self.assertEqual(updatedPartial.count("namespace proto"), 1)
+		self.assertEqual(updatedPartial.count("namespace fightitems"), 1)
+
+		# Missing namespace chain: opens all levels cleanly
+		empty = "int Top() { return 0; }\n"
+		updatedEmpty = autoclone.insertIntoUnit(empty, "proto::fightitems::motion", "\tint C() { return 3; }")
+		self.assertEqual(updatedEmpty.count("{"), updatedEmpty.count("}"))
+		self.assertIn("namespace proto", updatedEmpty)
+		self.assertIn("namespace fightitems", updatedEmpty)
+		self.assertIn("namespace motion", updatedEmpty)
+
+	def testUnnamedSandboxStubGeneration(self):
+		# empty_void with ret 4 -> __thiscall with 1 arg
+		src, tag, cc = autoclone.buildUnnamedStubSource({"pattern": "empty_void", "notes": "4"}, b"\xC2\x04\x00", 0x1000)
+		self.assertEqual(cc, "__thiscall")
+		self.assertIn("void Probe(int a0);", src)
+		# empty_void with ret -> __cdecl with 0 args
+		src, tag, cc = autoclone.buildUnnamedStubSource({"pattern": "empty_void"}, b"\xC3", 0x1000)
+		self.assertEqual(cc, "__cdecl")
+		self.assertIn("void __cdecl AutoProbe()", src)
+		# const_zero / const_int / const_float
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "const_zero"}, b"\x33\xC0\xC3", 0x1000)
+		self.assertIn("return 0;", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "const_int", "notes": "64"}, b"\xB8\x40\x00\x00\x00\xC3", 0x1000)
+		self.assertIn("return 64;", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "const_float", "notes": "1.0f"}, b"\xD9\xE8\xC3", 0x1000)
+		self.assertIn("return 1.0f;", src)
+		# field_get_32 / 16 / 8 / f32 / addr / set
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_get_32", "notes": "+0x18 (4B)"}, b"\x8B\x41\x18\xC3", 0x1000)
+		self.assertIn("*(int*)((char*)this + 0x18)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_get_16", "notes": "+0x4 (2B)"}, b"\x66\x8B\x41\x04\xC3", 0x1000)
+		self.assertIn("*(unsigned short*)((char*)this + 0x4)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_get_16", "notes": "+0x24 (2B)"}, b"\x0F\xBF\x41\x24\xC3", 0x1000)
+		self.assertIn("*(short*)((char*)this + 0x24)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_get_8", "notes": "+0xD1 (1B)"}, b"\x8A\x81\xD1\x00\x00\x00\xC3", 0x1000)
+		self.assertIn("*(unsigned char*)((char*)this + 0xD1)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_get_f32", "notes": "+0x4 float"}, b"\xD9\x41\x04\xC3", 0x1000)
+		self.assertIn("*(float*)((char*)this + 0x4)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_addr", "notes": "&this+0xB0"}, b"\x8D\x81\xB0\x00\x00\x00\xC3", 0x1000)
+		self.assertIn("(void*)((char*)this + 0xB0)", src)
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_set", "notes": "+0x10 (4B)"}, b"\x8B\x44\x24\x04\x89\x41\x10\xC2\x04\x00", 0x1000)
+		self.assertIn("void Probe(int a0);", src)
+		self.assertIn("*(int*)((char*)this + 0x10) = a0;", src)
+		# field_set 1B
+		src, _, _ = autoclone.buildUnnamedStubSource({"pattern": "field_set", "notes": "+0x8E (1B)"}, b"\x8A\x44\x24\x04\x88\x81\x8E\x00\x00\x00\xC2\x04\x00", 0x1000)
+		self.assertIn("void Probe(unsigned char a0);", src)
+		self.assertIn("*(unsigned char*)((char*)this + 0x8E) = a0;", src)
+
+	def testUnnamedSandboxTwinHandlingAndScoring(self):
+		# Self-contained twin builds standalone probe; external-header twin skips cleanly
+		twins = {
+			0x2000: {"addr": 0x2000, "size": 4, "sig": "int Add(int a, int b)", "body": "{ return a + b; }"},
+			0x3000: {"addr": 0x3000, "size": 8, "sig": "math::Triangle Foo::Get()", "body": "{ math::Triangle t; return t; }"},
+		}
+		srcOk, tagOk, ccOk = autoclone.buildUnnamedStubSource(
+			{"pattern": "other", "twin_addr": "0x2000", "twin_score": "0.95"},
+			b"\x8B\x44\x24\x04\x03\x44\x24\x08\xC3", 0x1000, twinByAddr=twins,
+		)
+		self.assertIsNotNone(srcOk)
+		self.assertEqual(ccOk, "__cdecl")
+		self.assertIn("return a + b;", srcOk)
+
+		srcSkip, reasonSkip, _ = autoclone.buildUnnamedStubSource(
+			{"pattern": "other", "twin_addr": "0x3000", "twin_score": "0.95"},
+			b"\xC3", 0x1000, twinByAddr=twins,
+		)
+		self.assertIsNone(srcSkip)
+		self.assertEqual(reasonSkip, "skipped_needs_headers")
+
+		# Exact match ignoring relocation mask bytes
+		sc1 = autoclone.scoreBytesAgainstOriginal(b"\xD9\x05\x00\x00\x00\x00\xC3", bytearray([0, 0, 1, 1, 1, 1, 0]), b"\xD9\x05\xE0\x77\xD9\x10\xC3")
+		self.assertTrue(sc1["exact"])
+		self.assertEqual(sc1["bytePct"], 100.0)
+
+		# Size mismatch -> not exact
+		sc2 = autoclone.scoreBytesAgainstOriginal(b"\x8B\x41\x10\xC3", bytearray(4), b"\x8B\x41\x10\xC2\x04\x00")
+		self.assertFalse(sc2["exact"])
+		self.assertAlmostEqual(sc2["bytePct"], 50.0, places=3)
+
+		# One-byte diff -> not exact
+		sc3 = autoclone.scoreBytesAgainstOriginal(b"\x8B\x41\x10\xC3", bytearray(4), b"\x8B\x41\x14\xC3")
+		self.assertFalse(sc3["exact"])
+		self.assertAlmostEqual(sc3["bytePct"], 75.0, places=3)
+
+		# findProbeComdat finds emitted .text function symbol
+		writer = coff.CoffWriter()
+		text = writer.addSection(".text", b"\xC3", coff.CODE | coff.IMAGE_SCN_LNK_COMDAT)
+		writer.sectionSymbol(text)
+		writer.define("?Probe@__AutoProbe@@QAEXXZ", text, 0, function=True)
+		with tempfile.TemporaryDirectory() as td:
+			objPath = pathlib.Path(td) / "probe.obj"
+			writer.write(objPath)
+			self.assertEqual(autoclone.findProbeComdat(objcmp.Coff(objPath)), "?Probe@__AutoProbe@@QAEXXZ")
 
 
 if __name__ == "__main__":
