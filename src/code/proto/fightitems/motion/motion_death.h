@@ -111,6 +111,24 @@ namespace proto
 
 
 			// ---- actions end
+
+			// RTTI: proto::fightitems::motion::DeathAction (9 vftable slots, 0x34 bytes)
+			class DeathAction : public fight::Action
+			{
+			public:
+				// 0x100B01A0 (not reconstructed)
+				DeathAction(DeathTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newOwner);
+				// 0x100B0020
+				virtual ~DeathAction();
+
+				// vftable slot 7 (0x100B0400)
+				virtual bool Slot7(int arg, float value);
+
+				engine::GameObjectHandle target;  // +0x1C
+				core::Link<DeathTrack> link;  // +0x20
+				engine::GameObjectHandle originator;  // +0x2C
+				int unknown30;  // +0x30
+			};
 		}
 	}
 }

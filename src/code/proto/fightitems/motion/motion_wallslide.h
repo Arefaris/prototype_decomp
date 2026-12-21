@@ -4,6 +4,12 @@
 
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
+#include "code/engine/gameobject/gameobjecthandle.h"
+
+namespace choreo
+{
+	class Driver;
+}
 
 namespace proto
 {
@@ -63,6 +69,31 @@ namespace proto
 			fight::TrackFactory* CreateWallSlideTrackFactory(const char* name);
 			void RegisterWallSlideTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+
+			// RTTI: proto::fightitems::motion::WallSlideAction (9 vftable slots, 0x40 bytes)
+			class WallSlideAction : public fight::Action
+			{
+			public:
+				// 0x101339F0
+				WallSlideAction(WallSlideTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newParams);
+				// 0x101338C0
+				virtual ~WallSlideAction();
+
+				// vftable slot 5 (0x10133AC0)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x10133910)
+				virtual void Slot6();
+				// vftable slot 7 (0x10133E10)
+				virtual bool Slot7(int arg, float value);
+
+				core::Link<WallSlideTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				core::IRefCount* params;  // +0x2C
+				choreo::Driver* driver;  // +0x30
+				float unknown34;  // +0x34
+				float unknown38;  // +0x38
+				float unknown3C;  // +0x3C
+			};
 		}
 	}
 }

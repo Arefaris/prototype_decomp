@@ -212,6 +212,11 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100B0020
+			DeathAction::~DeathAction()
+			{
+			}
+
 			// FUNCTION: ENGINE 0x100B0050
 			DeathOnEndAction::DeathOnEndAction(engine::GameObjectHandle newTarget) : fight::Action(0x400), target(newTarget)
 			{
@@ -223,6 +228,13 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new DeathOnEndAction(handle);
+			}
+
+			// FUNCTION: ENGINE 0x100B0670
+			fight::Action* DeathTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new DeathAction(this, handle, owner);
 			}
 
 

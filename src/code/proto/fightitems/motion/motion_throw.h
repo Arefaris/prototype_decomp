@@ -232,6 +232,30 @@ namespace proto
 			};
 
 			// ---- actions end
+
+			// RTTI: proto::fightitems::motion::HitReactionThrowAction (9 vftable slots, 0x80 bytes)
+			class HitReactionThrowAction : public fight::Action
+			{
+			public:
+				// 0x10120820
+				HitReactionThrowAction(HitReactionThrowTrack* newTrack, core::IRefCount* newOwner, core::IRefCount* newEffect);
+				// 0x1011FD70
+				virtual ~HitReactionThrowAction();
+
+				// vftable slot 3 (0x1011FBB0)
+				virtual fight::Sequencer* GetChild();
+				// vftable slot 5 (0x10120950)
+				virtual bool Slot5(int arg, float value);
+				// vftable slot 6 (0x1011FBE0)
+				virtual void Slot6();
+
+				core::Link<HitReactionThrowTrack> link;  // +0x1C
+				core::IRefCount* hit;  // +0x28
+				core::IRefCount* effect;  // +0x2C
+				fight::Sequencer sequencer;  // +0x30
+				engine::GameObjectHandle target;  // +0x78
+				float unknown7C;  // +0x7C
+			};
 		}
 	}
 }

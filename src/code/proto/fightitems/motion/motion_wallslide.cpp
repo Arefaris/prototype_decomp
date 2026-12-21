@@ -1,5 +1,23 @@
 // Fight items of the motion group: WallSlideTrack (unit 0x101D0240 - 0x101D0A00; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_wallslide.h"
+#include "code/choreo/puppet.h"
+#include "code/engine/fight/expressionactions.h"
+#include "code/engine/fight/params.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace proto
+{
+	namespace fightitems
+	{
+		namespace motion
+		{
+			// RTTI: proto::fightitems::motion::SupportingLimbTestParams (only its type descriptor is used here)
+			class SupportingLimbTestParams : public fight::Params
+			{
+			};
+		}
+	}
+}
 
 namespace proto
 {
@@ -8,6 +26,35 @@ namespace proto
 		namespace motion
 		{
 			fight::Property** gWallSlideTrackProperties;  // 0x11254CBC
+
+			// FUNCTION: ENGINE 0x101338C0
+			WallSlideAction::~WallSlideAction()
+			{
+				engine::ReleaseDriverCopy2(&driver);
+				core::SafeReleaseRefCopy2(params);
+			}
+
+			// FUNCTION: ENGINE 0x10133910
+			void WallSlideAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					choreo::Puppet* puppet = engine::GetPuppet(object);
+					if (puppet != 0)
+					{
+						puppet->RemoveDriver(driver, false);
+						engine::ReleaseDriverCopy2(&driver);
+					}
+				}
+			}
+
+			// FUNCTION: ENGINE 0x10134110
+			fight::Action* WallSlideTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				return new WallSlideAction(this, handle, (core::IRefCount*)dynamic_cast<SupportingLimbTestParams*>((fight::Params*)owner));
+			}
 
 			// FUNCTION: ENGINE 0x101D0240
 			bool WallSlideTrack::SetTimeBegin(float newValue)
