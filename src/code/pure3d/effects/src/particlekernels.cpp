@@ -50,7 +50,7 @@ namespace pure3d
 		}
 	}
 
-	// FUNCTION: ENGINE 0x107836D0
+	// DRAFT: ENGINE 0x107836D0
 	// NONMATCHING: Ghidra 12.1.4 reading (the compiler's unrolled SSE form is the original's)
 #ifdef NONMATCHING
 	// UpdateSpinConstant_PointSprite: spin1D += initSpin1D * dt over all particles (unrolled by four in the engine)
@@ -65,7 +65,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x107838D0
+	// DRAFT: ENGINE 0x107838D0
 	// NONMATCHING: Ghidra 12.1.4 reading (the compiler's four-wide SSE interleaving is the original's)
 #ifdef NONMATCHING
 	// UpdateSpinOverlife_PointSprite: spin1D += initSpin1D * curve(age / lifeSpan) * min(dt, age)
@@ -88,7 +88,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x10783BC0
+	// DRAFT: ENGINE 0x10783BC0
 	// NONMATCHING: Ghidra 12.1.4 reading (the compiler's four-wide SSE form is the original's)
 #ifdef NONMATCHING
 	// UpdateSpinConstant3D: spin3D += constantSpin3D * dt (three components per particle)
@@ -103,7 +103,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x10783D90
+	// DRAFT: ENGINE 0x10783D90
 	// NONMATCHING: Ghidra 12.1.4 reading (the compiler's four-wide SSE interleaving is the original's)
 #ifdef NONMATCHING
 	// UpdateSpinOverlife3D: spin3D += constantSpin3D * curve(age / lifeSpan) * min(dt, age)
@@ -130,7 +130,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x10783F20
+	// DRAFT: ENGINE 0x10783F20
 	// NONMATCHING: Ghidra 12.1.4 reading of UpdateSpinMotionAligned3D (the loop is scalar; the engine's form uses
 	// Matrix::RotationFromTo and its Euler extraction)
 #ifdef NONMATCHING
@@ -207,7 +207,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x10785D90
+	// DRAFT: ENGINE 0x10785D90
 	// NONMATCHING: Ghidra 12.1.4 reading of UpdateTransformAccumulatedDrag (scalar loop for the engine's four-wide
 	// SSE form)
 #ifdef NONMATCHING
@@ -253,7 +253,7 @@ namespace pure3d
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x10790D40
+	// DRAFT: ENGINE 0x10790D40
 	// NONMATCHING: Ghidra 12.1.4 reading of InheritVelocity (the engine unrolls four particles with SSE)
 #ifdef NONMATCHING
 	// a: life (age), b: lifeSpan, c: inheritedVelocity, d: position, e: inheritedVelocityScale,

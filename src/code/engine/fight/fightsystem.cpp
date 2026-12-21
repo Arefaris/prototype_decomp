@@ -515,7 +515,7 @@ namespace fight
 		reader = 0;
 	}
 
-	// FUNCTION: ENGINE 0x10A9BC90
+	// DRAFT: ENGINE 0x10A9BC90
 	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
 	void FightChunkP3DLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)
@@ -558,7 +558,7 @@ namespace fight
 		*object = chunk;
 	}
 
-	// FUNCTION: ENGINE 0x10A9BDF0
+	// DRAFT: ENGINE 0x10A9BDF0
 	// NONMATCHING: unmapped ObjectLoader/SimpleChunkHandler base virtuals
 	void LegacyFightChunkP3DLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)

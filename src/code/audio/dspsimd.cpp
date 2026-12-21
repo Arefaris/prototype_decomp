@@ -181,7 +181,7 @@ namespace dsp
 namespace audio
 {
 	// The level meter of a channel block (0x105E85B0): the root of the mean square of 256 floats (32 groups of 8)
-	// FUNCTION: ENGINE 0x105E85B0
+	// DRAFT: ENGINE 0x105E85B0
 	// NONMATCHING: not mapped in symbols.txt
 	void ComputeChannelLevel(const float* block, float* level)
 	{
@@ -212,7 +212,7 @@ namespace audio
 		bool done;
 	};
 
-	// FUNCTION: ENGINE 0x105E8650
+	// DRAFT: ENGINE 0x105E8650
 	// NONMATCHING: not mapped in symbols.txt
 	void AdvanceFade(FadeState* fade)
 	{

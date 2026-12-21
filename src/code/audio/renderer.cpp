@@ -46,7 +46,7 @@ namespace audio
 		int b;
 	};
 
-	// FUNCTION: ENGINE 0x105E4CD0
+	// DRAFT: ENGINE 0x105E4CD0
 	// NONMATCHING: the engine walks the table at 0x10E30E58 indexed by the type, the stereo list is reproduced
 	// below; the remaining lists follow the same kinds (see the table dump in docs/re/audio_mix.md).
 #ifdef NONMATCHING

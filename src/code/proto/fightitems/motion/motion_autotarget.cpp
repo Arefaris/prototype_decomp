@@ -1079,7 +1079,7 @@ namespace proto
 				}
 			}
 
-			// FUNCTION: ENGINE 0x1009B320
+			// DRAFT: ENGINE 0x1009B320
 			// NONMATCHING: typed from the Ghidra listing of the constructor's fields (not assembled yet). The action
 			// keeps the target track link, the branch's reaction-hit record, the owning character, the root driver, the
 			// stored target handle (+0x34) and his remembered point in the target's frame (+0x38, stickToTarget).
@@ -1095,7 +1095,7 @@ namespace proto
 				core::SafeReleaseRefCopy3(&reactionRecord);
 			}
 
-			// FUNCTION: ENGINE 0x1009B430
+			// DRAFT: ENGINE 0x1009B430
 			// NONMATCHING: Ghidra decompilation of begin, typed by hand (not assembled yet). Creates and installs the root
 			// driver "flyingAutoTarget"; seeds currentTarget from the character's auto target (useExistingAutoTarget,
 			// GetAutoTargetMessage) or the hit reaction record's receiver (useReactionHitEvent); with stickToTarget and a
@@ -1148,7 +1148,7 @@ namespace proto
 			}
 #endif
 
-			// FUNCTION: ENGINE 0x10099DE0
+			// DRAFT: ENGINE 0x10099DE0
 			// NONMATCHING: Ghidra decompilation of end, typed by hand (not assembled yet): removes the root driver,
 			// releases the driver and the reaction record.
 #ifdef NONMATCHING
@@ -1167,7 +1167,7 @@ namespace proto
 				}
 			}
 
-			// FUNCTION: ENGINE 0x1009B6D0
+			// DRAFT: ENGINE 0x1009B6D0
 			// NONMATCHING: Ghidra decompilation of update, typed by hand (not assembled yet). Runs the three-stage target
 			// selection 0x100995D0 (reaction receiver with checkArc/checkDistance, retained handle with the track's arc
 			// and maxDistance, search), sends SetAutoTargetMessage, releases the reaction record when the chosen target

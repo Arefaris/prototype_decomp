@@ -45,7 +45,7 @@ namespace audio
 	extern void ResetVoiceBuffers(RemotePlayer* voice); // 0x105BC790
 	extern void* AllocateInputBuffer(); // 0x105CA080
 
-	// FUNCTION: ENGINE 0x105BCEA0
+	// DRAFT: ENGINE 0x105BCEA0
 	// NONMATCHING: incomplete body and unmapped engine helpers
 	bool BeginVoicePlayback(RemotePlayer* voice)
 	{
@@ -87,7 +87,7 @@ namespace audio
 		return true;
 	}
 
-	// FUNCTION: ENGINE 0x105BDC90
+	// DRAFT: ENGINE 0x105BDC90
 	// NONMATCHING: incomplete body and unmapped engine helpers
 	bool UpdateVoicePlayback(RemotePlayer* voice)
 	{

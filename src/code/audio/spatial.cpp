@@ -41,7 +41,7 @@ namespace audio
 		}
 	}
 
-	// FUNCTION: ENGINE 0x105F9DA0
+	// DRAFT: ENGINE 0x105F9DA0
 	// NONMATCHING: the engine inlines the vector helpers and the seven speaker writes into this function; the body
 	// below is the same arithmetic and order. The speaker ring sits in the horizontal plane of the listener's
 	// frame (C 0, L/R 26, Ls/Rs 100, Lb/Rb 152.5 degrees); speakerGains[0..6] receive C, L, R, Ls, Rs, Lb, Rb
@@ -163,7 +163,7 @@ namespace audio
 	}
 #endif
 
-	// FUNCTION: ENGINE 0x105FA680
+	// DRAFT: ENGINE 0x105FA680
 	// NONMATCHING: not mapped in symbols.txt
 #ifdef NONMATCHING
 	void UpdateDistanceGains(DistanceState* state, float reverbDistanceFactor)
