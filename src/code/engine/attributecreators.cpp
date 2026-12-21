@@ -18,6 +18,12 @@ namespace engine
 	extern const int gDefaultIntAttribute;
 	extern const float gDefaultFloatAttribute;
 
+	// An attribute gives out its value (the vftables made here use these copies)
+	template<class T> T& Attribute<T>::Get()
+	{
+		return this->value;
+	}
+
 	// FUNCTION: ENGINE 0x10591E60
 	void Unknown10591E60()
 	{
@@ -119,6 +125,9 @@ namespace content
 // FUNCTION: ENGINE 0x102DB910
 // FUNCTION: ENGINE 0x10310490
 // FUNCTION: ENGINE 0x103104B0
+// FUNCTION: ENGINE 0x10310950
+// FUNCTION: ENGINE 0x102DB8F0
+// FUNCTION: ENGINE 0x10591F40
 // FUNCTION: ENGINE 0x10310970
 // FUNCTION: ENGINE 0x10591370
 // FUNCTION: ENGINE 0x10591390
