@@ -586,6 +586,13 @@ def updateScoreboard(entry):
 	SCOREBOARD_PATH.write_text(json.dumps(records, indent=2), encoding="utf-8", newline="\n")
 
 
+def _isBetter(candPct, candFit, bestPct, bestFit):
+	"""Prefer strictly higher bytePct, breaking ties by composite fitness."""
+	if candPct > bestPct + 1e-6:
+		return True
+	return abs(candPct - bestPct) <= 1e-6 and candFit > bestFit
+
+
 def _extractFileContext(text, info, maxChars=1200):
 	start = max(0, info["annLineStart"] - maxChars)
 	return text[start:info["annLineStart"]].strip()
@@ -747,7 +754,7 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 							_log(f"[done] 0x{address:08X} status=matched {d0['bytePct']:.1f}% -> 100.0% ({evals} evals, {res['elapsed']:.1f}s)")
 							updateScoreboard(res)
 							return res
-					if d["fitness"] > best["fitness"]:
+					if _isBetter(d["bytePct"], d["fitness"], best["bytePct"], best["fitness"]):
 						best = {
 							"fitness": d["fitness"],
 							"bytePct": d["bytePct"],
@@ -775,7 +782,7 @@ def solveFunction(ctx, simIdx, sourcePath, address, model="opencode-go/muse-embe
 							_log(f"[done] 0x{address:08X} status=matched (permute) {d0['bytePct']:.1f}% -> 100.0% ({evals} evals, {res['elapsed']:.1f}s)")
 							updateScoreboard(res)
 							return res
-						if pRes["fitness"] > best["fitness"]:
+						if _isBetter(pRes["bytePct"], pRes["fitness"], best["bytePct"], best["fitness"]):
 							best["fitness"] = pRes["fitness"]
 							best["bytePct"] = pRes["bytePct"]
 							best["body"] = pRes["body"]
@@ -823,7 +830,7 @@ def _polishWithPermuter(ctx, sourcePath, text, info, seedBody, cflags, address, 
 					if not ctx.compileAndScoreDetailed(fullPrefix + candBody + fullSuffix, cflags, address, tempDir, nextSlot())["matched"]:
 						continue
 				return {"matched": True, "fitness": 100.0, "bytePct": 100.0, "body": candBody, "diff": "", "hints": set(), "evals": evals}
-			if d["fitness"] > bestFit:
+			if _isBetter(d["bytePct"], d["fitness"], bestPct, bestFit):
 				bestFit, bestPct, bestBody, bestDiff, bestHints = d["fitness"], d["bytePct"], candBody, d["diff"], d["hints"]
 	return {"matched": False, "fitness": bestFit, "bytePct": bestPct, "body": bestBody, "diff": bestDiff, "hints": bestHints, "evals": evals}
 

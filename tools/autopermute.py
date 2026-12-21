@@ -1072,6 +1072,31 @@ def patchCodeForDisasm(code, relocs, address, original, image, base, known, coff
 
 # --- Compiler & in-process scorer ------------------------------------------------------------------------------------
 
+def parseSymbolSizes(text):
+	"""Parse `addr -> byteSize` for `function ... size:0x...` entries in symbols.txt."""
+	out = {}
+	for line in text.splitlines():
+		m = re.match(r"\s*\S+\s*=\s*(0x[0-9A-Fa-f]+)\s*;\s*function\b.*\bsize:\s*(0x[0-9A-Fa-f]+)", line)
+		if m:
+			out[int(m.group(1), 16)] = int(m.group(2), 16)
+	return out
+
+
+def loadFunctionSizes(version):
+	"""Load function sizes from functions.tsv, overridden by authoritative `size:` entries in symbols.txt."""
+	sizes = {}
+	tsv = ROOT / "config" / version / "functions.tsv"
+	if tsv.exists():
+		for line in tsv.read_text(encoding="utf-8").splitlines()[1:]:
+			parts = line.split("\t")
+			if len(parts) >= 2:
+				sizes[int(parts[0], 16)] = int(parts[1])
+	symPath = ROOT / "config" / version / "symbols.txt"
+	if symPath.exists():
+		sizes.update(parseSymbolSizes(symPath.read_text(encoding="utf-8")))
+	return sizes
+
+
 class Context:
 	def __init__(self, version="PROTOPC_2025"):
 		self.version = version
@@ -1082,10 +1107,7 @@ class Context:
 		self.base = self.pe.OPTIONAL_HEADER.ImageBase
 		self.known = objcmp.loadSymbols(version)
 		self.names = unitcheck.namesByAddress(version)
-		self.sizes = {}
-		for line in (ROOT / "config" / version / "functions.tsv").read_text(encoding="utf-8").splitlines()[1:]:
-			parts = line.split("\t")
-			self.sizes[int(parts[0], 16)] = int(parts[1])
+		self.sizes = loadFunctionSizes(version)
 
 	def scoreObjectDetailed(self, objPath, address):
 		"""Return detailed dict: fitness, matched, bytePct, codeLen, origSize, diff, hints."""
@@ -1115,7 +1137,8 @@ class Context:
 		origSize = self.sizes.get(address, len(code))
 		original = self.image[address - self.base:address - self.base + len(code)]
 		same = sum(1 for k in range(len(code)) if mask[k] or code[k] == original[k])
-		bytePct = 100.0 * same / len(code) if code else 0.0
+		denom = max(len(code), origSize)
+		bytePct = 100.0 * same / denom if denom else 0.0
 		if same == len(code) and len(code) == origSize:
 			if not objcmp.checkConstants(coff, name, original, self.image, self.base, self.known) \
 					and not objcmp.checkTargets(coff, name, original, address, self.image, self.base, self.known):

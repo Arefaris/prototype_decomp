@@ -426,6 +426,14 @@ class AutoPermuteV2Test(unittest.TestCase):
 		self.assertEqual(insns[1], "push 0x10d00000")
 		self.assertEqual(insns[2], "ret")
 
+	def testParseSymbolSizesOverridesTruncatedSize(self):
+		text = (
+			"?ResolveTarget@Reference@fight@@QAEPAVBranch@2@XZ = 0x105AA410 ; function size:0x64 | fight::Reference::ResolveTarget()\n"
+			"?Global@engine@@3HA = 0x10D00000 ; data size:0x4\n"
+		)
+		parsed = autopermute.parseSymbolSizes(text)
+		self.assertEqual(parsed, {0x105AA410: 0x64})
+
 
 class AutoSynthTest(unittest.TestCase):
 	def testClassifyCommonMicroPatterns(self):
@@ -520,6 +528,12 @@ class LlmDecompTest(unittest.TestCase):
 		self.assertEqual(tokens["cache_read"], 40)
 		_, errs2, _ = llmdecomp.parseOpenCodeStream(['{"type":"error","error":{"message":"rate limit"}}'])
 		self.assertEqual(len(errs2), 1)
+
+	def testIsBetterPrefersHigherBytePct(self):
+		self.assertFalse(llmdecomp._isBetter(97.9, 99.5, 100.0, 95.0))
+		self.assertTrue(llmdecomp._isBetter(100.0, 95.0, 97.9, 99.5))
+		self.assertTrue(llmdecomp._isBetter(96.0, 97.0, 96.0, 96.5))
+		self.assertFalse(llmdecomp._isBetter(96.0, 96.0, 96.0, 96.5))
 
 
 if __name__ == "__main__":
