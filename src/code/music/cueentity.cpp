@@ -1,6 +1,15 @@
 // The entity type of music::Cue (a template instance of the om library).
 #include "code/music/cue.h"
 
+namespace music
+{
+	// FUNCTION: ENGINE 0x105DD980
+	inline void* Cue::operator new(size_t)
+	{
+		return om::Allocate(typeid(Cue).name(), sizeof(Cue), __alignof(Cue));
+	}
+}
+
 namespace om
 {
 

@@ -134,7 +134,12 @@ namespace music
 		virtual bool Slot7(void* argument);
 		virtual bool Slot8(void* argument);
 		virtual om::EntityTypeBase* GetEntityType();
-		OM_ENTITY_ALLOCATION(Cue);
+		// new: 0x105DD980 (cueentity.cpp, tagged with the RTTI name of the class)
+		static void* operator new(size_t);
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(Cue), __alignof(Cue));
+		}
 
 		// 0x105DC6A0: the cell of a part in a layer (the engine has a second copy at 0x105DC680)
 		Cell* GetCell(unsigned int part, unsigned int layer);
