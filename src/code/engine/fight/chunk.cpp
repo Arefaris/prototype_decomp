@@ -111,27 +111,23 @@ namespace fight
 	}
 
 	// FUNCTION: ENGINE 0x105AA410
-	// EQUIVALENT: the engine moves the result into eax after restoring edi, ours before; 96.0 %
 	Branch* Reference::ResolveTarget()
 	{
 		int steps = 0;
 		Branch* branch = target.GetBranch();
-		if (branch != 0)
+		while (branch != 0)
 		{
-			do
+			if (dynamic_cast<Reference*>(branch) == 0)
 			{
-				if (dynamic_cast<Reference*>(branch) == 0)
-				{
-					return branch;
-				}
-				steps = steps + 1;
-				if (steps > 0x100 || branch == this)
-				{
-					return 0;
-				}
-				branch = ((Reference*)branch)->target.GetBranch();
+				break;
 			}
-			while (branch != 0);
+			steps = steps + 1;
+			if (steps > 0x100 || branch == this)
+			{
+				branch = 0;
+				break;
+			}
+			branch = ((Reference*)branch)->target.GetBranch();
 		}
 		return branch;
 	}
