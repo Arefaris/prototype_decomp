@@ -565,3 +565,21 @@ namespace om
 	// FUNCTION: ENGINE 0x10AC1F90
 	template void MetaMethod1<audio::DirectSoundRendererDriverImpl,audio::DirectSoundRendererDriverImpl,void,audio::WAVEFORMAT>::Invoke(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 }
+
+namespace audio
+{
+	// FUNCTION: ENGINE 0x10AB6C20
+	void ReleaseAudioFileType()
+	{
+		om::MetaTypeBase* type = om::FindMetaType(typeid(AudioFileType));
+		if (om::ThreadSafeRefCount::Release(&type->count) == 0 && type != 0)
+		{
+			delete type;
+		}
+		om::EntityTypeBase* entityType = om::FindEntityType(typeid(AudioFile));
+		if (entityType != 0)
+		{
+			delete entityType;
+		}
+	}
+}
