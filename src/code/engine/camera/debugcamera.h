@@ -15,6 +15,9 @@ namespace engine
 		public:
 			// vftable slot 5: the kind of camera (1 here)
 			virtual int GetType();
+			virtual void SetEnabled(bool value);
+			// 0x10896860 (not reconstructed): takes or gives back the input of the camera (name guessed)
+			void Unknown10896860(int enabled);
 
 			// 0x10897780: reads the input of the camera's player
 			void ReadInput();

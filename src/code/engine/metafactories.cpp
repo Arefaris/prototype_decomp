@@ -520,7 +520,19 @@ namespace content
 	template class MetaInstanceCreatorImpl<engine::EnableLightMessage, 1>;
 	template ClassMetaType* GetClassMetaType<engine::EnableLightMessage>();
 	template void RegisterMetaInstanceCreator<engine::EnableLightMessage>();
-	template<> void* MetaInstanceCreatorImpl<math::Sphere, 1>::Create();
+	// FUNCTION: ENGINE 0x108D9B90
+	template<> void* MetaInstanceCreatorImpl<math::Sphere, 1>::Create()
+	{
+		math::Sphere* sphere = (math::Sphere*)operator new(sizeof(math::Sphere));
+		if (sphere != 0)
+		{
+			sphere->centre.x = 0.0f;
+			sphere->centre.y = 0.0f;
+			sphere->centre.z = 0.0f;
+			return sphere;
+		}
+		return 0;
+	}
 	template MetaInstanceCreatorImpl<math::Sphere, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template ClassMetaType* GetClassMetaType<math::Sphere>();
 	template void RegisterMetaInstanceCreator<math::Sphere>();

@@ -942,8 +942,41 @@ namespace om
 	// The instance of the dynamic property of a bool (the text and binary forms are the engine's: 0x1087B510,
 	// 0x1087B750, 0x1087B7A0)
 	template<> bool DynamicProperty<bool>::ReadText(const TextValue* parent);
-	template<> bool DynamicProperty<bool>::ReadBinary(BinaryStream* stream);
-	template<> bool DynamicProperty<bool>::WriteBinary(BinaryStream* stream);
+	// FUNCTION: ENGINE 0x1087B750
+	template<> bool DynamicProperty<bool>::ReadBinary(BinaryStream* stream)
+	{
+		if (om::ReadBinary(stream, &name))
+		{
+			StreamBuffer* buffer = stream->buffer;
+			char byte;
+			bool read = buffer->Read(&byte, 1);
+			value = byte != 0;
+			if (read)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1087B7A0
+	template<> bool DynamicProperty<bool>::WriteBinary(BinaryStream* stream)
+	{
+		if (om::WriteBinary(stream, FindMetaType(typeid(bool))->GetName()))
+		{
+			if (om::WriteBinary(stream, name))
+			{
+				char byte = value != 0;
+				StreamBuffer* buffer = stream->buffer;
+				if (buffer->Write(&byte, 1))
+				{
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 
 	// FUNCTION: ENGINE 0x1087AC70
 	// FUNCTION: ENGINE 0x1087AC90

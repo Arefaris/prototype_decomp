@@ -12,9 +12,17 @@
 
 namespace engine
 {
+	class StreamPackageInstance;
+
 	class FEResourceStreamClient
 	{
 	public:
+		// The StreamClient's vftable slot 2: drops the resources the instance's inventory holds under the package's name
+		virtual bool Unload(StreamPackageInstance* instance);
+
+		unsigned char unknown4[0x28];
+		content::LoadInventory* inventory;  // +0x2C
+
 		// 0x10873BB0 (not reconstructed): the text of the key, a placeholder when the bible has none (name guessed)
 		const char* GetText(const core::Name<core::CaseSensitiveKey>& key);
 

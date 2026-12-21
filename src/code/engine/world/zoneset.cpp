@@ -1,5 +1,6 @@
 // The zones the world is streamed in (see zoneset.h).
 #include "code/engine/world/zoneset.h"
+#include "code/core/heap.h"
 
 namespace engine
 {
@@ -46,4 +47,27 @@ namespace engine
 		*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x80) = focused;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x108951B0
+	void ZoneSet::Unknown108951B0()
+	{
+		if (*reinterpret_cast<unsigned char*>(&unknown14) != 0)
+		{
+			core::HeapScope scope(0x86);
+			Unknown10894F90();
+			Unknown10894E60();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108951F0
+	void ZoneSet::Unknown108951F0(void* zone)
+	{
+		void** link = &zones;
+		while (*link != zone)
+		{
+			link = reinterpret_cast<void**>(static_cast<char*>(*link) + 0x10);
+		}
+		*link = *reinterpret_cast<void**>(static_cast<char*>(zone) + 0x10);
+		Unknown10894E30(zone, 0, 0, 0.0f);
+	}
 }

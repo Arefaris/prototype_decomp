@@ -34,7 +34,13 @@ namespace engine
 			virtual int GetType();
 
 			pure3d::CameraAnimationController* controller;  // +0x48
-			unsigned char unknown4C[0x9d - 0x4c];
+			unsigned char unknown4C[0x50 - 0x4c];
+			math::Matrix transform;  // +0x50
+			// The animation's handle (an object handle: index and tag; name guessed)
+			unsigned short handleIndex;  // +0x90
+			unsigned short handleTag;
+			unsigned char unknown94[0x9c - 0x94];
+			bool unknown9C;
 			bool unknown9D;
 			unsigned char unknown9E;
 			// Read and cleared by the camera clipping plane action (name guessed)

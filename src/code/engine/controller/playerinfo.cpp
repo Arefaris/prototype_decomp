@@ -1,6 +1,7 @@
 // The per-player input state (engine::controller::PlayerInput, code/engine/controller/playerinfo.cpp; the file name is
 // a guess, the unit starts at 0x108A1280). Names are guesses.
 #include "code/engine/controller/inputsystem.h"
+#include "code/engine/controller/characterintentioninputmap.h"
 #include "code/core/strings.h"
 #include <math.h>
 #include <string.h>
@@ -255,3 +256,94 @@ namespace engine
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x108A19D0
+
+namespace content
+{
+	static const EnumValue sControllerButtonValues[] =
+	{
+		{ "Triangle", 0 },
+		{ "Circle", 1 },
+		{ "Cross", 2 },
+		{ "Square", 3 },
+		{ "Start", 4 },
+		{ "Select", 5 },
+		{ "LeftTrigger1", 6 },
+		{ "RightTrigger1", 7 },
+		{ "LeftTrigger2", 8 },
+		{ "RightTrigger2", 9 },
+		{ "LeftTrigger3", 10 },
+		{ "RightTrigger3", 11 },
+		{ "KeyboardWalk", 12 },
+		{ "KeyboardTarget", 13 },
+		{ "ClawsHotKey", 16 },
+		{ "HammerFistHotKey", 17 },
+		{ "MuscleMassHotKey", 18 },
+		{ "WhipfistHotKey", 19 },
+		{ "BladeHotKey", 20 },
+		{ "ThermalVisionHotKey", 21 },
+		{ "InfectedVisionHotKey", 22 },
+		{ "ArmourHotKey", 23 },
+		{ "SheildHotKey", 24 },
+		{ "DisguiseHotKey", 14 },
+		{ "AlexHotKey", 15 },
+		{ "TriangleFE", 26 },
+		{ "CircleFE", 27 },
+		{ "CrossFE", 28 },
+		{ "SquareFE", 29 },
+		{ "StartFE", 30 },
+		{ "SelectFE", 31 },
+		{ "LeftTrigger1FE", 32 },
+		{ "RightTrigger1FE", 33 },
+		{ "LeftTrigger2FE", 34 },
+		{ "RightTrigger2FE", 35 },
+		{ "LeftTrigger3FE", 36 },
+		{ "RightTrigger3FE", 37 },
+		{ "CrossFE2", 38 },
+		{ "MouseLeft", 39 },
+		{ "MouseMiddle", 40 },
+		{ "MouseRight", 41 },
+		{ "Number", 42 }
+	};
+
+	static const EnumValue sControllerAxisValues[] =
+	{
+		{ "LeftAnalogX", 0 },
+		{ "LeftAnalogY", 1 },
+		{ "RightAnalogX", 2 },
+		{ "RightAnalogY", 3 },
+		{ "DpadX", 4 },
+		{ "DpadY", 5 },
+		{ "MouseX", 6 },
+		{ "MouseY", 7 },
+		{ "MouseScroll", 8 },
+		{ "LeftAnalogXFE", 9 },
+		{ "LeftAnalogYFE", 10 },
+		{ "RightAnalogXFE", 11 },
+		{ "RightAnalogYFE", 12 },
+		{ "DpadXFE", 13 },
+		{ "DpadYFE", 14 },
+		{ "KbXFE", 15 },
+		{ "KbYFE", 16 },
+		{ "Number", 17 }
+	};
+
+	// FUNCTION: ENGINE 0x108A1220
+	template<> void EnumInfo<engine::controller::ControllerButton>::Get(const char** name, const EnumValue** values,
+		int* count, const char** code)
+	{
+		*name = "engine::controller::ControllerButton";
+		*code = "pn";
+		*values = sControllerButtonValues;
+		*count = 42;
+	}
+
+	// FUNCTION: ENGINE 0x108A1250
+	template<> void EnumInfo<engine::controller::ControllerAxis>::Get(const char** name, const EnumValue** values,
+		int* count, const char** code)
+	{
+		*name = "engine::controller::ControllerAxis";
+		*code = "pn";
+		*values = sControllerAxisValues;
+		*count = 18;
+	}
+}

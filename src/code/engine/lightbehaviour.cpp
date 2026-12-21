@@ -1,3 +1,4 @@
+#include "code/engine/fight/nisanimationactions.h"
 #include "code/engine/lightbehaviour.h"
 #include "code/content/arraycmetatype.h"
 #include "code/content/colourmetatype.h"
@@ -1129,6 +1130,14 @@ namespace engine
 // FUNCTION: ENGINE 0x10D73ED0
 // FUNCTION: ENGINE 0x10D89AC0
 
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x108A08D0
+	StopSignal::StopSignal() : type(0), unknown4(0), unknown8(0), unknown9(false), unknownA(false), unknownB(true)
+	{
+	}
+}
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1089BE00
