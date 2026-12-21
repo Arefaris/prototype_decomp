@@ -306,8 +306,4 @@ namespace pure3d
 		}
 		UpdateBounds(data);
 	}
-
-	// FUNCTION: ENGINE 0x1079CE70
-	void ParticleGridGenerator::Update(pure3d::ParticleUpdateData* a0)
-	{}
 }

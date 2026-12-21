@@ -2387,11 +2387,3 @@ namespace proto
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10D81A70
-
-
-namespace fight
-{
-	// FUNCTION: ENGINE 0x1013E5C0
-	int PropertyTypeBitfield::GetType() const
-	{ return 14; }
-}

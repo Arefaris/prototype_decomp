@@ -568,11 +568,3 @@ namespace proto
 // FUNCTION: ENGINE 0x100A69B0
 // FUNCTION: ENGINE 0x100A6AD0
 // FUNCTION: ENGINE 0x100954C0
-
-
-namespace fight
-{
-	// FUNCTION: ENGINE 0x1014AF00
-	int PropertyTypeBranch::GetType() const
-	{ return 9; }
-}

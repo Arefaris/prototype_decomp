@@ -925,12 +925,6 @@ namespace ravenphysics
 		}
 	}
 #endif
-
-	// FUNCTION: ENGINE 0x1065F500
-	ravenphysics::PhysicsObject* ObjectHandle::GetObjectSecond() const
-	{
-		return (PhysicsObject*)gCollisionObjectTable->entries.begin[index].object;
-	}
 }
 
 // Kept copies of inline functions and template members this unit makes (compiler-made or header-defined, so the

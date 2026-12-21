@@ -305,17 +305,3 @@ namespace container
 // FUNCTION: ENGINE 0x10606E20
 // FUNCTION: ENGINE 0x109066B0
 // FUNCTION: ENGINE 0x109067C0
-
-
-namespace content
-{
-	// FUNCTION: ENGINE 0x106069D0
-	content::ClassInfo* MetaObjectTemplate::GetClassInfo()
-	{
-	static content::ClassInfo sInfo;
-	sInfo.version = 1;
-	sInfo.name = "content::MetaObjectTemplate";
-	sInfo.code = "p";
-	return &sInfo;
-	}
-}

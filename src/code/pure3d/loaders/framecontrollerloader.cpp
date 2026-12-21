@@ -139,8 +139,4 @@ namespace pure3d
 		*name = content::ObjectName(controllerName, 1);
 	}
 #endif
-
-	// FUNCTION: ENGINE 0x10777AE0
-	bool BlendFrameController::GetUnknown108()
-	{ return *(bool*)((char*)this + 0x108); }
 }
