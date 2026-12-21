@@ -999,6 +999,40 @@ namespace pure3d
 		return &parameters;
 	}
 
+	// FUNCTION: ENGINE 0x1076F940
+	ProtoMidgroundPass::ProtoMidgroundPass(const PassDesc* desc) : ProtoTranslucentPassBase(desc)
+	{
+		entries.SetWord(1);
+		entries.AddEntry(2, false);
+		entries.AddEntry(1, false);
+		entries.AddEntry(0x17, false);
+		entries.AddEntry(0x11, true);
+		entries.AddEntry(0xF, false);
+	}
+
+	// FUNCTION: ENGINE 0x10772080
+	ProtoTranslucentPass::ProtoTranslucentPass(const PassDesc* desc) : ProtoTranslucentPassBase(desc)
+	{
+		entries.SetWord(1);
+		entries.AddEntry(2, false);
+		entries.AddEntry(1, false);
+		entries.AddEntry(0x1D, true);
+		entries.AddEntry(0x17, true);
+		entries.AddEntry(0x16, true);
+		entries.AddEntry(0x24, true);
+		entries.AddEntry(0xF, false);
+	}
+
+	// FUNCTION: ENGINE 0x10771F60
+	ProtoTranslucentPass::~ProtoTranslucentPass()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x1076F9A0
+	ProtoMidgroundPass::~ProtoMidgroundPass()
+	{
+	}
+
 	// FUNCTION: ENGINE 0x1076F9B0
 	void ProtoMidgroundPass::VisitChildren(void* context)
 	{
