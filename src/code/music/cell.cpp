@@ -13,6 +13,16 @@
 
 namespace music
 {
+	// FUNCTION: ENGINE 0x105DFC50
+	Cell::~Cell()
+	{
+		if (owned != 0)
+		{
+			owned->Slot1();
+		}
+		delete owned;
+	}
+
 	// FUNCTION: ENGINE 0x105DFCA0
 	Cell::Cell() :
 		followAction(FollowAction::TypeStop),
@@ -166,13 +176,35 @@ namespace music
 		patchName = newPatchName;
 	}
 
+	// FUNCTION: ENGINE 0x105E0DD0
+	om::MetaTypeBase* Cell::GetMetaType()
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<Cell>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(Cell));
+		}
+		return cache;
+	}
+
+	// FUNCTION: ENGINE 0x105E0DF0
+	om::MetaTypeBase* MGraphCell::GetMetaType()
+	{
+		om::MetaTypeBase*& cache = om::MetaTypeCache<MGraphCell>::type;
+		if (cache == 0)
+		{
+			cache = om::FindMetaType(typeid(MGraphCell));
+		}
+		return cache;
+	}
+
 	// FUNCTION: ENGINE 0x105E02E0
 	void MGraphCell::Slot6(const void* source)
 	{
 		patchName = static_cast<const CellSource*>(source)->patchName;
 	}
 
-	// FUNCTION: ENGINE 0x105DFAB0
+	// FUNCTION: ENGINE 0x105E0E10
 	om::MetaTypeBase* MGraphCell::GetPlayerMetaType()
 	{
 		om::MetaTypeBase*& cache = om::MetaTypeCache<MGraphCellPlayer>::type;

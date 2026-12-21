@@ -34,15 +34,8 @@ namespace music
 		// 0x105DFCA0
 		Cell();
 		OM_ALLOCATION(Cell);
-		// Slot 0 (0x105DFC50 is the body, the deleting destructor 0x105DFD00)
-		virtual ~Cell()
-		{
-			if (owned != 0)
-			{
-				owned->Slot1();
-			}
-			delete owned;
-		}
+		// Slot 0 (the body 0x105DFC50 is in cell.cpp, the deleting destructor 0x105DFD00)
+		virtual ~Cell();
 		// Slots 1 to 4 (0x105DFA50 / 0x105DFA70 / 0x105DFA90 / 0x105E0D90): the cell through the description of its class
 		virtual bool ReadText(const om::TextValue* text);
 		virtual void WriteText(om::TextValue* text);
@@ -54,15 +47,7 @@ namespace music
 		virtual void Slot6(const void* unknown);
 		virtual Cell* Clone();
 		// Slot 8 (0x105E0DD0): the description of the class
-		virtual om::MetaTypeBase* GetMetaType()
-		{
-			om::MetaTypeBase*& cache = om::MetaTypeCache<Cell>::type;
-			if (cache == 0)
-			{
-				cache = om::FindMetaType(typeid(Cell));
-			}
-			return cache;
-		}
+		virtual om::MetaTypeBase* GetMetaType();
 		// Slot 9 (0x105DFAB0 answers nothing, 0x105E0E10): the description of the class of the player that plays the cell
 		virtual om::MetaTypeBase* GetPlayerMetaType()
 		{
@@ -111,15 +96,7 @@ namespace music
 		// Slot 6 (0x105E02E0): takes the patch name of the cell's source (a CellSource)
 		virtual void Slot6(const void* source);
 		// Slots 8 and 9 (0x105E0DF0 / 0x105E0E10)
-		virtual om::MetaTypeBase* GetMetaType()
-		{
-			om::MetaTypeBase*& cache = om::MetaTypeCache<MGraphCell>::type;
-			if (cache == 0)
-			{
-				cache = om::FindMetaType(typeid(MGraphCell));
-			}
-			return cache;
-		}
+		virtual om::MetaTypeBase* GetMetaType();
 		virtual om::MetaTypeBase* GetPlayerMetaType();
 
 		// 0x105DFA30 / 0x105E0220
