@@ -238,7 +238,8 @@ namespace engine
 		void SetCallback(GameDBStorageCallback* callback);
 		// 0x108A5870
 		bool IsOperationInProgress();
-		void SlotA(int a);
+		// 0x108A5E70: writes the profile time stamp, returns false when the subject is not watched
+		bool SlotA(int a);
 		// 0x108A5EF0: watches the profile's time stamp until it was seen once
 		void ObserveTimestamp();
 		// 0x108A5BE0: writes the values of player of subject at buffer, returns the bytes written
