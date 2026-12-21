@@ -1,6 +1,7 @@
 // The audio library's mixer strips and the mixer's own properties (0x105C25C0 - 0x105CCBB0): the accessors the
 // reflection of audio::Mix and audio::MixStrip registers, and the mixer's constructor.
 #include "code/audio/mix.h"
+#include "code/om/textvalue.h"
 
 namespace audio
 {
@@ -164,11 +165,23 @@ namespace audio
 	{
 	}
 
-	// FUNCTION: ENGINE 0x105CC120
-	int Mix::Unknown105CC120()
+	// FUNCTION: ENGINE 0x105D0FC0
+	void Unknown105D0FC0(void* memory)
 	{
-		return *(int*)((char*)this + 0x8);
+		om::Release(memory, 4, 4);
 	}
+
+	struct Unknown105D1010 : om::TextValue
+	{
+		~Unknown105D1010();
+	};
+
+	// FUNCTION: ENGINE 0x105D1010
+	Unknown105D1010::~Unknown105D1010()
+	{
+		DeleteChildren();
+	}
+
 	// FUNCTION: ENGINE 0x105C2630
 	void Unknown105C2630(void* memory)
 	{
@@ -336,8 +349,68 @@ namespace audio
 		return 0;
 	}
 
+	// FUNCTION: ENGINE 0x105C2C70
+	void* Unknown105C2AD0::First38()
+	{
+		om::TreeNode* node = First();
+		if (node != 0)
+		{
+			return static_cast<char*>(static_cast<void*>(node)) - 0x38;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105C2CD0
+	void* Unknown105C2AD0::First28()
+	{
+		om::TreeNode* node = First();
+		if (node != 0)
+		{
+			return static_cast<char*>(static_cast<void*>(node)) - 0x28;
+		}
+		return 0;
+	}
+
+	struct Unknown105C2B10Node
+	{
+		Unknown105C2B10Node* next;  // 0
+		Unknown105C2B10Node* prev;  // 4
+	};
+
+	struct Unknown105C2B10
+	{
+		void AppendC(void* value);
+		void AppendCSecond(void* value);
+		void Append14(void* value);
+		void* Get14(void* value);
+		void RemoveC(void* value);
+
+		Unknown105C2B10Node* first;  // 0
+		Unknown105C2B10Node* last;  // 4
+	};
+
 	// FUNCTION: ENGINE 0x105C2B10
 	void Unknown105C2B10::AppendC(void* value)
+	{
+		Unknown105C2B10Node* node = value != 0 ? reinterpret_cast<Unknown105C2B10Node*>(static_cast<char*>(value) + 0xC) : 0;
+		if (first == 0)
+		{
+			first = node;
+			node->prev = 0;
+			last = node;
+			node->next = 0;
+		}
+		else
+		{
+			last->next = node;
+			node->prev = last;
+			last = node;
+			node->next = 0;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105C2F50
+	void Unknown105C2B10::AppendCSecond(void* value)
 	{
 		Unknown105C2B10Node* node = value != 0 ? reinterpret_cast<Unknown105C2B10Node*>(static_cast<char*>(value) + 0xC) : 0;
 		if (first == 0)
@@ -419,46 +492,6 @@ namespace audio
 		om::TreeHead tree;  // 0x30
 	};
 
-	// FUNCTION: ENGINE 0x105C2C70
-	void* Unknown105C2AD0::First38()
-	{
-		om::TreeNode* node = First();
-		if (node != 0)
-		{
-			return static_cast<char*>(static_cast<void*>(node)) - 0x38;
-		}
-		return 0;
-	}
-
-	// FUNCTION: ENGINE 0x105C2CD0
-	void* Unknown105C2AD0::First28()
-	{
-		om::TreeNode* node = First();
-		if (node != 0)
-		{
-			return static_cast<char*>(static_cast<void*>(node)) - 0x28;
-		}
-		return 0;
-	}
-
-	struct Unknown105C2B10Node
-	{
-		Unknown105C2B10Node* next;  // 0
-		Unknown105C2B10Node* prev;  // 4
-	};
-
-	struct Unknown105C2B10
-	{
-		void AppendC(void* value);
-		void AppendCSecond(void* value);
-		void Append14(void* value);
-		void* Get14(void* value);
-		void RemoveC(void* value);
-
-		Unknown105C2B10Node* first;  // 0
-		Unknown105C2B10Node* last;  // 4
-	};
-
 	// FUNCTION: ENGINE 0x105C2F00
 	void* Unknown105C2F00::FirstObject()
 	{
@@ -481,42 +514,10 @@ namespace audio
 		}
 		return 0;
 	}
-
-	// FUNCTION: ENGINE 0x105C2F50
-	void Unknown105C2B10::AppendCSecond(void* value)
+	// FUNCTION: ENGINE 0x105CC120
+	int Mix::Unknown105CC120()
 	{
-		Unknown105C2B10Node* node = value != 0 ? reinterpret_cast<Unknown105C2B10Node*>(static_cast<char*>(value) + 0xC) : 0;
-		if (first == 0)
-		{
-			first = node;
-			node->prev = 0;
-			last = node;
-			node->next = 0;
-		}
-		else
-		{
-			last->next = node;
-			node->prev = last;
-			last = node;
-			node->next = 0;
-		}
-	}
-
-	// FUNCTION: ENGINE 0x105D0FC0
-	void Unknown105D0FC0(void* memory)
-	{
-		om::Release(memory, 4, 4);
-	}
-
-	struct Unknown105D1010 : om::TextValue
-	{
-		~Unknown105D1010();
-	};
-
-	// FUNCTION: ENGINE 0x105D1010
-	Unknown105D1010::~Unknown105D1010()
-	{
-		DeleteChildren();
+		return *(int*)((char*)this + 0x8);
 	}
 
 }
