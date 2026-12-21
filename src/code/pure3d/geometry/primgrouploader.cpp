@@ -146,6 +146,24 @@ namespace pure3d
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10B8C1D0
+	void Unknown10B8C1D0(ShaderParameters* description)
+	{
+		for (int i = 0; i < description->unknown4; i++)
+		{
+			ShaderParameter* parameter = &description->parameters[i];
+			unsigned int* flags = reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(parameter) + 8);
+			if (parameter->name == gName1127F180)
+			{
+				*flags = (*flags & 0xFFFCFFFF) | 0x40000;
+			}
+			if (parameter->name == gName1127F1DC)
+			{
+				*flags = (*flags & 0xFFFCFFFF) | 0x40000;
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10B8C270
 	void PrimGroupLoader::CreateMesh(DrawablePart* part, Mesh** mesh, MeshState** state,
 		VertexBufferDescription* description, ShaderParameters* stateParameters, ShaderParameters* meshParameters,

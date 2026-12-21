@@ -45,7 +45,12 @@ namespace mgraph
 		virtual bool Slot8(void* argument);
 		// Slot 9 (0x105B9820)
 		virtual om::EntityTypeBase* GetEntityType();
-		OM_ENTITY_ALLOCATION(Patch)
+		// The allocation of the patch (the delete is an out-of-line function of the engine, defined in patch.cpp)
+		static void* operator new(size_t)
+		{
+			return om::Allocate(typeid(Patch).name(), sizeof(Patch), __alignof(Patch));
+		}
+		static void operator delete(void* memory);
 
 		// 0x105BA0B0: takes the graph of the name in (name guessed)
 		void SetGraphName(om::ClassName newGraphName);
