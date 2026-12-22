@@ -1,4 +1,20 @@
 #include "code/engine/driving/vehiclebehaviours.h"
+#include "code/engine/controller/inputsystem.h"
+
+namespace engine
+{
+	namespace driving
+	{
+		// 1.0f in the pooled constants (name guess)
+		extern const float gOne;
+	}
+}
+
+namespace choreo
+{
+	// -1.0f in the pooled constants (name guess)
+	extern const float gMinusOne;
+}
 
 namespace engine
 {
@@ -6,6 +22,33 @@ namespace engine
 	{
 #define ENGINE_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
+
+		// FUNCTION: ENGINE 0x1091CD80
+		void CarIntentionBehaviour::OnMessage(Message* message)
+		{
+			VehicleIntentionBehaviour::OnMessage(message);
+			switch (message->type)
+			{
+			case 2:
+				input.Reset();
+				break;
+			case 0x13:
+				if (message->id == 0)
+				{
+					((VehicleQueryMessage*)message)->intention = &input;
+				}
+				break;
+			}
+		}
+
+		// FUNCTION: ENGINE 0x1091CDC0
+		void CarIntentionBehaviour::ApplyInput(void* controls)
+		{
+			controller::PlayerInput* player = (controller::PlayerInput*)controls;
+			input.SetThrottle(player->GetButtonValue(2, 1));
+			input.SetSteering(player->GetStickValue(0, 1));
+			input.SetBrake(player->GetButtonValue(1, 1));
+		}
 
 		// FUNCTION: ENGINE 0x1091CFF0
 		VehicleQueryCarIntentionMessage::VehicleQueryCarIntentionMessage() : VehicleQueryMessage(0)
@@ -65,6 +108,44 @@ namespace engine
 			sList.members = sMembers;
 			sList.count = 2;
 			return &sList;
+		}
+
+		// FUNCTION: ENGINE 0x1091D9C0
+		void HelicopterIntentionBehaviour::OnMessage(Message* message)
+		{
+			VehicleIntentionBehaviour::OnMessage(message);
+			switch (message->type)
+			{
+			case 2:
+				input.Reset();
+				break;
+			case 0x13:
+				switch ((unsigned short)message->id)
+				{
+				case 1:
+					((VehicleQueryMessage*)message)->intention = &input;
+					break;
+				}
+				break;
+			}
+		}
+
+		// FUNCTION: ENGINE 0x1091DA00
+		void HelicopterIntentionBehaviour::ApplyInput(void* controls)
+		{
+			controller::PlayerInput* player = (controller::PlayerInput*)controls;
+			input.SetRoll(player->GetStickValue(1, 1));
+			input.SetPitch(player->GetStickValue(0, 1));
+			float turn = 0.0f;
+			if (player->GetControlState(2, 1) == 2)
+			{
+				turn = gOne;
+			}
+			else if (player->GetControlState(3, 1) == 2)
+			{
+				turn = choreo::gMinusOne;
+			}
+			input.SetTurn(turn);
 		}
 
 		// FUNCTION: ENGINE 0x1091D980

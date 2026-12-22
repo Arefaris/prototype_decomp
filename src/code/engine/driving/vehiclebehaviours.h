@@ -78,14 +78,12 @@ namespace engine
 			static content::ClassInfo* GetClassInfo();
 			static content::MemberList* GetMembers();
 
-			// vftable slot 6 (0x1091CD80, not reconstructed): resets the input
+			// vftable slot 6 (0x1091CD80): resets the input
 			virtual void OnMessage(Message* message);
-			// vftable slot 8 (0x1091CDC0, not reconstructed)
+			// vftable slot 8 (0x1091CDC0)
 			virtual void ApplyInput(void* input);
 
-			// The input the player's controls produce (three floats; their constructor and setters are
-			// 0x10937870 - 0x109379C0)
-			unsigned char unknown14[0xC];
+			CarIntention input;  // +0x14
 		};
 
 		class HelicopterIntentionBehaviour : public VehicleIntentionBehaviour
@@ -97,12 +95,12 @@ namespace engine
 			static content::ClassInfo* GetClassInfo();
 			static content::MemberList* GetMembers();
 
-			// vftable slot 6 (0x1091D9C0, not reconstructed)
+			// vftable slot 6 (0x1091D9C0)
 			virtual void OnMessage(Message* message);
-			// vftable slot 8 (0x1091DA00, not reconstructed)
+			// vftable slot 8 (0x1091DA00)
 			virtual void ApplyInput(void* input);
 
-			unsigned char unknown14[0xC];
+			HelicopterIntention input;  // +0x14
 		};
 
 		class CarPhysicsBehaviour : public VehiclePhysicsBehaviour

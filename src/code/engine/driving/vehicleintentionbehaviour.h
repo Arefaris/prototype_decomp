@@ -29,6 +29,38 @@ namespace engine
 
 	namespace driving
 	{
+		// What the controls ask of a car: two axes from -1 to 1 and one from 0 to 1 (names guessed)
+		struct CarIntention
+		{
+			// 0x10937870
+			CarIntention();
+			// 0x10937890
+			void Reset();
+			// 0x109378C0 / 0x10937920 / 0x10937980
+			void SetSteering(float value);
+			void SetThrottle(float value);
+			void SetBrake(float value);
+
+			float steering;  // +0x0
+			float throttle;  // +0x4
+			float brake;  // +0x8
+		};
+
+		// What the controls ask of a helicopter: three axes from -1 to 1 (names guessed)
+		struct HelicopterIntention
+		{
+			// 0x1093ACF0
+			void Reset();
+			// 0x1093AD20 / 0x1093AD80 / 0x1093ADE0
+			void SetPitch(float value);
+			void SetRoll(float value);
+			void SetTurn(float value);
+
+			float pitch;  // +0x0
+			float roll;  // +0x4
+			float turn;  // +0x8
+		};
+
 		class VehicleIntentionBehaviour : public Behaviour
 		{
 		public:

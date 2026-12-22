@@ -119,6 +119,20 @@ namespace engine
 				return (flags & 4) || ((flags & 1) && !(flags & 8));
 			}
 
+			// The controls of the context, as the vehicles read them: nothing outside the context
+			float GetButtonValue(int button, unsigned int contextMask) const
+			{
+				return (context & contextMask) ? buttonValues[button] : 0.0f;
+			}
+			float GetStickValue(int stick, unsigned int contextMask) const
+			{
+				return (context & contextMask) ? analog[stick].value : 0.0f;
+			}
+			int GetControlState(int control, unsigned int contextMask) const
+			{
+				return (context & contextMask) ? controlStates[control] : 0;
+			}
+
 			// The state of a control (a button or a stick) in the contexts the player is in, in the unit 0x108810F0: the
 			// bits of the control's two words (0x108810F0 is the out-of-line copy), or the low bit of the mask when the
 			// player is not in the context
