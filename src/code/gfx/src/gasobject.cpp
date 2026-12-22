@@ -334,10 +334,107 @@ bool GASCFunctionObject::IsEqual(const GASFunctionObject& other) const
 	return other.IsCFunction() && mFunction == ((const GASCFunctionObject&)other).mFunction;
 }
 
+// FUNCTION: ENGINE 0x10A23690
+void GASFunctionRef::Init(GASFunctionObject* function, unsigned char flags)
+{
+	mFlags = flags;
+	mFunction = function;
+	if (!(mFlags & WeakFunction) && mFunction)
+	{
+		mFunction->AddRef();
+	}
+	mLocalFrame = 0;
+}
+
+// FUNCTION: ENGINE 0x10A236E0
+GASFunctionRef::~GASFunctionRef()
+{
+	if (!(mFlags & WeakFunction) && mFunction)
+	{
+		mFunction->Release();
+	}
+	mFunction = 0;
+	if (!(mFlags & WeakLocalFrame) && mLocalFrame)
+	{
+		mLocalFrame->Release();
+	}
+	mLocalFrame = 0;
+}
+
+// FUNCTION: ENGINE 0x10A23770
+void GASFunctionRef::SetLocalFrame(GASLocalFrame* frame, bool weak)
+{
+	if (mLocalFrame && !(mFlags & WeakLocalFrame))
+	{
+		mLocalFrame->Release();
+	}
+	mLocalFrame = frame;
+	if (weak)
+	{
+		mFlags |= WeakLocalFrame;
+	}
+	else
+	{
+		mFlags &= ~WeakLocalFrame;
+	}
+	if (frame && !(mFlags & WeakLocalFrame))
+	{
+		frame->AddRef();
+	}
+}
+
+// FUNCTION: ENGINE 0x10A23800
+bool GASFunctionRef::operator!=(const GASFunctionRef& other) const
+{
+	return mFunction != other.mFunction;
+}
+
 // FUNCTION: ENGINE 0x10A23B00
 GASFunctionRef GASFunctionObject::Object30()
 {
 	return GASFunctionRef(this, 0);
+}
+
+// FUNCTION: ENGINE 0x10A23B40
+void GASFunctionRef::Init(const GASFunctionRef& source, unsigned char flags)
+{
+	mFlags = flags;
+	mFunction = source.mFunction;
+	if (!(mFlags & WeakFunction) && mFunction)
+	{
+		mFunction->AddRef();
+	}
+	mLocalFrame = 0;
+	if (source.mLocalFrame)
+	{
+		SetLocalFrame(source.mLocalFrame, (source.mFlags & WeakLocalFrame) != 0);
+	}
+}
+
+// FUNCTION: ENGINE 0x10A23B90
+void GASFunctionRef::operator=(const GASFunctionRef& source)
+{
+	if (this != &source)
+	{
+		GASFunctionObject* old = mFunction;
+		if (!(mFlags & WeakFunction) && old && old != source.mFunction)
+		{
+			old->Release();
+		}
+		mFunction = source.mFunction;
+		if (!(mFlags & WeakFunction) && mFunction && old != source.mFunction)
+		{
+			mFunction->AddRef();
+		}
+		if (source.mLocalFrame)
+		{
+			SetLocalFrame(source.mLocalFrame, (source.mFlags & WeakLocalFrame) != 0);
+		}
+		else
+		{
+			SetLocalFrame(0, false);
+		}
+	}
 }
 
 // FUNCTION: ENGINE 0x10A247D0

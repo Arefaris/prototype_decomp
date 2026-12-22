@@ -152,20 +152,42 @@ struct GASMember
 	GASValue mValue; // 0x00
 };
 
-// A function of the script and the frame it was made in
+// The variables of one call of a function written in ActionScript
+class GASLocalFrame : public GRefCountBase<GASLocalFrame>
+{
+};
+
+// A function of the script and the frame it was made in; the flags say which of the two it does not count
 class GASFunctionRef
 {
 public:
+	enum
+	{
+		WeakLocalFrame = 1,
+		WeakFunction = 2
+	};
+
+	GASFunctionRef(GASFunctionObject* function, unsigned char flags)
+	{
+		Init(function, flags);
+	}
+	GASFunctionRef(const GASFunctionRef& source, unsigned char flags)
+	{
+		Init(source, flags);
+	}
 	// 0x10A23690 / 0x10A23B40
-	GASFunctionRef(GASFunctionObject* function, void* localFrame);
-	GASFunctionRef(const GASFunctionRef& source, void* localFrame);
+	void Init(GASFunctionObject* function, unsigned char flags);
+	void Init(const GASFunctionRef& source, unsigned char flags);
 	// 0x10A236E0 / 0x10A23B90
 	~GASFunctionRef();
-	GASFunctionRef& operator=(const GASFunctionRef& source);
+	void operator=(const GASFunctionRef& source);
+	// 0x10A23770 / 0x10A23800
+	void SetLocalFrame(GASLocalFrame* frame, bool weak);
+	bool operator!=(const GASFunctionRef& other) const;
 
-	GASFunctionObject* mFunction;
-	void* mLocalFrame;
-	unsigned char mFlags;
+	GASFunctionObject* mFunction;  // 0x00
+	GASLocalFrame* mLocalFrame;    // 0x04
+	unsigned char mFlags;          // 0x08
 };
 
 // The base of the script's objects (vftables 0x10E90DDC and 0x10E90D84, six and twenty one slots)
