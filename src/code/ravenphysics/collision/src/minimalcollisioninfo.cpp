@@ -9,8 +9,23 @@
 #include "code/core/refptr.h"
 #include "code/container/arraydynamicallocatornew.h"
 
+namespace content
+{
+	// As GetMemberNameMetaType, for a class that reflects more than one dynamic array of the same kind
+	template<class Owner, class A, int Id> ArrayDynamicMetaType* GetMemberArrayDynamicMetaType(MetaType* element,
+		const char* code)
+	{
+		static ArrayDynamicHelper<A> sHelper;
+		static ArrayDynamicMetaType sType(element, &sHelper, code);
+		return &sType;
+	}
+}
+
 namespace ravenphysics
 {
+	// The collision unit's own calls into the loader list (physicsobjectloader.cpp)
+	void Unknown1067E200(IntersectionPropertiesLoader* loader, bool add);
+
 	// FUNCTION: ENGINE 0x10653150
 	bool CollisionSlotStack::IsEmpty() const
 	{
@@ -198,6 +213,47 @@ namespace ravenphysics
 		sInfo.name = "ravenphysics::IntersectionPropertiesLoader";
 		sInfo.code = "pr";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x106536C0
+	bool IntersectionPropertiesLoader::IsReady()
+	{
+		Unknown1067E200(this, false);
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x106538A0
+	void IntersectionPropertiesLoader::SetName(const content::ObjectName& newName)
+	{
+		name = newName;
+	}
+
+	// FUNCTION: ENGINE 0x10653CC0
+	content::MemberList* IntersectionPropertiesLoader::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<IntersectionPropertiesLoader, unsigned int, 0>("pr"),
+				content::MemberOffset(&((IntersectionPropertiesLoader*)0)->colliderType,
+					(int)&((IntersectionPropertiesLoader*)0)->colliderType), "colliderType" },
+			{ content::GetMemberPrimitiveMetaType<IntersectionPropertiesLoader, unsigned int, 1>("pr"),
+				content::MemberOffset(&((IntersectionPropertiesLoader*)0)->collideWithType,
+					(int)&((IntersectionPropertiesLoader*)0)->collideWithType), "collideWithType" },
+			{ content::GetMemberArrayDynamicMetaType<IntersectionPropertiesLoader,
+				container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew>, 2>(
+				content::GetMemberNameMetaType<IntersectionPropertiesLoader, 2>(true, true, "pr"), "pr"),
+				content::MemberOffset(&((IntersectionPropertiesLoader*)0)->colliderTypeNames,
+					(int)&((IntersectionPropertiesLoader*)0)->colliderTypeNames), "colliderTypeNames" },
+			{ content::GetMemberArrayDynamicMetaType<IntersectionPropertiesLoader,
+				container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew>, 3>(
+				content::GetMemberNameMetaType<IntersectionPropertiesLoader, 3>(true, true, "pr"), "pr"),
+				content::MemberOffset(&((IntersectionPropertiesLoader*)0)->collideWithTypeNames,
+					(int)&((IntersectionPropertiesLoader*)0)->collideWithTypeNames), "collideWithTypeNames" }
+		};
+		sList.members = sMembers;
+		sList.count = 4;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x10653680
@@ -592,4 +648,11 @@ namespace ravenphysics
 	// Kept copy: the compiler's vector deleting destructor of IntersectionPropertiesEntry (delete[] in
 	// ClearIntersectionPropertyRegistry); its annotation stands without a definition
 	// FUNCTION: ENGINE 0x10653AC0
+
+	// FUNCTION: ENGINE 0x10653A20 @ class content::PrimitiveMetaType<unsigned int> * __cdecl content::GetMemberPrimitiveMetaType<class ravenphysics::IntersectionPropertiesLoader,unsigned int,0>(char const *)
+	// FUNCTION: ENGINE 0x10653A60 @ class content::PrimitiveMetaType<unsigned int> * __cdecl content::GetMemberPrimitiveMetaType<class ravenphysics::IntersectionPropertiesLoader,unsigned int,1>(char const *)
+	// FUNCTION: ENGINE 0x10653740 @ class content::NameMetaType * __cdecl content::GetMemberNameMetaType<class ravenphysics::IntersectionPropertiesLoader,2>(bool,bool,char const *)
+	// FUNCTION: ENGINE 0x10653780 @ class content::NameMetaType * __cdecl content::GetMemberNameMetaType<class ravenphysics::IntersectionPropertiesLoader,3>(bool,bool,char const *)
+	// FUNCTION: ENGINE 0x10653BD0 @ class content::ArrayDynamicMetaType * __cdecl content::GetMemberArrayDynamicMetaType<class ravenphysics::IntersectionPropertiesLoader,class container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>,2>(class content::MetaType *,char const *)
+	// FUNCTION: ENGINE 0x10653C20 @ class content::ArrayDynamicMetaType * __cdecl content::GetMemberArrayDynamicMetaType<class ravenphysics::IntersectionPropertiesLoader,class container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>,3>(class content::MetaType *,char const *)
 }

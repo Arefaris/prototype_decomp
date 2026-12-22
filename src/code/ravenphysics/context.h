@@ -6,6 +6,7 @@
 
 #include "code/content/loadinventory.h"
 #include "code/core/name.h"
+#include "code/container/arraydynamicallocatornew.h"
 #include "code/math/vector.h"
 #include "code/ravenphysics/batch/midphasebatcher.h"
 #include "code/ravenphysics/broadphase/broadphasedetector.h"
@@ -97,9 +98,20 @@ namespace ravenphysics
 		IntersectionPropertiesLoader();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// 0x10653E70: makes the filter words of the collider type names and registers the properties
+		virtual void Slot3(int unused);
+		// 0x106536C0: leaves the list of loaders
+		virtual bool IsReady();
+		// 0x106538A0
+		virtual void SetName(const content::ObjectName& newName);
 
 		core::Name<core::CaseSensitiveKey> name;  // 0x08
-		unsigned char unknown10[0x38 - 0x10];
+		unsigned int colliderType;     // 0x10: a bit for each name of colliderTypeNames
+		unsigned int collideWithType;  // 0x14
+		container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew> colliderTypeNames;     // 0x18
+		unsigned int unknown24;
+		container::ArrayDynamic<core::Name<core::CaseSensitiveKey>, container::AllocatorNew> collideWithTypeNames;  // 0x28
+		unsigned int unknown34;
 		unsigned short index;       // 0x38 (the properties' place in the registry)
 		unsigned char unknown3A[2];
 		int unknown3C;
