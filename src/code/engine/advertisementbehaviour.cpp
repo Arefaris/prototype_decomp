@@ -155,6 +155,27 @@ namespace container
 }
 
 
+namespace engine
+{
+	// 0x109199E0: the element an insertion copies (the engine builds it on the first call, with the constructor expanded)
+	AdvertisementMapping& GetDefaultAdvertisementMapping();
+}
+
+namespace content
+{
+	// FUNCTION: ENGINE 0x10919E90
+	template<> void ArrayDynamicHelper<engine::AdvertisementMappingArray>::Insert(void* array, int index, int unused)
+	{
+		engine::AdvertisementMappingArray* a = (engine::AdvertisementMappingArray*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		engine::AdvertisementMapping* position = a->begin + index;
+		a->Insert(position, engine::GetDefaultAdvertisementMapping());
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x10917A80
 // FUNCTION: ENGINE 0x10917A90
@@ -205,6 +226,7 @@ namespace container
 // FUNCTION: ENGINE 0x10919A50
 // FUNCTION: ENGINE 0x10919A90
 // FUNCTION: ENGINE 0x10919AE0
+// FUNCTION: ENGINE 0x10919B20
 // FUNCTION: ENGINE 0x10919C70
 // FUNCTION: ENGINE 0x10919CB0
 // FUNCTION: ENGINE 0x10919CD0

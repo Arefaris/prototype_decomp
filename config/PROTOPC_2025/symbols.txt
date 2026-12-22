@@ -118770,3 +118770,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Collect@ControllerInputLogManager@controller@engine@@UAEXPAVSListBase@container@@@Z = 0x10933900 ; function size:0x3C | engine::controller::ControllerInputLogManager::Collect vftable slot 3 (name guess)
 ?Leave@NISGameState@engine@@UAEXXZ = 0x108C7530 ; function size:0x71 | engine::NISGameState::Leave vftable slot 1 (name guess)
 ?CallFunction@FlashMovie@engine@@QAEXPBDPBUValue@FEMovie@2@H@Z = 0x10885820 ; function size:0x226 | referred to by femovie.cpp (name guess)
+?GetDefaultAdvertisementMapping@engine@@YAAAUAdvertisementMapping@1@XZ = 0x109199E0 ; function size:0x6A | referred to by advertisementbehaviour.cpp (name guess)
