@@ -3489,6 +3489,29 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100CC5D0
+			bool GrabButtonStruggleAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* grabbed = GetGrabbedObject(object);
+				if (grabbed == 0)
+				{
+					return false;
+				}
+				ChargeSetMessage message(link.object->initialCharge, 2);
+				object->SendMessage(&message);
+				grabbed->SendMessage(&message);
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100C68D0
 			GrabButtonStruggleAction::~GrabButtonStruggleAction()
 			{

@@ -1426,6 +1426,9 @@ namespace proto
 				// vftable slot 7 (0x100CC6C0)
 				virtual bool Slot7(int arg, float value);
 
+				// 0x100CA8F0 (not reconstructed): the object held by the grabber in the grab slot of the track (name guess)
+				engine::GameObject* GetGrabbedObject(engine::GameObject* grabber);
+
 				core::Link<GrabButtonStruggleTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				float unknown2C;  // +0x2C
