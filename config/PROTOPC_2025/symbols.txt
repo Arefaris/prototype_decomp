@@ -116973,3 +116973,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?gTriggerVolumes@engine@@3PAV?$ArrayDynamicHeap@PAVVolume@trigger@engine@@@container@@A = 0x11317920 ; data | referred to by streamdriverbehaviour.cpp (name guess)
 ?Reset@AnimatedCamera@camera@engine@@UAEXXZ = 0x108D5340 ; function size:0x4B | engine::camera::AnimatedCamera::Reset
 ?Reset@DebugCamera@camera@engine@@UAEXXZ = 0x10896460 ; function size:0x72 | engine::camera::DebugCamera::Reset
+??0NISGameState@engine@@QAE@H@Z = 0x108C7610 ; function size:0x72 | referred to by streamtriggerhull.cpp (name guess)
