@@ -119227,3 +119227,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10684390@BroadPhaseDetector@ravenphysics@@QAEGPAVPhysicsObject@2@@Z = 0x10684390 ; function size:0x76 | referred to by broadphasedetector.cpp (name guess)
 ?Unknown10684580@BroadPhaseDetector@ravenphysics@@QAEXPAVPhysicsObject@2@@Z = 0x10684580 ; function size:0x166 | referred to by broadphasedetector.cpp (name guess)
 ?gNarrowPhaseTaskIds@ravenphysics@@3PAHA = 0x1127E478 ; data | referred to by narrowphasebatcher.cpp (name guess)
+?Unknown10715B30@pure3d@@YAXAAH@Z = 0x10715B30 ; function size:0x1A | referred to by shadowrendermanager.cpp (name guess)

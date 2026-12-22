@@ -212,6 +212,8 @@ namespace pure3d
 	void Unknown106EC3E0();
 	void Unknown106F2DB0();
 	void Unknown1075CD00();
+	// 0x10715B30: lets go of the handle of the map's target (not reconstructed)
+	void Unknown10715B30(int& handle);
 
 	// This unit's copy of the release helper for the shadow map heap
 	// FUNCTION: ENGINE 0x10715B50
@@ -556,6 +558,20 @@ namespace pure3d
 			pddi->Clear(6);
 			Unknown10715940();
 		}
+	}
+
+	// FUNCTION: ENGINE 0x10715C00
+	ShadowRenderManager::~ShadowRenderManager()
+	{
+		gShadowRenderManager = 0;
+		pddiBaseContext* target = pddi;
+		target->constantsDirty |= pddiBaseContext::CONSTANT_TEXTURE;
+		target->constants->SetTexture(&gConstantShadowMap.index, 0);
+		core::SafeRelease(texture);
+		core::SafeRelease(reinterpret_cast<Shader*&>(unknown14));
+		core::SafeRelease(reinterpret_cast<Shader*&>(unknown18));
+		core::SafeRelease(unknown8);
+		Unknown10715B30(unknownC);
 	}
 
 	// FUNCTION: ENGINE 0x10715C80
