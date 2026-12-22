@@ -82,9 +82,20 @@ namespace proto
 			};
 
 			// The manager the pointer at 0x1125A4A0 refers to (name guess): a table of slow motion requests
+			// One slot of the manager's table (names guessed)
+			struct SlowMotionSlot
+			{
+				bool active;
+				float unknown4;
+				float unknown8;
+				SlowMotionRequest request;  // +0xC
+			};
+
 			class SlowMotionManager
 			{
 			public:
+				SlowMotionSlot slots[64];
+
 				// 0x102A68E0: takes a request, answers its slot (a negative number when the table is full)
 				int Request(const SlowMotionRequest* request);
 				// 0x102A69B0: ends the request of a slot
