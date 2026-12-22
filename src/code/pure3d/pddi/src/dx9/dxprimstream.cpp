@@ -170,6 +170,13 @@ namespace pure3d
 	}
 
 
+
+	// FUNCTION: ENGINE 0x1062AA00
+	void dxDrawTracker::Unknown1062AA00()
+	{
+		Slot1();
+		unknown134 = 0;
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

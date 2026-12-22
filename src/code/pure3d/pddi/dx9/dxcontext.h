@@ -266,6 +266,11 @@ namespace pure3d
 		void Unknown1062A8F0(int a, int b, int count);
 		// 0x1062AA00
 		void Unknown1062AA00();
+		virtual void Slot0();
+		virtual void Slot1();
+
+		unsigned char unknown4[0x134 - 4];
+		int unknown134;
 	};
 
 	class dxContext : public pddiBaseContext
