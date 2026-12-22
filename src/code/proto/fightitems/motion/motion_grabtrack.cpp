@@ -3642,6 +3642,31 @@ namespace proto
 				return new GrabbedPlaybackAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100CAEB0
+			bool GrabSlotExecuteUsingChildAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				fight::Branch* branch = link.Get()->branch.GetBranch();
+				if (branch == 0)
+					return false;
+				GetGrabbedObjectMessage message(&link.Get()->grabSlot);
+				object->SendMessage(&message);
+				engine::GameObjectHandle child = message.grabbed;
+				engine::GameObjectHandle tested = child;
+				if (!tested.Exists())
+					return false;
+				static_cast<engine::GameObjectParams*>(params)->handle = child;
+				fight::Branch* started = branch->Slot10(&sequencer, params, 0, false);
+				if (started == 0)
+					return false;
+				sequencer.SetPending(started, (int)&sequencer, params, 0);
+				return sequencer.Unknown105A45A0(true);
+			}
+
 			// FUNCTION: ENGINE 0x100CAFC0
 			GrabObjectFromParentGrabSlotAction::GrabObjectFromParentGrabSlotAction(GrabObjectFromParentGrabSlotTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
