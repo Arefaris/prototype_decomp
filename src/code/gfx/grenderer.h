@@ -12,6 +12,9 @@
 struct GCxform
 {
 	float M[4][2];
+
+	// 0x10968740: the colour as the transform changes it
+	GColor Transform(GColor colour) const;
 };
 
 // What a renderer counts while it draws (16 bytes)
@@ -38,6 +41,16 @@ public:
 		unsigned int mBlendModes;
 		unsigned int mVertexFormats;
 		unsigned int mMaxTextureSize;
+	};
+
+	// Told of what happens to the renderer (vftable 0x10E8DE88)
+	class EventHandler
+	{
+	public:
+		virtual ~EventHandler()
+		{
+		}
+		virtual void OnEvent(GRenderer* renderer, int event);
 	};
 
 	// 0x1095DFA0

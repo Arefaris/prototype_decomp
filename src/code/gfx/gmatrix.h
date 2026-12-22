@@ -3,6 +3,8 @@
 #ifndef GFX_GMATRIX_H
 #define GFX_GMATRIX_H
 
+#include "code/gfx/grect.h"
+
 class GMatrix2D
 {
 public:
@@ -24,6 +26,9 @@ public:
 	GMatrix2D& Translate(float x, float y);
 	// 0x10965FD0
 	void SetIdentity();
+
+	// 0x10966A10: the box of the rectangle's corners as the matrix moves them
+	GRectF EncloseTransform(const GRectF& rect) const;
 
 	float M[2][3];
 };

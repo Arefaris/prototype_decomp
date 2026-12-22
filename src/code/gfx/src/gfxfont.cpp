@@ -94,19 +94,19 @@ int GFxFontDataCompactedGfx::Slot7(int argument0, int argument1)
 // FUNCTION: ENGINE 0x109AAAB0
 int GFxFontDataCompactedGfx::Slot13()
 {
-	return unknown44;
+	return mFont.mNumGlyphs;
 }
 
 // FUNCTION: ENGINE 0x109AD310
 void* GFxFontDataCompactedGfx::Slot14()
 {
-	return unknown5C;
+	return mFont.mName;
 }
 
 // FUNCTION: ENGINE 0x109AAAC0
 bool GFxFontDataCompactedGfx::Slot15()
 {
-	return unknown44 != 0;
+	return mFont.mNumGlyphs != 0;
 }
 
 // FUNCTION: ENGINE 0x109AD0A0
@@ -156,11 +156,176 @@ int GFxFontDataCompactedSwf::Slot13()
 // FUNCTION: ENGINE 0x109AD170
 void* GFxFontDataCompactedSwf::Slot14()
 {
-	return unknown64;
+	return mFont.mName;
 }
 
 // FUNCTION: ENGINE 0x109A90D0
 bool GFxFontDataCompactedSwf::Slot15()
 {
 	return unknown7C != 0;
+}
+
+// FUNCTION: ENGINE 0x109AA870
+float GFxFontData::Slot8(int index)
+{
+	if (index != -1)
+	{
+		if (!mGlyphCount)
+		{
+			static bool warned;
+			if (!warned)
+			{
+				warned = true;
+			}
+		}
+		else
+		{
+			if ((unsigned int)index < mGlyphCount)
+			{
+				return mGlyphs[index].mAdvance;
+			}
+			return 0.0f;
+		}
+	}
+	return 512.0f;
+}
+
+// FUNCTION: ENGINE 0x109AA8B0
+float GFxFontData::Slot10(int index)
+{
+	if (index == -1)
+	{
+		return 512.0f;
+	}
+	if ((unsigned int)index < mGlyphCount)
+	{
+		float width = mGlyphs[index].mWidth * 0.05f;
+		if (width != 0.0f)
+		{
+			return width;
+		}
+	}
+	return Slot8(index);
+}
+
+// FUNCTION: ENGINE 0x109AA910
+float GFxFontData::Slot11(int index)
+{
+	if (index != -1 && mGlyphCount)
+	{
+		if ((unsigned int)index < mGlyphCount)
+		{
+			return mGlyphs[index].mHeight * 0.05f;
+		}
+		return 0.0f;
+	}
+	return 1024.0f;
+}
+
+// FUNCTION: ENGINE 0x109AD0E0
+int GFxFontDataCompactedSwf::Slot3(int index)
+{
+	return mFont.GetGlyphIndex(index);
+}
+
+// FUNCTION: ENGINE 0x109AD0F0
+float GFxFontDataCompactedSwf::Slot8(int index)
+{
+	if (index != -1 && (unsigned int)index < mFont.mNumGlyphs)
+	{
+		return mFont.GetAdvance(index) * 1024.0f / mFont.mNominalSize;
+	}
+	return 512.0f;
+}
+
+// FUNCTION: ENGINE 0x109AD130
+float GFxFontDataCompactedSwf::Slot9(int argument0, int argument1)
+{
+	return mFont.GetKerningAdjustment(argument0, argument1) * 1024.0f / mFont.mNominalSize;
+}
+
+// FUNCTION: ENGINE 0x109AE5D0
+float GFxFontDataCompactedSwf::Slot10(int index)
+{
+	if (index != -1 && (unsigned int)index < mFont.mNumGlyphs)
+	{
+		unsigned int size = mFont.mNominalSize;
+		return mFont.GetGlyphWidth(index) * 1024.0f / size;
+	}
+	return 512.0f;
+}
+
+// FUNCTION: ENGINE 0x109AE620
+float GFxFontDataCompactedSwf::Slot11(int index)
+{
+	if (index != -1 && (unsigned int)index < mFont.mNumGlyphs)
+	{
+		unsigned int size = mFont.mNominalSize;
+		return mFont.GetGlyphHeight(index) * 1024.0f / size;
+	}
+	return 1024.0f;
+}
+
+// FUNCTION: ENGINE 0x109AD260
+int GFxFontDataCompactedGfx::Slot3(int index)
+{
+	return mFont.GetGlyphIndex(index);
+}
+
+// FUNCTION: ENGINE 0x109AD270
+float GFxFontDataCompactedGfx::Slot8(int index)
+{
+	if (index == -1)
+	{
+		return 512.0f;
+	}
+	unsigned int offset = mFont.mGlyphTable + index * 8 + 2;
+	unsigned int low = mFont.mData->mBytes[offset];
+	unsigned int advance = (short)(mFont.mData->mBytes[offset + 1] << 8) | low;
+	return advance * 1024.0f / mFont.mNominalSize;
+}
+
+// FUNCTION: ENGINE 0x109AD2D0
+float GFxFontDataCompactedGfx::Slot9(int argument0, int argument1)
+{
+	return mFont.GetKerningAdjustment(argument0, argument1) * 1024.0f / mFont.mNominalSize;
+}
+
+// FUNCTION: ENGINE 0x109AE700
+float GFxFontDataCompactedGfx::Slot10(int index)
+{
+	if (index == -1)
+	{
+		return 512.0f;
+	}
+	unsigned int size = mFont.mNominalSize;
+	return mFont.GetGlyphWidth(index) * 1024.0f / size;
+}
+
+// FUNCTION: ENGINE 0x109AE740
+float GFxFontDataCompactedGfx::Slot11(int index)
+{
+	if (index == -1)
+	{
+		return 1024.0f;
+	}
+	unsigned int size = mFont.mNominalSize;
+	return mFont.GetGlyphHeight(index) * 1024.0f / size;
+}
+
+// FUNCTION: ENGINE 0x109AA760
+void GFxFont::Slot2(GRefCountBaseImpl* data)
+{
+}
+
+// FUNCTION: ENGINE 0x109AA770
+int GFxFont::Slot13()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109AA780
+bool GFxFont::Slot15()
+{
+	return true;
 }

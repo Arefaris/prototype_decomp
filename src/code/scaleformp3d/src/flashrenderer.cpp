@@ -2,6 +2,7 @@
 #include "code/scaleformp3d/flashrenderer.h"
 #include "code/container/arraydynamicnew.h"
 #include "code/core/strings.h"
+#include "code/pure3d/pddi.h"
 
 namespace pure3d
 {
@@ -248,6 +249,7 @@ namespace scaleformp3d
 
 	FlashRenderer* gFlashRenderer;
 	int gFlashDrawCounts[7];
+	int gFlashMaskRef;
 
 	// FUNCTION: ENGINE 0x1095CEF0
 	void FlashRenderer::EndDisplay()
@@ -376,5 +378,110 @@ namespace scaleformp3d
 	// FUNCTION: ENGINE 0x1095F580
 	void Unknown1095F580()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x1095E920
+	void FlashRenderer::PushBlendMode(int mode)
+	{
+		mBlendModes.PushBack(mBlendMode);
+		if (mode > 2 && mBlendMode != mode)
+		{
+			mBlendMode = mode;
+			ApplyBlendMode(mode, 0);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1095E980
+	void FlashRenderer::PopBlendMode()
+	{
+		if (mBlendModes.Size() != 0)
+		{
+			int mode = 0;
+			for (int i = mBlendModes.Size() - 1; i >= 0; i--)
+			{
+				if (mBlendModes[i] > 2)
+				{
+					mode = mBlendModes[i];
+					break;
+				}
+			}
+			mBlendModes.PopBack();
+			if (mode != mBlendMode)
+			{
+				mBlendMode = mode;
+				ApplyBlendMode(mode, 0);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1095F6C0
+	void FlashRenderer::FillStyleColor(GColor color)
+	{
+		mFillStyle.SetColour(mCxform.Transform(color));
+	}
+
+	// FUNCTION: ENGINE 0x1095F6F0
+	void FlashRenderer::LineStyleColor(GColor color)
+	{
+		mLineStyle.SetColour(mCxform.Transform(color));
+	}
+
+	// FUNCTION: ENGINE 0x1095F660
+	void FlashRenderer::FillStyleBitmap(const void* fill)
+	{
+		mFillStyle.SetBitmap((const FlashFill*)fill, mCxform);
+	}
+
+	// FUNCTION: ENGINE 0x1095F680
+	void FlashRenderer::FillStyleGouraud(int type, const void* texture0, const void* texture1, const void* texture2)
+	{
+		mFillStyle.SetGouraud(type, (const FlashFill*)texture0, (const FlashFill*)texture1, (const FlashFill*)texture2,
+			mCxform);
+	}
+
+	// FUNCTION: ENGINE 0x1095D630
+	void FlashRenderer::BeginSubmitMask(int mode)
+	{
+		gFlashMaskRef++;
+		if ((unsigned int)gFlashMaskRef >= 0x100 || gFlashMaskRef == 1)
+		{
+			gFlashMaskRef = 1;
+			pure3d::pddi->SetViewUnknownC(0);
+			pure3d::pddi->Clear(0xC);
+		}
+		pure3d::pddi->SetColourWrite(false, false, false, false);
+		pure3d::pddi->EnableStencilBuffer(true);
+		pure3d::pddi->Unknown54(0);
+		pure3d::pddi->Unknown55(1);
+		pure3d::pddi->Unknown56(0, gFlashMaskRef);
+		pure3d::pddi->SetStencilCompare(1);
+		pure3d::pddi->SetStencilRef(gFlashMaskRef);
+		pure3d::pddi->SetStencilMask(0xFF);
+		pure3d::pddi->SetStencilWriteMask(0xFF);
+		pure3d::pddi->SetStencilOp(0, 0, 2);
+		pure3d::pddi->SetRenderUnknown38(false);
+	}
+
+	// FUNCTION: ENGINE 0x1095D760
+	void FlashRenderer::EndSubmitMask()
+	{
+		pure3d::pddi->SetColourWrite(true, true, true, true);
+		pure3d::pddi->SetStencilCompare(6);
+		pure3d::pddi->SetStencilRef(gFlashMaskRef);
+		pure3d::pddi->SetStencilMask(0xFF);
+		pure3d::pddi->SetStencilWriteMask(0);
+		pure3d::pddi->SetStencilOp(0, 0, 0);
+		pure3d::pddi->Unknown54(1);
+		pure3d::pddi->Unknown55(0);
+		pure3d::pddi->Unknown57(0);
+		pure3d::pddi->SetRenderUnknown38(true);
+	}
+
+	// FUNCTION: ENGINE 0x1095D830
+	void FlashRenderer::DisableMask()
+	{
+		pure3d::pddi->EnableStencilBuffer(false);
+		pure3d::pddi->Unknown54(0);
+		pure3d::pddi->Unknown55(0);
 	}
 }
