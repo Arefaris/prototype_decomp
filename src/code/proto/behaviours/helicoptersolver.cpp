@@ -228,3 +228,19 @@ namespace proto
 // The engine's copy of the reflection's caster of the behaviour
 template class content::BaseClassCasterImpl<engine::Behaviour, proto::HelicopterSolverBehaviour>;
 // FUNCTION: ENGINE 0x10313740
+
+// Kept copies of inline functions and template members this unit emits
+// FUNCTION: ENGINE 0x10310160
+// FUNCTION: ENGINE 0x10310400
+// FUNCTION: ENGINE 0x10313540
+// FUNCTION: ENGINE 0x10313550
+// FUNCTION: ENGINE 0x10313590
+// FUNCTION: ENGINE 0x103135A0
+// FUNCTION: ENGINE 0x103135B0
+// FUNCTION: ENGINE 0x10316940
+// FUNCTION: ENGINE 0x1031A600
+// FUNCTION: ENGINE 0x1031A6C0
+// FUNCTION: ENGINE 0x1031A720
+// FUNCTION: ENGINE 0x1031A780
+// FUNCTION: ENGINE 0x1031BE00
+// FUNCTION: ENGINE 0x1031C960
