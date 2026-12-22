@@ -1,4 +1,5 @@
 #include "code/proto/behaviours/motherhealthbehaviour.h"
+#include "code/proto/behaviours/fightvariablesbehaviour.h"
 
 namespace proto
 {
@@ -32,6 +33,18 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 2;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x102C0120
+	void MotherHealthBehaviour::Slot10(CheckpointStream* stream)
+	{
+		AdvancedHealthBehaviour::Slot10(stream);
+		int count = parts.Size();
+		stream->WriteInt(&count);
+		for (int index = 0; index < count; index++)
+		{
+			stream->WriteHandle(parts[index]);
+		}
 	}
 }
 

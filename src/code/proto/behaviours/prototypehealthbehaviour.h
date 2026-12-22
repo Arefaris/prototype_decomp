@@ -43,6 +43,18 @@ namespace proto
 		virtual void Slot11(CheckpointStream* stream);
 		virtual void Slot12();
 
+		// The handlers of OnMessage (names unknown): 0x102C2900, 0x102C3BD0, 0x102C2F00, 0x102C2970, 0x102C2A00,
+		// 0x102C3190, 0x102C29B0, 0x102C3090, 0x102C2FF0
+		void Unknown102C2900(engine::Message* message);
+		void Unknown102C3BD0(engine::Message* message);
+		void Unknown102C2F00(engine::Message* message);
+		void Unknown102C2970(engine::Message* message);
+		void Unknown102C2A00(engine::Message* message);
+		void Unknown102C3190(engine::Message* message);
+		void Unknown102C29B0(engine::Message* message);
+		void Unknown102C3090(engine::Message* message);
+		void Unknown102C2FF0(engine::Message* message);
+
 		// 0x102C2870
 		static content::ClassInfo* GetClassInfo();
 		// 0x102C4030

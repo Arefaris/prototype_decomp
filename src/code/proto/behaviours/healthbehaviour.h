@@ -93,6 +93,15 @@ namespace proto
 		ATTACK_TYPE_OBSTACLE_BASH = 33
 	};
 
+	// RTTI proto::ApplyDamageMessage: the damage of the engine's message with where it came from
+	struct ApplyDamageMessage : public engine::IntrusiveMessage
+	{
+		float amount;  // +0xC
+		float applied;  // +0x10
+		AttackType attackType;  // +0x14
+		DamageType damageType;  // +0x18
+	};
+
 	class HealthBehaviour : public engine::HealthBehaviour
 	{
 	public:

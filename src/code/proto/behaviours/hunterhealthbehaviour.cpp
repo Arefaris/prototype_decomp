@@ -70,6 +70,26 @@ namespace proto
 		sList.count = 3;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102BF980
+	void HunterHealthBehaviour::Unknown102BF980(ApplyDamageMessage* message)
+	{
+		float previousMinHealth = minHealth;
+		if (minHealth > damageOverrideMinHealth && message->amount >= damageOverrideThreshold && message->amount >= health)
+		{
+			minHealth = damageOverrideMinHealth;
+		}
+		float limit = minHealthOverride.minHealth[message->attackType];
+		if (limit >= 0.0f && minHealth > limit)
+		{
+			minHealth = limit;
+		}
+		Unknown102B7930(message);
+		if (health >= previousMinHealth)
+		{
+			minHealth = previousMinHealth;
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

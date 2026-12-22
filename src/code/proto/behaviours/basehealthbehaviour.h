@@ -32,6 +32,11 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
+		// OnMessage 0x102BAC60; 0x102BAAB0 scales the damage by its type (name unknown)
+		virtual void OnMessage(engine::Message* message);
+		virtual ~BaseHealthBehaviour();
+		void Unknown102BAAB0(ApplyDamageMessage* message);
+
 		BaseAttackTypeConfiguration attackTypeDamageScale;  // +0x1A4
 	};
 }

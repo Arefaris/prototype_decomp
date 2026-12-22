@@ -81,6 +81,58 @@ namespace proto
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x102BAAB0
+	void BaseHealthBehaviour::Unknown102BAAB0(ApplyDamageMessage* message)
+	{
+		switch (message->damageType)
+		{
+		case DAMAGE_TYPE_N25MM:
+			message->amount = attackTypeDamageScale.damageScale25mm * message->amount;
+			break;
+		case DAMAGE_TYPE_N127MM:
+			message->amount = attackTypeDamageScale.damageScale127mm * message->amount;
+			break;
+		case DAMAGE_TYPE_MORTAR_SHELL:
+			message->amount = attackTypeDamageScale.damageScale120mm * message->amount;
+			break;
+		case DAMAGE_TYPE_N30MM:
+			message->amount = attackTypeDamageScale.damageScale30mm * message->amount;
+			break;
+		case DAMAGE_TYPE_N70MM:
+			message->amount = attackTypeDamageScale.damageScale70mm * message->amount;
+			break;
+		case DAMAGE_TYPE_MISSILE:
+			message->amount = attackTypeDamageScale.damageScaleMissile * message->amount;
+			break;
+		case DAMAGE_TYPE_N50CAL:
+			message->amount = attackTypeDamageScale.damageScale50cal * message->amount;
+			break;
+		}
+		Unknown102B7930(message);
+	}
+
+	// FUNCTION: ENGINE 0x102BAC60
+	void BaseHealthBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x14:
+			switch (message->id)
+			{
+			case 0xb:
+				Unknown102BAAB0((ApplyDamageMessage*)message);
+				break;
+			default:
+				AdvancedHealthBehaviour::OnMessage(message);
+				break;
+			}
+			break;
+		default:
+			AdvancedHealthBehaviour::OnMessage(message);
+			break;
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

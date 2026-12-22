@@ -118,6 +118,8 @@ namespace proto
 		// 0x102B6080 / 0x102B6240 (names unknown)
 		bool Unknown102B6080();
 		void Unknown102B6240(float dt);
+		// 0x102B7930: applies the damage (name unknown)
+		void Unknown102B7930(ApplyDamageMessage* message);
 
 		float regenTimeWithNoDamage;  // +0x50
 		float regenRate;  // +0x54
