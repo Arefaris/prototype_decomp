@@ -118779,3 +118779,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??0?$ConstAttribute@VGenericScriptValue@engine@@@engine@@QAE@XZ = 0x108E0B30 ; function size:0x44 | engine::ConstAttribute<engine::GenericScriptValue> constructor (name guess) (name guess)
 ?Get@?$Attribute@VVector@math@@@engine@@UAEAAVVector@math@@XZ = 0x10591ED0 ; function size:0x4 | engine::Attribute<math::Vector>::Get vftable slot 1 (name guess) (name guess)
 ?Unknown10936B40@CarAttributesGroup3@driving@engine@@QAEXXZ = 0x10936B40 ; function size:0x8A | engine::driving::CarAttributesGroup3::Unknown10936B40 (name unknown) (name guess)
+?Unknown108E4F60@engine@@YAXABV?$Name@UCaseSensitiveKey@core@@@core@@H@Z = 0x108E4F60 ; function size:0x87 | referred to by dialogstate.cpp (name guess)

@@ -1,9 +1,39 @@
 #include "code/engine/frontend/dialogstate.h"
 #include "code/engine/frontend/privatedialogstate.h"
 #include "code/core/strings.h"
+#include "code/core/name.h"
+
+namespace core
+{
+	// 0x108E45D0 / 0x108E45E0: the cement loader's
+	bool HasCement();
+	int PollCement();
+}
 
 namespace engine
 {
+	// 0x108E4F60: another unit's, name unknown
+	void Unknown108E4F60(const core::Name<core::CaseSensitiveKey>& name, int value);
+
+	// Three calls handed straight on
+	// FUNCTION: ENGINE 0x10883FF0
+	void Unknown10883FF0(const core::Name<core::CaseSensitiveKey>& name, int value)
+	{
+		Unknown108E4F60(name, value);
+	}
+
+	// FUNCTION: ENGINE 0x10884000
+	bool Unknown10884000()
+	{
+		return core::HasCement();
+	}
+
+	// FUNCTION: ENGINE 0x10884010
+	int Unknown10884010()
+	{
+		return core::PollCement();
+	}
+
 	// FUNCTION: ENGINE 0x10883CB0
 	DialogState::DialogState(int a, int b, const char* overlay, int c)
 	{
