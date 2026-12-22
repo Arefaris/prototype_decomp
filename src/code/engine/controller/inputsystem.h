@@ -468,6 +468,10 @@ namespace engine
 
 			static InputSystem* sInstance;
 			static InputSystem* Get();
+			PlayerInput* GetFirstActive() const
+			{
+				return (PlayerInput*)active.head;
+			}
 			// Inline; 0x10825AF0 (in poimanager.cpp's range) is a kept copy
 			int GetPlayerCount() const
 			{
