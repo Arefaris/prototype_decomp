@@ -1,6 +1,8 @@
 // Fight items of the motion group: WallRunTrack, WallOrientTrack, WallRunEnterTrack (unit 0x101CE030 - 0x101D0240; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_wallrun.h"
 #include <math.h>
+#include "code/engine/gameobject/gameobjectmessages.h"
+#include "code/engine/nis/nis.h"
 
 namespace proto
 {
@@ -702,6 +704,30 @@ namespace proto
 			WallRunAction::WallRunAction(WallRunTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* newEvent) : fight::Action(0xE00), link(newTrack), target(newTarget), surfaceEvent(0), driver(0), unknown34(0.0f), unknown38(0.0f), unknown3C(0.0f), unknown40(0.0f), unknown44(0.0f), unknown48(0.0f), unknown4C(false), unknown4D(false), unknown50(0.0f), unknown54(0.0f)
 			{
 				engine::AssignRefCountedCopy2(&surfaceEvent, newEvent);
+			}
+
+			// FUNCTION: ENGINE 0x10130410
+			void WallRunAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					engine::SupportingLimbGetActiveMessage limbMessage;
+					object->SendMessage(&limbMessage);
+					if (limbMessage.limb != 0)
+					{
+						*reinterpret_cast<engine::NISTransform*>(reinterpret_cast<char*>(limbMessage.limb) + 0x28) = reinterpret_cast<const engine::NISTransform&>(math::Matrix::IDENTITY);
+					}
+					if (driver != 0)
+					{
+						choreo::Puppet* puppet = engine::GetPuppet(object);
+						if (puppet != 0)
+						{
+							puppet->RemoveDriver(driver, false);
+						}
+						engine::ReleaseDriverCopy3(driver);
+					}
+				}
 			}
 
 			// FUNCTION: ENGINE 0x101303C0
