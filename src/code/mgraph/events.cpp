@@ -9,6 +9,17 @@ namespace mgraph
 	// 0x11327700
 	int ContextEvent::liveEvents = 0;
 
+	// FUNCTION: ENGINE 0x10AAC0A0
+	unsigned int NodeLinkList::GetCount()
+	{
+		unsigned int count = 0;
+		for (NodeLink* link = head; link != 0; link = link->next)
+		{
+			count++;
+		}
+		return count;
+	}
+
 	// FUNCTION: ENGINE 0x10AC6430
 	inline BarrierEvent::~BarrierEvent()
 	{
