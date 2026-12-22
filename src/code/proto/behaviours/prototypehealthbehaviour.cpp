@@ -104,6 +104,33 @@ namespace proto
 	void Unknown102C3740()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102C28D0
+	void PrototypeHealthBehaviour::Slot1()
+	{
+		AdvancedHealthBehaviour::Slot1();
+		baseMaxHealth = maxHealth;
+		baseRegenRate = regenRate;
+		baseRegenTimeWithNoDamage = regenTimeWithNoDamage;
+	}
+
+	// FUNCTION: ENGINE 0x102C2C30
+	void PrototypeHealthBehaviour::Slot11(CheckpointStream* stream)
+	{
+		AdvancedHealthBehaviour::Slot11(stream);
+		unknown200 = -1.0f;
+		unknown1F0 = false;
+		if (defaultHealthPercentage > 0.0f)
+		{
+			SetHealth(maxHealth * defaultHealthPercentage);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102C2CA0
+	void PrototypeHealthBehaviour::Slot12()
+	{
+		ownerKind = 1;
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

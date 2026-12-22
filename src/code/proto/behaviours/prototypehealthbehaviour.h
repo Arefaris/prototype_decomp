@@ -33,6 +33,16 @@ namespace proto
 
 		typedef container::ArrayDynamic<HealthBehaviourUnlockable, container::AllocatorNew> UnlockableArray;
 
+		// Slot1 0x102C28D0, Update 0x102C2DE0, OnMessage 0x102C3C60, CheckDeath 0x102C2A50, Slot11 0x102C2C30,
+		// Slot12 0x102C2CA0
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~PrototypeHealthBehaviour();
+		virtual void CheckDeath(engine::Message* cause);
+		virtual void Slot11(CheckpointStream* stream);
+		virtual void Slot12();
+
 		// 0x102C2870
 		static content::ClassInfo* GetClassInfo();
 		// 0x102C4030
@@ -42,7 +52,10 @@ namespace proto
 		UnlockableArray unlockables;  // +0x1A8
 		int unknown1B4;
 		float devastatorHealthCost;  // +0x1B8
-		unsigned char unknown1BC[0x1CC - 0x1BC];
+		unsigned char unknown1BC[0x1C0 - 0x1BC];
+		float baseMaxHealth;  // +0x1C0
+		float baseRegenRate;  // +0x1C4
+		float baseRegenTimeWithNoDamage;  // +0x1C8
 		float regenRateMax;  // +0x1CC
 		Unlockable regenRateUnlockableFirst;  // +0x1D0
 		Unlockable regenRateUnlockableLast;  // +0x1D4
@@ -52,11 +65,13 @@ namespace proto
 		float consumeHealthMultiplier;  // +0x1E4
 		Unlockable consumeHealthMultiplierUnlockableFirst;  // +0x1E8
 		Unlockable consumeHealthMultiplierUnlockableLast;  // +0x1EC
-		unsigned char unknown1F0[0x1F4 - 0x1F0];
+		bool unknown1F0;
+		unsigned char unknown1F1[0x1F4 - 0x1F1];
 		float adrenalineSurgeThresholdHealth;  // +0x1F4
 		float adrenalineSurgeHealthOnEntry;  // +0x1F8
 		float adrenalineSurgeUndamageableTime;  // +0x1FC
-		unsigned char unknown200[0x208 - 0x200];
+		float unknown200;
+		unsigned char unknown204[0x208 - 0x204];
 		float minTimeBetweenAdrenalineDevastators;  // +0x208
 		float lowHealthThreshold;  // +0x20C
 		Unlockable adrenalineSurgeUnlockable;  // +0x210

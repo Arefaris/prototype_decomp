@@ -107,6 +107,18 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
+		// Slot1 0x102B6210, Update 0x102B78A0, OnMessage 0x102B7E00, Slot10 0x102B6000, Slot11 0x102B6040
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~AdvancedHealthBehaviour();
+		virtual void Slot10(CheckpointStream* stream);
+		virtual void Slot11(CheckpointStream* stream);
+
+		// 0x102B6080 / 0x102B6240 (names unknown)
+		bool Unknown102B6080();
+		void Unknown102B6240(float dt);
+
 		float regenTimeWithNoDamage;  // +0x50
 		float regenRate;  // +0x54
 		float regenMaxHealthPercentage;  // +0x58
@@ -114,7 +126,10 @@ namespace proto
 		DamageScale damageScaleByType;  // +0x64
 		ChargeRequired chargeRequiredForType;  // +0xEC
 		float chargeRequiredForMuscleMassBareAttack;  // +0x174
-		unsigned char unknown178[0x188 - 0x178];
+		float unknown178;
+		float unknown17C;
+		unsigned char unknown180[0x184 - 0x180];
+		float accumDamage;  // +0x184
 		float accumDamageDecayRate;  // +0x188
 		float accumDamageExpiryTime;  // +0x18C
 		float npcDamageMultiplier;  // +0x190
@@ -122,7 +137,7 @@ namespace proto
 		bool respondOnlyToPlayerDamage;  // +0x198
 		bool proportionalDamageScale;  // +0x199
 		unsigned int scaleDownDamageType;  // +0x19C
-		int unknown1A0;
+		int unknown1A0;  // the engine::DBObserver subobject of the prototype health follows at +0x1A4
 	};
 }
 
