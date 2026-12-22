@@ -293,6 +293,8 @@ namespace pure3d
 		void Unknown106229B0(int a, int b);
 		// 0x1061F620: the size of the back buffer (name guess)
 		void Unknown1061F620(unsigned int width, unsigned int height);
+		// 0x10622980: what the control extension asks of the context (unknown)
+		void Unknown10622980();
 		// 0x1061F8B0: clears the buffers the flags name (1 colour, 2 z, 4 stencil) to that colour, depth and stencil,
 		// inside the rectangle when there is one (the answers of the device are dropped)
 		void Unknown1061F8B0(unsigned int flags, unsigned int colour, const int* rect, float z, unsigned int stencil);

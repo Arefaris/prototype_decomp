@@ -7,6 +7,7 @@
 #include "code/pure3d/context.h"
 #include "code/pure3d/drawable.h"
 #include "code/pure3d/loaders/drawableloaders.h"
+#include "code/pure3d/spritestate.h"
 
 namespace pure3d
 {
@@ -185,6 +186,34 @@ namespace pure3d
 	// FUNCTION: ENGINE 0x10B9BCE0
 	void Unknown10B9BCE0()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x10B9D090
+	PrimitiveState* SpriteState::Unknown3()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B9D0A0
+	void SpriteState::Update(float dt)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B9D0B0
+	void SpriteState::Unknown5()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B9D0C0
+	bool SpriteState::Unknown6()
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x10B9D0D0
+	void SpriteState::GetBoundingBox(math::AABB* box)
+	{
+		primitive->GetBoundingBox(box);
 	}
 }
 
