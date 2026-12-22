@@ -91,6 +91,8 @@ namespace audio
 		return "";
 	}
 
+
+	// FUNCTION: ENGINE 0x105BA9B0 @ public: void * __thiscall audio::RemotePlayer::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -918,6 +918,10 @@ namespace core
 	{
 		sXInputSystem->Update();
 	}
+
+	// FUNCTION: ENGINE 0x1059F0D0 @ public: static void * __cdecl core::Object::operator new[](unsigned int,int)
+
+	// FUNCTION: ENGINE 0x1059F110 @ public: static void __cdecl core::Object::operator delete[](void *)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

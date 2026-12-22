@@ -402,6 +402,12 @@ namespace pure3d
 	void Unknown10705270()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102E8950 @ public: void __thiscall core::BitField<unsigned int>::Set(unsigned int)
+
+	// FUNCTION: ENGINE 0x102E8970 @ public: void __thiscall core::BitField<unsigned int>::Clear(unsigned int)
+
+	// FUNCTION: ENGINE 0x107065E0 @ public: __thiscall container::Map<unsigned int,char const *,struct pure3d::ShaderLoader::InputNameAllocator>::~Map<unsigned int,char const *,struct pure3d::ShaderLoader::InputNameAllocator>(void)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

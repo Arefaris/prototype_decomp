@@ -866,6 +866,8 @@ namespace choreo
 	}
 #endif
 
+
+	// FUNCTION: ENGINE 0x10958290 @ float __cdecl choreo::BlendWeight(float,float,float)
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -284,6 +284,10 @@ namespace pure3d
 	void Unknown107178E0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10717A60 @ public: __thiscall container::ArrayFixed<struct pure3d::LightDistance,1024>::ArrayFixed<struct pure3d::LightDistance,1024>(void)
+
+	// FUNCTION: ENGINE 0x10717A70 @ public: int __thiscall container::ArrayFixed<struct pure3d::LightDistance,1024>::Size(void)const 
 }
 
 // The sort of the selected vertex lights is the toolchain's <algorithm> for LightDistance*; the unit keeps every instance of

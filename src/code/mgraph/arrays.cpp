@@ -153,6 +153,16 @@ namespace om
 	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >& DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::operator[](unsigned short);
 	// FUNCTION: ENGINE 0x10B0F870
 	template mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const& DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::operator[](unsigned short) const;
+
+	// FUNCTION: ENGINE 0x10ADD370 @ public: void __thiscall om::DynamicArray<class om::Vector,unsigned short>::CopyElements(class om::Vector *,class om::Vector const *,unsigned short)
+
+	// FUNCTION: ENGINE 0x104A4780 @ public: __thiscall mgraph::PropertyChannel<class mgraph::EnvelopeData>::~PropertyChannel<class mgraph::EnvelopeData>(void)
+
+	// FUNCTION: ENGINE 0x10AB1F80 @ public: __thiscall om::DynamicArray<class om::VectorT<float,2>,unsigned short>::DynamicArray<class om::VectorT<float,2>,unsigned short>(class om::DynamicArray<class om::VectorT<float,2>,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AA6120 @ public: __thiscall om::DynamicArray<float,unsigned short>::DynamicArray<float,unsigned short>(class om::DynamicArray<float,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AEEE60 @ public: void * __thiscall mgraph::EnvelopeData::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

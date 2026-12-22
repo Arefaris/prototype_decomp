@@ -55,9 +55,6 @@ namespace om
 			MetaTypeBase(newName, &typeid(T))
 		{
 		}
-		virtual ~MetaSimpleType()
-		{
-		}
 		virtual bool ReadText(const TextValue* text, void* value);
 		virtual void WriteText(TextValue* text, const void* value);
 		virtual bool ReadBinary(BinaryStream* stream, void* value);

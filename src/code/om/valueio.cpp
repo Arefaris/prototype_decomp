@@ -1199,6 +1199,10 @@ namespace om
 	{
 		return *(unsigned char*)((char*)this + 0x4);
 	}
+
+	// FUNCTION: ENGINE 0x105B8840 @ public: void * __thiscall om::TextValue::`scalar deleting destructor'(unsigned int)
+
+	// FUNCTION: ENGINE 0x105B7CB0 @ void __cdecl om::TrimTrailingZeros(class om::String &)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

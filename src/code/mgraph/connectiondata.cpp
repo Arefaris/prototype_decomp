@@ -160,4 +160,6 @@ namespace mgraph
 		return true;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x105C6750 @ public: __thiscall mgraph::MemoryBufferCopy::~MemoryBufferCopy(void)
 }

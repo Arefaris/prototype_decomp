@@ -177,6 +177,8 @@ namespace pure3d
 		drawable->Release();
 		*name = content::ObjectName(text, 1);
 	}
+
+	// FUNCTION: ENGINE 0x1009D190 @ public: void __thiscall container::ArrayDynamic<class pure3d::DrawablePart,struct container::AllocatorNew>::Allocate(unsigned int)
 }
 
 // Copies the unit emits of inline functions, template members and compiler-generated functions

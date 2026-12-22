@@ -85,6 +85,10 @@ namespace mgraph
 	void Unknown10B73AA0()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104A6330 @ public: void __thiscall om::DynamicArray<struct mgraph::MinMaxDistance::Channel,unsigned short>::ReleaseElements(struct mgraph::MinMaxDistance::Channel *,unsigned short)
+
+	// FUNCTION: ENGINE 0x10B746E0 @ public: virtual __thiscall mgraph::MinMaxDistance::~MinMaxDistance(void)
 }
 
 using namespace om;

@@ -1219,6 +1219,14 @@ namespace om
 	template void DynamicArray<mgraph::PropertyChannel<unsigned __int64 >,unsigned short>::CopyElements(mgraph::PropertyChannel<unsigned __int64 >*, mgraph::PropertyChannel<unsigned __int64 > const*, unsigned short);
 	// FUNCTION: ENGINE 0x10B16730
 	template void DynamicArray<mgraph::PropertyChannel<Complex >,unsigned short>::CopyElements(mgraph::PropertyChannel<Complex >*, mgraph::PropertyChannel<Complex > const*, unsigned short);
+
+	// FUNCTION: ENGINE 0x10B405D0 @ public: virtual void * __thiscall mgraph::PropertyNodeInputEvent<class mgraph::Packet<class om::DynamicArray<class om::Complex,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4FFC0 @ public: virtual void * __thiscall mgraph::PropertyNodeInputEvent<class mgraph::Packet<class mgraph::EnvelopeData> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B62F80 @ public: virtual void * __thiscall mgraph::PropertyNodeInputEvent<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+
+	// FUNCTION: ENGINE 0x10B401A0 @ public: virtual __thiscall mgraph::PropertyNodeInputEvent<class mgraph::Packet<class om::DynamicArray<class om::Complex,unsigned short> > >::~PropertyNodeInputEvent<class mgraph::Packet<class om::DynamicArray<class om::Complex,unsigned short> > >(void)
+
+	// FUNCTION: ENGINE 0x10B4FF40 @ public: virtual __thiscall mgraph::PropertyNodeInputEvent<class mgraph::Packet<class mgraph::EnvelopeData> >::~PropertyNodeInputEvent<class mgraph::Packet<class mgraph::EnvelopeData> >(void)
 }
 
 

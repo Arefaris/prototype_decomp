@@ -837,6 +837,8 @@ namespace audio
 		om::String text(gFoldDownDescriptions[type].name, true);
 		return om::String(text);
 	}
+
+	// FUNCTION: ENGINE 0x105E8220 @ public: static enum audio::FoldDownType __cdecl om::ArgumentReader<enum audio::FoldDownType>::Read(class om::BinaryStream *,class om::GarbageList *)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

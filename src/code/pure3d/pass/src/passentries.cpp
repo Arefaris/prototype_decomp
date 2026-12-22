@@ -22,4 +22,6 @@ namespace pure3d
 	PassEntries::~PassEntries()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1060FCD0 @ public: bool __thiscall container::ArrayFixed<struct pure3d::PassEntry,16>::PushBack(struct pure3d::PassEntry const &)
 }

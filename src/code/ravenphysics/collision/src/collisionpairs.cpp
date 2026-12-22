@@ -67,4 +67,6 @@ namespace ravenphysics
 	// The unit's instances of StackAllocator::AllocArray
 	// FUNCTION: ENGINE 0x106A3EE0
 	template unsigned short* StackAllocator::AllocArray<unsigned short>(int, int);
+
+	// FUNCTION: ENGINE 0x106A3E60 @ public: __thiscall ravenphysics::PairDetails::PairDetails(void)
 }

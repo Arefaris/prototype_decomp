@@ -813,4 +813,6 @@ namespace core
 	}
 	return destination;
 }
+
+	// FUNCTION: ENGINE 0x1063B870 @ char * __cdecl strchr(char *,int)
 }

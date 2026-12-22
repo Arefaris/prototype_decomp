@@ -450,6 +450,8 @@ namespace om
 	template void DynamicArray<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> >*, mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short> > const*, unsigned short);
 	// FUNCTION: ENGINE 0x10B10830
 	template void DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::CopyElements(mgraph::Packet<DynamicArray<Complex,unsigned short> >*, mgraph::Packet<DynamicArray<Complex,unsigned short> > const*, unsigned short);
+
+	// FUNCTION: ENGINE 0x10AA69B0 @ public: class om::DynamicArray<unsigned int,unsigned short> & __thiscall om::DynamicArray<unsigned int,unsigned short>::operator=(class om::DynamicArray<unsigned int,unsigned short> const &)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

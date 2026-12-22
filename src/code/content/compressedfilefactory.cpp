@@ -132,6 +132,8 @@ namespace content
 		return core::StrICmp(extension, "rz") == 0;
 	}
 
+
+	// FUNCTION: ENGINE 0x1060BDC0 @ int __cdecl content::GetPassthrough(char const *)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

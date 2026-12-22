@@ -249,6 +249,12 @@ namespace pure3d
 	void Unknown1073BC80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1073BA30 @ public: __thiscall pure3d::ParticleTaskManager::Task::~Task(void)
+
+	// FUNCTION: ENGINE 0x1073BA90 @ public: __thiscall container::ArrayFixed<struct pure3d::ParticleTaskManager::Task *,3500>::ArrayFixed<struct pure3d::ParticleTaskManager::Task *,3500>(void)
+
+	// FUNCTION: ENGINE 0x1073BAB0 @ public: bool __thiscall container::ArrayFixed<struct pure3d::ParticleTaskManager::Task *,3500>::IsEmpty(void)const 
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

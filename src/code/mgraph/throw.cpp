@@ -947,6 +947,10 @@ namespace om
 	template DynamicArray<mgraph::Packet<DynamicArray<Complex,unsigned short> >,unsigned short>::~DynamicArray();
 	// FUNCTION: ENGINE 0x10B4F8E0
 	template DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::~DynamicArray();
+
+	// FUNCTION: ENGINE 0x10B68CE0 @ public: __thiscall om::DynamicArray<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >,unsigned short>::~DynamicArray<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >,unsigned short>(void)
+
+	// FUNCTION: ENGINE 0x10B4EF80 @ public: static class mgraph::ContextConnection<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> > > * __cdecl mgraph::ContextConnection<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> > >::Create(class mgraph::ConnectionOwner *,void *,class mgraph::ConcreteInputPinBase *)
 }
 
 // Copies the unit emits of inline functions, template members and compiler-generated functions
