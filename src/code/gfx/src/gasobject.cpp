@@ -1,6 +1,9 @@
 // The objects of the script of the Scaleform GFx library inside the engine DLL (see gasobject.h).
 #include "code/gfx/gasobject.h"
 
+#include <math.h>
+#include <string.h>
+
 static inline bool GetMemberByName(GASObject* object, GASStringContext* context, const GASString& name, GASValue* value)
 {
 	return object->Object2C(context, (void*)&name, value);
@@ -122,7 +125,7 @@ bool GASObject::Value0C(void* argument0, void* argument1)
 }
 
 // FUNCTION: ENGINE 0x109BABC0
-int GASObject::Value14()
+GASObject* GASObject::Value14()
 {
 	return 0;
 }
@@ -173,6 +176,20 @@ int GASObject::GetObjectType() const
 int GASTextFieldObject::GetObjectType() const
 {
 	return 13;
+}
+
+// FUNCTION: ENGINE 0x109C2E90
+GASObject* GASTextFieldObject::Value14()
+{
+	GASObject* object = mPrototypeObject.Get();
+	if (object)
+	{
+		object->AddRef();
+		object->AddRef();
+		object->Release();
+		object->Release();
+	}
+	return object;
 }
 
 // FUNCTION: ENGINE 0x109C3290
@@ -264,6 +281,20 @@ int GASMovieClipObject::GetObjectType() const
 	return 11;
 }
 
+// FUNCTION: ENGINE 0x109D9DB0
+GASObject* GASMovieClipObject::Value14()
+{
+	GASObject* object = mPrototypeObject.Get();
+	if (object)
+	{
+		object->AddRef();
+		object->AddRef();
+		object->Release();
+		object->Release();
+	}
+	return object;
+}
+
 // FUNCTION: ENGINE 0x109D9E80
 GASObject* GASMovieClipCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -297,6 +328,20 @@ template void GASPrototype<GASMovieClipObject, GASEnvironment>::Object44(int arg
 int GASButtonObject::GetObjectType() const
 {
 	return 12;
+}
+
+// FUNCTION: ENGINE 0x10A06010
+GASObject* GASButtonObject::Value14()
+{
+	GASObject* object = mPrototypeObject.Get();
+	if (object)
+	{
+		object->AddRef();
+		object->AddRef();
+		object->Release();
+		object->Release();
+	}
+	return object;
 }
 
 // FUNCTION: ENGINE 0x10A061E0
@@ -567,6 +612,17 @@ GASObject* GASAsBroadcasterCtorFunction::CreateNewObject(GASEnvironment* environ
 	return new GASAsBroadcaster(environment);
 }
 
+// FUNCTION: ENGINE 0x10A4B610
+bool GASBitmapData::Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3)
+{
+	const char* name = ((const GASString*)argument1)->mNode->mData;
+	if (strcmp(name, "width") != 0 && strcmp(name, "height") != 0)
+	{
+		return GASObject::Object0C(context, argument1, argument2, argument3);
+	}
+	return true;
+}
+
 // FUNCTION: ENGINE 0x10A4BC60
 int GASBitmapData::GetObjectType() const
 {
@@ -667,7 +723,14 @@ GASObject* GASNumberCtorFunction::CreateNewObject(GASEnvironment* environment) c
 // FUNCTION: ENGINE 0x10A52820
 const char* GASStringObject::GetTextValue(GASEnvironment* environment) const
 {
-	return mString->mData;
+	return mString.mNode->mData;
+}
+
+// FUNCTION: ENGINE 0x10A528D0
+void GASStringObject::SetValue(GASEnvironment* environment, const GASValue& value)
+{
+	GASString string = value.ToString(environment, -1);
+	mString = string.mNode->mData;
 }
 
 // FUNCTION: ENGINE 0x10A53F00
@@ -1033,6 +1096,19 @@ GASObject* GASMatrixCtorFunction::CreateNewObject(GASEnvironment* environment) c
 	return new GASMatrixObject(environment);
 }
 
+// FUNCTION: ENGINE 0x10A6BC80
+bool GASPointObject::Object10(GASEnvironment* environment, void* name, void* value)
+{
+	if (((const GASString*)name)->mNode == environment->mContext.mGlobal->mLengthName.mNode)
+	{
+		GASPoint point;
+		GetPoint(environment, point);
+		*(GASValue*)value = GASValue(sqrt(point.y * point.y + point.x * point.x));
+		return true;
+	}
+	return GASObject::Object10(environment, name, value);
+}
+
 // FUNCTION: ENGINE 0x10A6BE10
 int GASPointObject::GetObjectType() const
 {
@@ -1087,10 +1163,29 @@ GASObject* GASColorTransformCtorFunction::CreateNewObject(GASEnvironment* enviro
 	return new GASColorTransformObject(environment);
 }
 
+// FUNCTION: ENGINE 0x10A6F770
+bool GASCapabilitiesCtorFunction::Object28(void* argument0, void* argument1, void* argument2, void* argument3)
+{
+	return false;
+}
+
 // FUNCTION: ENGINE 0x10A6F780
 GASObject* GASCapabilitiesCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A703B0
+bool GASExternalInterfaceCtorFunction::Object10(GASEnvironment* environment, void* name, void* value)
+{
+	if (environment->mContext.CompareConstString(*(const GASString*)name, "available"))
+	{
+		// the movie's handler of external calls
+		void* handler = *(void**)((char*)environment->GetMovieRoot() + 0xD4);
+		((GASValue*)value)->SetBool(handler != 0);
+		return true;
+	}
+	return GASObject::Object10(environment, name, value);
 }
 
 // FUNCTION: ENGINE 0x10A70770
