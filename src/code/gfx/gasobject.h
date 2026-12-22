@@ -193,7 +193,6 @@ public:
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object2C(GASStringContext* context, void* name, void* value);
 	virtual bool Object34(void* argument0, void* argument1);
-	virtual GASFunctionRef Object38(GASEnvironment* environment);
 	virtual bool Object48(void* argument0, void* argument1, void* argument2);
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
@@ -276,6 +275,7 @@ public:
 class GASTextFieldObject : public GASObject
 {
 public:
+	virtual ~GASTextFieldObject();
 	GASTextFieldObject(GASEnvironment* environment);
 	virtual int Value14();
 	virtual int GetObjectType() const;
@@ -287,6 +287,7 @@ public:
 class GASMovieClipObject : public GASObject
 {
 public:
+	virtual ~GASMovieClipObject();
 	GASMovieClipObject(GASEnvironment* environment);
 	virtual int Value14();
 	virtual int GetObjectType() const;
@@ -301,6 +302,7 @@ public:
 class GASButtonObject : public GASObject
 {
 public:
+	virtual ~GASButtonObject();
 	GASButtonObject(GASEnvironment* environment);
 	virtual int Value14();
 	virtual int GetObjectType() const;
@@ -323,6 +325,7 @@ public:
 class GASAsBroadcaster : public GASObject
 {
 public:
+	virtual ~GASAsBroadcaster();
 	GASAsBroadcaster(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
@@ -333,6 +336,7 @@ public:
 class GASBitmapData : public GASObject
 {
 public:
+	virtual ~GASBitmapData();
 	GASBitmapData(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
@@ -356,6 +360,7 @@ public:
 class GASNumberObject : public GASObject
 {
 public:
+	virtual ~GASNumberObject();
 	GASNumberObject(GASEnvironment* environment);
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
 	virtual GASValue GetValue();
@@ -370,6 +375,7 @@ public:
 class GASStringObject : public GASObject
 {
 public:
+	virtual ~GASStringObject();
 	GASStringObject(GASEnvironment* environment);
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
 	virtual GASValue GetValue();
@@ -384,6 +390,7 @@ public:
 class GASArrayObject : public GASObject
 {
 public:
+	virtual ~GASArrayObject();
 	GASArrayObject(GASEnvironment* environment);
 	virtual const char* GetTextValue(GASEnvironment* environment) const;
 	virtual int GetObjectType() const;
@@ -413,6 +420,7 @@ public:
 class GASSoundObject : public GASObject
 {
 public:
+	virtual ~GASSoundObject();
 	GASSoundObject(GASEnvironment* environment);
 
 	unsigned char unknown30[0x38 - 0x30];
@@ -422,6 +430,7 @@ public:
 class GASColorObject : public GASObject
 {
 public:
+	virtual ~GASColorObject();
 	GASColorObject(GASEnvironment* environment, void* prototype);
 	virtual int GetObjectType() const;
 
@@ -432,6 +441,7 @@ public:
 class GASMovieClipLoader : public GASObject
 {
 public:
+	virtual ~GASMovieClipLoader();
 	GASMovieClipLoader(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
@@ -489,6 +499,7 @@ public:
 class GASTransformObject : public GASObject
 {
 public:
+	virtual ~GASTransformObject();
 	GASTransformObject(GASEnvironment* environment, void* prototype);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
@@ -857,6 +868,13 @@ template<class T, class E>
 class GASPrototype : public T
 {
 public:
+	virtual ~GASPrototype()
+	{
+		if (mInterfaces)
+		{
+			delete mInterfaces;
+		}
+	}
 	virtual bool Value0C(void* argument0, void* argument1);
 	virtual bool Object10(E* environment, void* name, void* value)
 	{

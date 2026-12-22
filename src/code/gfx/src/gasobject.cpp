@@ -181,6 +181,8 @@ template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object10(GASEnvi
 // FUNCTION: ENGINE 0x109C32B0
 template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object40();
 
+template GASPrototype<GASTextFieldObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x109C33B0
 template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -280,6 +282,8 @@ template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object10(GASEnvi
 // FUNCTION: ENGINE 0x10A022A0
 template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object40();
 
+template GASPrototype<GASMovieClipObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A022E0
 template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -306,6 +310,8 @@ template bool GASPrototype<GASButtonObject, GASEnvironment>::Object10(GASEnviron
 
 // FUNCTION: ENGINE 0x10A08100
 template bool GASPrototype<GASButtonObject, GASEnvironment>::Object40();
+
+template GASPrototype<GASButtonObject, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A08140
 template bool GASPrototype<GASButtonObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
@@ -447,6 +453,8 @@ template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object10(GASEnviro
 // FUNCTION: ENGINE 0x10A4AED0
 template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object40();
 
+template GASPrototype<GASAsBroadcaster, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A4AF10
 template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -473,6 +481,8 @@ template bool GASPrototype<GASBitmapData, GASEnvironment>::Object10(GASEnvironme
 
 // FUNCTION: ENGINE 0x10A4BE80
 template bool GASPrototype<GASBitmapData, GASEnvironment>::Object40();
+
+template GASPrototype<GASBitmapData, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A4BEC0
 template bool GASPrototype<GASBitmapData, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
@@ -540,6 +550,8 @@ template bool GASPrototype<GASNumberObject, GASEnvironment>::Object10(GASEnviron
 // FUNCTION: ENGINE 0x10A510C0
 template bool GASPrototype<GASNumberObject, GASEnvironment>::Object40();
 
+template GASPrototype<GASNumberObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A51100
 template bool GASPrototype<GASNumberObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -573,6 +585,8 @@ template bool GASPrototype<GASStringObject, GASEnvironment>::Object10(GASEnviron
 // FUNCTION: ENGINE 0x10A541A0
 template bool GASPrototype<GASStringObject, GASEnvironment>::Object40();
 
+template GASPrototype<GASStringObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A541E0
 template bool GASPrototype<GASStringObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -593,6 +607,8 @@ template bool GASPrototype<GASArrayObject, GASEnvironment>::Object10(GASEnvironm
 
 // FUNCTION: ENGINE 0x10A57F00
 template bool GASPrototype<GASArrayObject, GASEnvironment>::Object40();
+
+template GASPrototype<GASArrayObject, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A57F40
 template bool GASPrototype<GASArrayObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
@@ -666,6 +682,8 @@ template bool GASPrototype<GASSoundObject, GASEnvironment>::Object10(GASEnvironm
 // FUNCTION: ENGINE 0x10A59C00
 template bool GASPrototype<GASSoundObject, GASEnvironment>::Object40();
 
+template GASPrototype<GASSoundObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A59C40
 template bool GASPrototype<GASSoundObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
 
@@ -686,6 +704,8 @@ template bool GASPrototype<GASColorObject, GASEnvironment>::Object10(GASEnvironm
 
 // FUNCTION: ENGINE 0x10A5B0B0
 template bool GASPrototype<GASColorObject, GASEnvironment>::Object40();
+
+template GASPrototype<GASColorObject, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A5B0F0
 template bool GASPrototype<GASColorObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
@@ -713,6 +733,8 @@ template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object10(GASEnvi
 
 // FUNCTION: ENGINE 0x10A5D3D0
 template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object40();
+
+template GASPrototype<GASMovieClipLoader, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A5D410
 template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
@@ -869,6 +891,8 @@ template bool GASPrototype<GASTransformObject, GASEnvironment>::Object10(GASEnvi
 
 // FUNCTION: ENGINE 0x10A68590
 template bool GASPrototype<GASTransformObject, GASEnvironment>::Object40();
+
+template GASPrototype<GASTransformObject, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A685D0
 template bool GASPrototype<GASTransformObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
