@@ -118794,3 +118794,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Execute@?$RenderEvent1@VDisplay@render@engine@@@render@engine@@UAEXXZ = 0x10827170 ; function size:0x17 | engine::render::RenderEvent1<Display>::Execute (name guess)
 ??_R0?AV?$RenderEvent1@VDisplay@render@engine@@@render@engine@@@8 = 0x111C3668 ; data size:0x8 | engine::render::RenderEvent1<Display> RTTI type descriptor
 ??_R0?AV?$RenderEvent1@PAVSceneModifier@render@engine@@@render@engine@@@8 = 0x111C36B0 ; data size:0x8 | engine::render::RenderEvent1<SceneModifier*> RTTI type descriptor
+?Update@AnimatedCamera@camera@engine@@UAEXMMH@Z = 0x108D5580 ; function size:0x2A5 | engine::camera::AnimatedCamera::Update (name guess)
+??_R0?AVAnimatedCamera@camera@engine@@@8 = 0x111DDE7C ; data size:0x8 | engine::camera::AnimatedCamera RTTI type descriptor
