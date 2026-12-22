@@ -13,6 +13,46 @@ namespace mgraph
 {
 	using namespace om;
 
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6F2C0
+	template<> void DynamicArray<mgraph::Fade::Channel,unsigned short>::FillElements(mgraph::Fade::Channel* destination, unsigned short count, const mgraph::Fade::Channel& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Fade::Channel(value);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6F2F0
+	template<> void DynamicArray<mgraph::Fade::Channel,unsigned short>::CopyElements(mgraph::Fade::Channel* destination, const mgraph::Fade::Channel* source, unsigned short count)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Fade::Channel(source[i]);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
 	// FUNCTION: ENGINE 0x10B6F9C0
 	const char* Fade::AllocationTag()
 	{

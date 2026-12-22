@@ -13,6 +13,46 @@ namespace mgraph
 {
 	using namespace om;
 
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6E4D0
+	template<> void DynamicArray<mgraph::Delay::Channel,unsigned short>::FillElements(mgraph::Delay::Channel* destination, unsigned short count, const mgraph::Delay::Channel& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Delay::Channel(value);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6E510
+	template<> void DynamicArray<mgraph::Delay::Channel,unsigned short>::CopyElements(mgraph::Delay::Channel* destination, const mgraph::Delay::Channel* source, unsigned short count)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Delay::Channel(source[i]);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
 	// FUNCTION: ENGINE 0x10B6E980
 	const char* Delay::AllocationTag()
 	{

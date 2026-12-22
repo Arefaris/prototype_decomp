@@ -11,6 +11,46 @@ namespace mgraph
 {
 	using namespace om;
 
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B75B80
+	template<> void DynamicArray<mgraph::Smoother::Channel,unsigned short>::FillElements(mgraph::Smoother::Channel* destination, unsigned short count, const mgraph::Smoother::Channel& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Smoother::Channel(value);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B75BB0
+	template<> void DynamicArray<mgraph::Smoother::Channel,unsigned short>::CopyElements(mgraph::Smoother::Channel* destination, const mgraph::Smoother::Channel* source, unsigned short count)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::Smoother::Channel(source[i]);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
 	// FUNCTION: ENGINE 0x10B76320
 	const char* Smoother::AllocationTag()
 	{
