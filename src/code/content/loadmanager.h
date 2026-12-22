@@ -28,6 +28,8 @@ namespace content
 		virtual void Slot3(int unused);
 		// 0x106089E0: 3 once the load is done
 		int GetStatus();
+		// 0x10608980: gives a load that has not finished up
+		void Cancel();
 		// 0x106089D0: the inventory the load put its objects in
 		LoadInventory* GetInventory();
 		// 0x10608B40: takes the stream the job reads from
