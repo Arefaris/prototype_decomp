@@ -1504,3 +1504,9 @@ template proto::fightitems::motion::GroundSpikeSpawnOffshootTrack* core::Link<pr
 // FUNCTION: ENGINE 0x10177DB0
 // FUNCTION: ENGINE 0x10177E00
 // FUNCTION: ENGINE 0x10177E50
+
+// Kept copies this unit emits
+// FUNCTION: ENGINE 0x100CEAA0
+
+// Kept copies this unit emits
+// FUNCTION: ENGINE 0x1006A670

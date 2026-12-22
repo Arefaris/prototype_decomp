@@ -198,3 +198,12 @@ namespace content
 // FUNCTION: ENGINE 0x102932A0
 // FUNCTION: ENGINE 0x10D84420
 // FUNCTION: ENGINE 0x10D84440
+
+// Kept copies this unit emits
+// FUNCTION: ENGINE 0x104321D0
+
+// Kept copies this unit emits
+// FUNCTION: ENGINE 0x10431BD0
+
+// Kept copies this unit emits
+// FUNCTION: ENGINE 0x104323D0
