@@ -5,6 +5,8 @@
 
 #include "code/gfx/gasobject.h"
 
+#include <stddef.h>
+
 // The text with its paragraphs and formats; the slots are told of every change
 class GFxStyledText : public GRefCountBase<GFxStyledText>
 {
@@ -16,6 +18,9 @@ public:
 	// slots 5 and 6
 	virtual void Unknown14(int argument);
 	virtual void Unknown18();
+
+	// 0x10A3E5D0: how long the text is
+	unsigned int Unknown10A3E5D0();
 };
 
 template<class T>
@@ -54,6 +59,9 @@ public:
 class GFxTextEditorKit
 {
 public:
+	// 0x10A32310 / 0x10A332A0
+	void Unknown10A32310(int argument0, int argument1);
+	void Unknown10A332A0(unsigned int argument0, int argument1);
 	// 0x10A32300 / 0x10A342E0 / 0x10A326A0
 	int GetCursorPos();
 	void SetSelection(int beginIndex, int endIndex);
@@ -103,7 +111,13 @@ public:
 	// slot 2
 	virtual void Unknown08(int argument);
 
-	unsigned char unknown10[0x11C - 0x10];
+	// 0x10A30270: the rectangle of the view
+	const GRectF& Unknown10A30270();
+	// 0x10A2A140
+	void Unknown10A2A140(int argument0, int argument1, int argument2, int argument3);
+
+	GFxStyledText* mText;         // 0x10
+	unsigned char unknown14[0x11C - 0x14];
 	GFxTextEditorKit* mEditorKit; // 0x11C
 	unsigned char unknown120[0x14E - 0x120];
 	unsigned char mDirtyBits;     // 0x14E
@@ -144,6 +158,13 @@ public:
 		virtual void Unknown08(int argument0, int argument1);
 		virtual void Unknown0C(int argument0, int argument1);
 		virtual void Unknown10(int argument);
+		virtual void Unknown14(int argument);
+		virtual void Unknown20(int argument);
+		// slot 9
+		virtual GString Unknown24();
+
+		// the field this listener is part of
+		GFxEditTextCharacter* GetCharacter();
 	};
 
 	virtual void Unknown20(int argument);
@@ -172,7 +193,7 @@ public:
 	virtual bool Unknown78(const GFxEventId& event, int argument);
 	virtual bool Unknown7C(int argument);
 	virtual bool Unknown84(const GFxEventId& event);
-	virtual void UnknownC0();
+	virtual void UnknownC0(int argument0, int argument1, int argument2);
 	virtual bool UnknownDC(const GFxEventId& event);
 	virtual void UnknownF0();
 
@@ -189,13 +210,22 @@ public:
 
 	// 0x109BACF0
 	void CreateEditorKit();
+	// 0x109C15E0
+	void Unknown9C15E0();
 
 	GFxEditTextCharacterDef* mDef; // 0x98
 	GFxTextDocView* mDocView;      // 0x9C
 	unsigned char unknownA0[0xC4 - 0xA0];
 	unsigned char mTextFlags;      // 0xC4
-	unsigned char unknownC5[0xE4 - 0xC5];
+	unsigned char unknownC5[0xCC - 0xC5];
+	TextDocumentListener mListener; // 0xCC
+	unsigned char unknownDC[0xE4 - 0xDC];
 	int mUnknownE4;                // 0xE4
 };
+
+inline GFxEditTextCharacter* GFxEditTextCharacter::TextDocumentListener::GetCharacter()
+{
+	return (GFxEditTextCharacter*)((char*)this - offsetof(GFxEditTextCharacter, mListener));
+}
 
 #endif

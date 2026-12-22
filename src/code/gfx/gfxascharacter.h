@@ -76,7 +76,7 @@ public:
 	virtual bool UnknownB4() const;
 	virtual bool UnknownB8() const;
 	virtual void UnknownBC(int argument0, int argument1, int argument2);
-	virtual void UnknownC0();
+	virtual void UnknownC0(int argument0, int argument1, int argument2);
 	virtual void UnknownC4();
 	virtual bool UnknownC8(int argument0, int argument1);
 	virtual GRectF UnknownCC() const;
@@ -89,7 +89,7 @@ public:
 	virtual void CallCallback();
 	virtual int UnknownEC() const;
 	virtual void UnknownF0();
-	virtual void UnknownF4();
+	virtual bool UnknownF4(int member, GASValue* value, bool argument);
 	virtual bool UnknownF8(int argument0, int argument1);
 	virtual bool UnknownFC(int argument0, int argument1);
 	virtual int Unknown100() const;
@@ -122,6 +122,8 @@ public:
 
 	// 0x10A0B560
 	void Unknown10A0B560();
+	// 0x10A0B920
+	void Unknown10A0B920(class GString* path) const;
 	// 0x10A0E880
 	GFxImportData* Unknown10A0E880();
 	// 0x10A0FD80: the number of the built in member that a name names, or -1

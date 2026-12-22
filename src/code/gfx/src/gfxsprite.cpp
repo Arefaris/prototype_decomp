@@ -341,10 +341,49 @@ int GFxButtonCharacter::Unknown38()
 	return mUnknown9C;
 }
 
+// FUNCTION: ENGINE 0x10A06530
+void GFxButtonCharacter::UnknownC4()
+{
+	GFxMovieRoot* root = GetMovieRoot();
+	if (root && !root->mUnknownAE6.IsOne())
+	{
+		UnknownDC(GFxEventId(0x2000));
+	}
+}
+
+// FUNCTION: ENGINE 0x10A06590
+bool GFxButtonCharacter::UnknownC8(int argument0, int argument1)
+{
+	GFxMovieRoot* root = GetMovieRoot();
+	if (root->mUnknownAB4 && !root->mUnknownAE6.IsOne())
+	{
+		UnknownDC(GFxEventId(0x4000));
+	}
+	return true;
+}
+
 // FUNCTION: ENGINE 0x10A065F0
 int GFxButtonCharacter::UnknownEC() const
 {
 	return 0xEFFFAFCF;
+}
+
+// FUNCTION: ENGINE 0x10A06700
+void GFxButtonCharacter::Unknown3C()
+{
+	bool visible = Unknown38() != 0;
+	if ((mUnknown6A & 1) || !visible)
+	{
+		for (unsigned int i = 0; i < mRecordCount; i++)
+		{
+			GFxCharacter* child = mRecords[i];
+			if (child)
+			{
+				child->SetUnknown6A((mUnknown6A & 1) || visible);
+				child->Unknown3C();
+			}
+		}
+	}
 }
 
 // FUNCTION: ENGINE 0x10A06C10
@@ -357,4 +396,42 @@ int GFxButtonCharacter::UnknownD8() const
 int GFxButtonCharacter::UnknownD4() const
 {
 	return mUnknownB8;
+}
+
+// FUNCTION: ENGINE 0x10A06C30
+bool GFxButtonCharacter::Object10(GASEnvironment* environment, void* name, void* value)
+{
+	GASString* member = (GASString*)name;
+	if ((bool)((member->mNode->mHash >> 29) & 1))
+	{
+		if (UnknownF4(FindBuiltinMember(name), (GASValue*)value, false))
+		{
+			return true;
+		}
+	}
+	GASObject* object = (GASObject*)mUnknownB8;
+	if (object)
+	{
+		return object->Object10(environment, name, value);
+	}
+	if (environment && member->mNode == environment->mContext.mGlobal->mUnknownE8.mNode)
+	{
+		((GASValue*)value)->SetAsObject(environment->mContext.mGlobal->mUnknown290);
+		return true;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A06E50
+void GFxButtonCharacter::Unknown9C(int argument)
+{
+	mUnknown8E = (unsigned char)argument;
+	for (unsigned int i = 0, count = mRecordCount; i < count; i++)
+	{
+		GFxCharacter* child = mRecords[i];
+		if (child)
+		{
+			child->Unknown9C(argument);
+		}
+	}
 }

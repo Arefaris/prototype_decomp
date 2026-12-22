@@ -47,7 +47,7 @@ public:
 	virtual int UnknownE0(int argument0, int argument1);
 	virtual int UnknownEC() const;
 	virtual void UnknownF0();
-	virtual void UnknownF4();
+	virtual bool UnknownF4(int member, GASValue* value, bool argument);
 	virtual bool UnknownF8(int argument0, int argument1);
 	virtual bool UnknownFC(int argument0, int argument1);
 	virtual int Unknown100() const;
@@ -140,7 +140,7 @@ public:
 	virtual bool UnknownDC(const GFxEventId& event);
 	virtual int UnknownEC() const;
 	virtual void UnknownF0();
-	virtual void UnknownF4();
+	virtual bool UnknownF4(int member, GASValue* value, bool argument);
 	virtual int Unknown120() const;
 
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
@@ -153,7 +153,10 @@ public:
 	int mUnknown9C;                 // 0x9C
 	GFxCharacter** mRecords;        // 0xA0
 	unsigned int mRecordCount;      // 0xA4
-	unsigned char unknownA8[0xB8 - 0xA8];
+	unsigned char unknownA8[0xAC - 0xA8];
+	int mUnknownAC;                 // 0xAC
+	int mUnknownB0;                 // 0xB0
+	int mUnknownB4;                 // 0xB4
 	int mUnknownB8;                 // 0xB8
 };
 

@@ -28,6 +28,11 @@ public:
 		SetRect(other.Left, other.Top, other.Right, other.Bottom);
 		return *this;
 	}
+	template<class Point>
+	bool Contains(const Point& point) const
+	{
+		return point.x <= Right && point.x >= Left && point.y <= Bottom && point.y >= Top;
+	}
 	void SetRect(float left, float top, float right, float bottom)
 	{
 		Left = left;

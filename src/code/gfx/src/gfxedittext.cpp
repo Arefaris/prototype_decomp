@@ -1,6 +1,16 @@
 // The text field of the Scaleform GFx library inside the engine DLL (see gfxtextdocview.h).
 #include "code/gfx/gfxtextdocview.h"
 
+// FUNCTION: ENGINE 0x109BAED0
+void GFxEditTextCharacter::TextDocumentListener::Unknown14(int argument)
+{
+	GFxMovieRoot* root = GetCharacter()->GetMovieRoot();
+	if (root)
+	{
+		root->mUnknown9CA = true;
+	}
+}
+
 // FUNCTION: ENGINE 0x109BC4B0
 int GFxEditTextCharacter::Unknown144() const
 {
@@ -13,6 +23,38 @@ unsigned int GFxEditTextCharacter::Unknown148() const
 {
 	GFxTextEditorKit* kit = mDocView->mEditorKit;
 	return kit ? kit->mTextColor : 0xFF000000;
+}
+
+// FUNCTION: ENGINE 0x109BDC30
+GString GFxEditTextCharacter::TextDocumentListener::Unknown24()
+{
+	GString path;
+	GetCharacter()->Unknown10A0B920(&path);
+	return path;
+}
+
+// FUNCTION: ENGINE 0x109C1790
+void GFxEditTextCharacter::Unknown13C(int argument0, int argument1, int argument2, int argument3)
+{
+	if (mDocView->mEditorKit)
+	{
+		mDocView->Unknown10A2A140(argument0, argument1, argument2, argument3);
+		if (mDocView->mEditorKit)
+		{
+			unsigned int length = mDocView->mText->Unknown10A3E5D0();
+			if ((unsigned int)mDocView->mEditorKit->GetCursorPos() > length)
+			{
+				mDocView->mEditorKit->Unknown10A332A0(length, 0);
+			}
+		}
+		Unknown9C15E0();
+	}
+}
+
+// FUNCTION: ENGINE 0x109C1ED0
+void GFxEditTextCharacter::TextDocumentListener::Unknown20(int argument)
+{
+	GetCharacter()->Unknown9C15E0();
 }
 
 // FUNCTION: ENGINE 0x109C4980
@@ -84,6 +126,21 @@ int GFxEditTextCharacter::UnknownD4() const
 int GFxEditTextCharacter::Unknown120() const
 {
 	return (mTextFlags >> 5) & 1;
+}
+
+// FUNCTION: ENGINE 0x109C5090
+bool GFxEditTextCharacter::PointTestLocal(const void* point, unsigned char mask) const
+{
+	if ((bool)((mASFlags >> 11) & 1))
+	{
+		return false;
+	}
+	if ((mask & 2) && !const_cast<GFxEditTextCharacter*>(this)->Unknown0C())
+	{
+		return false;
+	}
+	const GRectF& rect = mDocView->Unknown10A30270();
+	return rect.Contains(*(const GPointF*)point);
 }
 
 // FUNCTION: ENGINE 0x109C5140
@@ -190,5 +247,25 @@ void GFxEditTextCharacter::Unknown138(bool value)
 		{
 			root->mUnknown9CA = true;
 		}
+	}
+}
+
+// FUNCTION: ENGINE 0x109C6220
+void GFxEditTextCharacter::UnknownC0(int argument0, int argument1, int argument2)
+{
+	GFxTextEditorKit* kit = mDocView->mEditorKit;
+	bool readOnly = kit ? (kit->mFlags & 1) : ((mDef->mFlags >> 3) & 1);
+	if (!readOnly)
+	{
+		if (argument0 == 1 && kit)
+		{
+			kit->Unknown10A32310(argument0, argument0);
+			GFxMovieRoot* root = GetMovieRoot();
+			if (root)
+			{
+				root->mUnknown9CA = true;
+			}
+		}
+		GFxASCharacter::UnknownC0(argument0, argument1, argument2);
 	}
 }
