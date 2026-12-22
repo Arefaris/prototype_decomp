@@ -198,7 +198,7 @@ namespace engine
 	// FUNCTION: ENGINE 0x1086B330
 	template AttributeWriter<bool> GameObject::GetAttributeWriter<bool>(const content::ObjectName&);
 	// The writer of a script value is made here from the attribute lookup
-	template<> void GameObject::SetAttribute<GenericScriptValue>(const content::ObjectName& name,
+	template<> Attribute<GenericScriptValue>* GameObject::SetAttribute<GenericScriptValue>(const content::ObjectName& name,
 		const GenericScriptValue& value, bool unknown);
 	// and the one of a script value is expanded where it is used
 	template<> inline AttributeWriter<GenericScriptValue> GameObject::GetAttributeWriter<GenericScriptValue>(

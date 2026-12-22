@@ -3,6 +3,8 @@
 #include "code/content/metafactory.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/system/enginememory.h"
+#include "code/core/heap.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/gameobject/genericscriptvalue.h"
 #include <new>
 
@@ -17,6 +19,7 @@ namespace engine
 	extern const bool gDefaultBoolAttribute;
 	extern const int gDefaultIntAttribute;
 	extern const float gDefaultFloatAttribute;
+	extern int gAttributeHeap;
 
 	// An attribute gives out its value (the vftables made here use these copies)
 	template<class T> T& Attribute<T>::Get()
@@ -133,3 +136,95 @@ namespace content
 // FUNCTION: ENGINE 0x10591390
 // FUNCTION: ENGINE 0x10591F60
 // FUNCTION: ENGINE 0x108DB730
+
+namespace engine
+{
+	// A new attribute holding the value the attributes of its type start with
+	template<class T> inline Attribute<T>* NewAttribute()
+	{
+		return new Attribute<T>();
+	}
+
+	template<> inline Attribute<int>* NewAttribute<int>()
+	{
+		return new Attribute<int>(gDefaultIntAttribute);
+	}
+
+	template<> inline Attribute<float>* NewAttribute<float>()
+	{
+		return new Attribute<float>(gDefaultFloatAttribute);
+	}
+
+	template<> inline Attribute<bool>* NewAttribute<bool>()
+	{
+		return new Attribute<bool>(gDefaultBoolAttribute);
+	}
+
+	// The object's attribute of that name, made when it has none: the body of both accessors below (the engine keeps
+	// their instances in the units that use them)
+#define FIND_OR_ADD_ATTRIBUTE(T, store) \
+		Attribute<T>* attribute = (Attribute<T>*)FindAttribute(name); \
+		if (attribute == 0) \
+		{ \
+			if (this == GetConstructingObject()) \
+			{ \
+				core::HeapScope scope(GetConstructionHeap()); \
+				attribute = NewAttribute<T>(); \
+				store; \
+				AddAttribute(name, attribute); \
+			} \
+			else \
+			{ \
+				core::HeapScope scope(gAttributeHeap); \
+				attribute = NewAttribute<T>(); \
+				store; \
+				if (!AddDynamicAttribute(name, attribute)) \
+				{ \
+					delete attribute; \
+					return 0; \
+				} \
+			} \
+		} \
+		else if (overwrite) \
+		{ \
+			store; \
+		} \
+		return attribute;
+
+	template<class T> Attribute<T>* GameObject::SetAttributeAndGet(const content::ObjectName& name, const T& value,
+		bool overwrite)
+	{
+		FIND_OR_ADD_ATTRIBUTE(T, attribute->Get() = value)
+	}
+
+	template<class T> Attribute<T>* GameObject::SetAttribute(const content::ObjectName& name, const T& value,
+		bool overwrite)
+	{
+		FIND_OR_ADD_ATTRIBUTE(T, attribute->Get() = value)
+	}
+
+	// FUNCTION: ENGINE 0x102DC220
+	template Attribute<int>* GameObject::SetAttributeAndGet<int>(const content::ObjectName&, int const&, bool);
+	// FUNCTION: ENGINE 0x1028CE40
+	template Attribute<math::Matrix>* GameObject::SetAttributeAndGet<math::Matrix>(const content::ObjectName&,
+		math::Matrix const&, bool);
+	// FUNCTION: ENGINE 0x105927C0
+	template Attribute<float>* GameObject::SetAttribute<float>(const content::ObjectName&, float const&, bool);
+	// The vector's value is copied member by member and the script value's by its own method
+	// FUNCTION: ENGINE 0x10592640
+	template<> Attribute<math::Vector>* GameObject::SetAttribute<math::Vector>(const content::ObjectName& name,
+		const math::Vector& value, bool overwrite)
+	{
+		FIND_OR_ADD_ATTRIBUTE(math::Vector, math::Vector& to = attribute->Get(); to.x = value.x; to.y = value.y; to.z = value.z)
+	}
+
+	// FUNCTION: ENGINE 0x10485010
+	template<> Attribute<GenericScriptValue>* GameObject::SetAttribute<GenericScriptValue>(
+		const content::ObjectName& name, const GenericScriptValue& value, bool overwrite)
+	{
+		FIND_OR_ADD_ATTRIBUTE(GenericScriptValue, attribute->Get().Assign(value))
+	}
+
+	// FUNCTION: ENGINE 0x10310AB0
+	template Attribute<bool>* GameObject::SetAttribute<bool>(const content::ObjectName&, bool const&, bool);
+}
