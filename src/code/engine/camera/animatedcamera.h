@@ -3,6 +3,7 @@
 #ifndef ENGINE_CAMERA_ANIMATEDCAMERA_H
 #define ENGINE_CAMERA_ANIMATEDCAMERA_H
 
+#include "code/engine/gameobject/gameobjecthandle.h"
 #include "code/engine/camera/camera.h"
 #include "code/math/matrix.h"
 
@@ -40,8 +41,7 @@ namespace engine
 			pure3d::Camera* view;  // +0x4C
 			math::Matrix transform;  // +0x50
 			// The animation's handle (an object handle: index and tag; name guessed)
-			unsigned short handleIndex;  // +0x90
-			unsigned short handleTag;
+			HandleBase handle;  // +0x90
 			float unknown94;
 			float unknown98;
 			bool unknown9C;
