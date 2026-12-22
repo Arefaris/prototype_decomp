@@ -105,6 +105,7 @@ namespace mgraph
 	// shares between identical copies
 
 	template<> ListCount<EnvelopeData>::ListCount(Graph* newGraph, const om::ClassName& newName);
+	template<> ListEntry<EnvelopeData>::ListEntry(Graph* newGraph, const om::ClassName& newName);
 
 	// Left to the engine (compared by the types' own tests, not reconstructed)
 	template<> void ListEntry<om::Vector>::Slot16(EvaluationFrame* frame);

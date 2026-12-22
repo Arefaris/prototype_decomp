@@ -114,8 +114,16 @@ namespace om
 		PlatformWin32Tools,
 		PlatformPs3
 	};
+	// The forms of the two other kinds of name (their bodies are the engine's)
+	bool ReadText(const TextValue* text, Name<CaseInsensitive64BitKey>* value);
+	bool ReadBinary(BinaryStream* stream, Name<CaseInsensitive64BitKey>* value);
+	bool WriteBinary(BinaryStream* stream, const Name<CaseInsensitive64BitKey>& value);
+	bool ReadText(const TextValue* text, Name<CaseSensitive32BitKey>* value);
+	bool ReadBinary(BinaryStream* stream, Name<CaseSensitive32BitKey>* value);
+
 	// Left to the engine: the slots whose instances differ from the engine's (the engine writes the 64-bit and boolean forms
 	// and the values of the types that cannot be made through their own code)
+	template<> bool MetaSimpleType<Name<CaseSensitive32BitKey> >::WriteBinary(BinaryStream*, void const*);
 	template<> bool MetaSimpleType<unsigned __int64>::ReadBinary(BinaryStream*, void*);
 	template<> bool MetaSimpleType<unsigned __int64>::WriteBinary(BinaryStream*, void const*);
 	template<> int MetaSimpleType<float>::Slot5();
@@ -831,3 +839,8 @@ namespace om
 // FUNCTION: ENGINE 0x10A9D8D0
 // FUNCTION: ENGINE 0x10A9E040
 // FUNCTION: ENGINE 0x10A9E0A0
+// FUNCTION: ENGINE 0x10AA2EC0
+// FUNCTION: ENGINE 0x10AA2EE0
+// FUNCTION: ENGINE 0x10AA3060
+// FUNCTION: ENGINE 0x10AA6ED0
+// FUNCTION: ENGINE 0x10AA6F10

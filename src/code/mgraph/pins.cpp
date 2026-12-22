@@ -245,7 +245,7 @@ namespace mgraph
 	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::GetPacketType();
 	// FUNCTION: ENGINE 0x10B0DAE0
 	template MetaTypeBase* mgraph::OutputPin<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short> > >::GetPacketTypeCached();
-	// FUNCTION: ENGINE 0x10B0DD00
+	// FUNCTION: ENGINE 0x10AB4880
 	template mgraph::PinChannelData* mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::GetChannelData();
 	// FUNCTION: ENGINE 0x10B0DD90
 	template mgraph::ConcreteToConcreteGraphConnection<mgraph::Packet<String> >::ConcreteToConcreteGraphConnection(mgraph::Pin*, mgraph::Pin*);
@@ -1207,7 +1207,7 @@ namespace mgraph
 	template mgraph::GraphConnectionBase* mgraph::AbstractInputPin<mgraph::Packet<mgraph::EnvelopeData> >::MakeConnection(mgraph::Pin*);
 	// FUNCTION: ENGINE 0x10B265D0
 	template char const* mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::AllocationTag();
-	// FUNCTION: ENGINE 0x10B267F0
+	// FUNCTION: ENGINE 0x10AB4A40
 	template MetaTypeBase* mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::GetPacketType();
 	// FUNCTION: ENGINE 0x10B26AD0
 	template mgraph::AbstractInputPin<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::AbstractInputPin(void*, Name<CaseSensitive64BitKey> const*, int);
@@ -1279,7 +1279,7 @@ namespace mgraph
 	template MetaTypeBase* mgraph::InputPin<mgraph::Packet<mgraph::TriggerData> >::GetPacketType();
 	// FUNCTION: ENGINE 0x10B2E7C0
 	template MetaTypeBase* mgraph::InputPin<mgraph::Packet<mgraph::TriggerData> >::GetPacketTypeCached();
-	// FUNCTION: ENGINE 0x10B2E7E0
+	// FUNCTION: ENGINE 0x10AB4A70
 	template void mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::SetChannelOwner(void*);
 	// FUNCTION: ENGINE 0x10B2E7F0
 	template bool mgraph::InputPin<mgraph::Packet<mgraph::TriggerData> >::IsChannelOwner(void*);
@@ -2181,3 +2181,4 @@ namespace om
 // FUNCTION: ENGINE 0x10B0B270
 // FUNCTION: ENGINE 0x10B0B280
 // FUNCTION: ENGINE 0x10B0B290
+// FUNCTION: ENGINE 0x10B0DD00
