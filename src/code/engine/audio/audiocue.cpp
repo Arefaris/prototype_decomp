@@ -1,9 +1,27 @@
 // engine::AudioCue: see the header.
 #include "code/engine/audio/audiocue.h"
+#include "code/engine/audio/audiomanager.h"
 #include "code/om/metatype.h"
 
 namespace engine
 {
+	// The global GetInstance hands out (name guess)
+	extern MusicChannel* gMusicChannel;
+
+	// FUNCTION: ENGINE 0x1087E450
+	MusicChannel* MusicChannel::GetInstance()
+	{
+		return gMusicChannel;
+	}
+
+	// FUNCTION: ENGINE 0x1087EFF0
+	void MusicChannel::Play(const core::Name<core::CaseSensitiveKey>& channel,
+		const core::Name<core::CaseSensitiveKey>& music, const core::Name<core::CaseSensitiveKey>& group, int priority,
+		bool loop)
+	{
+		PlayCue(channel, music, group, 0, 0, priority, loop);
+	}
+
 	// FUNCTION: ENGINE 0x1087EA50
 	AudioCue::AudioCue(om::Entity* newEntity)
 	{

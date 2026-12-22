@@ -119,14 +119,12 @@ namespace engine
 		// (null for none), the priority and whether it resets the priority
 		void PlayCue(const core::Name<core::CaseSensitiveKey>& group, const core::Name<core::CaseSensitiveKey>& cue,
 			const core::Name<core::CaseSensitiveKey>& part, const MusicFade* fadeOut, const MusicFade* fadeIn, int priority,
-			unsigned int resetPriority);
-		// 0x1087E450
-		static MusicChannel* __stdcall Get(const core::Name<core::CaseSensitiveKey>& channel);
-		// 0x1087EFF0: plays the music of the group
-		void Play(const core::Name<core::CaseSensitiveKey>& music, const core::Name<core::CaseSensitiveKey>& group,
-			int priority, bool loop);
-		// 0x1087EC50
-		void Stop();
+			bool resetPriority);
+		// 0x1087EFF0: plays the music of the group on the channel, without fades
+		void Play(const core::Name<core::CaseSensitiveKey>& channel, const core::Name<core::CaseSensitiveKey>& music,
+			const core::Name<core::CaseSensitiveKey>& group, int priority, bool loop);
+		// 0x1087EC50: stops the channel of that name
+		void Stop(const core::Name<core::CaseSensitiveKey>& channel);
 	};
 
 	// The sound zones (another unit; the global at 0x11316AC0, names guessed): a zone is made of the name of its

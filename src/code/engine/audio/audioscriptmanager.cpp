@@ -134,21 +134,21 @@ namespace engine
 	// FUNCTION: ENGINE 0x108D1420
 	void AudioScriptManager::PlayMusic(const char* music, const char* group)
 	{
-		MusicChannel::Get(core::Name<core::CaseSensitiveKey>("", 1))->Play(core::Name<core::CaseSensitiveKey>(music, 1),
-			core::Name<core::CaseSensitiveKey>(group, 1), 0, false);
+		MusicChannel::GetInstance()->Play(core::Name<core::CaseSensitiveKey>("", 1),
+			core::Name<core::CaseSensitiveKey>(music, 1), core::Name<core::CaseSensitiveKey>(group, 1), 0, false);
 	}
 
 	// FUNCTION: ENGINE 0x108D1470
 	void AudioScriptManager::PlayMusicPrioritized(const char* music, const char* group, int priority, bool loop)
 	{
-		MusicChannel::Get(core::Name<core::CaseSensitiveKey>("", 1))->Play(core::Name<core::CaseSensitiveKey>(music, 1),
-			core::Name<core::CaseSensitiveKey>(group, 1), priority, loop);
+		MusicChannel::GetInstance()->Play(core::Name<core::CaseSensitiveKey>("", 1),
+			core::Name<core::CaseSensitiveKey>(music, 1), core::Name<core::CaseSensitiveKey>(group, 1), priority, loop);
 	}
 
 	// FUNCTION: ENGINE 0x108D14D0
 	void AudioScriptManager::StopMusic()
 	{
-		MusicChannel::Get(core::Name<core::CaseSensitiveKey>("", 1))->Stop();
+		MusicChannel::GetInstance()->Stop(core::Name<core::CaseSensitiveKey>("", 1));
 	}
 
 	// FUNCTION: ENGINE 0x108D1500
