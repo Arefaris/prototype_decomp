@@ -4,6 +4,8 @@
 #define GFX_GASOBJECT_H
 
 #include "code/gfx/gfxascharacter.h"
+#include "code/gfx/gfxresourcekey.h"
+#include "code/gfx/grenderer.h"
 
 // A string of the script, counted by whoever keeps it
 struct GASStringNode
@@ -39,6 +41,11 @@ struct GASString
 	// 0x10A23140 / 0x10A222B0
 	void operator=(const char* text);
 	int GetLength() const;
+	void Init(const GASString& source)
+	{
+		mNode = source.mNode;
+		mNode->mRefCount++;
+	}
 
 	GASStringNode* mNode;
 };
@@ -46,7 +53,9 @@ struct GASString
 // The global state of the script (RTTI: GASGlobalContext); only the built in names that are used here
 struct GASGlobalContext
 {
-	unsigned char unknown00[0x11C];
+	unsigned char unknown00[0x10];
+	GASString mEmptyString;          // 0x10
+	unsigned char unknown14[0x11C - 0x14];
 	GASString mPrototype;            // 0x11C
 	GASString mUnknown120;           // 0x120
 	GASString mConstructorName;      // 0x124
@@ -256,6 +265,16 @@ template<class T>
 class GWeakPtr
 {
 public:
+	GWeakPtr() : mProxy(0), mObject(0)
+	{
+	}
+	~GWeakPtr()
+	{
+		if (mProxy)
+		{
+			mProxy->Release();
+		}
+	}
 	T* Get()
 	{
 		if (mObject && !mProxy->mAlive)
@@ -293,6 +312,33 @@ public:
 
 	GWeakProxy* mProxy; // 0x00
 	T* mObject;         // 0x04
+};
+
+// A growing array (name guessed)
+template<class T>
+class GArray : public GNewOverrideBase
+{
+public:
+	GArray() : mData(0), mSize(0), mCapacity(0)
+	{
+	}
+	GArray(unsigned int size) : mData(0), mSize(0), mCapacity(0)
+	{
+		Resize(size);
+	}
+	~GArray()
+	{
+		Resize(0);
+		if (mData)
+		{
+			GMemory::Free(mData);
+		}
+	}
+	void Resize(unsigned int size);
+
+	T* mData;            // 0x00
+	unsigned int mSize;  // 0x04
+	unsigned int mCapacity;
 };
 
 // A name looked up without regard to case
@@ -356,6 +402,16 @@ public:
 		const T* mValue;
 	};
 
+	static void operator delete(void* block)
+	{
+		GMemory::Free(block);
+	}
+	// 0x109BF790 / 0x109BFD30
+	GASStringHash() : mTable(0)
+	{
+	}
+	~GASStringHash();
+
 	// 0x10A36310 / 0x10A364F0 / 0x10A36CA0 / 0x10A358E0 / 0x10A36E20
 	bool Get(const GASString& key, T* value) const;
 	bool GetCaseInsensitive(const GASCaseInsensitiveKey& key, T* value) const;
@@ -373,11 +429,43 @@ public:
 	Table* mTable;
 };
 
+template<class T>
+GASStringHash<T>::~GASStringHash()
+{
+	if (mTable)
+	{
+		for (unsigned int i = 0, sizeMask = mTable->mSizeMask; i <= sizeMask; i++)
+		{
+			Entry* entry = (Entry*)(mTable + 1) + i;
+			if (entry->mNextInChain != -2)
+			{
+				entry->~Entry();
+				entry->mNextInChain = -2;
+			}
+		}
+		GMemory::Free(mTable);
+		mTable = 0;
+	}
+}
+
+// The function called when a watched member changes and what it is given
+struct GASWatchpoint
+{
+	GASFunctionRef mCallback; // 0x00
+	GASValue mUserData;       // 0x0C
+};
+
 // The base of the script's objects (vftables 0x10E90DDC and 0x10E90D84, six and twenty one slots)
 class GASObject : public GRefCountBase<GASObject>, public GASObjectInterface
 {
 public:
 	GASObject(GASEnvironment* environment);
+	// 0x10A37040: with no prototype yet
+	GASObject(GASStringContext* context);
+	virtual ~GASObject()
+	{
+		delete mWatchpoints;
+	}
 
 	// slots 1 - 5 of the first table
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
@@ -397,18 +485,21 @@ public:
 	virtual bool Object24(void* argument0, void* argument1, void* argument2);
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object2C(GASStringContext* context, void* name, void* value);
-	virtual bool Object34(void* argument0, void* argument1);
+	virtual void Object34(void* argument0, void* argument1);
 	virtual bool Object48(void* argument0, void* argument1, void* argument2);
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
 
-	// the interface's third word is the hash of the members
 	GASStringHash<GASMember>& Members()
 	{
-		return *(GASStringHash<GASMember>*)&mUnknown08;
+		return mMembers;
 	}
 
-	unsigned char unknown1C[0x30 - 0x1C];
+	GASStringHash<GASMember> mMembers; // 0x18
+
+	GASFunctionRef mResolveHandler;                // 0x1C
+	GASStringHash<GASWatchpoint>* mWatchpoints;    // 0x28
+	unsigned char unknown2C[0x30 - 0x2C];
 };
 
 // A function of the script (vftables 0x10E95394 and 0x10E9533C)
@@ -425,6 +516,8 @@ public:
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 	virtual int GetRegisterCount() const = 0;
 
+	// 0x10A24820
+	virtual ~GASFunctionObject();
 	virtual int GetObjectType() const;
 	virtual GASFunctionRef Object30();
 };
@@ -435,8 +528,12 @@ class GASCFunctionObject : public GASFunctionObject
 public:
 	typedef void (__cdecl* Function)(const GASFnCall& fn);
 
-	// 0x10A24870
+	// 0x10A24970
 	GASCFunctionObject(Function function);
+	// 0x10A24870: without a function
+	GASCFunctionObject(GASEnvironment* environment);
+	// 0x10A249A0
+	virtual ~GASCFunctionObject();
 
 	virtual void* GetEnvironment(const GASFnCall& fn, void* argument1) const;
 	virtual void Invoke(const GASFnCall& fn, void* localFrame, const char* methodName) const;
@@ -489,26 +586,32 @@ public:
 class GASTextFieldObject : public GASObject
 {
 public:
+	// 0x109C2D10
+	GASTextFieldObject(GASStringContext* context, GASObject* prototype);
 	virtual ~GASTextFieldObject();
 	GASTextFieldObject(GASEnvironment* environment);
 	virtual GASObject* Value14();
 	virtual int GetObjectType() const;
 
 	GWeakPtr<GASObject> mPrototypeObject; // 0x30
-	unsigned char unknown38[0x3C - 0x38];
+	void* mUnknown38;                     // 0x38
 };
 
 // (RTTI: GASMovieClipObject)
 class GASMovieClipObject : public GASObject
 {
 public:
-	virtual ~GASMovieClipObject();
+	// 0x10A01A70
+	GASMovieClipObject(GASStringContext* context, GASObject* prototype);
 	GASMovieClipObject(GASEnvironment* environment);
 	virtual GASObject* Value14();
 	virtual int GetObjectType() const;
 	virtual bool Object18(void* argument0, void* argument1);
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
-	virtual bool Object34(void* argument0, void* argument1);
+	virtual void Object34(void* argument0, void* argument1);
+
+	// 0x109F95B0 (name guess)
+	void InitTracking();
 
 	GWeakPtr<GASObject> mPrototypeObject; // 0x30
 	unsigned char unknown38[0x3C - 0x38];
@@ -518,7 +621,8 @@ public:
 class GASButtonObject : public GASObject
 {
 public:
-	virtual ~GASButtonObject();
+	// 0x10A05FB0
+	GASButtonObject(GASStringContext* context, GASObject* prototype);
 	GASButtonObject(GASEnvironment* environment);
 	virtual GASObject* Value14();
 	virtual int GetObjectType() const;
@@ -530,6 +634,7 @@ public:
 class GASTextFormatObject : public GASObject
 {
 public:
+	virtual ~GASTextFormatObject();
 	GASTextFormatObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
@@ -537,34 +642,47 @@ public:
 	unsigned char unknown30[0x88 - 0x30];
 };
 
+// What a broadcaster keeps of one listener (name guessed; 8 bytes, only the array's size is used)
+struct GASBroadcasterListener;
+
 // (RTTI: GASAsBroadcaster)
 class GASAsBroadcaster : public GASObject
 {
 public:
+	// 0x10A4A1D0: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A4AC90
+	GASAsBroadcaster(GASStringContext* context, GASObject* prototype);
 	virtual ~GASAsBroadcaster();
 	GASAsBroadcaster(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
-	unsigned char unknown30[0x3C - 0x30];
+	GArray<GASBroadcasterListener> mListeners; // 0x30
 };
 
 // (RTTI: GASBitmapData)
 class GASBitmapData : public GASObject
 {
 public:
+	// 0x10A4B850: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A4BC20
+	GASBitmapData(GASStringContext* context, GASObject* prototype);
 	virtual ~GASBitmapData();
 	GASBitmapData(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
 
-	unsigned char unknown30[0x34 - 0x30];
+	GPtr<GRefCountBaseImpl> mUnknown30; // 0x30
 };
 
 // (RTTI: GASRectangleObject)
 class GASRectangleObject : public GASObject
 {
 public:
+	// 0x10A4EE60
+	GASRectangleObject(GASStringContext* context, GASObject* prototype);
 	GASRectangleObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
@@ -576,22 +694,30 @@ public:
 class GASNumberObject : public GASObject
 {
 public:
+	// 0x10A50BA0: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A50E60
+	GASNumberObject(GASStringContext* context, GASObject* prototype);
 	virtual ~GASNumberObject();
 	GASNumberObject(GASEnvironment* environment);
+	// 0x10A50F60
+	GASNumberObject(GASEnvironment* environment, double value);
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
 	virtual GASValue GetValue();
 	virtual const char* GetTextValue(GASEnvironment* environment) const;
 	virtual int GetObjectType() const;
 
 	double mNumber;          // 0x30
-	unsigned char unknown38[0x40 - 0x38];
+	GString mUnknown38;      // 0x38
+	int mUnknown3C;          // 0x3C
 };
 
 // (RTTI: GASStringObject)
 class GASStringObject : public GASObject
 {
 public:
-	virtual ~GASStringObject();
+	// 0x10A53EC0
+	GASStringObject(GASStringContext* context, GASObject* prototype);
 	GASStringObject(GASEnvironment* environment);
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
 	virtual GASValue GetValue();
@@ -632,7 +758,13 @@ public:
 class GASBooleanObject : public GASObject
 {
 public:
+	// 0x10A58CA0: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A58D50
+	GASBooleanObject(GASStringContext* context, GASObject* prototype);
 	GASBooleanObject(GASEnvironment* environment);
+	// 0x10A58E30
+	GASBooleanObject(GASEnvironment* environment, bool value);
 	virtual void SetValue(GASEnvironment* environment, const GASValue& value);
 	virtual GASValue GetValue();
 	virtual const char* GetTextValue(GASEnvironment* environment) const;
@@ -645,27 +777,33 @@ public:
 class GASSoundObject : public GASObject
 {
 public:
+	// 0x10A59980
+	GASSoundObject(GASStringContext* context, GASObject* prototype);
 	virtual ~GASSoundObject();
 	GASSoundObject(GASEnvironment* environment);
 
-	unsigned char unknown30[0x38 - 0x30];
+	GString mUnknown30; // 0x30
+	int mUnknown34;     // 0x34
 };
 
 // (RTTI: GASColorObject)
 class GASColorObject : public GASObject
 {
 public:
-	virtual ~GASColorObject();
+	// 0x10A5AD70
+	GASColorObject(GASStringContext* context, GASObject* prototype);
 	GASColorObject(GASEnvironment* environment, void* prototype);
 	virtual int GetObjectType() const;
 
-	unsigned char unknown30[0x38 - 0x30];
+	GWeakPtr<GASObject> mUnknown30; // 0x30
 };
 
 // (RTTI: GASMovieClipLoader)
 class GASMovieClipLoader : public GASObject
 {
 public:
+	// 0x10A5BC10: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
 	virtual ~GASMovieClipLoader();
 	GASMovieClipLoader(GASEnvironment* environment);
 	virtual int GetObjectType() const;
@@ -676,24 +814,29 @@ public:
 	virtual void Loader24(GASEnvironment* environment, void* target, int argument1, int argument2);  // 0x10A5CBB0
 	virtual void Loader28(GASEnvironment* environment, void* target, int argument1, int argument2);  // 0x10A5D8B0
 
-	unsigned char unknown30[0x34 - 0x30];
+	GASStringHash<int> mUnknown30; // 0x30
 };
 
 // (RTTI: GASLoadVarsObject)
 class GASLoadVarsObject : public GASObject
 {
 public:
+	// 0x10A5EB10
+	GASLoadVarsObject(GASStringContext* context, GASObject* prototype);
 	GASLoadVarsObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
 
-	unsigned char unknown30[0x40 - 0x30];
+	double mUnknown30; // 0x30
+	double mUnknown38; // 0x38
 };
 
 // (RTTI: GASStageObject)
 class GASStageObject : public GASObject
 {
 public:
+	// 0x10A60420
+	GASStageObject(GASStringContext* context, GASObject* prototype);
 	GASStageObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
@@ -703,6 +846,10 @@ public:
 class GASSelection : public GASObject
 {
 public:
+	// 0x10A610D0: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A61F10
+	GASSelection(GASStringContext* context, GASObject* prototype);
 	GASSelection(GASEnvironment* environment);
 
 };
@@ -711,6 +858,10 @@ public:
 class GASMouse : public GASObject
 {
 public:
+	// 0x10A62A90: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A63D50
+	GASMouse(GASStringContext* context, GASObject* prototype);
 	GASMouse(GASEnvironment* environment);
 
 };
@@ -719,6 +870,10 @@ public:
 class GASDate : public GASObject
 {
 public:
+	// 0x10A66890: what the constructor with an environment does after the members (name guess)
+	void InitWithEnvironment(GASEnvironment* environment);
+	// 0x10A668E0
+	GASDate(GASStringContext* context, GASObject* prototype);
 	GASDate(GASEnvironment* environment);
 	virtual const char* GetTextValue(GASEnvironment* environment) const;
 	virtual int GetObjectType() const;
@@ -730,19 +885,27 @@ public:
 class GASTransformObject : public GASObject
 {
 public:
+	// 0x10A68170
+	GASTransformObject(GASStringContext* context, GASObject* prototype);
 	virtual ~GASTransformObject();
 	GASTransformObject(GASEnvironment* environment, void* prototype);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
 
-	unsigned char unknown30[0x48 - 0x30];
+	GWeakPtr<GASObject> mUnknown30; // 0x30
+	GPtr<GRefCountBaseImpl> mUnknown38; // 0x38
+	GPtr<GRefCountBaseImpl> mUnknown3C; // 0x3C
+	GPtr<GRefCountBaseImpl> mUnknown40; // 0x40
+	GPtr<GRefCountBaseImpl> mUnknown44; // 0x44
 };
 
 // (RTTI: GASMatrixObject)
 class GASMatrixObject : public GASObject
 {
 public:
+	// 0x10A6A660
+	GASMatrixObject(GASStringContext* context, GASObject* prototype);
 	GASMatrixObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
@@ -759,6 +922,8 @@ struct GASPoint
 class GASPointObject : public GASObject
 {
 public:
+	// 0x10A6BDE0
+	GASPointObject(GASStringContext* context, GASObject* prototype);
 	GASPointObject(GASEnvironment* environment);
 	// 0x10A6B810: reads the x and y members
 	void GetPoint(GASEnvironment* environment, GASPoint& point) const;
@@ -771,18 +936,22 @@ public:
 class GASColorTransformObject : public GASObject
 {
 public:
+	// 0x10A6DD00
+	GASColorTransformObject(GASStringContext* context, GASObject* prototype);
 	GASColorTransformObject(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
 
-	unsigned char unknown30[0x50 - 0x30];
+	GCxform mColorTransform; // 0x30
 };
 
 // (RTTI: GASExternalInterface)
 class GASExternalInterface : public GASObject
 {
 public:
+	// 0x10A70740
+	GASExternalInterface(GASStringContext* context, GASObject* prototype);
 	GASExternalInterface(GASEnvironment* environment);
 	virtual int GetObjectType() const;
 
@@ -812,7 +981,9 @@ public:
 class GASTextFieldCtorFunction : public GASCFunctionObject
 {
 public:
-	GASTextFieldCtorFunction();
+	// 0x109B90C0: the script's constructor, 0x109BAB80
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASTextFieldCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -820,7 +991,9 @@ public:
 class GASMovieClipCtorFunction : public GASCFunctionObject
 {
 public:
-	GASMovieClipCtorFunction();
+	// 0x109F96D0: the script's constructor, 0x109CAEC0
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASMovieClipCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -828,7 +1001,9 @@ public:
 class GASButtonCtorFunction : public GASCFunctionObject
 {
 public:
-	GASButtonCtorFunction();
+	// 0x10A042E0: the script's constructor, 0x10A04790
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASButtonCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -844,7 +1019,9 @@ public:
 class GASTextFormatCtorFunction : public GASCFunctionObject
 {
 public:
-	GASTextFormatCtorFunction();
+	// 0x10A48E90: the script's constructor, 0x10A49D20
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASTextFormatCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -868,7 +1045,9 @@ public:
 class GASRectangleCtorFunction : public GASCFunctionObject
 {
 public:
-	GASRectangleCtorFunction();
+	// 0x10A4F500: the script's constructor, 0x10A4FC50
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASRectangleCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -900,7 +1079,9 @@ public:
 class GASBooleanCtorFunction : public GASCFunctionObject
 {
 public:
-	GASBooleanCtorFunction();
+	// 0x10A58A30: the script's constructor, 0x10A58CF0
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASBooleanCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -908,7 +1089,9 @@ public:
 class GASSoundCtorFunction : public GASCFunctionObject
 {
 public:
-	GASSoundCtorFunction();
+	// 0x10A59790: the script's constructor, 0x10A59920
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASSoundCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -916,7 +1099,9 @@ public:
 class GASColorCtorFunction : public GASCFunctionObject
 {
 public:
-	GASColorCtorFunction();
+	// 0x10A5AEE0: the script's constructor, 0x10A5B560
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASColorCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -924,7 +1109,9 @@ public:
 class GASMovieClipLoaderCtorFunction : public GASCFunctionObject
 {
 public:
-	GASMovieClipLoaderCtorFunction();
+	// 0x10A5B880: the script's constructor, 0x10A5BF80
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASMovieClipLoaderCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -932,7 +1119,9 @@ public:
 class GASLoadVarsLoaderCtorFunction : public GASCFunctionObject
 {
 public:
-	GASLoadVarsLoaderCtorFunction();
+	// 0x10A5DED0: the script's constructor, 0x10A5E0F0
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASLoadVarsLoaderCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -980,7 +1169,9 @@ public:
 class GASTransformCtorFunction : public GASCFunctionObject
 {
 public:
-	GASTransformCtorFunction();
+	// 0x10A683A0: the script's constructor, 0x10A68A40
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASTransformCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -988,7 +1179,9 @@ public:
 class GASMatrixCtorFunction : public GASCFunctionObject
 {
 public:
-	GASMatrixCtorFunction();
+	// 0x10A6A840: the script's constructor, 0x10A6AFA0
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASMatrixCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -1004,7 +1197,9 @@ public:
 class GASColorTransformCtorFunction : public GASCFunctionObject
 {
 public:
-	GASColorTransformCtorFunction();
+	// 0x10A6D7E0: the script's constructor, 0x10A6D910
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASColorTransformCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
@@ -1031,32 +1226,10 @@ public:
 class GASFunctionCtorFunction : public GASCFunctionObject
 {
 public:
-	GASFunctionCtorFunction();
+	// 0x10A255F0: the script's constructor, 0x10A256A0
+	static void __cdecl GlobalCtor(const GASFnCall& fn);
+	GASFunctionCtorFunction(GASStringContext* context);
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
-};
-
-// A growing array (name guessed)
-template<class T>
-class GArray : public GNewOverrideBase
-{
-public:
-	GArray(unsigned int size) : mData(0), mSize(0), mCapacity(0)
-	{
-		Resize(size);
-	}
-	~GArray()
-	{
-		Resize(0);
-		if (mData)
-		{
-			GMemory::Free(mData);
-		}
-	}
-	void Resize(unsigned int size);
-
-	T* mData;            // 0x00
-	unsigned int mSize;  // 0x04
-	unsigned int mCapacity;
 };
 
 // The object a class of the script hands to its instances

@@ -8,28 +8,28 @@
 class GASValue;
 class GASEnvironment;
 class GASFunctionRef;
+class GASObject;
 struct GASStringContext;
 
 // The part of a character that the script sees as an object (vftable 0x10E950CC, twenty one slots)
 class GASObjectInterface
 {
 public:
-	virtual ~GASObjectInterface()
-	{
-	}
+	// 0x10A35010: gives the __proto__ back
+	virtual ~GASObjectInterface();
 	virtual const char* GetTextValue(GASEnvironment* environment) const;
 	virtual int GetObjectType() const;
-	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
-	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
-	virtual bool Object14(void* argument0, void* argument1, void* argument2);
-	virtual bool Object18(void* argument0, void* argument1);
-	virtual bool Object1C(void* argument0, void* argument1, void* argument2);
-	virtual bool Object20(void* argument0, void* argument1, void* argument2);
-	virtual bool Object24(void* argument0, void* argument1, void* argument2);
-	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
-	virtual bool Object2C(GASStringContext* context, void* name, void* value);
+	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3) = 0;
+	virtual bool Object10(GASEnvironment* environment, void* name, void* value) = 0;
+	virtual bool Object14(void* argument0, void* argument1, void* argument2) = 0;
+	virtual bool Object18(void* argument0, void* argument1) = 0;
+	virtual bool Object1C(void* argument0, void* argument1, void* argument2) = 0;
+	virtual bool Object20(void* argument0, void* argument1, void* argument2) = 0;
+	virtual bool Object24(void* argument0, void* argument1, void* argument2) = 0;
+	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3) = 0;
+	virtual bool Object2C(GASStringContext* context, void* name, void* value) = 0;
 	virtual GASFunctionRef Object30();
-	virtual bool Object34(void* argument0, void* argument1);
+	virtual void Object34(void* argument0, void* argument1) = 0;
 	virtual GASFunctionRef Object38(GASEnvironment* environment);
 	// slots 15 - 17
 	virtual bool Object3C();
@@ -39,8 +39,7 @@ public:
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
 
-	int mUnknown04; // 0x04
-	int mUnknown08;
+	GASObject* mProto; // 0x04
 };
 
 // The character with a script object (vftable 0x10E94FA4, seventy three slots)
@@ -111,7 +110,7 @@ public:
 	virtual bool Object24(void* argument0, void* argument1, void* argument2);
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object2C(GASStringContext* context, void* name, void* value);
-	virtual bool Object34(void* argument0, void* argument1);
+	virtual void Object34(void* argument0, void* argument1);
 	virtual bool Object48(void* argument0, void* argument1, void* argument2);
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
@@ -121,6 +120,7 @@ public:
 	// 0x10A0E880
 	GFxImportData* Unknown10A0E880();
 
+	int mUnknown74;                 // 0x74
 	GFxASCharacterData* mData;      // 0x78
 	int mUnknown7C;                 // 0x7C
 	unsigned char unknown80[0x8C - 0x80];

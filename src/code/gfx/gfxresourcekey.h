@@ -17,6 +17,8 @@ public:
 		char mData[1];      // 0x0C
 	};
 
+	// 0x1096C450: the empty string
+	GString();
 	unsigned int GetSize() const
 	{
 		return mData->mSize & 0x7FFFFFFF;

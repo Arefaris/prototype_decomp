@@ -77,7 +77,7 @@ bool GASPrototype<T, E>::Object2C(GASStringContext* context, void* name, void* v
 			}
 			if (constructor.mFunction == 0)
 			{
-				GASObject* proto = (GASObject*)this->mUnknown04;
+				GASObject* proto = this->mProto;
 				if (proto)
 				{
 					GASObjectInterface* object = proto;
@@ -117,6 +117,11 @@ void GASPrototype<T, E>::Object44(int argument0, int argument1, int argument2)
 	{
 		mInterfaces = new GArray<GWeakPtr<GASObject> >(argument1);
 	}
+}
+
+// FUNCTION: ENGINE 0x109BAB80
+GASTextFieldCtorFunction::GASTextFieldCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
 }
 
 // FUNCTION: ENGINE 0x109BABA0
@@ -173,10 +178,23 @@ int GASCFunctionObject::GetRegisterCount() const
 	return -1;
 }
 
+// FUNCTION: ENGINE 0x109BF790
+template GASStringHash<GASMember>::~GASStringHash();
+
+// FUNCTION: ENGINE 0x109BFD30
+template GASStringHash<GASWatchpoint>::~GASStringHash();
+
 // FUNCTION: ENGINE 0x109C2B70
 int GASObject::GetObjectType() const
 {
 	return 6;
+}
+
+// FUNCTION: ENGINE 0x109C2D10
+GASTextFieldObject::GASTextFieldObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0), mUnknown38(0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x109C2D70
@@ -197,6 +215,12 @@ GASObject* GASTextFieldObject::Value14()
 		object->Release();
 	}
 	return object;
+}
+
+// FUNCTION: ENGINE 0x109C3010
+GASTextFieldObject::~GASTextFieldObject()
+{
+	GMemory::Free(mUnknown38);
 }
 
 // FUNCTION: ENGINE 0x109C3290
@@ -220,6 +244,11 @@ template void GASPrototype<GASTextFieldObject, GASEnvironment>::Object44(int arg
 GASObject* GASTextFieldCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASTextFieldObject(environment);
+}
+
+// FUNCTION: ENGINE 0x109CAEC0
+GASMovieClipCtorFunction::GASMovieClipCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
 }
 
 // FUNCTION: ENGINE 0x109D9B00
@@ -314,6 +343,14 @@ int GASKeyAsObject::GetObjectType() const
 	return 22;
 }
 
+// FUNCTION: ENGINE 0x10A01A70
+GASMovieClipObject::GASMovieClipObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+	InitTracking();
+}
+
 // FUNCTION: ENGINE 0x10A02280
 template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object10(GASEnvironment* environment, void* name, void* value);
 
@@ -330,6 +367,18 @@ template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Value0C(void* ar
 
 // FUNCTION: ENGINE 0x10A02570
 template void GASPrototype<GASMovieClipObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
+// FUNCTION: ENGINE 0x10A04790
+GASButtonCtorFunction::GASButtonCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
+// FUNCTION: ENGINE 0x10A05FB0
+GASButtonObject::GASButtonObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
 
 // FUNCTION: ENGINE 0x10A05FF0
 int GASButtonObject::GetObjectType() const
@@ -489,6 +538,11 @@ void GASFunctionRef::operator=(const GASFunctionRef& source)
 	}
 }
 
+// FUNCTION: ENGINE 0x10A24820
+GASFunctionObject::~GASFunctionObject()
+{
+}
+
 // FUNCTION: ENGINE 0x10A247D0
 bool GASFunctionObject::IsCFunction() const
 {
@@ -499,6 +553,11 @@ bool GASFunctionObject::IsCFunction() const
 GASObject* GASFunctionObject::CreateNewObject(GASEnvironment* environment) const
 {
 	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A249A0
+GASCFunctionObject::~GASCFunctionObject()
+{
 }
 
 // FUNCTION: ENGINE 0x10A24AF0
@@ -531,6 +590,11 @@ int GASAsFunctionObject::GetRegisterCount() const
 	return mRegisterCount;
 }
 
+// FUNCTION: ENGINE 0x10A256A0
+GASFunctionCtorFunction::GASFunctionCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A258D0
 template bool GASPrototype<GASObject, GASEnvironment>::Object10(GASEnvironment* environment, void* name, void* value);
 
@@ -546,10 +610,13 @@ template bool GASPrototype<GASObject, GASEnvironment>::Object2C(GASStringContext
 // FUNCTION: ENGINE 0x10A25BC0
 template void GASPrototype<GASObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A25CD0
+template GASPrototype<GASObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A25D80
 GASObject* GASFunctionCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
-	return new GASCFunctionObject(0);
+	return new GASCFunctionObject((GASEnvironment*)0);
 }
 
 // FUNCTION: ENGINE 0x10A34490
@@ -561,6 +628,15 @@ void GASObject::SetValue(GASEnvironment* environment, const GASValue& value)
 GASValue GASObject::GetValue()
 {
 	return GASValue();
+}
+
+// FUNCTION: ENGINE 0x10A35010
+GASObjectInterface::~GASObjectInterface()
+{
+	if (mProto)
+	{
+		mProto->Release();
+	}
 }
 
 // FUNCTION: ENGINE 0x10A35070
@@ -580,7 +656,7 @@ bool GASObject::Object48(void* argument0, void* argument1, void* argument2)
 		{
 			return true;
 		}
-		object = (GASObject*)object->mUnknown04;
+		object = object->mProto;
 	}
 	return false;
 }
@@ -626,16 +702,35 @@ template bool GASPrototype<GASTextFormatObject, GASEnvironment>::Value0C(void* a
 // FUNCTION: ENGINE 0x10A49B00
 template void GASPrototype<GASTextFormatObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A49D20
+GASTextFormatCtorFunction::GASTextFormatCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A49D80
 GASObject* GASTextFormatCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASTextFormatObject(environment);
 }
 
+// FUNCTION: ENGINE 0x10A4AC90
+GASAsBroadcaster::GASAsBroadcaster(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A4ACE0
 int GASAsBroadcaster::GetObjectType() const
 {
 	return 35;
+}
+
+// FUNCTION: ENGINE 0x10A4AD70
+GASAsBroadcaster::GASAsBroadcaster(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A4AEB0
@@ -672,10 +767,24 @@ bool GASBitmapData::Object0C(GASStringContext* context, void* argument1, void* a
 	return true;
 }
 
+// FUNCTION: ENGINE 0x10A4BC20
+GASBitmapData::GASBitmapData(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A4BC60
 int GASBitmapData::GetObjectType() const
 {
 	return 26;
+}
+
+// FUNCTION: ENGINE 0x10A4BCE0
+GASBitmapData::GASBitmapData(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A4BE60
@@ -701,6 +810,13 @@ GASObject* GASBitmapDataCtorFunction::CreateNewObject(GASEnvironment* environmen
 	return 0;
 }
 
+// FUNCTION: ENGINE 0x10A4EE60
+GASRectangleObject::GASRectangleObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A4EE90
 int GASRectangleObject::GetObjectType() const
 {
@@ -722,6 +838,14 @@ template bool GASPrototype<GASRectangleObject, GASEnvironment>::Value0C(void* ar
 // FUNCTION: ENGINE 0x10A4FA30
 template void GASPrototype<GASRectangleObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A4FB40
+template GASPrototype<GASRectangleObject, GASEnvironment>::~GASPrototype();
+
+// FUNCTION: ENGINE 0x10A4FC50
+GASRectangleCtorFunction::GASRectangleCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A4FCB0
 GASObject* GASRectangleCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -740,10 +864,31 @@ GASValue GASNumberObject::GetValue()
 	return GASValue(mNumber);
 }
 
+// FUNCTION: ENGINE 0x10A50E60
+GASNumberObject::GASNumberObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0), mNumber(0.0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A50EA0
 int GASNumberObject::GetObjectType() const
 {
 	return 9;
+}
+
+// FUNCTION: ENGINE 0x10A50F20
+GASNumberObject::GASNumberObject(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0), mNumber(0.0)
+{
+	InitWithEnvironment(environment);
+}
+
+// FUNCTION: ENGINE 0x10A50F60
+GASNumberObject::GASNumberObject(GASEnvironment* environment, double value)
+	: GASObject((GASStringContext*)0), mNumber(value)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A510A0
@@ -798,6 +943,14 @@ void GASStringObject::SetValue(GASEnvironment* environment, const GASValue& valu
 {
 	GASString string = value.ToString(environment, -1);
 	mString = string.mNode->mData;
+}
+
+// FUNCTION: ENGINE 0x10A53EC0
+GASStringObject::GASStringObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	mString.Init(context->mGlobal->mEmptyString);
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A53F00
@@ -973,10 +1126,36 @@ GASValue GASBooleanObject::GetValue()
 	return GASValue(mValue);
 }
 
+// FUNCTION: ENGINE 0x10A58CF0
+GASBooleanCtorFunction::GASBooleanCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
+// FUNCTION: ENGINE 0x10A58D50
+GASBooleanObject::GASBooleanObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0), mValue(false)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A58D90
 int GASBooleanObject::GetObjectType() const
 {
 	return 10;
+}
+
+// FUNCTION: ENGINE 0x10A58E00
+GASBooleanObject::GASBooleanObject(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0), mValue(false)
+{
+	InitWithEnvironment(environment);
+}
+
+// FUNCTION: ENGINE 0x10A58E30
+GASBooleanObject::GASBooleanObject(GASEnvironment* environment, bool value)
+	: GASObject((GASStringContext*)0), mValue(value)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A58F60
@@ -994,10 +1173,26 @@ template bool GASPrototype<GASBooleanObject, GASEnvironment>::Value0C(void* argu
 // FUNCTION: ENGINE 0x10A59250
 template void GASPrototype<GASBooleanObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A59360
+template GASPrototype<GASBooleanObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A59470
 GASObject* GASBooleanCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASBooleanObject(environment);
+}
+
+// FUNCTION: ENGINE 0x10A59920
+GASSoundCtorFunction::GASSoundCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
+// FUNCTION: ENGINE 0x10A59980
+GASSoundObject::GASSoundObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	mUnknown34 = 0;
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A59AB0
@@ -1023,6 +1218,13 @@ template bool GASPrototype<GASSoundObject, GASEnvironment>::Value0C(void* argume
 // FUNCTION: ENGINE 0x10A59ED0
 template void GASPrototype<GASSoundObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A5AD70
+GASColorObject::GASColorObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A5ADB0
 int GASColorObject::GetObjectType() const
 {
@@ -1046,16 +1248,33 @@ template bool GASPrototype<GASColorObject, GASEnvironment>::Value0C(void* argume
 // FUNCTION: ENGINE 0x10A5B380
 template void GASPrototype<GASColorObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A5B560
+GASColorCtorFunction::GASColorCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A5B5C0
 GASObject* GASColorCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASColorObject(environment, 0);
 }
 
+// FUNCTION: ENGINE 0x10A5BF80
+GASMovieClipLoaderCtorFunction::GASMovieClipLoaderCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A5D1B0
 int GASMovieClipLoader::GetObjectType() const
 {
 	return 25;
+}
+
+// FUNCTION: ENGINE 0x10A5D230
+GASMovieClipLoader::GASMovieClipLoader(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A5D3B0
@@ -1081,6 +1300,19 @@ GASObject* GASMovieClipLoaderCtorFunction::CreateNewObject(GASEnvironment* envir
 	return new GASMovieClipLoader(environment);
 }
 
+// FUNCTION: ENGINE 0x10A5E0F0
+GASLoadVarsLoaderCtorFunction::GASLoadVarsLoaderCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
+// FUNCTION: ENGINE 0x10A5EB10
+GASLoadVarsObject::GASLoadVarsObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+	mUnknown38 = mUnknown30 = -1.0;
+}
+
 // FUNCTION: ENGINE 0x10A5EB50
 int GASLoadVarsObject::GetObjectType() const
 {
@@ -1102,6 +1334,9 @@ template bool GASPrototype<GASLoadVarsObject, GASEnvironment>::Value0C(void* arg
 // FUNCTION: ENGINE 0x10A5F130
 template void GASPrototype<GASLoadVarsObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A5F240
+template GASPrototype<GASLoadVarsObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A5F350
 GASObject* GASLoadVarsLoaderCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -1112,6 +1347,13 @@ GASObject* GASLoadVarsLoaderCtorFunction::CreateNewObject(GASEnvironment* enviro
 GASObject* GASStageCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A60420
+GASStageObject::GASStageObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A60450
@@ -1135,10 +1377,27 @@ template bool GASPrototype<GASStageObject, GASEnvironment>::Value0C(void* argume
 // FUNCTION: ENGINE 0x10A60900
 template void GASPrototype<GASStageObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A60A10
+template GASPrototype<GASStageObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A611D0
 GASObject* GASSelectionCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A61F10
+GASSelection::GASSelection(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
+// FUNCTION: ENGINE 0x10A61FA0
+GASSelection::GASSelection(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A620C0
@@ -1156,10 +1415,27 @@ template bool GASPrototype<GASSelection, GASEnvironment>::Value0C(void* argument
 // FUNCTION: ENGINE 0x10A623B0
 template void GASPrototype<GASSelection, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A624C0
+template GASPrototype<GASSelection, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A63790
 GASObject* GASMouseCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return 0;
+}
+
+// FUNCTION: ENGINE 0x10A63D50
+GASMouse::GASMouse(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
+// FUNCTION: ENGINE 0x10A63DE0
+GASMouse::GASMouse(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A63F00
@@ -1177,16 +1453,33 @@ template bool GASPrototype<GASMouse, GASEnvironment>::Value0C(void* argument0, v
 // FUNCTION: ENGINE 0x10A641F0
 template void GASPrototype<GASMouse, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A64300
+template GASPrototype<GASMouse, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A64600
 const char* GASDate::GetTextValue(GASEnvironment* environment) const
 {
 	return "Date";
 }
 
+// FUNCTION: ENGINE 0x10A668E0
+GASDate::GASDate(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A66910
 int GASDate::GetObjectType() const
 {
 	return 34;
+}
+
+// FUNCTION: ENGINE 0x10A66980
+GASDate::GASDate(GASEnvironment* environment)
+	: GASObject((GASStringContext*)0)
+{
+	InitWithEnvironment(environment);
 }
 
 // FUNCTION: ENGINE 0x10A66DE0
@@ -1204,10 +1497,20 @@ template bool GASPrototype<GASDate, GASEnvironment>::Value0C(void* argument0, vo
 // FUNCTION: ENGINE 0x10A670D0
 template void GASPrototype<GASDate, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A671E0
+template GASPrototype<GASDate, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A67440
 GASObject* GASDateCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASDate(environment);
+}
+
+// FUNCTION: ENGINE 0x10A68170
+GASTransformObject::GASTransformObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A681C0
@@ -1233,10 +1536,22 @@ template bool GASPrototype<GASTransformObject, GASEnvironment>::Value0C(void* ar
 // FUNCTION: ENGINE 0x10A68860
 template void GASPrototype<GASTransformObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A68A40
+GASTransformCtorFunction::GASTransformCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A68AA0
 GASObject* GASTransformCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASTransformObject(environment, 0);
+}
+
+// FUNCTION: ENGINE 0x10A6A660
+GASMatrixObject::GASMatrixObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A6A690
@@ -1260,6 +1575,14 @@ template bool GASPrototype<GASMatrixObject, GASEnvironment>::Value0C(void* argum
 // FUNCTION: ENGINE 0x10A6AD80
 template void GASPrototype<GASMatrixObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A6AE90
+template GASPrototype<GASMatrixObject, GASEnvironment>::~GASPrototype();
+
+// FUNCTION: ENGINE 0x10A6AFA0
+GASMatrixCtorFunction::GASMatrixCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
 // FUNCTION: ENGINE 0x10A6B000
 GASObject* GASMatrixCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -1277,6 +1600,13 @@ bool GASPointObject::Object10(GASEnvironment* environment, void* name, void* val
 		return true;
 	}
 	return GASObject::Object10(environment, name, value);
+}
+
+// FUNCTION: ENGINE 0x10A6BDE0
+GASPointObject::GASPointObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A6BE10
@@ -1300,10 +1630,25 @@ template bool GASPrototype<GASPointObject, GASEnvironment>::Value0C(void* argume
 // FUNCTION: ENGINE 0x10A6CA20
 template void GASPrototype<GASPointObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A6CB30
+template GASPrototype<GASPointObject, GASEnvironment>::~GASPrototype();
+
 // FUNCTION: ENGINE 0x10A6CF10
 GASObject* GASPointCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
 	return new GASPointObject(environment);
+}
+
+// FUNCTION: ENGINE 0x10A6D910
+GASColorTransformCtorFunction::GASColorTransformCtorFunction(GASStringContext* context) : GASCFunctionObject(GlobalCtor)
+{
+}
+
+// FUNCTION: ENGINE 0x10A6DD00
+GASColorTransformObject::GASColorTransformObject(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
 }
 
 // FUNCTION: ENGINE 0x10A6DD40
@@ -1326,6 +1671,9 @@ template bool GASPrototype<GASColorTransformObject, GASEnvironment>::Value0C(voi
 
 // FUNCTION: ENGINE 0x10A6E200
 template void GASPrototype<GASColorTransformObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
+// FUNCTION: ENGINE 0x10A6E310
+template GASPrototype<GASColorTransformObject, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A6E420
 GASObject* GASColorTransformCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -1358,6 +1706,13 @@ bool GASExternalInterfaceCtorFunction::Object10(GASEnvironment* environment, voi
 	return GASObject::Object10(environment, name, value);
 }
 
+// FUNCTION: ENGINE 0x10A70740
+GASExternalInterface::GASExternalInterface(GASStringContext* context, GASObject* prototype)
+	: GASObject((GASStringContext*)0)
+{
+	Object34(context, prototype);
+}
+
 // FUNCTION: ENGINE 0x10A70770
 int GASExternalInterface::GetObjectType() const
 {
@@ -1378,6 +1733,9 @@ template bool GASPrototype<GASExternalInterface, GASEnvironment>::Value0C(void* 
 
 // FUNCTION: ENGINE 0x10A70C20
 template void GASPrototype<GASExternalInterface, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
+// FUNCTION: ENGINE 0x10A70D30
+template GASPrototype<GASExternalInterface, GASEnvironment>::~GASPrototype();
 
 // FUNCTION: ENGINE 0x10A70E40
 GASObject* GASExternalInterfaceCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -1414,3 +1772,108 @@ GASObject* GASExternalInterfaceCtorFunction::CreateNewObject(GASEnvironment* env
 // FUNCTION: ENGINE 0x10A5D800
 // FUNCTION: ENGINE 0x10A685C0
 // FUNCTION: ENGINE 0x10A689C0
+// FUNCTION: ENGINE 0x10A06180
+// FUNCTION: ENGINE 0x10A5AE80
+// FUNCTION: ENGINE 0x109D9E20
+// FUNCTION: ENGINE 0x10A53F20
+// FUNCTION: ENGINE 0x10A35410
+// FUNCTION: ENGINE 0x109C2B80
+// FUNCTION: ENGINE 0x109C2B90
+// FUNCTION: ENGINE 0x109C2E30
+// FUNCTION: ENGINE 0x109C9DC0
+// FUNCTION: ENGINE 0x10A248A0
+// FUNCTION: ENGINE 0x10A25DD0
+// FUNCTION: ENGINE 0x10A25900
+// FUNCTION: ENGINE 0x10A25D60
+// FUNCTION: ENGINE 0x10A4F790
+// FUNCTION: ENGINE 0x10A58FB0
+// FUNCTION: ENGINE 0x10A5EE90
+// FUNCTION: ENGINE 0x10A60660
+// FUNCTION: ENGINE 0x10A62110
+// FUNCTION: ENGINE 0x10A63F50
+// FUNCTION: ENGINE 0x10A66E30
+// FUNCTION: ENGINE 0x10A6AAE0
+// FUNCTION: ENGINE 0x10A6C780
+// FUNCTION: ENGINE 0x10A6DF60
+// FUNCTION: ENGINE 0x10A70980
+// FUNCTION: ENGINE 0x10A4FBD0
+// FUNCTION: ENGINE 0x10A593F0
+// FUNCTION: ENGINE 0x10A5F2D0
+// FUNCTION: ENGINE 0x10A60AA0
+// FUNCTION: ENGINE 0x10A62550
+// FUNCTION: ENGINE 0x10A64390
+// FUNCTION: ENGINE 0x10A67270
+// FUNCTION: ENGINE 0x10A6AF20
+// FUNCTION: ENGINE 0x10A6CBC0
+// FUNCTION: ENGINE 0x10A6E3A0
+// FUNCTION: ENGINE 0x10A70DC0
+// FUNCTION: ENGINE 0x10A256C0
+// FUNCTION: ENGINE 0x10A49D50
+// FUNCTION: ENGINE 0x10A4FC80
+// FUNCTION: ENGINE 0x10A58D20
+// FUNCTION: ENGINE 0x10A59950
+// FUNCTION: ENGINE 0x10A5B590
+// FUNCTION: ENGINE 0x10A5BFB0
+// FUNCTION: ENGINE 0x10A5E120
+// FUNCTION: ENGINE 0x10A68A70
+// FUNCTION: ENGINE 0x10A6AFD0
+// FUNCTION: ENGINE 0x10A6D940
+// FUNCTION: ENGINE 0x109BAC40
+// FUNCTION: ENGINE 0x109CE3A0
+// FUNCTION: ENGINE 0x10A047C0
+// FUNCTION: ENGINE 0x10A25E80
+// FUNCTION: ENGINE 0x10A49D60
+// FUNCTION: ENGINE 0x10A4FC90
+// FUNCTION: ENGINE 0x10A58D30
+// FUNCTION: ENGINE 0x10A59960
+// FUNCTION: ENGINE 0x10A5B5A0
+// FUNCTION: ENGINE 0x10A5BFC0
+// FUNCTION: ENGINE 0x10A5E130
+// FUNCTION: ENGINE 0x10A68A80
+// FUNCTION: ENGINE 0x10A6AFE0
+// FUNCTION: ENGINE 0x10A6D950
+// FUNCTION: ENGINE 0x109BAC50
+// FUNCTION: ENGINE 0x109CE760
+// FUNCTION: ENGINE 0x10A047D0
+// FUNCTION: ENGINE 0x109D9D50
+// FUNCTION: ENGINE 0x10A06000
+// FUNCTION: ENGINE 0x10A4B360
+// FUNCTION: ENGINE 0x10A4ACF0
+// FUNCTION: ENGINE 0x10A4C920
+// FUNCTION: ENGINE 0x10A4BC70
+// FUNCTION: ENGINE 0x10A4EEA0
+// FUNCTION: ENGINE 0x10A51550
+// FUNCTION: ENGINE 0x10A50EB0
+// FUNCTION: ENGINE 0x10A53F10
+// FUNCTION: ENGINE 0x10A58DA0
+// FUNCTION: ENGINE 0x10A5A090
+// FUNCTION: ENGINE 0x10A599D0
+// FUNCTION: ENGINE 0x10A5ADC0
+// FUNCTION: ENGINE 0x10A5D860
+// FUNCTION: ENGINE 0x10A5D1C0
+// FUNCTION: ENGINE 0x10A5EB60
+// FUNCTION: ENGINE 0x10A60460
+// FUNCTION: ENGINE 0x10A61F40
+// FUNCTION: ENGINE 0x10A63D80
+// FUNCTION: ENGINE 0x10A66920
+// FUNCTION: ENGINE 0x10A68A20
+// FUNCTION: ENGINE 0x10A681D0
+// FUNCTION: ENGINE 0x10A6A6A0
+// FUNCTION: ENGINE 0x10A6BE20
+// FUNCTION: ENGINE 0x10A6DD50
+// FUNCTION: ENGINE 0x10A70780
+// FUNCTION: ENGINE 0x109DBD60
+// FUNCTION: ENGINE 0x10A08590
+// FUNCTION: ENGINE 0x10A4FBF0
+// FUNCTION: ENGINE 0x10A54630
+// FUNCTION: ENGINE 0x10A59410
+// FUNCTION: ENGINE 0x10A5B540
+// FUNCTION: ENGINE 0x10A5F2F0
+// FUNCTION: ENGINE 0x10A60AC0
+// FUNCTION: ENGINE 0x10A62570
+// FUNCTION: ENGINE 0x10A643B0
+// FUNCTION: ENGINE 0x10A67290
+// FUNCTION: ENGINE 0x10A6AF40
+// FUNCTION: ENGINE 0x10A6CBE0
+// FUNCTION: ENGINE 0x10A6E3C0
+// FUNCTION: ENGINE 0x10A70DE0

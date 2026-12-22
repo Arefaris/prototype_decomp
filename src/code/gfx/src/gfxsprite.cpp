@@ -82,7 +82,7 @@ void GFxSprite::Unknown13C(int argument)
 // FUNCTION: ENGINE 0x109FA030
 void* GFxSprite::Unknown48() const
 {
-	return (void*)mUnknown08;
+	return (void*)mUnknown74;
 }
 
 // FUNCTION: ENGINE 0x109FA040

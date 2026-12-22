@@ -133,6 +133,9 @@ class GPtr
 {
 public:
 	// 0x1095BD50: takes the object (one more owner of it)
+	GPtr() : mObject(0)
+	{
+	}
 	GPtr(T* object)
 	{
 		if (object)

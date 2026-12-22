@@ -13,6 +13,9 @@ struct GCxform
 {
 	float M[4][2];
 
+	// 0x109686F0: nothing changed
+	GCxform();
+
 	// 0x10968740: the colour as the transform changes it
 	GColor Transform(GColor colour) const;
 };
