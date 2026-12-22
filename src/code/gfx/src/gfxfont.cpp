@@ -312,3 +312,20 @@ float GFxFontDataCompactedGfx::Slot11(int index)
 	unsigned int size = mFont.mNominalSize;
 	return mFont.GetGlyphHeight(index) * 1024.0f / size;
 }
+
+// FUNCTION: ENGINE 0x109AA760
+void GFxFont::Slot2(GRefCountBaseImpl* data)
+{
+}
+
+// FUNCTION: ENGINE 0x109AA770
+int GFxFont::Slot13()
+{
+	return 0;
+}
+
+// FUNCTION: ENGINE 0x109AA780
+bool GFxFont::Slot15()
+{
+	return true;
+}

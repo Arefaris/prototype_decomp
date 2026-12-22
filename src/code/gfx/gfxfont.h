@@ -14,9 +14,7 @@ public:
 	{
 	}
 	virtual void* Slot1() = 0;
-	virtual void Slot2(GRefCountBaseImpl* data)
-	{
-	}
+	virtual void Slot2(GRefCountBaseImpl* data);
 	virtual int Slot3(int index) = 0;
 	virtual bool Slot4(int argument0, int argument1) = 0;
 	virtual bool Slot5(int argument0, int argument1) = 0;
@@ -27,15 +25,9 @@ public:
 	virtual float Slot10(int index) = 0;
 	virtual float Slot11(int index) = 0;
 	virtual void* Slot12(int index, void* output) = 0;
-	virtual int Slot13()
-	{
-		return 0;
-	}
+	virtual int Slot13();
 	virtual void* Slot14() = 0;
-	virtual bool Slot15()
-	{
-		return true;
-	}
+	virtual bool Slot15();
 	virtual void* Slot16(void* stream) = 0;
 };
 

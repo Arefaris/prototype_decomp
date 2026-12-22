@@ -43,6 +43,16 @@ public:
 		unsigned int mMaxTextureSize;
 	};
 
+	// Told of what happens to the renderer (vftable 0x10E8DE88)
+	class EventHandler
+	{
+	public:
+		virtual ~EventHandler()
+		{
+		}
+		virtual void OnEvent(GRenderer* renderer, int event);
+	};
+
 	// 0x1095DFA0
 	GRenderer();
 	// 0x1095DEE0 (the deleting destructor is 0x1095DF70)
