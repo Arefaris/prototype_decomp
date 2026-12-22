@@ -827,3 +827,7 @@ namespace om
 		ThreadSafeRefCount::AddRef(&type->count);
 	}
 }
+// FUNCTION: ENGINE 0x10A9D8A0
+// FUNCTION: ENGINE 0x10A9D8D0
+// FUNCTION: ENGINE 0x10A9E040
+// FUNCTION: ENGINE 0x10A9E0A0

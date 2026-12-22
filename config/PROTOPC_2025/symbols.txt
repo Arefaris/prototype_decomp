@@ -119244,3 +119244,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_R0?AV?$MetaSimpleType@V?$Name@UCaseSensitive32BitKey@om@@@om@@@om@@@8 = 0x111F3080 ; data size:0x8 | om::MetaSimpleType<om::Name<om::CaseSensitive32BitKey> > RTTI type descriptor
 ?FormatUnsigned64@om@@YA?AVString@1@_KII@Z = 0x105B8520 ; function size:0xDF | om::FormatUnsigned64 (name guess)
 ?Slot16@?$ListEntry@VComplex@om@@@mgraph@@UAEXPAVEvaluationFrame@2@@Z = 0x10B2D0C0 ; function size:0x3 | mgraph::ListEntry<om::Complex>::Slot16 (name guess)
+??_G?$MetaEnum@W4Endian@om@@@om@@UAEPAXI@Z = 0x10A9D8A0 ; function size:0x28 | om::MetaEnum<enum om::Endian>::`scalar deleting destructor' (name guess)
+??_G?$MetaEnum@W4Platform@om@@@om@@UAEPAXI@Z = 0x10A9D8D0 ; function size:0x28 | om::MetaEnum<enum om::Platform>::`scalar deleting destructor' (name guess)
+??_G?$MetaSimpleType@V?$Name@UCaseInsensitive64BitKey@om@@@om@@@om@@UAEPAXI@Z = 0x10A9E040 ; function size:0x22 | om::MetaSimpleType<om::Name<om::CaseInsensitive64BitKey> >::`scalar deleting destructor' (name guess)
+??_G?$MetaSimpleType@V?$Name@UCaseSensitive32BitKey@om@@@om@@@om@@UAEPAXI@Z = 0x10A9E0A0 ; function size:0x22 | om::MetaSimpleType<om::Name<om::CaseSensitive32BitKey> >::`scalar deleting destructor' (name guess)
