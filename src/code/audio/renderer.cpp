@@ -156,6 +156,23 @@ namespace audio
 		}
 	}
 
+	// The key of a driver is the address of the object that makes the drivers of that kind
+	// FUNCTION: ENGINE 0x105D1DE0
+	void Renderer::RemoveDriverKey(char* key)
+	{
+		if ((*reinterpret_cast<RendererImpl**>(this))->driver->Slot1() == key)
+		{
+			(*reinterpret_cast<RendererImpl**>(this))->driver->ClearUserData();
+			{
+				om::String name("No Driver", 0);
+				(*reinterpret_cast<RendererImpl**>(this))->driver = FindDriver(name);
+			}
+			RendererImpl* impl = *reinterpret_cast<RendererImpl**>(this);
+			impl->driver->SetUserData(HarnessOf(impl));
+		}
+		reinterpret_cast<RendererDriverModel*>(key)->Slot1();
+	}
+
 	// The driver's tree node sits at +0x6C of the driver (the list runs over the nodes)
 	// FUNCTION: ENGINE 0x105D1D10
 	RendererDriver* Renderer::GetFirstDriver()
