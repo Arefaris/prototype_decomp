@@ -9,8 +9,9 @@
 namespace proto
 {
 	// RTTI: proto::GroundSpikeGetParentMessage: the spike answers its parent object
-	struct GroundSpikeGetParentMessage : public GroundSpikeMessage
+	class GroundSpikeGetParentMessage : public GroundSpikeMessage
 	{
+	public:
 		GroundSpikeGetParentMessage() : GroundSpikeMessage(0xb)
 		{
 		}
