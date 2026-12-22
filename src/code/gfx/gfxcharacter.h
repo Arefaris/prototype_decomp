@@ -301,11 +301,20 @@ public:
 class GFxStaticTextCharacter : public GFxGenericCharacter
 {
 public:
+	// 0x109E3A10
+	GFxStaticTextCharacter(class GFxStaticTextCharacterDef* def, void* binding, void* parent, struct GFxCharacterId id);
+
 	virtual void Unknown20(int argument);
+	// slots 10, 11, 13 and 24
+	virtual GRectF GetBounds(const GMatrix2D& matrix) const;
+	virtual GRectF GetRectBounds(const GMatrix2D& matrix) const;
+	virtual int Unknown34(int argument0, int argument1, int argument2);
+	virtual void Display(void* context);
 	virtual void Unknown68(bool value, int argument1);
 
 	unsigned char unknown70[0x13C - 0x70];
 	unsigned char mFlags; // 0x13C
+	unsigned char unknown13D[0x164 - 0x13D];
 };
 
 #endif
