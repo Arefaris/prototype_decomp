@@ -19,6 +19,8 @@ namespace engine
 		// 0x1091CBC0 (not reconstructed)
 		explicit CharacterIntentionBehaviour(GameObject* newOwner);
 
+		// vftable slot 1 (0x1091C620): registers the owner with the router's "player" or "npc" listeners
+		virtual void Slot1();
 		// vftable slot 7 (0x1091C580): the player control, the queries about the intention and the reset
 		virtual void OnMessage(Message* message);
 
