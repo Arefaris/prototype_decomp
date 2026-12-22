@@ -15,26 +15,26 @@ engine, `prototypeenginef.dll`, function by function, with the compiler the orig
 ![Decompilation progress](docs/progress.svg)
 
 ```text
-Code       ██████████░░░░░░░░░░░░░░░░░░░░  33.852 %
-Functions  ██████████████████░░░░░░░░░░░░  60.222 %  (84520 / 140347)
-  audio      1383 functions matched, 47,576 bytes
-  choreo      642 functions matched, 34,651 bytes
+Code       ██████████░░░░░░░░░░░░░░░░░░░░  34.309 %
+Functions  ██████████████████░░░░░░░░░░░░  60.595 %  (85043 / 140347)
+  audio      1385 functions matched, 47,657 bytes
+  choreo      643 functions matched, 34,725 bytes
   compress     48 functions matched, 1,519 bytes
   container    61 functions matched, 4,169 bytes
-  content     592 functions matched, 28,050 bytes
-  core       1853 functions matched, 85,665 bytes
+  content     593 functions matched, 28,143 bytes
+  core       1858 functions matched, 85,802 bytes
   crypto       72 functions matched, 21,170 bytes
-  engine    18117 functions matched, 720,096 bytes
-  gfx         700 functions matched, 12,325 bytes
+  engine    18194 functions matched, 726,026 bytes
+  gfx         882 functions matched, 39,774 bytes
   lua         597 functions matched, 59,347 bytes
   math        212 functions matched, 25,809 bytes
-  mgraph     9917 functions matched, 371,886 bytes
-  music      1598 functions matched, 52,391 bytes
-  om         1649 functions matched, 62,334 bytes
-  proto     39037 functions matched, 1,439,486 bytes
-  pure3d     5353 functions matched, 230,225 bytes
-  ravenphysics  2619 functions matched, 101,550 bytes
-  scaleformp3d    86 functions matched, 2,823 bytes
+  mgraph    10010 functions matched, 376,468 bytes
+  music      1603 functions matched, 52,538 bytes
+  om         1677 functions matched, 63,152 bytes
+  proto     39093 functions matched, 1,441,504 bytes
+  pure3d     5393 functions matched, 231,219 bytes
+  ravenphysics  2635 functions matched, 102,464 bytes
+  scaleformp3d   103 functions matched, 4,150 bytes
 ```
 
 Updated 2026-12-22 by `ninja progress`; details in [docs/progress.md](docs/progress.md).
