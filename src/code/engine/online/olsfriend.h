@@ -6,6 +6,7 @@
 #define ENGINE_ONLINE_OLSFRIEND_H
 
 #include "code/engine/controller/inputsystem.h"
+#include "code/engine/online/olsprofile.h"
 
 namespace engine
 {
@@ -161,27 +162,6 @@ namespace engine
 				unsigned int capacity;
 			} wide;
 		};
-	};
-
-	// A table of eight-byte entries (an id and a kind; 0x10844450 sets one), made by 0x108443F0 (names guessed)
-	struct OLSKeyTable
-	{
-		struct Entry
-		{
-			int id;
-			int kind;
-		};
-
-		// 0x108443F0 / 0x10844440: make room for that many entries (their ids cleared) / let them go
-		explicit OLSKeyTable(int newCount);
-		~OLSKeyTable();
-		// 0x10844450
-		void Set(int index, int id, int kind);
-		// 0x10844590: writes the items as text in the buffer
-		void Format(OLSValue* items, int count, char* buffer, int size);
-
-		Entry* entries;
-		int count;
 	};
 
 	// What the user list knows about one setting (0x14 bytes, copied from the platform layer; names guessed)

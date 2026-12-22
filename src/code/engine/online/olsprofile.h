@@ -15,14 +15,45 @@ namespace engine
 		unsigned int controller;
 	};
 
+	struct OLSValue;
+
+	// A table of eight-byte entries (an id and a kind; 0x10844450 sets one), made by 0x108443F0 (names guessed)
+	struct OLSKeyTable
+	{
+		struct Entry
+		{
+			int id;
+			int kind;
+		};
+
+		// 0x108443F0 / 0x10844440: make room for that many entries (their ids cleared) / let them go
+		explicit OLSKeyTable(int newCount);
+		~OLSKeyTable();
+		// 0x10844450
+		void Set(int index, int id, int kind);
+		// 0x10844590: writes the items as text in the buffer
+		void Format(OLSValue* items, int count, char* buffer, int size);
+
+		Entry* entries;
+		int count;
+	};
+
 	// What the profile manager keeps for one profile slot (0x18 bytes): the user that picked it (-1 for none) and
 	// whether the profile is a guest's (names guessed)
 	struct OLSProfileEntry
 	{
+		// 0x10889C40: lets the values go
+		~OLSProfileEntry();
+		// 0x10889260
+		void Clear();
+
 		int unknown0;
 		int user;  // +4
 		bool guest;  // +8
-		unsigned char unknown9[0x18 - 9];
+		unsigned char unknown9[0xC - 9];
+		int valueCount;  // +0xC
+		OLSValue* values;  // +0x10
+		int* valueIds;  // +0x14: beside the values (name guessed)
 	};
 
 	// What the platform layer describes a profile slot with (five words, kept at OLSProfile +0x1C)
@@ -77,11 +108,13 @@ namespace engine
 		OLSUser* GetUser(unsigned int index);
 
 		int profileCount;  // +4
-		unsigned char unknown8[0x14 - 8];
+		int slotCount;  // +8: of the descriptions at +0x1C
+		unsigned char unknownC[0x14 - 0xC];
 		int currentProfile;  // +0x14
 		OLSProfileEntry* entries;  // +0x18
 		OLSProfileSlot* slots;  // +0x1C
 		unsigned char unknown20[0x124 - 0x20];
+		OLSKeyTable slotKeys;  // +0x124
 	};
 }
 
