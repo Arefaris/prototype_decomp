@@ -10,6 +10,12 @@ namespace engine
 	// 0x10885E50 (the Scaleform unit): draws the movies of the front end
 	void RenderFrontEnd(int mode);
 
+	// FUNCTION: ENGINE 0x108E1240
+	void SetFrontEndDrawEnabled(bool enabled)
+	{
+		gFrontEndDrawEnabled = enabled;
+	}
+
 	namespace render
 	{
 		// FUNCTION: ENGINE 0x108E1230
