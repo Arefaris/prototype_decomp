@@ -38,6 +38,8 @@ namespace proto
 		WeaponConfiguration();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// 0x10474BC0: the name, out of line (name guess)
+		const core::Name<core::CaseSensitiveKey>& GetName() const;
 
 		core::Name<core::CaseSensitiveKey> name;  // +0
 		WeaponArray weapons;  // +8
