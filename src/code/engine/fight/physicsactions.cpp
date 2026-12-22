@@ -201,6 +201,43 @@ namespace engine
 		return handle.GetObject();
 	}
 
+	// FUNCTION: ENGINE 0x108AB5E0
+	bool CollisionEnableBaseAction::Slot5(int arg, float value)
+	{
+		GameObject* object = target.Get();
+		if (object == 0)
+		{
+			return false;
+		}
+		ravenphysics::PhysicsObject* body = GetPhysicsObject(object);
+		if (body == 0)
+		{
+			return false;
+		}
+		unknown20 = FindObject(body);
+		if (unknown20 < 0)
+		{
+			return false;
+		}
+		unknown24 = (body->objects[unknown20]->state >> 31) != 0;
+		switch (GetActionOnBegin())
+		{
+		case 1:
+		{
+			PhysicsSetCollisionObjectEnabledMessage message(unknown20, true);
+			object->SendMessage(&message);
+			break;
+		}
+		case 2:
+		{
+			PhysicsSetCollisionObjectEnabledMessage message(unknown20, false);
+			object->SendMessage(&message);
+			break;
+		}
+		}
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x108AB6C0
 	void CollisionEnableBaseAction::Slot6()
 	{
