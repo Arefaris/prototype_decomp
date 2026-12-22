@@ -44,6 +44,83 @@ namespace om
 	template<> bool MetaSimpleType<__int64>::ReadBinary(BinaryStream*, void*);
 	template<> bool MetaSimpleType<__int64>::WriteBinary(BinaryStream*, void const*);
 
+	// FUNCTION: ENGINE 0x10A9C320
+	template<> bool MetaSimpleType<unsigned __int64>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Read(value, 8);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C340
+	template<> bool MetaSimpleType<unsigned __int64>::WriteBinary(BinaryStream* stream, const void* value)
+	{
+		unsigned __int64 copy = *static_cast<const unsigned __int64*>(value);
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Write(&copy, 8);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C730
+	template<> bool MetaSimpleType<bool>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		StreamBuffer* buffer = stream->buffer;
+		char byte;
+		bool read = buffer->Read(&byte, 1);
+		*static_cast<bool*>(value) = byte != 0;
+		return read;
+	}
+
+	// FUNCTION: ENGINE 0x10A9C760
+	template<> bool MetaSimpleType<bool>::WriteBinary(BinaryStream* stream, const void* value)
+	{
+		unsigned char byte = *static_cast<const bool*>(value) != 0;
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Write(&byte, 1);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C680
+	template<> int MetaSimpleType<float>::Slot5()
+	{
+		return reinterpret_cast<int>(new float);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C690
+	template<> void MetaSimpleType<float>::Slot6(void* value)
+	{
+		delete static_cast<float*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C790
+	template<> int MetaSimpleType<bool>::Slot5()
+	{
+		return reinterpret_cast<int>(new bool);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C7A0
+	template<> void MetaSimpleType<bool>::Slot6(void* value)
+	{
+		delete static_cast<bool*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C830
+	template<> int MetaSimpleType<String>::Slot5()
+	{
+		return reinterpret_cast<int>(new String);
+	}
+
+	// FUNCTION: ENGINE 0x10A9D640
+	template<> void MetaSimpleType<String>::Slot6(void* value)
+	{
+		delete static_cast<String*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9D6A0
+	template<> bool MetaSimpleType<Vector>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		Vector* vector = static_cast<Vector*>(value);
+		return om::ReadBinary(stream, &vector->values[0]) && om::ReadBinary(stream, &vector->values[1])
+			&& om::ReadBinary(stream, &vector->values[2]);
+	}
+
 	// The text and binary forms of the 64-bit numbers go through the cached description of the type (the engine jumps into it)
 	// FUNCTION: ENGINE 0x10AA6E10
 	template<> bool MetaSimpleType<__int64>::ReadText(const TextValue* text, void* value)
