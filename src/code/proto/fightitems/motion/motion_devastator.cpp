@@ -2,6 +2,7 @@
 #include "code/proto/fightitems/motion/motion_devastator.h"
 #include "code/proto/fightitems/motion/motionmessages.h"
 #include "code/engine/gameobject/gameobjectparams.h"
+#include "code/proto/camera/cameramanager.h"
 
 namespace engine
 {
@@ -1519,6 +1520,22 @@ namespace proto
 			DevastatorTargetGroundSpikeAction::DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner) : fight::Action(0xE00), link(track), record(0)
 			{
 				engine::AssignRefCountedDevastatorCopy(&record, owner);
+			}
+
+			// FUNCTION: ENGINE 0x100B2D60
+			fight::Sequencer* DevastatorAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2D80
+			void DevastatorAction::Slot6()
+			{
+				sequencer.Reset();
+				if (scriptedCamera)
+				{
+					gCameraManager->EndScriptedCamera(0.5f);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x100B2DC0

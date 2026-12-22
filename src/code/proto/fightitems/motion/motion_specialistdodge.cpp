@@ -185,6 +185,27 @@ namespace proto
 
 			// ---- actions begin
 
+			// FUNCTION: ENGINE 0x10118C70
+			fight::Sequencer* SpecialistDodgeAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x101193E0
+			bool SpecialistDodgeAction::Slot7(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				if (time >= link.object->moveBegin && link.object->moveEnd >= time)
+				{
+					Unknown10119290(value);
+				}
+				time += value;
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x10119380
 			fight::Action* SpecialistDodgeTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

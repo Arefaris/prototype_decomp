@@ -527,8 +527,17 @@ namespace proto
 			{
 			public:
 				DevastatorAction(DevastatorTrack* track, engine::GameObjectHandle target);
+				virtual ~DevastatorAction();
+				virtual fight::Sequencer* GetChild();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x84];
+				unsigned char unknown1C[0x50 - 0x1C];
+				bool scriptedCamera;  // +0x50
+				unsigned char unknown51[0x58 - 0x51];
+				fight::Sequencer sequencer;  // +0x58
+				unsigned char unknownAfterSequencer[0xA0 - 0x58 - sizeof(fight::Sequencer)];
 			};
 
 			// The action of TendrilDevastatorTrack (0x78 bytes; the constructor 0x100B4DF0, name guess)

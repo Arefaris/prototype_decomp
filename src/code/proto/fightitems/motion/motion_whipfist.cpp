@@ -1754,6 +1754,28 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1013BBF0
+			bool AbstractTendrilAction::Slot7(int arg, float value)
+			{
+				if (delayed)
+				{
+					return true;
+				}
+				return Update(value);
+			}
+
+			// FUNCTION: ENGINE 0x101372A0
+			bool TendrilAction::Slot11()
+			{
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x10137300
+			bool TendrilFromParentAction::Slot11()
+			{
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x10137540
 			WhipFistRetractAction::~WhipFistRetractAction()
 			{

@@ -17,6 +17,48 @@ namespace proto
 				return new SpawnObjectAction(this, listener, owner);
 			}
 
+			// FUNCTION: ENGINE 0x1025B420
+			bool SpawnObjectAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0 || unknown28 == 0)
+				{
+					return false;
+				}
+				return Unknown1025A020(value);
+			}
+
+			// FUNCTION: ENGINE 0x1025B1C0
+			void SpawnObjectAction::Slot6()
+			{
+				if (target.Get() != 0 && delayed)
+				{
+					Unknown10259B90();
+				}
+			}
+
+			// FUNCTION: ENGINE 0x1025B140
+			bool SpawnObjectAction::Slot7(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				bool result = false;
+				if (target.Get() != 0 && delayed)
+				{
+					time += value;
+					if (time >= link.object->collideWithSpawnerDelay)
+					{
+						Unknown10259B90();
+					}
+					else
+					{
+						result = true;
+					}
+				}
+				return result;
+			}
+
 			// FUNCTION: ENGINE 0x1025B450
 			// NONMATCHING: 49.3 %; the engine adds 0xFFFF0000 where ours subtracts 0x10000, and its failure return sits between the tests
 #ifdef NONMATCHING

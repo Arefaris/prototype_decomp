@@ -85,7 +85,11 @@ namespace proto
 			public:
 				TendrilAction(TendrilTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
 
-				unsigned char unknown164[0x178 - 0x164];
+				virtual bool Slot9();
+				virtual bool Slot10(void* arg);
+				virtual bool Slot11();
+
+				unsigned char unknown168[0x178 - 0x168];
 			};
 
 			// RTTI: proto::fightitems::motion::TendrilTrack (16 vftable slots, 0xB0 bytes)
@@ -325,7 +329,12 @@ namespace proto
 			public:
 				TendrilFromParentAction(TendrilFromParentTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
 
-				unsigned char unknown164[0x178 - 0x164];
+				virtual bool Slot9();
+				virtual bool Slot10(void* arg);
+				virtual bool Slot11();
+
+				unsigned char unknown168[0x174 - 0x168];
+				engine::GameObjectHandle parent;  // +0x174
 			};
 
 			// RTTI: proto::fightitems::motion::TendrilFromParentTrack (16 vftable slots, 0xA8 bytes)
