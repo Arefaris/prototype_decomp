@@ -240,3 +240,21 @@ namespace engine
 // FUNCTION: ENGINE 0x1007EF70
 // FUNCTION: ENGINE 0x10863F90
 // FUNCTION: ENGINE 0x1007F370
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x1007F0B0
+	// Stores a reference-counted object in a slot, taking a reference on it and releasing the old one (name unknown)
+	void AssignRefCountedCopy7(core::IRefCount** slot, core::IRefCount* object)
+	{
+		if (object != 0)
+		{
+			object->AddRef();
+		}
+		if (*slot != 0)
+		{
+			(*slot)->Release();
+		}
+		*slot = object;
+	}
+}
