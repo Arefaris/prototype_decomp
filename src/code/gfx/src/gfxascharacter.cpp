@@ -104,6 +104,15 @@ bool GFxASCharacter::UnknownC8(int argument0, int argument1)
 	return true;
 }
 
+// FUNCTION: ENGINE 0x109B8C70
+GRectF GFxASCharacter::UnknownCC() const
+{
+	float values[6];
+	GMatrix2D& matrix = *(GMatrix2D*)values;
+	matrix.SetIdentity();
+	return GetBounds(matrix);
+}
+
 // FUNCTION: ENGINE 0x109B8CA0
 int GFxASCharacter::UnknownD8() const
 {
