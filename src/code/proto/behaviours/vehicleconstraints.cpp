@@ -2,6 +2,8 @@
 #include "code/core/refptr.h"
 #include "code/engine/driving/carattributes.h"
 #include "code/engine/gameobject/gameobject.h"
+#include "code/engine/physics/physicsmessages.h"
+#include "code/ravenphysics/collision/collisionobject.h"
 #include "code/pure3d/pose.h"
 
 namespace content
@@ -58,8 +60,19 @@ namespace content
 	}
 }
 
+namespace engine
+{
+	extern core::Name<core::CaseSensitiveKey> gPhysicsObjectAttributeName;
+}
+
 namespace proto
 {
+	// The message of type 3, id 0x23 (name unknown)
+	struct UnknownFlagMessage : public engine::IntrusiveMessage
+	{
+		bool value;  // +0xC
+	};
+
 	extern core::Name<core::CaseSensitiveKey> gDrawableAttributeName;
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
@@ -261,6 +274,43 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x1030DEA0
+	// FUNCTION: ENGINE 0x1030DEC0
+	void VehicleConstraintsBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 2:
+			return;
+		case 3:
+			if (message->id == 0x23)
+			{
+				Unknown1030B2D0(((UnknownFlagMessage*)message)->value);
+			}
+			break;
+		case 6:
+			if (message->id == 0)
+			{
+				engine::PhysicsObjectAddedRemovedMessage* added = (engine::PhysicsObjectAddedRemovedMessage*)message;
+				Unknown1030DA10(&added->physicsObject, added->awake);
+			}
+			break;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1030DBA0
+	void VehicleConstraintsBehaviour::Unknown1030DBA0()
+	{
+		engine::BaseAttribute* attribute = owner->FindAttribute(engine::gPhysicsObjectAttributeName);
+		if (attribute != 0)
+		{
+			ravenphysics::ObjectHandle handle = *(const ravenphysics::ObjectHandle*)((const char*)attribute + 4);
+			if (handle.IsValid())
+			{
+				Unknown1030DA10(&handle, true);
+			}
+		}
+	}
+
 	void VehicleConstraintsBehaviour::Slot1()
 	{
 		Unknown1030DBA0();

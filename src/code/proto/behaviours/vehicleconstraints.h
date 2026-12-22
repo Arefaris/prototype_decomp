@@ -14,6 +14,7 @@
 #include "code/core/name.h"
 #include "code/engine/gameobject/behaviour.h"
 #include "code/proto/arrayhelper.h"
+#include "code/ravenphysics/context.h"
 #include "code/ravenphysics/massproperties.h"
 
 namespace engine
@@ -207,6 +208,9 @@ namespace proto
 
 		// 0x1030DBA0 (name unknown): called by Slot1 with the object as this
 		void Unknown1030DBA0();
+		// 0x1030DA10 (builds the constraints for the physics object when the flag is set) and 0x1030B2D0 (names unknown)
+		void Unknown1030DA10(const ravenphysics::ObjectHandle* physicsObject, bool create);
+		void Unknown1030B2D0(bool value);
 
 		VehicleConstraintProperties* sharedProperties;  // +0xC
 		int unknown10;
