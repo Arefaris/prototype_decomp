@@ -168,13 +168,29 @@ public:
 	void* mUserData;             // 0x9BC
 	unsigned char unknown9C0[0x9CA - 0x9C0];
 	bool mUnknown9CA;            // 0x9CA
-	unsigned char unknown9CB[0x9D4 - 0x9CB];
+	bool mUnknown9CB;            // 0x9CB
+	unsigned char unknown9CC[0x9D4 - 0x9CC];
 	LogPtr mLog;                 // 0x9D4
 	unsigned char unknown9D8[0x9DC - 0x9D8];
-	unsigned char mExternalRetVal[0xAC4 - 0x9DC]; // 0x9DC
+	unsigned char mExternalRetVal[0xA8C - 0x9DC]; // 0x9DC
+	GFxCharacter** mUnknownA8C;  // 0xA8C
+	unsigned int mUnknownA90;    // 0xA90
+	unsigned char unknownA94[0xAB4 - 0xA94];
+	bool mUnknownAB4;            // 0xAB4
+	unsigned char unknownAB5[0xAC4 - 0xAB5];
 	GWeakProxy* mUnknownAC4;     // 0xAC4
 	GFxASCharacter* mUnknownAC8; // 0xAC8
-	unsigned char unknownACC[0xAE9 - 0xACC];
+	unsigned char unknownACC[0xAE6 - 0xACC];
+	struct
+	{
+		bool IsOne() const
+		{
+			return mValue == 1;
+		}
+
+		unsigned char mValue;
+	} mUnknownAE6;               // 0xAE6
+	unsigned char unknownAE7[2];
 	bool mUnknownAE9;            // 0xAE9
 };
 
@@ -284,6 +300,18 @@ public:
 	virtual bool Unknown98() const;
 	virtual void Unknown9C(int argument);
 	virtual unsigned char UnknownA0() const;
+
+	void SetUnknown6A(bool value)
+	{
+		if (value)
+		{
+			mUnknown6A |= 1;
+		}
+		else
+		{
+			mUnknown6A &= ~1;
+		}
+	}
 
 	unsigned char unknown14[0x24 - 0x14];
 	GFxCharacter* mParent; // 0x24

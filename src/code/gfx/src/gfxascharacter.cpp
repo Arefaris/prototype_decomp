@@ -1,6 +1,8 @@
 // The script side of the characters of the Scaleform GFx library inside the engine DLL (see gfxascharacter.h).
 #include "code/gfx/gasobject.h"
 
+#include "code/gfx/gfxsprite.h"
+
 #include <math.h>
 
 // 0x10A0C160: whether a name may be that of a built in member
@@ -390,6 +392,12 @@ bool GFxASCharacter::Object24(void* argument0, void* argument1, void* argument2)
 GFxASCharacter* GASObjectInterface::ToSprite()
 {
 	return GetObjectType() == 2 ? static_cast<GFxASCharacter*>(this) : 0;
+}
+
+// FUNCTION: ENGINE 0x10A34440
+GFxSprite* GASObjectInterface::ToGFxSprite()
+{
+	return GetObjectType() == 2 ? static_cast<GFxSprite*>(this) : 0;
 }
 
 // FUNCTION: ENGINE 0x10A34460

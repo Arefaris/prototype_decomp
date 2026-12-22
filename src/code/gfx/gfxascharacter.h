@@ -41,6 +41,8 @@ public:
 
 	// 0x10A343E0: the sprite this is, or nothing
 	GFxASCharacter* ToSprite();
+	// 0x10A34440: the same, typed as the sprite
+	class GFxSprite* ToGFxSprite();
 
 	GASObject* mProto; // 0x04
 };
@@ -78,7 +80,7 @@ public:
 	virtual void UnknownC4();
 	virtual bool UnknownC8(int argument0, int argument1);
 	virtual GRectF UnknownCC() const;
-	virtual void UnknownD0();
+	virtual void UnknownD0(GFxASCharacter& source);
 	virtual int UnknownD4() const;
 	virtual int UnknownD8() const;
 	virtual bool UnknownDC(const GFxEventId& event);
@@ -95,7 +97,7 @@ public:
 	virtual void Unknown108(int argument);
 	virtual void Unknown10C(int argument);
 	virtual bool Unknown110(int argument);
-	virtual void Unknown114();
+	virtual bool Unknown114(const GFxEventId& event);
 	virtual void Unknown118();
 	virtual void Unknown11C();
 	virtual int Unknown120() const;

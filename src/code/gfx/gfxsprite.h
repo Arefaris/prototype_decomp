@@ -40,7 +40,7 @@ public:
 	virtual void UnknownBC(int argument0, int argument1, int argument2);
 	virtual void UnknownC4();
 	virtual bool UnknownC8(int argument0, int argument1);
-	virtual void UnknownD0();
+	virtual void UnknownD0(GFxASCharacter& source);
 	virtual int UnknownD4() const;
 	virtual int UnknownD8() const;
 	virtual bool UnknownDC(const GFxEventId& event);
@@ -55,7 +55,7 @@ public:
 	virtual void Unknown108(int argument);
 	virtual void Unknown10C(int argument);
 	virtual bool Unknown110(int argument);
-	virtual void Unknown114();
+	virtual bool Unknown114(const GFxEventId& event);
 	virtual int Unknown120() const;
 
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
@@ -73,6 +73,14 @@ public:
 	virtual void Unknown138();
 	virtual void Unknown13C(int argument);
 
+	// 0x109F8900: the movie has to be drawn again
+	void Unknown9F8900();
+	// 0x109FAFD0: where the movie's list of sprites keeps this one, or -1
+	int Unknown9FAFD0() const;
+	// 0x109FC780
+	bool Unknown9FC780() const;
+	// 0x10A02940
+	void Unknown10A02940(bool value);
 	// 0x109F8500
 	void Unknown9F8500(bool value);
 	// 0x109FA6D0
@@ -81,17 +89,28 @@ public:
 	GFxSpriteDef* mDef;             // 0x98
 	GFxMovieRoot* mRoot;            // 0x9C
 	int mUnknownA0;                 // 0xA0
-	unsigned char unknownA4[0xB0 - 0xA4];
+	// what stands on the sprite's own stage
+	struct Child
+	{
+		void* mUnknown00;
+		GFxCharacter* mCharacter;
+	}* mChildren;                   // 0xA4
+	int mChildCount;                // 0xA8
+	unsigned char unknownAC[0xB0 - 0xAC];
 	int mUnknownB0;                 // 0xB0
 	int mUnknownB4;                 // 0xB4
 	unsigned char unknownB8[0xC4 - 0xB8];
-	unsigned char mUnknownC4[0x1AC - 0xC4];
+	unsigned char mUnknownC4[0x1A8 - 0xC4];
+	int mUnknown1A8;                // 0x1A8
 	struct
 	{
 		unsigned char unknown00[0x1C];
 		void* mUnknown1C;
 	}* mUnknown1AC;                 // 0x1AC
-	unsigned char unknown1B0[0x1C8 - 0x1B0];
+	GPtr<GASMovieClipObject> mASObject; // 0x1B0
+	unsigned char unknown1B4[0x1BC - 0x1B4];
+	int mUnknown1BC;                // 0x1BC
+	unsigned char unknown1C0[0x1C8 - 0x1C0];
 	unsigned char mSpriteFlags;     // 0x1C8
 };
 

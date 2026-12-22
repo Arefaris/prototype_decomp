@@ -612,11 +612,16 @@ public:
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual void Object34(void* argument0, void* argument1);
 
+	// 0x10A01AC0
+	GASMovieClipObject(void* context, GFxASCharacter* character);
 	// 0x109F95B0 (name guess)
 	void InitTracking();
+	// 0x109FB1E0: whether this object or a movie clip object it descends from has one of the two flags
+	bool Unknown9FB1E0() const;
 
 	GWeakPtr<GASObject> mPrototypeObject; // 0x30
-	unsigned char unknown38[0x3C - 0x38];
+	bool mUnknown38;                      // 0x38
+	bool mUnknown39;                      // 0x39
 };
 
 // (RTTI: GASButtonObject)
