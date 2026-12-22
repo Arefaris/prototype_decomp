@@ -15,6 +15,8 @@ namespace proto
 	class RespawnState
 	{
 	public:
+		// 0x104DAF60: counts the state down; true while it goes on to the end (name guess)
+		bool Unknown104DAF60(float dt);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	};
@@ -25,6 +27,8 @@ namespace proto
 		~PlayerDeadState()
 		{
 		}
+		// 0x104DB2B0: counts the state down; true while it goes on to the end (name guess)
+		bool Unknown104DB2B0(float dt);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	};
@@ -32,6 +36,8 @@ namespace proto
 	class PairingVolumeState
 	{
 	public:
+		// 0x104DB410: counts the state down; true while it goes on to the end (name guess)
+		bool Unknown104DB410(float dt);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	};
@@ -50,6 +56,11 @@ namespace proto
 		virtual void Slot1();
 		virtual void Update(float dt, unsigned short mask);
 		virtual void OnMessage(engine::Message* message);
+
+		// 0x104DB8C0 (and the two it calls): drops the states (names guessed)
+		void Unknown104DB8C0();
+		void Unknown104DB270();
+		void Unknown104DAF30();
 
 		RespawnState* respawnPendingState;  // +0xC
 		PlayerDeadState* partnerDeadState;  // +0x10
