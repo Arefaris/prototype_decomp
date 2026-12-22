@@ -115,6 +115,20 @@ namespace
 }
 #pragma inline_depth()
 
+namespace proto
+{
+	class SaveManager;
+
+	// 0x1126B474: the save manager
+	extern SaveManager* gSaveManager;
+
+	// FUNCTION: ENGINE 0x1047F920
+	SaveManager* GetSaveManager()
+	{
+		return gSaveManager;
+	}
+}
+
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x1047F030
 // FUNCTION: ENGINE 0x1047F060

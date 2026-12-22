@@ -117053,3 +117053,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown104DB270@CoOpBehaviour@proto@@QAEXXZ = 0x104DB270 ; function size:0x2F | referred to by coopbehaviour.cpp (name guess)
 ?Unknown104DB2B0@PlayerDeadState@proto@@QAE_NM@Z = 0x104DB2B0 ; function size:0x118 | referred to by coopbehaviour.cpp (name guess)
 ?Unknown104DB410@PairingVolumeState@proto@@QAE_NM@Z = 0x104DB410 ; function size:0x156 | referred to by coopbehaviour.cpp (name guess)
+?gSaveManager@proto@@3PAVSaveManager@1@A = 0x1126B474 ; data | referred to by gamestatemessages.cpp (name guess)
