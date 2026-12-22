@@ -4927,6 +4927,8 @@ namespace om
 	template void* MetaSimpleType<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short> > >::operator new(size_t);
 	// FUNCTION: ENGINE 0x10AE4090
 	template void* MetaSimpleType<mgraph::Packet<mgraph::EnvelopeData> >::operator new(size_t);
+	// FUNCTION: ENGINE 0x10AD5240
+	template MetaSimpleType<DynamicArray<bool,unsigned short> >::MetaSimpleType(Name<CaseSensitive64BitKey> const&);
 	// FUNCTION: ENGINE 0x10AF39F0
 	template void MetaSimpleType<DynamicArray<bool,unsigned short> >::ReleaseType();
 	// FUNCTION: ENGINE 0x10AF3A20
