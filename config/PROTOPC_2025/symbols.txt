@@ -119214,3 +119214,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Reset@CharacterIntentionAxis@engine@@QAEXXZ = 0x107E25C0 ; function size:0xD | engine::CharacterIntentionAxis::Reset (name guess)
 ?Reset@CharacterIntentionUnknown28@engine@@QAEXXZ = 0x107E2620 ; function size:0x17 | engine::CharacterIntentionUnknown28::Reset (name guess)
 ?Reset@CharacterIntention@engine@@QAEXXZ = 0x107E31F0 ; function size:0x9C | engine::CharacterIntention::Reset (name guess)
+?Unknown1087A6D0@SoundZoneManager@engine@@QAEXUUpdateContext@2@@Z = 0x1087A6D0 ; function size:0x28 | engine::SoundZoneManager: the simulation step (name guess)
+?Unknown10878390@AudioListener@engine@@QAEXM@Z = 0x10878390 ; function size:0x166 | engine::AudioListener: the simulation step (name guess)
+?Unknown1086E070@AudioSystem@engine@@QAEXUUpdateContext@2@@Z = 0x1086E070 ; function size:0x7 | engine::AudioSystem: the simulation step (name guess)

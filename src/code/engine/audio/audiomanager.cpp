@@ -1,5 +1,6 @@
 #include "code/engine/audio/audiomanager.h"
 #include "code/engine/audio/audiomessage.h"
+#include "code/engine/audio/audioglobalsettings.h"
 
 namespace engine
 {
@@ -94,6 +95,14 @@ namespace engine
 		}
 		link->next->previous = link->previous;
 	}
+	// FUNCTION: ENGINE 0x10844D40
+	void AudioManager::Unknown10844D40(UpdateContext context)
+	{
+		AudioSystem::Get()->Unknown1086E070(context);
+		gAudioListener->Unknown10878390(context.dt);
+		gSoundZoneManager->Unknown1087A6D0(context);
+	}
+
 	// FUNCTION: ENGINE 0x10844DE0
 	const char* Unknown10844DE0()
 	{

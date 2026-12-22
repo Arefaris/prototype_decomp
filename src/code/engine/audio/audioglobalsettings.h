@@ -46,6 +46,9 @@ namespace engine
 		float z;
 		char unknown18[0x54 - 0x18];
 		float listenerOffset;  // 0x54
+
+		// 0x10878390: the simulation step (name guessed)
+		void Unknown10878390(float timeStep);
 	};
 	extern AudioListener* gAudioListener;
 

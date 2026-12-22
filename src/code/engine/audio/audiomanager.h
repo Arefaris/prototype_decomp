@@ -17,6 +17,8 @@ namespace engine
 	class AudioSystem
 	{
 	public:
+		// 0x1086E070: the simulation step (name guessed)
+		void Unknown1086E070(UpdateContext context);
 		static AudioSystem* Get();
 		// 0x108712D0
 		void Update(UpdateContext context);
@@ -135,6 +137,8 @@ namespace engine
 		// 0x1087A4A0
 		void AddZone(core::Name<core::CaseSensitiveKey> zone, core::Name<core::CaseSensitiveKey> reverb,
 			core::Name<core::CaseSensitiveKey> ambience, core::Name<core::CaseSensitiveKey> mix, int boundaryAction);
+		// 0x1087A6D0: the simulation step (name guessed)
+		void Unknown1087A6D0(UpdateContext context);
 		// 0x1087A630
 		void RemoveZone(core::Name<core::CaseSensitiveKey> zone);
 		// 0x10879B20: the position of the audio listener (name guessed)
