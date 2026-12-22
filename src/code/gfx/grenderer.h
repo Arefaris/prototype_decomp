@@ -12,6 +12,9 @@
 struct GCxform
 {
 	float M[4][2];
+
+	// 0x10968740: the colour as the transform changes it
+	GColor Transform(GColor colour) const;
 };
 
 // What a renderer counts while it draws (16 bytes)

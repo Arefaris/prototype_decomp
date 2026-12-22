@@ -9,22 +9,70 @@
 
 namespace scaleformp3d
 {
-	// The fill or the line style of a draw: what it is drawn with (0x94 bytes; its members are in the next unit)
+	class FlashRenderer;
+
+	// What a fill takes its texels from, and how (0x24 bytes)
+	struct FlashFill
+	{
+		GTexture* mTexture;    // 0x00
+		GMatrix2D mMatrix;     // 0x04
+		int mWrapMode;         // 0x1C
+		int mSampleMode;       // 0x20
+
+		void Copy(const FlashFill& other)
+		{
+			mTexture = other.mTexture;
+			mMatrix.M[0][0] = other.mMatrix.M[0][0];
+			mMatrix.M[0][1] = other.mMatrix.M[0][1];
+			mMatrix.M[0][2] = other.mMatrix.M[0][2];
+			mMatrix.M[1][0] = other.mMatrix.M[1][0];
+			mMatrix.M[1][1] = other.mMatrix.M[1][1];
+			mMatrix.M[1][2] = other.mMatrix.M[1][2];
+			mWrapMode = other.mWrapMode;
+			mSampleMode = other.mSampleMode;
+		}
+	};
+
+	// The fill or the line style of a draw: what it is drawn with (0x94 bytes)
 	class FlashStyleState
 	{
 	public:
 		// 0x10968040: no style
 		void Disable();
+		// 0x10968050: one colour
+		void SetColour(GColor colour);
+		// 0x10968060: the colour transform, and whether it adds anything
+		void SetCxform(const GCxform& cxform);
+		// 0x10968130: one texture
+		void SetBitmap(const FlashFill* fill, const GCxform& cxform);
+		// 0x10968190: colours of the vertices, mixed with up to two textures
+		void SetGouraud(int type, const FlashFill* fill0, const FlashFill* fill1, const FlashFill* fill2,
+			const GCxform& cxform);
+		// 0x109683D0: makes the renderer draw with the style
+		void Apply(FlashRenderer* renderer);
+		// 0x10967F40 / 0x109682C0 / 0x10967F90: the same for each kind of style
+		void ApplyColour(FlashRenderer* renderer);
+		void ApplyBitmap(FlashRenderer* renderer);
+		void ApplyGouraud(FlashRenderer* renderer);
 
-		unsigned char unknown0[0x94];
+		int mMode;             // 0x00: 1 a colour, 2 a texture, 3 vertex colours
+		int mGouraudType;      // 0x04
+		int unknown08;
+		GColor mColour;        // 0x0C
+		unsigned char unknown10[0x28 - 0x10];
+		GCxform mCxform;       // 0x28
+		bool mHasAdd;          // 0x48
+		FlashFill mFill;       // 0x4C
+		FlashFill mFill2;      // 0x70
 	};
 
 	// 0x1095CFD0: the colour the draws are made in, as four floats in the renderer in use
 	void SetDrawColour(const GColor* colour);
+	// 0x1131FD6C: the value the stencil buffer holds where the mask being drawn is
+	extern int gFlashMaskRef;
 	// 0x1131FD4C: what the renderer counted while it drew (seven numbers; the last two count the rings of buffers)
 	extern int gFlashDrawCounts[7];
 	// 0x1131FD68: the renderer in use
-	class FlashRenderer;
 	extern FlashRenderer* gFlashRenderer;
 	// 0x1095D5C0: the bytes a vertex of the format takes in the stream
 	int GetVertexSize(int format);
@@ -129,6 +177,8 @@ namespace scaleformp3d
 
 	public:
 		void Unknown1095CF20(int a0, int a1, int a2, int a3, int a4);
+		// 0x1095CF30: sets how the draws are blended with what is under them
+		void ApplyBlendMode(int mode, int unused);
 	};
 }
 

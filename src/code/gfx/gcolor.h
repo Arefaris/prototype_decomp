@@ -5,6 +5,13 @@
 class GColor
 {
 public:
+	GColor()
+	{
+	}
+	GColor(const GColor& other)
+	{
+		mRaw = other.mRaw;
+	}
 	// 0x10959600 / 0x10959610 / 0x10959620 / 0x10959630: the four channels
 	void SetAlpha(unsigned char alpha);
 	void SetRed(unsigned char red);
