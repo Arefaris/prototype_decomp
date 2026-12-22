@@ -254,8 +254,17 @@ namespace proto
 			public:
 				// 0x100D5800
 				ReactionTimeExecuteAction(fight::Track* listener, ReactionTimeExecuteTrack* newTrack, core::IRefCount* effect, core::IRefCount* owner);
+				virtual ~ReactionTimeExecuteAction();
+				virtual fight::Sequencer* GetChild();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
 
-				unsigned char unknown1C[0x6C];
+				core::Link<fight::Track> listenerLink;  // +0x1C
+				core::Link<ReactionTimeExecuteTrack> link;  // +0x28
+				core::IRefCount* effectObject;  // +0x34
+				core::IRefCount* ownerObject;  // +0x38
+				unsigned char unknown3C[0x40 - 0x3C];
+				fight::Sequencer sequencer;  // +0x40
 			};
 
 			// ---- actions end

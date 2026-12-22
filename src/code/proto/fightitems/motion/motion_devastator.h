@@ -527,8 +527,16 @@ namespace proto
 			{
 			public:
 				DevastatorAction(DevastatorTrack* track, engine::GameObjectHandle target);
+				virtual ~DevastatorAction();
+				virtual fight::Sequencer* GetChild();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x84];
+				unsigned char unknown1C[0x50 - 0x1C];
+				bool scriptedCamera;  // +0x50
+				unsigned char unknown51[0x58 - 0x51];
+				fight::Sequencer sequencer;  // +0x58
 			};
 
 			// The action of TendrilDevastatorTrack (0x78 bytes; the constructor 0x100B4DF0, name guess)
@@ -547,6 +555,22 @@ namespace proto
 				core::Link<TendrilDevastatorTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				int unknown2C;  // +0x2C
+				fight::Sequencer sequencer;  // +0x30
+			};
+
+			// RTTI: proto::fightitems::motion::DevastatorTargetSpawnAction (9 vftable slots); only the accessors of its
+			// sequencer are recovered
+			class DevastatorTargetSpawnAction : public fight::Action
+			{
+			public:
+				virtual ~DevastatorTargetSpawnAction();
+				virtual fight::Sequencer* GetChild();  // 0x100B2E20
+				virtual bool Slot5(int arg, float value);  // 0x100B3E30
+				virtual void Slot6();  // 0x100B2E30
+
+				void* params;  // +0x1C
+				fight::Branch* branch;  // +0x20: run on the sequencer when the action begins
+				unsigned char unknown24[0x30 - 0x24];
 				fight::Sequencer sequencer;  // +0x30
 			};
 

@@ -170,8 +170,22 @@ namespace proto
 			{
 			public:
 				SpawnObjectAction(SpawnObjectTrack* track, fight::Track* listener, core::IRefCount* owner);
+				virtual ~SpawnObjectAction();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x2C];
+				// 0x1025A020 / 0x10259B90: begins the spawning, and spawns the object (names unknown)
+				bool Unknown1025A020(float value);
+				void Unknown10259B90();
+
+				core::Link<SpawnObjectTrack> link;  // +0x1C
+				int unknown28;
+				unsigned char unknown2C[0x38 - 0x2C];
+				engine::GameObjectHandle target;  // +0x38
+				unsigned char unknown3C[0x40 - 0x3C];
+				bool delayed;  // +0x40
+				float time;  // +0x44
 			};
 
 			// The action of ManageLifetimeTrack (0x2C bytes; the constructor 0x1025B200, name guess)

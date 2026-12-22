@@ -60,6 +60,8 @@ namespace proto
 			void RegisterHitWeaponTrackFactory(fight::TrackRegistry* registry, const char* name);
 
 			// ---- actions begin
+			extern int gHitWeaponKind;  // 0x10FF5B20
+
 			// RTTI: proto::fightitems::motion::HitWeaponAction (0xA8 bytes); its constructor stays the engine's
 			class HitWeaponAction : public CollisionAction
 			{
@@ -69,8 +71,13 @@ namespace proto
 
 				// vftable slot 24 (the base's pure slot; the other overrides are not recovered)
 				virtual void Slot24(engine::GameObject* object);
+				// The answers of the track: the most objects it hits, whether the object is not what the target holds
+				// in the track's slot, and a kind of its own (name guesses)
+				virtual int Slot14();
+				virtual bool Slot25(engine::GameObject* object);
+				virtual int Slot31();
 
-				unsigned char unknown9C[0xC];
+				core::Link<HitWeaponTrack> link;  // +0x9C
 			};
 
 			// ---- actions end

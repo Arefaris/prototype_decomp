@@ -200,10 +200,40 @@ namespace proto
 				// 0x100AA8A0 (not reconstructed)
 				CollisionHitAction(fight::Track* listener, CollisionHitTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* effect, engine::GameObjectHandle thrower);
 
-				// vftable slot 24 (not reconstructed)
-				virtual void Slot24(engine::GameObject* object);
+				virtual ~CollisionHitAction();
 
-				unsigned char unknown9C[0xFC - 0x9C];
+				// vftable slot 6 (0x100AA700, not reconstructed)
+				virtual void Slot6();
+				// vftable slots 9 - 30: the answers of the track the action carries out
+				virtual bool Slot9();
+				virtual int GetCollideWith();
+				virtual float GetArcOffset();
+				virtual float GetArcRange();
+				virtual int Slot14();
+				// vftable slot 15 (0x100A8CC0, not reconstructed)
+				virtual float Slot15(int unused);
+				// vftable slot 16 (0x100A8720, not reconstructed)
+				virtual void Slot16(int a, int b);
+				virtual int GetJointIndex();
+				virtual math::Vector* GetOffset(math::Vector* offset);
+				virtual bool GetUseMotion();
+				virtual float GetRadius();
+				virtual float Slot21();
+				virtual bool Slot22();
+				// vftable slot 24 (0x100A96D0, not reconstructed)
+				virtual void Slot24(engine::GameObject* object);
+				// Whether the object is another one than the thrower (name guess)
+				virtual bool Slot25(engine::GameObject* object);
+				virtual bool Slot28();
+				// vftable slot 30 (0x100A8A60, not reconstructed)
+				virtual bool Slot30(engine::GameObject* object);
+
+				core::Link<CollisionHitTrack> link;  // +0x9C
+				unsigned char unknownA8[0xAC - 0xA8];
+				engine::GameObjectHandle thrower;  // +0xAC
+				unsigned char unknownB0[0xF0 - 0xB0];
+				int jointIndexOfTrack;  // +0xF0
+				unsigned char unknownF4[0xFC - 0xF4];
 			};
 			// ---- actions end
 		}

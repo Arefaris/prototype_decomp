@@ -2,6 +2,8 @@
 #include "code/proto/fightitems/motion/motion_devastator.h"
 #include "code/proto/fightitems/motion/motionmessages.h"
 #include "code/engine/gameobject/gameobjectparams.h"
+#include "code/proto/camera/cameramanager.h"
+#include "code/engine/fight/branch.h"
 
 namespace engine
 {
@@ -1519,6 +1521,62 @@ namespace proto
 			DevastatorTargetGroundSpikeAction::DevastatorTargetGroundSpikeAction(DevastatorTargetGroundSpikeTrack* track, core::IRefCount* owner) : fight::Action(0xE00), link(track), record(0)
 			{
 				engine::AssignRefCountedDevastatorCopy(&record, owner);
+			}
+
+			// FUNCTION: ENGINE 0x100B2D60
+			fight::Sequencer* DevastatorAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2D80
+			void DevastatorAction::Slot6()
+			{
+				sequencer.Reset();
+				if (scriptedCamera)
+				{
+					gCameraManager->EndScriptedCamera(0.5f);
+				}
+			}
+
+			// FUNCTION: ENGINE 0x100B2DC0
+			fight::Sequencer* TendrilDevastatorAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2DD0
+			void TendrilDevastatorAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100B2E20
+			fight::Sequencer* DevastatorTargetSpawnAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2E30
+			void DevastatorTargetSpawnAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100B3E30
+			bool DevastatorTargetSpawnAction::Slot5(int arg, float value)
+			{
+				void* data = params;
+				if (data != 0)
+				{
+					fight::Branch* run = branch;
+					if (run != 0)
+					{
+						run->Slot11(&sequencer, data, 0);
+						return sequencer.Unknown105A45A0(true);
+					}
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x100B3D50

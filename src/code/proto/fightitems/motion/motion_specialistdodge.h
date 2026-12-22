@@ -97,8 +97,20 @@ namespace proto
 			public:
 				// 0x10118E80
 				SpecialistDodgeAction(SpecialistDodgeTrack* newTrack, engine::GameObjectHandle newTarget, fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner);
+				virtual ~SpecialistDodgeAction();
+				virtual fight::Sequencer* GetChild();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
+				virtual bool Slot7(int arg, float value);
 
-				unsigned char unknown1C[0x94];
+				// 0x10119290: the update inside the dodge's window (name unknown)
+				void Unknown10119290(float value);
+
+				core::Link<SpecialistDodgeTrack> link;  // +0x1C
+				unsigned char unknown28[0x3C - 0x28];
+				float time;  // +0x3C
+				unsigned char unknown40[0x68 - 0x40];
+				fight::Sequencer sequencer;  // +0x68
 			};
 
 			// ---- actions end

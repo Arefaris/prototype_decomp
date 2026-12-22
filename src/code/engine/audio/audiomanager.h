@@ -201,6 +201,11 @@ namespace engine
 	{
 	public:
 		static AudioManager* Get();
+		// 0x108457D0 / 0x10845760: plays the sound of a name (stopping what the second name asks for), and plays it in one of
+		// the modes (names and parameter types are guesses)
+		void Unknown108457D0(const core::Name<core::CaseSensitiveKey>& name, const core::Name<core::CaseSensitiveKey>& stopName,
+			bool flag);
+		void Unknown10845760(const core::Name<core::CaseSensitiveKey>& name, int mode, bool flag);
 		// 0x108459A0: plays the patch in the group (the two numbers are 0 for the scripts' calls; meaning unknown)
 		void PlayPatch(const core::Name<core::CaseSensitiveKey>& patch, const core::Name<core::CaseSensitiveKey>& group,
 			int unknown1, int unknown2);

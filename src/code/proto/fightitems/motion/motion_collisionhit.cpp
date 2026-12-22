@@ -782,6 +782,78 @@ namespace proto
 				engine::GameObjectHandle thrower;  // +0x18
 			};
 
+			// FUNCTION: ENGINE 0x100A84C0
+			int CollisionHitAction::GetJointIndex()
+			{
+				return jointIndexOfTrack;
+			}
+
+			// FUNCTION: ENGINE 0x100A8A00
+			bool CollisionHitAction::Slot25(engine::GameObject* object)
+			{
+				return object != 0 && thrower.Get() != object;
+			}
+
+			// FUNCTION: ENGINE 0x100A8C40
+			int CollisionHitAction::GetCollideWith()
+			{
+				return link.object->collideWith;
+			}
+
+			// FUNCTION: ENGINE 0x100A8C80
+			bool CollisionHitAction::GetUseMotion()
+			{
+				return link.object->useMotion;
+			}
+
+			// FUNCTION: ENGINE 0x100A8CA0
+			float CollisionHitAction::GetRadius()
+			{
+				return link.object->radius;
+			}
+
+			// FUNCTION: ENGINE 0x100A8CB0
+			float CollisionHitAction::Slot21()
+			{
+				return link.object->timeBetweenHits;
+			}
+
+			// FUNCTION: ENGINE 0x100AA840
+			bool CollisionHitAction::Slot22()
+			{
+				return !link.object->isThrown;
+			}
+
+			// FUNCTION: ENGINE 0x100AA860
+			bool CollisionHitAction::Slot28()
+			{
+				return link.object->ignorePowerTarget;
+			}
+
+			// FUNCTION: ENGINE 0x100AAC00
+			bool CollisionHitAction::Slot9()
+			{
+				return link.object->useShapecast;
+			}
+
+			// FUNCTION: ENGINE 0x100AAC20
+			float CollisionHitAction::GetArcOffset()
+			{
+				return link.object->arcOffset;
+			}
+
+			// FUNCTION: ENGINE 0x100AAC30
+			float CollisionHitAction::GetArcRange()
+			{
+				return link.object->arcRange;
+			}
+
+			// FUNCTION: ENGINE 0x100AAC40
+			int CollisionHitAction::Slot14()
+			{
+				return link.object->collisionCountMax;
+			}
+
 			// FUNCTION: ENGINE 0x100AACF0
 			fight::Action* CollisionHitTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

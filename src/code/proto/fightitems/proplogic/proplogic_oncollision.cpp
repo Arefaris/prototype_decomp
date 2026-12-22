@@ -30,6 +30,20 @@ namespace proto
 				engine::RemovePostStepCallback((ravenphysics::PhysicsContextCallBack*)&callback);
 			}
 
+			// FUNCTION: ENGINE 0x1025E300
+			bool OnCollisionAction::Slot5(int arg, float value)
+			{
+				runArgument = arg;
+				engine::AddPostStepCallback((ravenphysics::PhysicsContextCallBack*)&callback);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x1025E320
+			void OnCollisionAction::Slot6()
+			{
+				engine::RemovePostStepCallback((ravenphysics::PhysicsContextCallBack*)&callback);
+			}
+
 			// FUNCTION: ENGINE 0x1025E4D0
 			WaitOnCollisionAction::~WaitOnCollisionAction()
 			{

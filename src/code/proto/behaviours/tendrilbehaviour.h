@@ -26,9 +26,18 @@ namespace proto
 				// 0x10138520: the vftable slot of the action's update, answering false when the action is done (name guess)
 				bool Update(float dt);
 
-				unsigned char unknown1C[0x15C - sizeof(fight::Action)];
+				virtual bool Slot7(int arg, float value);  // 0x1013BBF0
+				virtual bool Slot9();
+				virtual bool Slot10(void* arg);  // the argument's class is not known
+				virtual bool Slot11();
+
+				unsigned char unknown1C[0x20 - sizeof(fight::Action)];
+				engine::GameObjectHandle target;  // +0x20
+				engine::GameObjectHandle source;  // +0x24
+				unsigned char unknown28[0x15C - 0x28];
 				AbstractTendrilAction* nextTendril;  // +0x15C
 				AbstractTendrilAction* previousTendril;  // +0x160
+				bool delayed;  // +0x164: the action has not begun its update yet (name guess)
 			};
 		}
 	}

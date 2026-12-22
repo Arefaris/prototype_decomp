@@ -1,5 +1,6 @@
 // Fight items of the motion group: HitWeaponTrack (unit 0x1017C270 - 0x1017CA90; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_hitweapon.h"
+#include "code/proto/fightitems/ai/aicodemessages.h"
 
 namespace proto
 {
@@ -151,6 +152,27 @@ namespace proto
 			template class fight::TrackFactoryTemplate<HitWeaponTrack>;
 			template class fight::TrackFactoryCasterTemplate<HitWeaponTrack>;
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D5CC0
+			int HitWeaponAction::Slot31()
+			{
+				return gHitWeaponKind;
+			}
+
+			// FUNCTION: ENGINE 0x100D5DE0
+			int HitWeaponAction::Slot14()
+			{
+				return link.object->collisionCountMax;
+			}
+
+			// FUNCTION: ENGINE 0x100D5FA0
+			bool HitWeaponAction::Slot25(engine::GameObject* object)
+			{
+				core::Name<core::CaseSensitiveKey> slot(link.object->grabSlot);
+				GetGrabbedObjectMessage query(&slot);
+				target.Get()->SendMessage(&query);
+				return query.grabbed.Get() != object;
+			}
+
 			// FUNCTION: ENGINE 0x100D6090
 			fight::Action* HitWeaponTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

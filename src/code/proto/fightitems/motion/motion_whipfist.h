@@ -85,7 +85,11 @@ namespace proto
 			public:
 				TendrilAction(TendrilTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
 
-				unsigned char unknown164[0x178 - 0x164];
+				virtual bool Slot9();
+				virtual bool Slot10(void* arg);
+				virtual bool Slot11();
+
+				unsigned char unknown168[0x178 - 0x168];
 			};
 
 			// RTTI: proto::fightitems::motion::TendrilTrack (16 vftable slots, 0xB0 bytes)
@@ -325,7 +329,12 @@ namespace proto
 			public:
 				TendrilFromParentAction(TendrilFromParentTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
 
-				unsigned char unknown164[0x178 - 0x164];
+				virtual bool Slot9();
+				virtual bool Slot10(void* arg);
+				virtual bool Slot11();
+
+				unsigned char unknown168[0x174 - 0x168];
+				engine::GameObjectHandle parent;  // +0x174
 			};
 
 			// RTTI: proto::fightitems::motion::TendrilFromParentTrack (16 vftable slots, 0xA8 bytes)
@@ -614,6 +623,32 @@ namespace proto
 			extern fight::Property** gWhipFistMakeTautTrackProperties;
 			fight::TrackFactory* CreateWhipFistMakeTautTrackFactory(const char* name);
 			void RegisterWhipFistMakeTautTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			// RTTI: proto::fightitems::motion::ITendrilNameParams: the names a tendril behaviour reads from its track (the
+			// method names are guesses)
+			struct ITendrilNameParams
+			{
+				virtual const fight::Name& GetDrawable(const fight::Track* track) = 0;
+				virtual const fight::Name& GetStartJoint(const fight::Track* track) = 0;
+				virtual const fight::Name& GetGrabSlotJoint(const fight::Track* track) = 0;
+			};
+
+			// RTTI: proto::fightitems::motion::TendrilNameParams<Track> (3 vftable slots)
+			template<class T> struct TendrilNameParams : public ITendrilNameParams
+			{
+				virtual const fight::Name& GetDrawable(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->drawable;
+				}
+				virtual const fight::Name& GetStartJoint(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->startJoint;
+				}
+				virtual const fight::Name& GetGrabSlotJoint(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->grabSlotJoint;
+				}
+			};
 
 			// ---- actions begin
 			// RTTI: proto::fightitems::motion::WhipFistRetractAction (9 vftable slots, 0x2C bytes)

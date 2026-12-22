@@ -675,6 +675,33 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D40B0
+			fight::Sequencer* ReactionTimeExecuteAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100D40C0
+			void ReactionTimeExecuteAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100D58F0
+			bool ReactionTimeExecuteAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				if (!link.object->conditions.Evaluate((int)listenerLink.Get(), (int)effectObject, (int)ownerObject, 0))
+				{
+					return false;
+				}
+				link.object->tracks.Unknown105A80A0((int)listenerLink.Get(), (int)effectObject, (int)ownerObject, &sequencer);
+				return sequencer.Unknown105A45A0(true);
+			}
+
 			// FUNCTION: ENGINE 0x100D5960
 			fight::Action* HitReactionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

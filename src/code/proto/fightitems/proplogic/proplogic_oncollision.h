@@ -143,8 +143,23 @@ namespace proto
 			public:
 				// 0x1025E830
 				OnCollisionAction(fight::Track* listener, OnCollisionTrack* newTrack, core::IRefCount* effect, core::IRefCount* owner, engine::GameObjectHandle target);
+				// RTTI: proto::fightitems::proplogic::OnCollisionAction::OnCollisionCallback
+				class OnCollisionCallback : public engine::CollisionResponseCallback
+				{
+				public:
+					virtual void OnCollision(int first, int second, int third);
 
-				unsigned char unknown1C[0x44];
+					OnCollisionAction* owner;  // +0x14
+				};
+
+				virtual ~OnCollisionAction();
+				virtual bool Slot5(int arg, float value);
+				virtual void Slot6();
+
+				unsigned char unknown1C[0x40 - 0x1C];
+				OnCollisionCallback callback;  // +0x40
+				int runArgument;  // +0x58
+				unsigned char unknown5C[0x60 - 0x5C];
 			};
 
 			// ---- actions end

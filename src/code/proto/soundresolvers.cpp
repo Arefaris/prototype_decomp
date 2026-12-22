@@ -32,6 +32,9 @@ namespace engine
 	extern core::Name<core::CaseSensitiveKey> gFadeToBlack;
 	extern core::Name<core::CaseSensitiveKey> gTextbox;
 	extern core::Name<core::CaseSensitiveKey> gDuckName;
+	extern core::Name<core::CaseSensitiveKey> gCredits;
+	extern core::Name<core::CaseSensitiveKey> gCreditsMix;
+	extern core::Name<core::CaseSensitiveKey> gAudioStop;
 }
 
 namespace proto
@@ -76,6 +79,26 @@ namespace proto
 	void PauseMenuState::Unknown1049B490()
 	{
 		engine::gAudioEmitterSystem->MixEvent(engine::gTextbox, engine::gDuckName, false, 0, -1.0f, -1.0f);
+	}
+
+	// FUNCTION: ENGINE 0x1049B4F0
+	void PauseMenuState::Unknown1049B4F0()
+	{
+		engine::gAudioEmitterSystem->MixEvent(engine::gFadeToBlack, engine::gDuckName, false, 1, -1.0f, -1.0f);
+		engine::gAudioEmitterSystem->MixEvent(engine::gCreditsMix, engine::gDuckName, true, 0, -1.0f, -1.0f);
+		engine::AudioManager::Get()->Unknown10845760(engine::gCredits, 3, false);
+		creditsPlaying = true;
+	}
+
+	// FUNCTION: ENGINE 0x1049B580
+	void PauseMenuState::Unknown1049B580()
+	{
+		if (creditsPlaying)
+		{
+			engine::AudioManager::Get()->Unknown108457D0(engine::gCredits, engine::gAudioStop, false);
+			engine::gAudioEmitterSystem->MixEvent(engine::gCreditsMix, engine::gDuckName, false, 0, -1.0f, -1.0f);
+			creditsPlaying = false;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x1049BAF0

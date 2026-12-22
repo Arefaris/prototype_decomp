@@ -115,6 +115,12 @@ namespace proto
 		void Unknown1037C5C0(engine::GameObject* object, float time);
 		// 0x1037CA50: turns the police off or on for a time (name guess)
 		void Unknown1037CA50(bool disable, float delay);
+		// 0x1037C7B0: whether the position is inside an alerted area, of the player's only when asked (name guess)
+		bool InsideAlertedArea(const math::Vector* position, bool playerOnly);
+		// 0x1037C860: whether the object should call a strike team on the target (name guess)
+		bool ShouldCallStrikeTeam(engine::GameObject* object, engine::GameObject* target);
+		// 0x1037EB70: calls the strike team on the object (name guess)
+		void CallStrikeTeam(engine::GameObject* object, engine::GameObject* caller, bool player);
 	};
 
 	class AISystem
