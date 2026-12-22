@@ -922,6 +922,28 @@ namespace proto
 				registry->AddFactory(fight::FindConditionFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x102696D0
+			bool RegisterAlertVariableFactories(fight::TrackRegistry* registry)
+			{
+				RegisterAlertVariableConditionFactory(registry, "alertVariable");
+				RegisterFriendlyFireVariableConditionFactory(registry, "friendlyFireVariable");
+				RegisterAlertVariableIncreasedSinceConditionFactory(registry, "alertVariableIncreasedSince");
+				RegisterSeenConditionFactory(registry, "seen");
+				RegisterGraceSwitchDisguisesConditionFactory(registry, "graceSwitchDisguises");
+				RegisterPursuitTimeConditionFactory(registry, "pursuitTime");
+				RegisterPursuitGuysConditionFactory(registry, "pursuitGuys");
+				RegisterBeginCombatGuysConditionFactory(registry, "beginCombatGuys");
+				RegisterAlertCircleDistanceConditionFactory(registry, "alertCircleDistance");
+				RegisterInsideAlertCircleConditionFactory(registry, "insideAlertCircle");
+				RegisterShouldCallStrikeTeamConditionFactory(registry, "shouldCallStrikeTeam");
+				RegisterAllyWithMilitaryConditionFactory(registry, "allyWithMilitary");
+				RegisterHostileWithMilitaryConditionFactory(registry, "hostileWithMilitary");
+				RegisterRadioedConditionFactory(registry, "radioed");
+				RegisterInsideAlertedAreaConditionFactory(registry, "insideAlertedArea");
+				RegisterValidMilitaryDisguiseConditionFactory(registry, "validMilitaryDisguise");
+				return true;
+			}
+
 			fight::Property** gSeenConditionProperties;  // 0x11256084
 
 			// FUNCTION: ENGINE 0x1026E2B0

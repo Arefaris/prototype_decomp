@@ -551,6 +551,8 @@ namespace proto
 			extern fight::Property** gMilitaryDisguiseConditionProperties;
 			fight::ConditionFactory* CreateMilitaryDisguiseConditionFactory(const char* name);
 			void RegisterMilitaryDisguiseConditionFactory(fight::TrackRegistry* registry, const char* name);
+			// 0x102696D0: registers all the condition factories of the alert variables
+			bool RegisterAlertVariableFactories(fight::TrackRegistry* registry);
 
 			// RTTI: proto::fightitems::alert::ReportBackToIdleTrack (16 vftable slots, 0x18 bytes)
 			class ReportBackToIdleTrack : public fight::Track

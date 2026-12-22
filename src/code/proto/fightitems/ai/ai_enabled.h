@@ -96,6 +96,8 @@ namespace proto
 			extern fight::Property** gGoalConditionProperties;
 			fight::ConditionFactory* CreateGoalConditionFactory(const char* name);
 			void RegisterGoalConditionFactory(fight::TrackRegistry* registry, const char* name);
+			// 0x101FCDA0
+			void RegisterEnabledFactories(fight::TrackRegistry* registry);
 
 			// ---- actions begin
 

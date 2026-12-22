@@ -580,7 +580,7 @@ namespace alert
 	void RegisterDisablePoliceTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterReportBackToIdleTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterReportEnterBeginCombatTrackFactory(fight::TrackRegistry* registry, const char* name);
-	void RegisterAlertVariableFactories(fight::TrackRegistry* registry);
+	bool RegisterAlertVariableFactories(fight::TrackRegistry* registry);
 	void RegisterDisguiseReactionConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHoldOnAlertEventsTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterCallStrikeTeamTrackFactory(fight::TrackRegistry* registry, const char* name);
