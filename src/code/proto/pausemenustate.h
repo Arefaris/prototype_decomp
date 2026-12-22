@@ -17,6 +17,12 @@ namespace proto
 		void Unknown1049B450();
 		void Unknown1049B490();
 		void Unknown1049BAF0();
+		// 0x1049B580 / 0x1049B4F0: stops and starts the sound of the credits (names guessed)
+		void Unknown1049B580();
+		void Unknown1049B4F0();
+
+		unsigned char unknown0[0x317];
+		bool creditsPlaying;  // +0x317
 	};
 
 	// 0x1049B3D0

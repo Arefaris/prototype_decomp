@@ -117850,3 +117850,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10119290@SpecialistDodgeAction@motion@fightitems@proto@@QAEXM@Z = 0x10119290 ; function size:0xB6 | referred to by motion_specialistdodge.cpp (name guess)
 ?Unknown10259B90@SpawnObjectAction@playback@fightitems@proto@@QAEXXZ = 0x10259B90 ; function size:0xDC | referred to by playback_spawnobject.cpp (name guess)
 ?Unknown1025A020@SpawnObjectAction@playback@fightitems@proto@@QAE_NM@Z = 0x1025A020 ; function size:0xDAC | referred to by playback_spawnobject.cpp (name guess)
+?Unknown10845760@AudioManager@engine@@QAEXABV?$Name@UCaseSensitiveKey@core@@@core@@H_N@Z = 0x10845760 ; function size:0x6A | referred to by soundresolvers.cpp (name guess)
+?Unknown108457D0@AudioManager@engine@@QAEXABV?$Name@UCaseSensitiveKey@core@@@core@@0_N@Z = 0x108457D0 ; function size:0x74 | referred to by soundresolvers.cpp (name guess)
