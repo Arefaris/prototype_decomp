@@ -70,6 +70,8 @@ namespace proto
 		float Unknown10381F60(float value);
 		// 0x10385420: releases the volume the object reserved (name guess)
 		void Unknown10385420(engine::GameObjectHandle handle);
+		// 0x103850B0: reserves the volume of a radius around a place for the object (name guess)
+		void ReserveVolume(const math::Vector* position, float radius, engine::GameObjectHandle handle);
 		// 0x10384300: whether the token list has an entry of the kind it is asked for (name guess)
 		bool Unknown10384300();
 		// 0x10382990: the other release PredefinedPatrolAction asks for (not reconstructed)
@@ -145,6 +147,8 @@ namespace proto
 
 		// 0x10360C80: looks a point up for a position through the object at +0x30 (false when there is none; name guess)
 		bool Unknown10360C80(const math::Vector* position, math::Vector* result);
+		// 0x10360C20: where a helicopter's place lies relative to the boundaries (name guess)
+		int HeliBoundaryStatus(const math::Vector* position);
 	};
 
 	// 0x11263AB0
