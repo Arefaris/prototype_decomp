@@ -118851,3 +118851,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown10358350@VehicleCamera@proto@@QAEXXZ = 0x10358350 ; function size:0xFE | referred to by vehiclecamera.cpp (name guess)
 ?Unknown1030DA10@VehicleConstraintsBehaviour@proto@@QAEXPBUObjectHandle@ravenphysics@@_N@Z = 0x1030DA10 ; function size:0x13A | referred to by vehicleconstraints.cpp (name guess)
 ?Unknown1030B2D0@VehicleConstraintsBehaviour@proto@@QAEX_N@Z = 0x1030B2D0 ; function size:0x8C | proto::VehicleConstraintsBehaviour (name guess)
+??0ProtoRenderManager@proto@@QAE@XZ = 0x102E5120 ; function size:0x129 | referred to by protorendermanager.cpp (name guess)
+??1ProtoRenderManager@proto@@QAE@XZ = 0x102E3150 ; function size:0xED | referred to by protorendermanager.cpp (name guess)
