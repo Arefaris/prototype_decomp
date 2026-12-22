@@ -117871,3 +117871,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?SetElement@GASArrayObject@@QAEXHABVGASValue@@@Z = 0x10A55160 ; function size:0x47 | referred to by gasobject.cpp (name guess)
 ?Resize@GASArrayObject@@QAEXH@Z = 0x10A55AD0 ; function size:0x72 | void GASArrayObject::Resize(int) (name guess)
 ?GetLength@GASString@@QBEHXZ = 0x10A222B0 ; function size:0x30 | int GASString::GetLength(void) const (name guess)
+??0GASCFunctionObject@@QAE@P6AXABVGASFnCall@@@Z@Z = 0x10A24870 ; function size:0x24 | referred to by gasobject.cpp (name guess)
+??0GASStringObject@@QAE@PAVGASEnvironment@@@Z = 0x10A53F80 ; function size:0x36 | GASStringObject::GASStringObject(class GASEnvironment *) (name guess)

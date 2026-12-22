@@ -10,6 +10,12 @@ static inline bool GetMemberByName(GASObject* object, GASStringContext* context,
 	return object->Object2C(context, (void*)&name, value);
 }
 
+static inline void SetUnsetMember(GASObject* object, GASStringContext* context, const GASString& name, unsigned char flags = 0)
+{
+	GASValue value(GASValue::Unset);
+	object->Object28(context, (void*)&name, (void*)&value, &flags);
+}
+
 // The templates of the classes' prototypes; the functions below are instantiated per class
 template<class T, class E>
 bool GASPrototype<T, E>::Value0C(void* argument0, void* argument1)
@@ -540,6 +546,12 @@ template bool GASPrototype<GASObject, GASEnvironment>::Object2C(GASStringContext
 // FUNCTION: ENGINE 0x10A25BC0
 template void GASPrototype<GASObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
+// FUNCTION: ENGINE 0x10A25D80
+GASObject* GASFunctionCtorFunction::CreateNewObject(GASEnvironment* environment) const
+{
+	return new GASCFunctionObject(0);
+}
+
 // FUNCTION: ENGINE 0x10A34490
 void GASObject::SetValue(GASEnvironment* environment, const GASValue& value)
 {
@@ -792,6 +804,14 @@ void GASStringObject::SetValue(GASEnvironment* environment, const GASValue& valu
 int GASStringObject::GetObjectType() const
 {
 	return 8;
+}
+
+// FUNCTION: ENGINE 0x10A54000
+GASObject* GASStringCtorFunction::CreateNewObject(GASEnvironment* environment) const
+{
+	GASStringObject* object = new GASStringObject(environment);
+	SetUnsetMember(object, &environment->mContext, environment->mContext.mGlobal->mLengthName);
+	return object;
 }
 
 // FUNCTION: ENGINE 0x10A54180
