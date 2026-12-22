@@ -226,3 +226,14 @@ namespace om
 	// FUNCTION: ENGINE 0x10B32610
 	template bool MetaSimpleType<DynamicArray<mgraph::EnvelopeData,unsigned short> >::WriteBinary(BinaryStream*, void const*);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B00140
+// FUNCTION: ENGINE 0x10B00150
+// FUNCTION: ENGINE 0x10B03D00
+// FUNCTION: ENGINE 0x10B2E4F0
+// FUNCTION: ENGINE 0x10B2E510
+// FUNCTION: ENGINE 0x10B2E5A0
+// FUNCTION: ENGINE 0x10B2E5B0
+// FUNCTION: ENGINE 0x10B2E5C0
+// FUNCTION: ENGINE 0x10B2E5D0

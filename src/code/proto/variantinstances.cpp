@@ -289,3 +289,6 @@ int Unknown103820F0()
 void Unknown1038AE30()
 {
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x103ED1A0

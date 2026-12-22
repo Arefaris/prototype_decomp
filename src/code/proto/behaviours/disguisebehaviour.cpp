@@ -660,3 +660,8 @@ done:
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x103CAAE0
 // FUNCTION: ENGINE 0x103CFFD0
+// FUNCTION: ENGINE 0x103C9E10
+// FUNCTION: ENGINE 0x103CA9A0
+// FUNCTION: ENGINE 0x103CC810
+// FUNCTION: ENGINE 0x103CDBD0
+// FUNCTION: ENGINE 0x103CF920

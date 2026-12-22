@@ -259,3 +259,9 @@ namespace proto
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x103B2830
 // FUNCTION: ENGINE 0x103B2870
+// FUNCTION: ENGINE 0x103B2700
+// FUNCTION: ENGINE 0x103B27B0
+// FUNCTION: ENGINE 0x103B27F0
+// FUNCTION: ENGINE 0x103B2B80
+// FUNCTION: ENGINE 0x103B2BC0
+// FUNCTION: ENGINE 0x103B2C10

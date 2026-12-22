@@ -2925,3 +2925,4 @@ template proto::fightitems::motion::MagneticBootsTestDetachTrack* core::Link<pro
 // FUNCTION: ENGINE 0x100ECA90
 // FUNCTION: ENGINE 0x100ECB10
 // FUNCTION: ENGINE 0x100ECFE0
+// FUNCTION: ENGINE 0x100EC4B0

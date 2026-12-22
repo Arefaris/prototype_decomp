@@ -791,3 +791,6 @@ namespace proto
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D607F0
 // FUNCTION: ENGINE 0x10D85790
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10585590

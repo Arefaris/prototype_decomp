@@ -14,3 +14,8 @@ template class Closure0<engine::OnlineSettings, unsigned int>;
 
 // FUNCTION: ENGINE 0x10833EC0
 // FUNCTION: ENGINE 0x10833F60
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10833E60
+// FUNCTION: ENGINE 0x10833EA0
+// FUNCTION: ENGINE 0x10833F10

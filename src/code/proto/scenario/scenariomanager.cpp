@@ -595,3 +595,4 @@ template class container::ArrayFixed<proto::scenario::ScenarioTimer, 16>;
 // FUNCTION: ENGINE 0x10489BE0
 // FUNCTION: ENGINE 0x1048A540
 // FUNCTION: ENGINE 0x1048AEF0
+// FUNCTION: ENGINE 0x10489630

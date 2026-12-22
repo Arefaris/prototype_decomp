@@ -480,3 +480,5 @@ namespace proto
 
 // Kept copies this unit emits
 // FUNCTION: ENGINE 0x102CAA40
+// FUNCTION: ENGINE 0x102C9740
+// FUNCTION: ENGINE 0x102C9910

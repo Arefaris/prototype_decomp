@@ -660,3 +660,7 @@ namespace ravenphysics
 
 	// FUNCTION: ENGINE 0x102ED280 @ public: class core::Name<struct core::CaseSensitiveKey> * __thiscall container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>::Insert(class core::Name<struct core::CaseSensitiveKey> *,class core::Name<struct core::CaseSensitiveKey> const &)
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x106537C0
+// FUNCTION: ENGINE 0x10653C70

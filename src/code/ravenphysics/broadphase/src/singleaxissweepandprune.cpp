@@ -85,3 +85,5 @@ template void std::sort<ravenphysics::SortEntry*>(ravenphysics::SortEntry*, rave
 // FUNCTION: ENGINE 0x106B8600
 // FUNCTION: ENGINE 0x106B90D0
 // FUNCTION: ENGINE 0x106B90F0
+// FUNCTION: ENGINE 0x106B9A80
+// FUNCTION: ENGINE 0x106B9A90

@@ -649,3 +649,4 @@ namespace choreo
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x1094D3C0
 // FUNCTION: ENGINE 0x1094D550
+// FUNCTION: ENGINE 0x1094C810

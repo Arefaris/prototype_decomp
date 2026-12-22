@@ -2110,3 +2110,8 @@ namespace om
 
 	// FUNCTION: ENGINE 0x10B303E0 @ public: class mgraph::Packet<bool> * __thiscall om::DynamicArray<class mgraph::Packet<bool>,unsigned short>::Allocate(unsigned short)
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B0B270
+// FUNCTION: ENGINE 0x10B0B280
+// FUNCTION: ENGINE 0x10B0B290

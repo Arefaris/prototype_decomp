@@ -221,3 +221,6 @@ int GFxGradientImageResourceKey::GetKeyType(void* data) const
 {
 	return 3;
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10961DD0

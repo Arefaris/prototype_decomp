@@ -181,3 +181,4 @@ template class container::ArrayFixed<proto::ThreatReceiverBehaviour::ThreatEntry
 // FUNCTION: ENGINE 0x10409A20
 // FUNCTION: ENGINE 0x1040AE30
 // FUNCTION: ENGINE 0x1040BED0
+// FUNCTION: ENGINE 0x10403270

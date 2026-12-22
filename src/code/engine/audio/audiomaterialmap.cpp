@@ -213,3 +213,6 @@ namespace om
 // FUNCTION: ENGINE 0x108D0BF0 @ bool om::AttributeReadText<om::Dictionary<om::Name<om::CaseSensitive64BitKey>,om::Name<om::CaseSensitive64BitKey>,om::Comparer<om::Name<om::CaseSensitive64BitKey> > > >(o
 // FUNCTION: ENGINE 0x108D0C00 @ void engine::AudioMaterialMap::SetMap(om::Dictionary<om::Name<om::CaseSensitive64BitKey>,om::Name<om::CaseSensitive64BitKey>,om::Comparer<om::Name<om::CaseSensitive64BitK
 // FUNCTION: ENGINE 0x108D0F80 @ bool om::MetaProperty<om::Dictionary<om::Name<om::CaseSensitive64BitKey>,om::Name<om::CaseSensitive64BitKey>,om::Comparer<om::Name<om::CaseSensitive64BitKey> > > const &>
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x108CEDB0

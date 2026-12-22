@@ -1797,3 +1797,6 @@ namespace proto
 // FUNCTION: ENGINE 0x100B5300
 // FUNCTION: ENGINE 0x100B57D0
 // FUNCTION: ENGINE 0x100B4E70
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x100B2970

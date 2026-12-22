@@ -363,3 +363,10 @@ namespace om
 	// FUNCTION: ENGINE 0x10AA9BE0
 	template const type_info* MetaClass<mgraph::TriggerData>::GetType();
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10AA99E0
+// FUNCTION: ENGINE 0x10AA9A30
+// FUNCTION: ENGINE 0x10AA9CC0
+// FUNCTION: ENGINE 0x10AA9D00
+// FUNCTION: ENGINE 0x10AA9DC0

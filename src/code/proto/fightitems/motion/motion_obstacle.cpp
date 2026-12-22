@@ -2064,3 +2064,4 @@ template proto::fightitems::motion::PushFromObstacleTrack* core::Link<proto::fig
 // FUNCTION: ENGINE 0x100FBB80
 // FUNCTION: ENGINE 0x100FD590
 // FUNCTION: ENGINE 0x100FD630
+// FUNCTION: ENGINE 0x100F6A20

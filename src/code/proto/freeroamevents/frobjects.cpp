@@ -413,3 +413,4 @@ namespace proto
 		return free;
 	}
 }
+// FUNCTION: ENGINE 0x1006C010

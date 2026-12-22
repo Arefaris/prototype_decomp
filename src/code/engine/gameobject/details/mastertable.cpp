@@ -237,3 +237,6 @@ namespace engine
 
 // The dynamic initialisers and atexit stubs of the unit's globals:
 // FUNCTION: ENGINE 0x10D73C00
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x107E1EB0

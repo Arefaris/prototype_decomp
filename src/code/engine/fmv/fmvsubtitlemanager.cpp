@@ -301,3 +301,4 @@ namespace content
 
 // Kept copies (compiler-generated and template members this unit emits):
 // FUNCTION: ENGINE 0x104E1D50
+// FUNCTION: ENGINE 0x1085EA30

@@ -678,3 +678,4 @@ namespace engine
 // FUNCTION: ENGINE 0x106171F0
 // Kept copies of inline, template and compiler-generated functions of this unit:
 // FUNCTION: ENGINE 0x1005DB10
+// FUNCTION: ENGINE 0x10617A20

@@ -463,3 +463,6 @@ namespace container
 // FUNCTION: ENGINE 0x108E0B80
 // FUNCTION: ENGINE 0x108E0C50
 // FUNCTION: ENGINE 0x108E5460
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x108DE650
