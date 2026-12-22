@@ -111,7 +111,6 @@ namespace proto
 				float time;  // +0x3C
 				unsigned char unknown40[0x68 - 0x40];
 				fight::Sequencer sequencer;  // +0x68
-				unsigned char unknownAfterSequencer[0xB0 - 0x68 - sizeof(fight::Sequencer)];
 			};
 
 			// ---- actions end
