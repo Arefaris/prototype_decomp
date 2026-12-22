@@ -119214,3 +119214,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Insert@LightArray@pure3d@@QAEXPAPAVLight@2@IABQAV32@@Z = 0x10756470 ; function size:0x57 | referred to by lightingscene.cpp (name guess)
 ?Reserve@LightArray@pure3d@@QAEXI@Z = 0x10717A90 ; function size:0x4C | referred to by lightingscene.cpp (name guess)
 ?Unknown107566A0@LightingScene@pure3d@@QAEXPAVLight@2@@Z = 0x107566A0 ; function size:0x155 | referred to by lightingscene.cpp (name guess)
+??_R0?AVNewShaderLoader@pure3d@@@8 = 0x1120A264 ; data | data RTTI type descriptor of pure3d::NewShaderLoader
+?ReleaseListener@pure3d@@YAXPAPAVShaderLoadListener@1@@Z = 0x10B953E0 ; function size:0x1A | referred to by newshaderloader.cpp (name guess)
+?Unknown10B9C2A0@pure3d@@YAXXZ = 0x10B9C2A0 ; function size:0x27 | referred to by newshaderloader.cpp (name guess)

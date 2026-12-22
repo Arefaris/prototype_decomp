@@ -19,6 +19,18 @@ namespace pure3d
 	// 0x112806E0: the name the shader's default texture goes under
 	core::Name<core::CaseInsensitiveKey32> gDefaultTextureName = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("p3dLight_ShaderLightMap", 0)));
 
+	// 0x10B9C2A0: deletes the object 0x10B961D0 made at 0x113303F4 (what it is is unknown)
+	void Unknown10B9C2A0();
+	// 0x10B953E0: releases the listener and forgets it
+	void ReleaseListener(ShaderLoadListener** listener);
+
+	// FUNCTION: ENGINE 0x10B96200
+	NewShaderLoader::~NewShaderLoader()
+	{
+		Unknown10B9C2A0();
+		ReleaseListener(&listener);
+	}
+
 	// FUNCTION: ENGINE 0x10B96280
 	void NewShaderLoader::LoadObject(core::IRefCount** object, content::ObjectName* name,
 		content::ChunkReader* reader, content::LoadInventory* inventory)
