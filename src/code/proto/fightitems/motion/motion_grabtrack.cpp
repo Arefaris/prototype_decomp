@@ -3702,6 +3702,49 @@ namespace proto
 				return new GrabObjectFromChildGrabSlotAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C95E0
+			GrabSlotDetachThrowAction::GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+				unknown30.SetIdentity();
+				float none = choreo::gMinusOne;
+				unknown70 = none;
+				unknown74 = none;
+			}
+
+			// FUNCTION: ENGINE 0x100C9CE0
+			bool GrabSlotDetachThrowAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				unknown74 = link.Get()->latestDetachTime;
+				GetGrabbedObjectMessage query(&link.Get()->grabSlot);
+				object->SendMessage(&query);
+				unknown2C = query.grabbed;
+				return !Unknown100C9C80(value, object);
+			}
+
+			// FUNCTION: ENGINE 0x100C9DC0
+			bool GrabSlotDetachThrowAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				if (Unknown100C9C80(value, object))
+					return false;
+				engine::GameObject* thrown = unknown2C.Get();
+				if (thrown != 0)
+				{
+					unknown70 = value;
+					unknown30 = reinterpret_cast<const engine::NISTransform&>(thrown->transform->value);
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100C9E80
 			void GrabSlotDetachThrowAction::Slot6()
 			{
@@ -3715,6 +3758,11 @@ namespace proto
 
 			// FUNCTION: ENGINE 0x100C9EE0
 			GrabSlotExecuteAction::GrabSlotExecuteAction(GrabSlotExecuteTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100C66A0
+			GrabSlotDetachThrowAction::~GrabSlotDetachThrowAction()
 			{
 			}
 
