@@ -119274,3 +119274,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?gConstraintFunctionsA@ravenphysics@@3PAP6AXXZA = 0x110BE078 ; data size:0x58 | ravenphysics: the solver functions by constraint type (name guess)
 ?gConstraintFunctionsB@ravenphysics@@3PAP6AXXZA = 0x110BE0D0 ; data size:0x58 | ravenphysics: the solver functions by constraint type (name guess)
 ?gConstraintFunctionsC@ravenphysics@@3PAP6AXXZA = 0x1127CD00 ; data size:0x58 | ravenphysics: the solver functions by constraint type (name guess)
+?Unknown106AD4F0@ravenphysics@@YAXPAX000000000@Z = 0x106AD4F0 ; function size:0x1F3 | referred to by physicstasks.cpp (name guess)
