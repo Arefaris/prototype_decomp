@@ -67,9 +67,23 @@ namespace ravenphysics
 	class PhysicsObjectFactory;
 }
 
+namespace engine
+{
+	class StreamPackage;
+	struct SupportingLimbDefinitionList;
+}
+
+namespace ravenphysics
+{
+	class PhysicsObject;
+	class SimplePhysicsObjectFactory;
+}
+
 namespace proto
 {
 	struct TargetSelectionWeights;
+
+	class Power;
 
 	class TransformationDescription : public content::MetaLoadObject
 	{
@@ -77,8 +91,25 @@ namespace proto
 		TransformationDescription();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x68 - sizeof(content::MetaLoadObject)];
+
+		core::Name<core::CaseSensitiveKey> name;  // +0x8
+		engine::StreamPackage* streamPackage;  // +0x10
+		unsigned char unknown14[0x18 - 0x14];
+		core::Name<core::CaseSensitiveKey> drawable;  // +0x18
+		core::Name<core::CaseSensitiveKey> bodyTemplate;  // +0x20
+		core::Name<core::CaseSensitiveKey> bodyGrabSlot;  // +0x28
+		core::Name<core::CaseSensitiveKey> overrideLeftArmTemplate;  // +0x30
+		bool leftArmNeeded;  // +0x38
+		ravenphysics::PhysicsObject* physicsObject;  // +0x3C
+		ravenphysics::SimplePhysicsObjectFactory* physicsObjectFactory;  // +0x40
+		engine::SupportingLimbDefinitionList* supportingLimbListObject;  // +0x44
+		Power* power;  // +0x48
+		unsigned char unknown4C[0x50 - 0x4C];
+		unsigned char faction[0x58 - 0x50];  // +0x50 (a Faction)
+		float healthDamageScale;  // +0x58
+		float damageMultiplier;  // +0x5C
+		float damageAttackerAmount;  // +0x60
+		int hudPower;  // +0x64 (a HUDPower)
 	};
 
 	class NPCAnimation : public content::MetaLoadObject
