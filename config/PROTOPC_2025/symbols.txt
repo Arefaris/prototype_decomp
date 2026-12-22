@@ -117866,3 +117866,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?CompareConstString@GASStringContext@@QBE_NABUGASString@@PBD@Z = 0x109C4130 ; function size:0x82 | referred to by gasobject.cpp (name guess)
 ?GetMovieRoot@GASEnvironment@@QBEPAVGFxMovieRoot@@XZ = 0x109CC030 ; function size:0xA | referred to by gasobject.cpp (name guess)
 ?GetPoint@GASPointObject@@QBEXPAVGASEnvironment@@AAUGASPoint@@@Z = 0x10A6B810 ; function size:0x9D | void GASPointObject::GetPoint(class GASEnvironment *, struct GASPoint &) const (name guess)
+?SetRef@?$GASStringHash@UGASMember@@@@QAEXABUPair@1@@Z = 0x10A36E20 ; function size:0x79 | referred to by gasobject.cpp (name guess)

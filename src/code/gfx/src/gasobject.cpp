@@ -550,6 +550,42 @@ GASValue GASObject::GetValue()
 	return GASValue();
 }
 
+// FUNCTION: ENGINE 0x10A35070
+bool GASObject::Object48(void* argument0, void* argument1, void* argument2)
+{
+	GASObject* object = this;
+	while (object)
+	{
+		if (*(bool*)&argument2)
+		{
+			if (object->Value0C(argument0, argument1))
+			{
+				return true;
+			}
+		}
+		else if (object == argument1)
+		{
+			return true;
+		}
+		object = (GASObject*)object->mUnknown04;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A377A0
+bool GASObject::Object1C(void* argument0, void* argument1, void* argument2)
+{
+	const GASString& name = *(const GASString*)argument1;
+	GASMember member;
+	if (Object14(argument0, argument1, &member))
+	{
+		member.mValue.mPropFlags = (unsigned char)(int)argument2;
+		Members().Set(name, member);
+		return true;
+	}
+	return false;
+}
+
 // FUNCTION: ENGINE 0x10A37C50
 GASObject* GASObjectCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {

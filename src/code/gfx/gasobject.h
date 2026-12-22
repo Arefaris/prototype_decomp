@@ -280,6 +280,84 @@ public:
 	T* mObject;         // 0x04
 };
 
+// A name looked up without regard to case
+struct GASCaseInsensitiveKey
+{
+	GASCaseInsensitiveKey(const GASString& key) : mKey(&key)
+	{
+		if (!key.mNode->mLower)
+		{
+			key.mNode->ResolveLowercase();
+		}
+	}
+
+	const GASString* mKey;
+};
+
+// Whether a name is matched with case
+struct GASCaseSensitivity
+{
+	GASCaseSensitivity(bool caseSensitive) : mCaseSensitive(caseSensitive)
+	{
+	}
+
+	bool mCaseSensitive;
+};
+
+// The hash of an object's members by name (method names are guesses; only its table pointer is kept here)
+template<class T>
+class GASStringHash
+{
+public:
+	struct Table
+	{
+		unsigned int mEntryCount;
+		unsigned int mSizeMask;
+		// followed by the entries
+	};
+	struct Entry
+	{
+		int mNextInChain;
+		GASString mKey;
+		T mValue;
+	};
+	struct Iterator
+	{
+		bool IsEnd() const
+		{
+			return !mHash || !mHash->mTable || mIndex > mHash->mTable->mSizeMask;
+		}
+		Entry* operator->() const
+		{
+			return (Entry*)(mHash->mTable + 1) + mIndex;
+		}
+
+		const GASStringHash* mHash;
+		unsigned int mIndex;
+	};
+	struct Pair
+	{
+		const GASString* mKey;
+		const T* mValue;
+	};
+
+	// 0x10A36310 / 0x10A364F0 / 0x10A36CA0 / 0x10A358E0 / 0x10A36E20
+	bool Get(const GASString& key, T* value) const;
+	bool GetCaseInsensitive(const GASCaseInsensitiveKey& key, T* value) const;
+	Iterator Find(const GASString& key, GASCaseSensitivity caseSensitivity) const;
+	void Remove(const GASString& key);
+	void SetRef(const Pair& pair);
+	void Set(const GASString& key, const T& value)
+	{
+		Pair pair;
+		pair.mKey = &key;
+		pair.mValue = &value;
+		SetRef(pair);
+	}
+
+	Table* mTable;
+};
+
 // The base of the script's objects (vftables 0x10E90DDC and 0x10E90D84, six and twenty one slots)
 class GASObject : public GRefCountBase<GASObject>, public GASObjectInterface
 {
@@ -308,6 +386,12 @@ public:
 	virtual bool Object48(void* argument0, void* argument1, void* argument2);
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
+
+	// the interface's third word is the hash of the members
+	GASStringHash<GASMember>& Members()
+	{
+		return *(GASStringHash<GASMember>*)&mUnknown08;
+	}
 
 	unsigned char unknown1C[0x30 - 0x1C];
 };
