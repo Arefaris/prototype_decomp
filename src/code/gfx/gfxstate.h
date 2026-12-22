@@ -7,6 +7,8 @@
 
 class GFxState : public GRefCountBase<GFxState>
 {
+public:
+	int mStateType; // 0x10
 };
 
 // Translates the text of the movie's text fields (vftable 0x10E8D9A8, four slots)

@@ -84,6 +84,7 @@ public:
 class GFxMovieDataDef : public GFxTimelineDef
 {
 public:
+	virtual GFxResourceKey GetKey();
 	virtual unsigned int GetResourceTypeCode() const;
 	virtual unsigned int GetVersion() const;
 	virtual unsigned int GetFrameCount() const;
@@ -94,7 +95,8 @@ public:
 	virtual unsigned int Unknown34() const;
 	virtual unsigned int Unknown38() const;
 
-	unsigned char unknown10[0x1C - 0x10];
+	GFxResourceKey mKey;            // 0x10
+	unsigned char unknown18[0x1C - 0x18];
 	GFxMovieDataDefLoadData* mData; // 0x1C
 };
 
@@ -173,6 +175,7 @@ public:
 class GFxMovieDefImpl : public GFxMovieDef
 {
 public:
+	virtual GFxSharedState* GetStateBagImpl() const;
 	virtual unsigned int GetResourceTypeCode() const;
 	virtual unsigned int GetVersion() const;
 	virtual unsigned int GetLoadingFrame() const;
@@ -189,7 +192,8 @@ public:
 	virtual int Unknown3C() const;
 	virtual const GFxMovieDataDefLoadData::Array* GetMetadata() const;
 
-	unsigned char unknown10[0x1C - 0x10];
+	class GFxSharedStateImpl* mStateBag; // 0x10
+	unsigned char unknown14[0x1C - 0x14];
 	GFxMovieBindData* mBindData; // 0x1C
 };
 

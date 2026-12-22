@@ -87,6 +87,24 @@ public:
 	GFile* mFile;                  // 0x10
 };
 
+// What the file system knows of a file
+struct GFileStat
+{
+	long long ModifyTime; // 0x00
+	long long AccessTime; // 0x08
+	long long FileSize;   // 0x10
+};
+
+// A file of the system (vftable 0x10E8DA94)
+class GSysFile : public GDelegatedFile
+{
+public:
+	// 0x10965ED0
+	GSysFile(const char* path, int flags, int mode);
+	// 0x1097B260
+	static bool GetFileStat(GFileStat* result, const char* path);
+};
+
 // A file buffered in memory through another one (vftable 0x10E8E35C, nineteen slots; member names are guesses)
 class GBufferedFile : public GDelegatedFile
 {

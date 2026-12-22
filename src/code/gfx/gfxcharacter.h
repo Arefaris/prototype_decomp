@@ -182,6 +182,9 @@ public:
 	{
 	}
 	virtual bool IsVerboseAction() const;
+
+	// 0x1096A8D0 (the instantiation of GFxLog's)
+	void LogError(const char* format, ...);
 };
 
 // An event that a character is told of
