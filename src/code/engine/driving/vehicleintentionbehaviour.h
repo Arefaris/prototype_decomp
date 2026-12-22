@@ -49,6 +49,8 @@ namespace engine
 		// What the controls ask of a helicopter: three axes from -1 to 1 (names guessed)
 		struct HelicopterIntention
 		{
+			// 0x1093ACD0
+			HelicopterIntention();
 			// 0x1093ACF0
 			void Reset();
 			// 0x1093AD20 / 0x1093AD80 / 0x1093ADE0

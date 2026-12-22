@@ -23,6 +23,20 @@ namespace engine
 #define ENGINE_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
+		// FUNCTION: ENGINE 0x1091CEA0
+		CarIntentionBehaviour::CarIntentionBehaviour(GameObject* newOwner) : VehicleIntentionBehaviour(newOwner)
+		{
+			Listen(2, true);
+			Listen(0x13, true);
+		}
+
+		// FUNCTION: ENGINE 0x1091DAC0
+		HelicopterIntentionBehaviour::HelicopterIntentionBehaviour(GameObject* newOwner) : VehicleIntentionBehaviour(newOwner)
+		{
+			Listen(2, true);
+			Listen(0x13, true);
+		}
+
 		// FUNCTION: ENGINE 0x1091CD80
 		void CarIntentionBehaviour::OnMessage(Message* message)
 		{

@@ -117847,3 +117847,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?ApplyInput@HelicopterIntentionBehaviour@driving@engine@@UAEXPAX@Z = 0x1091DA00 ; function size:0xB5 | engine::driving::HelicopterIntentionBehaviour::ApplyInput (name guess)
 ?Find@EffectTimerIterator@render@engine@@QAEPAUEffectTimerRecord@23@ABV?$Name@UCaseSensitiveKey@core@@@core@@@Z = 0x10601EC0 ; function size:0x9E | referred to by effectmanager.cpp (name guess)
 ?SetUnknown10@LoadInventory@content@@QAEXPAUIRefCount@core@@@Z = 0x10601BD0 ; function size:0x44 | referred to by streampackagestates.cpp (name guess)
+??0HelicopterIntention@driving@engine@@QAE@XZ = 0x1093ACD0 ; function size:0x14 | engine::driving::0HelicopterIntention (name guess)

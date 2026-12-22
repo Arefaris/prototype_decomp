@@ -14,6 +14,14 @@ namespace engine
 {
 	namespace driving
 	{
+		// FUNCTION: ENGINE 0x1093ACD0
+		HelicopterIntention::HelicopterIntention()
+		{
+			pitch = 0.0f;
+			roll = 0.0f;
+			turn = 0.0f;
+		}
+
 		// FUNCTION: ENGINE 0x1093ACF0
 		void HelicopterIntention::Reset()
 		{
