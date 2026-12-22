@@ -25,6 +25,8 @@ struct GASStringNode
 	void* mUnknown04;         // 0x04
 	GASStringNode* mLower;    // 0x08
 	int mRefCount;            // 0x0C
+	unsigned int mHash;       // 0x10
+	unsigned int mSize;       // 0x14
 };
 
 // The handle the script passes a string by; it counts the node
@@ -165,6 +167,19 @@ public:
 	GASValue(Type type)
 	{
 		mType = (unsigned char)type;
+	}
+	static void* operator new(unsigned int size)
+	{
+		return GMemory::Alloc(size);
+	}
+	static void operator delete(void* block)
+	{
+		GMemory::Free(block);
+	}
+	void SetUndefined()
+	{
+		DropRefs();
+		mType = Undefined;
 	}
 	~GASValue()
 	{
@@ -420,6 +435,9 @@ class GASCFunctionObject : public GASFunctionObject
 public:
 	typedef void (__cdecl* Function)(const GASFnCall& fn);
 
+	// 0x10A24870
+	GASCFunctionObject(Function function);
+
 	virtual void* GetEnvironment(const GASFnCall& fn, void* argument1) const;
 	virtual void Invoke(const GASFnCall& fn, void* localFrame, const char* methodName) const;
 	virtual bool IsNull() const;
@@ -598,7 +616,16 @@ public:
 	virtual bool Object24(void* argument0, void* argument1, void* argument2);
 	virtual bool Object2C(GASStringContext* context, void* name, void* value);
 
-	unsigned char unknown30[0x48 - 0x30];
+	// 0x10A54B20: the number of an element's name, negative for another name
+	static int ParseIndex(const GASString& name);
+	// 0x10A55AD0 / 0x10A55160
+	void Resize(int size);
+	void SetElement(int index, const GASValue& value);
+
+	unsigned char unknown30[0x34 - 0x30];
+	GASValue** mElements;       // 0x34
+	unsigned int mElementCount; // 0x38
+	unsigned char unknown3C[0x48 - 0x3C];
 };
 
 // (RTTI: GASBooleanObject)

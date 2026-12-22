@@ -2,6 +2,7 @@
 #include "code/gfx/gasobject.h"
 
 #include <math.h>
+#include <ctype.h>
 #include <string.h>
 
 static inline bool GetMemberByName(GASObject* object, GASStringContext* context, const GASString& name, GASValue* value)
@@ -762,6 +763,24 @@ const char* GASStringObject::GetTextValue(GASEnvironment* environment) const
 	return mString.mNode->mData;
 }
 
+// FUNCTION: ENGINE 0x10A52830
+bool GASStringObject::Object2C(GASStringContext* context, void* name, void* value)
+{
+	const GASString& memberName = *(const GASString*)name;
+	GASValue* result = (GASValue*)value;
+	GASStringContext& stringContext = *context;
+	bool isLength = stringContext.CompareBuiltin(stringContext.mGlobal->mLengthName, memberName);
+	if (isLength)
+	{
+		if (!GASObject::Object2C(context, name, value) || result->mType == GASValue::Unset)
+		{
+			result->SetInt(mString.GetLength());
+		}
+		return true;
+	}
+	return GASObject::Object2C(context, name, value) ? true : false;
+}
+
 // FUNCTION: ENGINE 0x10A528D0
 void GASStringObject::SetValue(GASEnvironment* environment, const GASValue& value)
 {
@@ -796,6 +815,101 @@ template void GASPrototype<GASStringObject, GASEnvironment>::Object44(int argume
 int GASArrayObject::GetObjectType() const
 {
 	return 7;
+}
+
+// FUNCTION: ENGINE 0x10A55360
+bool GASArrayObject::Object2C(GASStringContext* context, void* name, void* value)
+{
+	const GASString& memberName = *(const GASString*)name;
+	GASValue* result = (GASValue*)value;
+	int index = ParseIndex(memberName);
+	if (index >= 0)
+	{
+		if (index < (int)mElementCount && mElements[index])
+		{
+			*result = *mElements[index];
+			return true;
+		}
+		result->SetUndefined();
+		return true;
+	}
+	if (context->CompareBuiltin(context->mGlobal->mLengthName, memberName))
+	{
+		if (mElementCount > 0 || !Object24(context, name, 0))
+		{
+			result->SetInt(mElementCount);
+			return true;
+		}
+	}
+	return GASObject::Object2C(context, name, value);
+}
+
+// FUNCTION: ENGINE 0x10A55440
+bool GASArrayObject::Object18(void* argument0, void* argument1)
+{
+	const GASString& name = *(const GASString*)argument1;
+	if (name.mNode->mSize > 0 && isdigit(name.mNode->mData[0]))
+	{
+		int index = ParseIndex(name);
+		if (index >= 0)
+		{
+			SetElement(index, GASValue());
+			return true;
+		}
+		return false;
+	}
+	return GASObject::Object18(argument0, argument1);
+}
+
+// FUNCTION: ENGINE 0x10A555D0
+bool GASArrayObject::Object24(void* argument0, void* argument1, void* argument2)
+{
+	int index = ParseIndex(*(const GASString*)argument1);
+	if (index >= 0)
+	{
+		if (index < (int)mElementCount && mElements[index])
+		{
+			unsigned char type = mElements[index]->mType;
+			if (type != GASValue::Undefined && type != 1)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+	return GASObject::Object24(argument0, argument1, argument2);
+}
+
+// FUNCTION: ENGINE 0x10A55F30
+bool GASArrayObject::Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3)
+{
+	// the first argument is the environment here
+	GASEnvironment* environment = (GASEnvironment*)context;
+	const GASString& name = *(const GASString*)argument1;
+	const GASValue* value = (const GASValue*)argument2;
+	GASStringContext& stringContext = environment->mContext;
+	bool isLength = stringContext.CompareBuiltin(stringContext.mGlobal->mLengthName, name);
+	if (isLength)
+	{
+		int size = (int)value->ToNumber(0);
+		Resize(size < 0 ? 0 : size);
+		return GASObject::Object0C(context, argument1, argument2, argument3);
+	}
+	int index = ParseIndex(name);
+	if (index >= 0)
+	{
+		if (index >= (int)mElementCount)
+		{
+			Resize(index + 1);
+		}
+		if (!mElements[index])
+		{
+			mElements[index] = new GASValue;
+		}
+		*mElements[index] = *value;
+		return true;
+	}
+	return GASObject::Object0C(context, argument1, argument2, argument3);
 }
 
 // FUNCTION: ENGINE 0x10A57EE0
