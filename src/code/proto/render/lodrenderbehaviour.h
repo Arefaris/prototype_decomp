@@ -169,6 +169,9 @@ namespace proto
 		void OnPlaybackMessage(engine::Message* message);
 		// 0x102DB2E0: an attribute of the object changed (the scale, the index of the palette entry)
 		void OnAttributeUpdated(engine::Message* message);
+		// 0x102DBDD0 / 0x102DBC10: the messages of type 7 and 61 (names unknown)
+		void OnMessage7(engine::Message* message);
+		void OnMessage61(engine::Message* message);
 		// 0x102D9B50: picks the palette entry from the attribute that asks for one (name guess)
 		void PickPaletteEntry();
 		// 0x102DB450: the drawables are bound or not (bit 0 of the flags)

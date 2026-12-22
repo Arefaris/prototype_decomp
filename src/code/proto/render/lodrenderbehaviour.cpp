@@ -9,6 +9,7 @@
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/attributemessage.h"
 #include "code/engine/gameobject/gameobject.h"
+#include "code/engine/gameobject/statepackmessages.h"
 #include "code/math/random.h"
 #include "code/pure3d/primitive.h"
 #include "code/math/mathutils.h"
@@ -49,6 +50,17 @@ namespace engine
 			return 1;
 		}
 		return 0;
+	}
+}
+
+namespace engine
+{
+	// FUNCTION: ENGINE 0x102D9170
+	unsigned char GenericByteUnPackStateMessage::UnpackIndex(unsigned char count)
+	{
+		unsigned char index = value % count;
+		value = (value - index) / count;
+		return index;
 	}
 }
 
@@ -882,6 +894,57 @@ namespace proto
 			}
 			core::HeapScope scope(heap);
 			boneData = pure3d::AllocateBoneData(joints, &boneDataSize, 3);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102DC8C0
+	void LODRenderBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 1:
+			OnAttributeUpdated(message);
+			break;
+		case 2:
+		{
+			ResetLevels();
+			fadeScale = 1.0f;
+			fadeInPosition = 1.0f;
+			fadeInTarget = 1.0f;
+			fadeInScale = 1.0f;
+			int count = levels.Size();
+			for (int i = 0; i < count; i++)
+			{
+				if (levels[i].drawable.IsValid())
+				{
+					levels[i].drawable.Method106E02C0();
+				}
+			}
+			break;
+		}
+		case 8:
+			OnSegmentMessage(message);
+			break;
+		case 61:
+			OnMessage61(message);
+			break;
+		case 7:
+			OnMessage7(message);
+			break;
+		case 10:
+			OnPlaybackMessage(message);
+			break;
+		case 22:
+			if (message->id == 7 && available != 0)
+			{
+				int count = available->data.Size();
+				if ((unsigned int)(count - 1) <= 0xFE)
+				{
+					availableIndex = static_cast<engine::GenericByteUnPackStateMessage*>(message)->UnpackIndex((unsigned char)count);
+					ApplyAvailablePalette();
+				}
+			}
+			break;
 		}
 	}
 
