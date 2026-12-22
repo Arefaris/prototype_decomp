@@ -3,6 +3,15 @@
 #include "code/engine/fight/ragdollactions.h"
 #include "code/engine/physics/physicsmessages.h"
 #include "code/engine/physics/ragdollmessages.h"
+#include "code/core/refptr.h"
+#include "code/pure3d/pose.h"
+#include "code/pure3d/primitive.h"
+
+namespace proto
+{
+	// The name of the drawable attribute (another unit)
+	extern content::ObjectName gDrawableAttributeName;
+}
 
 namespace engine
 {
@@ -314,6 +323,28 @@ namespace engine
 	{
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new RagdollSetKeyframeUpdatedAction(this, handle);
+	}
+
+	// FUNCTION: ENGINE 0x1092F2B0
+	PowerRagdollByPoseAction::PowerRagdollByPoseAction(PowerRagdollByPoseTrack* newTrack, GameObjectHandle newTarget)
+		: fight::Action(0xE00), link(newTrack), target(newTarget), pose(0), controller(0)
+	{
+		Attribute<pure3d::Pose*>* attribute =
+			(Attribute<pure3d::Pose*>*)target.Get()->FindAttribute(proto::gDrawableAttributeName);
+		pure3d::Pose* source = *(attribute != 0 ? &attribute->value : 0);
+		core::RefAssign(pose, source->CreateInstance(3));
+		pure3d::RefCounted::Assign(controller, (pure3d::FrameController*)new pure3d::PoseAnimationController());
+	}
+
+	// FUNCTION: ENGINE 0x1092F510
+	PowerRagdollByAnimationAction::PowerRagdollByAnimationAction(PowerRagdollByAnimationTrack* newTrack, GameObjectHandle newTarget)
+		: fight::Action(0xE00), link(newTrack), target(newTarget), pose(0), controller(0)
+	{
+		Attribute<pure3d::Pose*>* attribute =
+			(Attribute<pure3d::Pose*>*)target.Get()->FindAttribute(proto::gDrawableAttributeName);
+		pure3d::Pose* source = *(attribute != 0 ? &attribute->value : 0);
+		core::RefAssign(pose, source->CreateInstance(3));
+		pure3d::RefCounted::Assign(controller, (pure3d::FrameController*)new pure3d::PoseAnimationController());
 	}
 
 	// FUNCTION: ENGINE 0x1092F800
