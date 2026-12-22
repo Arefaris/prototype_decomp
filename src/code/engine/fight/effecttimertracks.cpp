@@ -430,7 +430,7 @@ namespace engine
 	{
 		render::EffectManager* manager = render::GetEffectManager();
 		int op = compare;
-		if (!manager->HasTimer(timerName))
+		if (!(unsigned char)manager->HasTimer(timerName))
 		{
 			switch ((unsigned int)op)
 			{

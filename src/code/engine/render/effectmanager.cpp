@@ -11,6 +11,7 @@
 #include "code/engine/render/drawablearchetype.h"
 #include "code/core/heap.h"
 #include "code/core/refptr.h"
+#include "code/core/strings.h"
 #include "code/math/colour128.h"
 #include "code/math/mathutils.h"
 #include "code/math/noise.h"
@@ -696,6 +697,52 @@ namespace engine
 				delete[] oldSlots;
 				delete[] oldKeys;
 			}
+		}
+
+		// A record of the named timers (name and layout guessed)
+		struct EffectTimerRecord
+		{
+			unsigned char unknown0[0xC];
+			float time;  // +0xC
+		};
+
+		// A search position in the table of the named timers (the load inventory's open addressing table over names,
+		// at EffectManager +0xA0), built on the caller's stack
+		struct EffectTimerIterator
+		{
+			explicit EffectTimerIterator(void* newTable) :
+				table(newTable), key(*reinterpret_cast<const EffectName*>(core::GetStringHeapCounter1())), start(0),
+				index(0), step(0)
+			{
+			}
+
+			// 0x10601EC0: the record stored under the name, null when there is none (the load inventory's copy)
+			EffectTimerRecord* Find(const EffectName& name);
+
+			void* table;
+			int unknown4;
+			EffectName key;  // +8
+			int start;
+			int index;
+			int step;
+			int unknown1C;
+		};
+
+		// FUNCTION: ENGINE 0x1081D030
+		int EffectManager::HasTimer(const EffectName& name)
+		{
+			return EffectTimerIterator(unknownA0).Find(name) != 0;
+		}
+
+		// FUNCTION: ENGINE 0x1081D080
+		float EffectManager::GetTimer(const EffectName& name)
+		{
+			EffectTimerRecord* timer = EffectTimerIterator(unknownA0).Find(name);
+			if (timer == 0)
+			{
+				return 1e12f;
+			}
+			return timer->time;
 		}
 
 		// FUNCTION: ENGINE 0x1081D170
