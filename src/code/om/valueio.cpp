@@ -1105,6 +1105,16 @@ namespace om
 		number.SetLength(length);
 	}
 
+	// 0x105B8520: the digits of a number in a base of up to 36, filled to at least the given width with zeros (name
+	// guessed)
+	String FormatUnsigned64(unsigned __int64 value, unsigned int base, unsigned int width);
+
+	// FUNCTION: ENGINE 0x105B8600
+	void WriteText(TextValue* text, unsigned __int64 value)
+	{
+		new TextNode(text, FormatUnsigned64(value, 10, 0));
+	}
+
 	// FUNCTION: ENGINE 0x105B8440
 	void WriteText(TextValue* text, float value)
 	{

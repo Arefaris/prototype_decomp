@@ -62,6 +62,8 @@ namespace mgraph
 #endif
 	// FUNCTION: ENGINE 0x10AB52A0
 	template void mgraph::OutputPin<mgraph::Packet<float> >::Slot3(unsigned int, void*);
+	// FUNCTION: ENGINE 0x10AB4CF0
+	template mgraph::ContextConnectionBase* mgraph::InputPin<mgraph::Packet<mgraph::EnvelopeData> >::Slot4(mgraph::ConnectionOwner*, void*);
 	// FUNCTION: ENGINE 0x10AB4980
 	template char const* mgraph::ConcreteToConcreteGraphConnection<mgraph::Packet<mgraph::EnvelopeData> >::AllocationTag();
 	// FUNCTION: ENGINE 0x10AB4990

@@ -215,7 +215,8 @@ namespace mgraph
 	template<class P> __forceinline void PropertyNode<P>::PassPropertyValue(unsigned int channel, const om::DynamicPropertyBase* property,
 		int unknown, ValueInTemporary)
 	{
-		SetChannelValue(&static_cast<const om::DynamicProperty<Value>*>(property)->GetValue(), channel, unknown);
+		const om::DynamicProperty<Value>* typed = static_cast<const om::DynamicProperty<Value>*>(property);
+		SetChannelValue(&typed->GetValue(), channel, unknown);
 	}
 
 	template<class P> om::MetaTypeBase* PropertyNode<P>::GetValueMetaType()

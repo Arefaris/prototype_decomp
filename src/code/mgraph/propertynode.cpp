@@ -1383,3 +1383,27 @@ namespace om
 // FUNCTION: ENGINE 0x10B3BC80
 // FUNCTION: ENGINE 0x10B40640
 // FUNCTION: ENGINE 0x10B62D00
+
+namespace mgraph
+{
+	using namespace om;
+
+	// FUNCTION: ENGINE 0x10B38B00
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<bool,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B3F7A0
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::TriggerData,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B40450
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<Complex,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B3A120
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<float,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B3AD90
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned int,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B62EC0
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<mgraph::EnvelopeData,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B3EB10
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<Vector,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B3BA90
+	template void mgraph::PropertyNode<mgraph::Packet<DynamicArray<unsigned __int64,unsigned short>> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+	// FUNCTION: ENGINE 0x10B501F0
+	template void mgraph::PropertyNode<mgraph::Packet<mgraph::EnvelopeData> >::SetPropertyValue(unsigned int, DynamicPropertyBase const*, int);
+}

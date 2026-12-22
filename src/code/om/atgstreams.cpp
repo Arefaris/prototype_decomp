@@ -1,5 +1,6 @@
 // The streams that stand on another object (0x10B6A130 - 0x10B6A5F0).
 #include "code/om/atgstreams.h"
+#include "code/mgraph/pins.h"
 
 namespace om
 {
@@ -146,6 +147,74 @@ namespace om
 		return "";
 	}
 
+}
+
+namespace mgraph
+{
+	// What an abstract output pin keeps for every input pin it hands packets to (name guessed)
+	struct PinTarget
+	{
+		explicit PinTarget(AbstractInputPinBase* newPin) :
+			pin(newPin)
+		{
+		}
+		static void* operator new(size_t size)
+		{
+			return om::Allocate(om::Unknown10B69D20(), size, 4);
+		}
+		static void operator delete(void* object)
+		{
+			om::Release(object, sizeof(PinTarget), 4);
+		}
+
+		AbstractInputPinBase* pin;
+		NodeLink link;
+	};
+
+	static __forceinline void AppendTarget(NodeLink** list, PinTarget* entry)
+	{
+		NodeLink* link = entry != 0 ? &entry->link : 0;
+		if (list[0] == 0)
+		{
+			list[0] = link;
+			link->previous = 0;
+		}
+		else
+		{
+			list[1]->next = link;
+			link->previous = list[1];
+		}
+		list[1] = link;
+		link->next = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10B69D70
+	AbstractOutputPinBase::AbstractOutputPinBase(const om::ClassName* newName, void* newNode, int newIndex) :
+		OutputPinBase(newName, 1, newNode, newIndex)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10B69E50
+	void AbstractOutputPinBase::AddTarget(AbstractInputPinBase* target)
+	{
+		PinTarget* entry = new PinTarget(target);
+		AppendTarget(&targets.head, entry);
+	}
+
+	// FUNCTION: ENGINE 0x10B6A030
+	AbstractOutputPinBase::~AbstractOutputPinBase()
+	{
+		for (;;)
+		{
+			GraphConnectionBase* connection = firstConnection != 0 ? reinterpret_cast<GraphConnectionBase*>(reinterpret_cast<char*>(firstConnection) - 0x10) : 0;
+			if (connection == 0)
+			{
+				break;
+			}
+			delete connection;
+		}
+		ClearTargets();
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

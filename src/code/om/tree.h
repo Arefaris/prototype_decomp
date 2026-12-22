@@ -84,8 +84,8 @@ namespace om
 		// 0x10A9EB50 / 0x10A9F660 / 0x10AA51A0: the factory of the dynamic properties that is registered for a type_info, and
 		// enters a factory under its type_info and under its name (names guessed)
 		FactoryBase<DynamicPropertyBase>* FindDynamicPropertyFactory(const type_info& type);
-		void InsertDynamicPropertyFactoryByType(FactoryBase<DynamicPropertyBase>* factory);
-		void InsertDynamicPropertyFactoryByName(FactoryBase<DynamicPropertyBase>* factory);
+		bool InsertDynamicPropertyFactoryByType(FactoryBase<DynamicPropertyBase>* factory);
+		bool InsertDynamicPropertyFactoryByName(FactoryBase<DynamicPropertyBase>* factory);
 		// 0x105C0AB0 / 0x105C0170: enters a class description under its name, and under its type_info (names guessed)
 		bool InsertMetaClassByName(MetaClassBase* metaClass);
 		bool InsertMetaClassByType(MetaClassBase* metaClass);

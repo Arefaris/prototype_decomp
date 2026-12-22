@@ -1898,6 +1898,72 @@ namespace mgraph
 
 namespace mgraph
 {
+	// The entry gets a block of samples and joins the list of the entries that have one; the answer is the samples
+	template<class T> T* FrameEntry<T>::AllocateSamples(void* list, unsigned int allocator, unsigned int newId)
+	{
+		block = new (reinterpret_cast<om::Allocator*>(allocator)) PacketBlock<T>();
+		static_cast<om::DynamicArray<void*, unsigned short>*>(list)->PushBack(this);
+		id = newId;
+		return block->data;
+	}
+
+	// The two ways the comparison nodes compare (the LessThanOrEqual, LessThan, Equal and NotEqual nodes all answer
+	// whether the first value is less than the second)
+	struct SampleGreater
+	{
+		static bool Apply(float a, float b)
+		{
+			return a > b ? true : false;
+		}
+	};
+	struct SampleLess
+	{
+		static bool Apply(float a, float b)
+		{
+			return a < b ? true : false;
+		}
+	};
+	// Compare the samples of a frame (name guessed)
+	template<class C> void CompareSamples(FrameEntry<bool>* output, const FrameEntry<float>* a, const FrameEntry<float>* b)
+	{
+		for (unsigned int i = 0; i < 256; i++)
+		{
+			output->block->data[i] = C::Apply(a->block->data[i], b->block->data[i]);
+		}
+	}
+	template<class C> void CompareSamples(FrameEntry<bool>* output, const FrameEntry<float>* a, float b)
+	{
+		for (unsigned int i = 0; i < 256; i++)
+		{
+			output->block->data[i] = C::Apply(a->block->data[i], b);
+		}
+	}
+	template<class C> void CompareSamples(FrameEntry<bool>* output, float a, const FrameEntry<float>* b)
+	{
+		for (unsigned int i = 0; i < 256; i++)
+		{
+			output->block->data[i] = C::Apply(a, b->block->data[i]);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10B4A700
+	template bool* FrameEntry<bool>::AllocateSamples(void*, unsigned int, unsigned int);
+	// FUNCTION: ENGINE 0x10B4B290
+	template void CompareSamples<SampleGreater>(FrameEntry<bool>*, const FrameEntry<float>*, const FrameEntry<float>*);
+	// FUNCTION: ENGINE 0x10B4B380
+	template void CompareSamples<SampleGreater>(FrameEntry<bool>*, const FrameEntry<float>*, float);
+	// FUNCTION: ENGINE 0x10B4B440
+	template void CompareSamples<SampleGreater>(FrameEntry<bool>*, float, const FrameEntry<float>*);
+	// FUNCTION: ENGINE 0x10B4BC50
+	template void CompareSamples<SampleLess>(FrameEntry<bool>*, const FrameEntry<float>*, const FrameEntry<float>*);
+	// FUNCTION: ENGINE 0x10B4BD40
+	template void CompareSamples<SampleLess>(FrameEntry<bool>*, const FrameEntry<float>*, float);
+	// FUNCTION: ENGINE 0x10B4BDF0
+	template void CompareSamples<SampleLess>(FrameEntry<bool>*, float, const FrameEntry<float>*);
+}
+
+namespace mgraph
+{
 	template<class P> unsigned int Switch<P>::GetNumCases() const
 	{
 		return numCases;

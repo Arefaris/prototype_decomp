@@ -1,4 +1,6 @@
 // The graph of the mgraph library (0x10AC5CF0, 0x10AC7730 - 0x10AC78D0).
+#include "code/om/treeinsert.h"
+#include "code/om/treesearch.h"
 #include "code/mgraph/graph.h"
 #include "code/mgraph/connectiondata.h"
 #include "code/mgraph/events.h"
@@ -601,3 +603,34 @@ namespace om
 // FUNCTION: ENGINE 0x10AC8430
 // FUNCTION: ENGINE 0x10AC5CA0
 // FUNCTION: ENGINE 0x10AC77A0
+
+namespace
+{
+	// How the objects of this registry are found from their tree nodes and ordered
+	struct NodeByName
+	{
+		typedef mgraph::Node Object;
+		static om::TreeNode* NodeOf(Object* object)
+		{
+			return &object->treeNode;
+		}
+		static Object* ObjectOf(om::TreeNode* node)
+		{
+			return node != 0 ? reinterpret_cast<Object*>(reinterpret_cast<char*>(node) - 0x3C) : 0;
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+	};
+}
+
+// FUNCTION: ENGINE 0x10ACA6C0
+bool mgraph::NodeTree::Insert(mgraph::Node* node)
+{
+	OM_INSERT_INTO_TREE(NodeByName, node)
+}

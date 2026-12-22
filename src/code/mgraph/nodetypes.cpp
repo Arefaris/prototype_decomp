@@ -39,6 +39,11 @@ namespace mgraph
 	{
 		return entry != 0;
 	}
+	// FUNCTION: ENGINE 0x10B4B230
+	bool IsAbsent(const FrameEntry<float>* entry)
+	{
+		return entry == 0;
+	}
 
 	// FUNCTION: ENGINE 0x10B4CDB0
 	template<> Node* NodeType<mgraph::PropertyNode<mgraph::Packet<bool> > >::CreateNode(void* graph, const ClassName* nodeName)

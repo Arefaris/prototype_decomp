@@ -323,6 +323,9 @@ namespace om
 		// Slot 2: the type of what it makes
 		virtual const type_info* GetType() = 0;
 
+		// 0x105B9530: the key the factory is registered under (name guess)
+		const ClassName& GetKey() const;
+
 		ClassName key;  // 8
 		TreeNode nameNode;  // 0x10: in the registry's tree by key
 		TreeNode typeNode;  // 0x20: in the registry's tree by type
@@ -330,6 +333,11 @@ namespace om
 
 	template<class B> FactoryBase<B>::~FactoryBase()
 	{
+	}
+
+	template<class B> const ClassName& FactoryBase<B>::GetKey() const
+	{
+		return key;
 	}
 
 	template<class B, class D> class Factory : public FactoryBase<B>

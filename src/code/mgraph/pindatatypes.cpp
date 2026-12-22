@@ -1,4 +1,6 @@
 // The registry of the pin data types of the mgraph library (0x10AD2F00).
+#include "code/om/treeinsert.h"
+#include "code/om/treesearch.h"
 #include "code/mgraph/pins.h"
 
 namespace engine
@@ -63,4 +65,35 @@ namespace mgraph
 		return reinterpret_cast<om::MetaTypeBase*>(dataType);
 	}
 #endif
+}
+
+namespace
+{
+	// How the objects of this registry are found from their tree nodes and ordered
+	struct PinDataTypeByName
+	{
+		typedef mgraph::PinDataTypeBase Object;
+		static om::TreeNode* NodeOf(Object* object)
+		{
+			return &object->treeNode;
+		}
+		static Object* ObjectOf(om::TreeNode* node)
+		{
+			return node != 0 ? reinterpret_cast<Object*>(reinterpret_cast<char*>(node) - 0x10) : 0;
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+	};
+}
+
+// FUNCTION: ENGINE 0x10AD3010
+bool om::TreeHead::InsertPinDataTypeKey(void* object)
+{
+	OM_INSERT_INTO_TREE(PinDataTypeByName, static_cast<mgraph::PinDataTypeBase*>(object))
 }

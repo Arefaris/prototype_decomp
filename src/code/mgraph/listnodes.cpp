@@ -112,10 +112,20 @@ namespace mgraph
 	{
 		return new mgraph::ListCount<mgraph::TriggerData>(static_cast<Graph*>(graph), *nodeName);
 	}
+	// FUNCTION: ENGINE 0x10B41F50
+	template<> Node* NodeType<mgraph::ListEntry<mgraph::TriggerData> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::ListEntry<mgraph::TriggerData>(static_cast<Graph*>(graph), *nodeName);
+	}
 	// FUNCTION: ENGINE 0x10B42060
 	template<> Node* NodeType<mgraph::ListCount<Complex> >::CreateNode(void* graph, const ClassName* nodeName)
 	{
 		return new mgraph::ListCount<Complex>(static_cast<Graph*>(graph), *nodeName);
+	}
+	// FUNCTION: ENGINE 0x10B42090
+	template<> Node* NodeType<mgraph::ListEntry<Complex> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::ListEntry<Complex>(static_cast<Graph*>(graph), *nodeName);
 	}
 	// FUNCTION: ENGINE 0x10B44B00
 	template mgraph::ListEntry<bool>::ListEntry(mgraph::Graph*, Name<CaseSensitive64BitKey> const&);
@@ -144,6 +154,11 @@ namespace mgraph
 	{
 		return new mgraph::ListCount<mgraph::EnvelopeData>(static_cast<Graph*>(graph), *nodeName);
 	}
+	// FUNCTION: ENGINE 0x10B638C0
+	template<> Node* NodeType<mgraph::ListEntry<mgraph::EnvelopeData> >::CreateNode(void* graph, const ClassName* nodeName)
+	{
+		return new mgraph::ListEntry<mgraph::EnvelopeData>(static_cast<Graph*>(graph), *nodeName);
+	}
 	// FUNCTION: ENGINE 0x10B2ACC0
 	template void mgraph::ListCount<bool>::Slot16(mgraph::EvaluationFrame*);
 	// FUNCTION: ENGINE 0x10B2B1B0
@@ -160,6 +175,11 @@ namespace mgraph
 	template void mgraph::ListCount<Complex>::Slot16(mgraph::EvaluationFrame*);
 	// FUNCTION: ENGINE 0x10B2AF60
 	template void mgraph::ListCount<float>::Slot16(mgraph::EvaluationFrame*);
+	// FUNCTION: ENGINE 0x10B2D0C0
+	// The entries of complex lists put nothing out
+	template<> void mgraph::ListEntry<Complex>::Slot16(mgraph::EvaluationFrame* frame)
+	{
+	}
 	// FUNCTION: ENGINE 0x10B2CB30
 	template bool mgraph::PacketPresent<struct mgraph::FrameEntry<class om::DynamicArray<class mgraph::TriggerData,unsigned short> > >(mgraph::FrameEntry<DynamicArray<mgraph::TriggerData,unsigned short> > const*);
 	// FUNCTION: ENGINE 0x10B2CB70
@@ -196,3 +216,6 @@ namespace mgraph
 // FUNCTION: ENGINE 0x10B45360
 // FUNCTION: ENGINE 0x10AB0EC0
 // FUNCTION: ENGINE 0x10AB0EE0
+// FUNCTION: ENGINE 0x10B2CBD0
+// FUNCTION: ENGINE 0x10B2D0D0
+// FUNCTION: ENGINE 0x10B53DA0

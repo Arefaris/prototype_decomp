@@ -258,6 +258,26 @@ namespace choreo
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x1094AB60
+	float LocomotionStrafeDriver::GetSpeedAt(float position, float heading) const
+	{
+		float angle = WrapFrame(0.0f, 6.2831855f, heading);
+		float whole = floorf(position);
+		if (whole < 0.0f)
+		{
+			return 0.0f;
+		}
+		unsigned int row = (unsigned int)whole;
+		unsigned int last = mRows - 1;
+		if (row >= last)
+		{
+			return GetRowSpeed(last, angle) * (position - (float)last);
+		}
+		float speed = GetRowSpeed(row, angle);
+		float next = GetRowSpeed(row + 1, angle);
+		return speed + (next - speed) * (position - (float)row);
+	}
+
 	// FUNCTION: ENGINE 0x1094B020
 	float LocomotionStrafeDriver::GetRowSpeedAt(unsigned int row, float from, float to) const
 	{
