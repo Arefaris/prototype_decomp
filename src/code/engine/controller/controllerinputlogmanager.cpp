@@ -22,6 +22,7 @@ namespace engine
 			virtual void SetFlags(unsigned int id, unsigned int flags, bool set);
 			virtual void SetValue(unsigned int id, int value);
 			virtual void Release(unsigned int id, int slot);
+			virtual void Collect(container::SListBase* players);
 			virtual void CollectActive(container::SListBase* players, float time);
 			virtual void Slot2();
 
@@ -48,6 +49,19 @@ namespace engine
 		void ControllerInputLogManager::Release(unsigned int id, int slot)
 		{
 			inner->Release(id, slot);
+		}
+
+		// FUNCTION: ENGINE 0x10933900
+		void ControllerInputLogManager::Collect(container::SListBase* players)
+		{
+			inner->Collect(players);
+			if (recorded)
+			{
+				InputSystem* input = InputSystem::Get();
+				input->config.helperB->UnpackAll((PlayerInput*)players->head, (unsigned char*)unknown10,
+					input->config.helperB->bufferSize);
+				recorded = false;
+			}
 		}
 
 		// FUNCTION: ENGINE 0x109337F0

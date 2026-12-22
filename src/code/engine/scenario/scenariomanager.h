@@ -17,9 +17,8 @@ namespace engine
 	// RTTI engine::SetLuaEnvironmentMessage: a scenario message of id 10 that carries the reference to the global table
 	struct SetLuaEnvironmentMessage : ScenarioMessage
 	{
-		SetLuaEnvironmentMessage() : ScenarioMessage(10), reference(0)
-		{
-		}
+		// 0x108301E0
+		SetLuaEnvironmentMessage();
 		virtual ~SetLuaEnvironmentMessage()
 		{
 		}

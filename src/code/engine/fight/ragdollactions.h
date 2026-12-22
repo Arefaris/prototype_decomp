@@ -7,6 +7,12 @@
 #include "code/engine/fight/effecttrack.h"
 #include "code/engine/fight/ragdoll.h"
 
+namespace pure3d
+{
+	class FrameController;
+	class Pose;
+}
+
 namespace engine
 {
 	// RTTI: engine::RagdollStoreJointVelocitiesAction (9 vftable slots, size 0x20): the track has no members the action reads
@@ -126,31 +132,46 @@ namespace engine
 		core::Link<PowerRagdollByPuppetTrack> link;  // +0x1C
 		GameObjectHandle target;  // +0x28
 	};
-	// RTTI: engine::PowerRagdollByPoseAction (fight::Action; size 0x34; the engine's constructor is not reconstructed)
+	// RTTI: engine::PowerRagdollByPoseAction (fight::Action; size 0x34)
 	class PowerRagdollByPoseAction : public fight::Action
 	{
 	public:
 		// 0x1092F2B0
 		PowerRagdollByPoseAction(PowerRagdollByPoseTrack* newTrack, GameObjectHandle newTarget);
+		// 0x1092EA60
+		virtual ~PowerRagdollByPoseAction();
+		// vftable slot 5 (0x1092F3C0, not reconstructed)
+		virtual bool Slot5(int arg, float value);
 
 		// vftable slot 6 (0x1092E070) and slot 7 (0x1092E060)
 		virtual void Slot6();
 		virtual bool Slot7(int arg, float value);
 
-		unsigned char unknown1C[0x18];
+		core::Link<PowerRagdollByPoseTrack> link;  // +0x1C
+		GameObjectHandle target;  // +0x28
+		pure3d::Pose* pose;  // +0x2C: an instance of the object's pose
+		pure3d::FrameController* controller;  // +0x30
 	};
 
-	// RTTI: engine::PowerRagdollByAnimationAction (fight::Action; size 0x34; the engine's constructor is not reconstructed)
+	// RTTI: engine::PowerRagdollByAnimationAction (fight::Action; size 0x34)
 	class PowerRagdollByAnimationAction : public fight::Action
 	{
 	public:
 		// 0x1092F510
 		PowerRagdollByAnimationAction(PowerRagdollByAnimationTrack* newTrack, GameObjectHandle newTarget);
+		// 0x1092EAB0
+		virtual ~PowerRagdollByAnimationAction();
+		// vftable slot 5 (0x1092F620, not reconstructed) and slot 7 (0x1092E080)
+		virtual bool Slot5(int arg, float value);
+		virtual bool Slot7(int arg, float value);
 
 		// vftable slot 6 (0x1092E0F0)
 		virtual void Slot6();
 
-		unsigned char unknown1C[0x18];
+		core::Link<PowerRagdollByAnimationTrack> link;  // +0x1C
+		GameObjectHandle target;  // +0x28
+		pure3d::Pose* pose;  // +0x2C: an instance of the object's pose
+		pure3d::FrameController* controller;  // +0x30
 	};
 
 }

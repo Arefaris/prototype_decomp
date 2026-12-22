@@ -7,6 +7,14 @@ namespace engine
 {
 	namespace render
 	{
+		class SceneModifier;
+		// The display an event is given (RTTI name; one word, the rest is not known)
+		class Display
+		{
+		public:
+			void* unknown0;
+		};
+
 		class RenderObject;
 
 		// 0x10817B00 (renderglobals.cpp)
@@ -57,6 +65,10 @@ namespace engine
 		}
 
 		// The event classes the calls queue
+		// FUNCTION: ENGINE 0x10827170
+		template class RenderEvent1<Display>;
+		// FUNCTION: ENGINE 0x108271B0
+		template class RenderEvent1<SceneModifier*>;
 		// FUNCTION: ENGINE 0x108271D0
 		// FUNCTION: ENGINE 0x10827230
 		template class ObjRenderEvent7<Canvas, float, bool, float, bool, float, bool, bool>;

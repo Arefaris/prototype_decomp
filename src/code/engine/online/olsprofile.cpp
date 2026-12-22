@@ -1,6 +1,9 @@
 // engine::OLSProfile: see olsprofile.h. Unit 0x10888D20 - 0x10889D80 (no assert path; the file name is a guess).
 #include "code/engine/online/olsfriend.h"
 #include "code/engine/online/ols.h"
+#include "code/core/strings.h"
+#include "code/engine/database/gamedatabase.h"
+#include "code/engine/luascriptmanager.h"
 
 namespace engine
 {
@@ -69,6 +72,43 @@ namespace engine
 		return true;
 	}
 
+	// FUNCTION: ENGINE 0x10889260
+	void OLSProfileEntry::Clear()
+	{
+		if (values != 0)
+		{
+			delete[] values;
+			values = 0;
+			delete[] valueIds;
+			valueIds = 0;
+			valueCount = 0;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10889C40
+	OLSProfileEntry::~OLSProfileEntry()
+	{
+		Clear();
+	}
+
+	// FUNCTION: ENGINE 0x10889DE0
+	OLSProfile::~OLSProfile()
+	{
+		GameDatabase* database = gGameDatabase;
+		for (int i = 0; i < slotCount; i++)
+		{
+			if (slots[i].unknown0 == 1 && slots[i].unknown10 != 2)
+			{
+				database->ReleaseSubject(core::Name<core::CaseSensitiveKey>(
+					reinterpret_cast<const char*>(slots[i].unknownC), 0));
+			}
+		}
+		LuaScriptManager* scripts = GetScriptManager();
+		scripts->Unregister(this);
+		delete[] slots;
+		delete[] entries;
+	}
+
 	// FUNCTION: ENGINE 0x10889D50
 	void OLSProfile::Slot14(int a)
 	{
@@ -106,7 +146,7 @@ namespace engine
 	void OLSProfile::SetSlot(int index, const OLSProfileSlot* slot)
 	{
 		slots[index] = *slot;
-		((OLSKeyTable*)((char*)this + 0x124))->Set(index, slot->unknownC, slot->unknown8);
+		slotKeys.Set(index, slot->unknownC, slot->unknown8);
 		unknown20[0] = 1;
 	}
 #endif

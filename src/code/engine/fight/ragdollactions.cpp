@@ -3,6 +3,22 @@
 #include "code/engine/fight/ragdollactions.h"
 #include "code/engine/physics/physicsmessages.h"
 #include "code/engine/physics/ragdollmessages.h"
+#include "code/core/refptr.h"
+#include "code/pure3d/pose.h"
+#include "code/pure3d/primitive.h"
+#include "code/pure3d/framecontroller.h"
+
+namespace pure3d
+{
+	// Releases a reference held through the core interface (another unit)
+	void ReleaseCoreRef(core::IRefCount*& pointer);
+}
+
+namespace proto
+{
+	// The name of the drawable attribute (another unit)
+	extern content::ObjectName gDrawableAttributeName;
+}
 
 namespace engine
 {
@@ -314,6 +330,56 @@ namespace engine
 	{
 		GameObjectHandle handle = GetObjectHandle(owner);
 		return new RagdollSetKeyframeUpdatedAction(this, handle);
+	}
+
+	// FUNCTION: ENGINE 0x1092F2B0
+	PowerRagdollByPoseAction::PowerRagdollByPoseAction(PowerRagdollByPoseTrack* newTrack, GameObjectHandle newTarget)
+		: fight::Action(0xE00), link(newTrack), target(newTarget), pose(0), controller(0)
+	{
+		Attribute<pure3d::Pose*>* attribute =
+			(Attribute<pure3d::Pose*>*)target.Get()->FindAttribute(proto::gDrawableAttributeName);
+		pure3d::Pose* source = *(attribute != 0 ? &attribute->value : 0);
+		core::RefAssign(pose, source->CreateInstance(3));
+		pure3d::RefCounted::Assign(controller, (pure3d::FrameController*)new pure3d::PoseAnimationController());
+	}
+
+	// FUNCTION: ENGINE 0x1092F510
+	PowerRagdollByAnimationAction::PowerRagdollByAnimationAction(PowerRagdollByAnimationTrack* newTrack, GameObjectHandle newTarget)
+		: fight::Action(0xE00), link(newTrack), target(newTarget), pose(0), controller(0)
+	{
+		Attribute<pure3d::Pose*>* attribute =
+			(Attribute<pure3d::Pose*>*)target.Get()->FindAttribute(proto::gDrawableAttributeName);
+		pure3d::Pose* source = *(attribute != 0 ? &attribute->value : 0);
+		core::RefAssign(pose, source->CreateInstance(3));
+		pure3d::RefCounted::Assign(controller, (pure3d::FrameController*)new pure3d::PoseAnimationController());
+	}
+
+	// FUNCTION: ENGINE 0x1092EA60
+	PowerRagdollByPoseAction::~PowerRagdollByPoseAction()
+	{
+		pure3d::RefCounted::Release(controller);
+		pure3d::ReleaseCoreRef((core::IRefCount*&)pose);
+	}
+
+	// FUNCTION: ENGINE 0x1092EAB0
+	PowerRagdollByAnimationAction::~PowerRagdollByAnimationAction()
+	{
+		pure3d::RefCounted::Release(controller);
+		pure3d::ReleaseCoreRef((core::IRefCount*&)pose);
+	}
+
+	// FUNCTION: ENGINE 0x1092E080
+	// Advances the animation by the time, applies it to the pose and answers whether something is left to play
+	bool PowerRagdollByAnimationAction::Slot7(int arg, float value)
+	{
+		if (controller != 0 && pose != 0 && ((pure3d::AnimationFrameController*)controller)->GetAnimation() != 0)
+		{
+			controller->Advance(value * 1000.0f, true);
+			controller->Unknown5();
+			pose->Update();
+			return !controller->Unknown20();
+		}
+		return false;
 	}
 
 	// FUNCTION: ENGINE 0x1092F800

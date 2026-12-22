@@ -70,8 +70,29 @@ namespace engine
 		// 0x10936BD0 (0x68 bytes) and 0x10936890 (0x124 bytes): groups the reflection does not show
 		struct CarAttributesGroup3
 		{
+			// 0x10936BD0
 			CarAttributesGroup3();
-			unsigned char unknown0[0x68];
+			// 0x10936B40: keeps the values in range and works out the speeds in metres per second (name unknown)
+			void Unknown10936B40();
+
+			// Eight pairs of a factor and a second factor (not recovered)
+			struct Pair
+			{
+				float first;
+				float second;
+			};
+
+			Pair pairs[8];  // +0
+			float unknown40;  // +0x40: kept within 0 to 1, like the next
+			float unknown44;
+			float unknown48;
+			float unknown4C;
+			float unknown50;  // +0x50: a speed in kilometres per hour
+			float unknown54;  // +0x54: the same in metres per second
+			float unknown58;  // +0x58: a second speed, kept above the first
+			float unknown5C;
+			float unknown60;
+			float unknown64;
 		};
 		struct CarAttributesGroup4
 		{

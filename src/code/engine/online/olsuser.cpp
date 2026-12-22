@@ -99,6 +99,38 @@ namespace engine
 		}
 	}
 
+	// FUNCTION: ENGINE 0x108878B0
+	void OLSUserList::Start()
+	{
+		controller::InputSystem::Get()->AddCallback(this);
+		settingsChanged = false;
+		GameDatabase* database = gGameDatabase;
+		for (int i = 0; i < settingCount; i++)
+		{
+			if (settings[i].used == 1 && settings[i].scope != 2)
+			{
+				database->PushMode(settings[i].scope == 1);
+				switch (settings[i].type)
+				{
+				case 1:
+				case 5:
+					database->AddIntSubject(core::Name<core::CaseSensitiveKey>(settings[i].name, 0), 1, 0,
+						DBSubjectInfo(true, 1, -1));
+					break;
+				case 3:
+					database->AddFloatSubject(core::Name<core::CaseSensitiveKey>(settings[i].name, 0), 1, 0.0f,
+						DBSubjectInfo(true, 1, -1));
+					break;
+				case 4:
+					database->AddStringSubject(core::Name<core::CaseSensitiveKey>(settings[i].name, 0), 1, "", 0x20,
+						DBSubjectInfo(true, 1, -1));
+					break;
+				}
+				database->PopMode();
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10887C00
 	OLSUserList::~OLSUserList()
 	{

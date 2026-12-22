@@ -50,6 +50,22 @@ namespace engine
 	};
 
 	typedef container::ArrayDynamic<AdvertisementMapping, container::AllocatorNew> AdvertisementMappingArray;
+}
+
+namespace container
+{
+	// The removal moves the elements down with AssignRange
+	template<> struct ArrayEraseInline<engine::AdvertisementMapping>
+	{
+		enum
+		{
+			value = 0
+		};
+	};
+}
+
+namespace engine
+{
 
 	// The interface a behaviour that puts advertisements on a model implements (RTTI name; one vftable slot)
 	struct OnlineAdvertElementCallback
@@ -93,10 +109,8 @@ namespace engine
 
 namespace content
 {
-	// The insertion and the removal of the helpers are left to the engine (it keeps the default element in a function of
-	// its own, and expands the removal in the helper)
+	// The specialised members (the array of vectors' are left to the engine)
 	template<> void ArrayDynamicHelper<engine::AdvertisementMappingArray>::Insert(void* array, int index, int unused);
-	template<> void ArrayDynamicHelper<engine::AdvertisementMappingArray>::Erase(void* array, int index, int unused);
 	template<> void ArrayCDynamicHelper<container::ArrayCDynamic<math::Vector, 4> >::Insert(void* array, int index,
 		int unused);
 	template<> void ArrayCDynamicHelper<container::ArrayCDynamic<math::Vector, 4> >::Erase(void* array, int index,

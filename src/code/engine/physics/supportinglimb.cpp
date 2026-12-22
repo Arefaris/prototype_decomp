@@ -1108,6 +1108,18 @@ namespace container
 	}
 }
 
+namespace content
+{
+	// FUNCTION: ENGINE 0x107F5340
+	template<> void ArrayCDynamicHelper<container::ArrayCDynamic<engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry, 3> >::Insert(void* array, int index, int unused)
+	{
+		container::ArrayCDynamic<engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry, 3>* a =
+			(container::ArrayCDynamic<engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry, 3>*)array;
+		engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry* position = a->Begin() + index;
+		a->Insert(position, Default());
+	}
+}
+
 // the default element the reflection helper's Insert used; kept as the engine kept it
 template engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry& content::ArrayCDynamicHelper<
 	container::ArrayCDynamic<engine::SupportingLimbDefinition::SmoothingVelocityMap::Entry, 3> >::Default();

@@ -3,6 +3,8 @@
 #include <string.h>
 #include "code/engine/database/gamedatabase.h"
 #include "code/engine/online/ols.h"
+#include "code/core/strings.h"
+#include "code/core/time.h"
 
 // The engine's allocator with a heap kind (the kind is passed as 0x80 for the profile buffers)
 void* operator new[](unsigned int size, int heap);
@@ -81,8 +83,33 @@ namespace engine
 	}
 #endif
 
-	// 0x108A5B00: other unit's (the engine's own copy), writes the time stamp of the day into a 32 byte buffer
-	void __stdcall FormatTimeStamp(char* buffer);
+	struct OnlineManagerView
+	{
+		// 0x108BF410: name unknown
+		bool Unknown108BF410();
+	};
+	extern OnlineManagerView* gOnlineManager;
+
+	// FUNCTION: ENGINE 0x108A5B00
+	// Writes the time stamp of the day into a 32 byte buffer (both ways of the test write the same)
+	void __stdcall FormatTimeStamp(char* buffer)
+	{
+		memset(buffer, 0, 0x20);
+		if (gOnlineManager->Unknown108BF410())
+		{
+			core::Date date;
+			core::GetDate(&date);
+			core::SNPrintf(buffer, 0x20, "%i%02i%02i%02i%02i%02i", date.year, date.month, date.day, date.hour,
+				date.minute, date.second);
+		}
+		else
+		{
+			core::Date date;
+			core::GetDate(&date);
+			core::SNPrintf(buffer, 0x20, "%i%02i%02i%02i%02i%02i", date.year, date.month, date.day, date.hour,
+				date.minute, date.second);
+		}
+	}
 
 	// FUNCTION: ENGINE 0x108A5E70
 	bool GameDBStorage::SlotA(int a)

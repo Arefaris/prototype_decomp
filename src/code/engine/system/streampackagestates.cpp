@@ -113,6 +113,18 @@ namespace engine
 		{
 		}
 
+		// FUNCTION: ENGINE 0x108A6B50
+		void CancelLoading::Enter()
+		{
+			StreamPackageInstance::LoaderList& loaders = instance->loaders;
+			for (int i = loaders.Size(); i != 0; )
+			{
+				i--;
+				((content::LoadJob*)loaders[i])->Cancel();
+			}
+			unknownC = false;
+		}
+
 		// FUNCTION: ENGINE 0x108A6B80
 		int CancelLoading::Update()
 		{

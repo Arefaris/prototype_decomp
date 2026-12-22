@@ -790,6 +790,14 @@ namespace engine
 		core::CriticalSectionLeave(gMovieLock);
 	}
 
+	// FUNCTION: ENGINE 0x1082F010
+	// What the movie state asks for in place of PlayMovie when the movie only has its volume set again (the
+	// arguments are not read; name unknown)
+	void Unknown1082F010(const char* movie, bool first, bool second, int third)
+	{
+		UpdateMovieVolume();
+	}
+
 	// FUNCTION: ENGINE 0x1082F990
 	void PlayMovie(const char* path, bool unknown12, int id, int unused, bool unknown13, bool unknown11,
 		int unknown18, bool unknown19)

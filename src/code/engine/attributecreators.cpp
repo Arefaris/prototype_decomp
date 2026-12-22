@@ -6,6 +6,7 @@
 #include "code/core/heap.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/gameobject/genericscriptvalue.h"
+#include "code/math/matrix.h"
 #include <new>
 
 namespace pure3d
@@ -33,8 +34,64 @@ namespace engine
 	}
 }
 
+namespace engine
+{
+	// The constant attributes of the larger types start from a value of their own (both constructors out of line)
+	// FUNCTION: ENGINE 0x108DE470
+	template<> ConstAttribute<math::Matrix>::ConstAttribute() : value(math::Matrix::IDENTITY)
+	{
+	}
+
+	// The value the script value attributes start from (name guessed)
+	inline const GenericScriptValue& GetDefaultScriptValueAttribute()
+	{
+		static GenericScriptValue sDefault;
+		return sDefault;
+	}
+
+	// FUNCTION: ENGINE 0x108E0B30
+	template<> ConstAttribute<GenericScriptValue>::ConstAttribute() : value(GetDefaultScriptValueAttribute())
+	{
+	}
+
+	// The vector the vector attributes start from (name guessed)
+	inline const math::Vector& GetDefaultVectorAttribute()
+	{
+		static math::Vector sDefault;
+		return sDefault;
+	}
+
+	template<> inline ConstAttribute<math::Vector>::ConstAttribute() : value(GetDefaultVectorAttribute())
+	{
+	}
+}
+
 namespace content
 {
+	// FUNCTION: ENGINE 0x108E0950
+	template<> void* MetaInstanceCreatorImpl<engine::ConstAttribute<math::Matrix>, 1>::Create()
+	{
+		return new engine::ConstAttribute<math::Matrix>;
+	}
+
+	// FUNCTION: ENGINE 0x108E0C30
+	template<> void* MetaInstanceCreatorImpl<engine::ConstAttribute<engine::GenericScriptValue>, 1>::Create()
+	{
+		return new engine::ConstAttribute<engine::GenericScriptValue>;
+	}
+
+	// FUNCTION: ENGINE 0x108E0A80
+	template<> void* MetaInstanceCreatorImpl<engine::ConstAttribute<math::Vector>, 1>::Create()
+	{
+		return new engine::ConstAttribute<math::Vector>;
+	}
+
+	// FUNCTION: ENGINE 0x108E0A20
+	template<> void* MetaInstanceCreatorImpl<engine::Attribute<math::Vector>, 1>::Create()
+	{
+		return new engine::Attribute<math::Vector>(engine::GetDefaultVectorAttribute());
+	}
+
 	// FUNCTION: ENGINE 0x108E07F0
 	template<> void* MetaInstanceCreatorImpl<engine::Attribute<bool>, 1>::Create()
 	{
@@ -120,6 +177,10 @@ namespace content
 	template MetaInstanceCreatorImpl<engine::Attribute<float>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::ConstAttribute<float>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 	template MetaInstanceCreatorImpl<engine::ConstAttribute<pure3d::Pose*>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
+	template MetaInstanceCreatorImpl<engine::ConstAttribute<math::Matrix>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
+	template MetaInstanceCreatorImpl<engine::ConstAttribute<engine::GenericScriptValue>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
+	template MetaInstanceCreatorImpl<engine::ConstAttribute<math::Vector>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
+	template MetaInstanceCreatorImpl<engine::Attribute<math::Vector>, 1>::MetaInstanceCreatorImpl(const char*, unsigned short, ClassMetaType*);
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

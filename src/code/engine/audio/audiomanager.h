@@ -206,9 +206,9 @@ namespace engine
 		void Unknown108457D0(const core::Name<core::CaseSensitiveKey>& name, const core::Name<core::CaseSensitiveKey>& stopName,
 			bool flag);
 		void Unknown10845760(const core::Name<core::CaseSensitiveKey>& name, int mode, bool flag);
-		// 0x108459A0: plays the patch in the group (the two numbers are 0 for the scripts' calls; meaning unknown)
+		// 0x108459A0: plays the patch in the group (a mode and a flag, both 0 for the scripts' calls; meaning unknown)
 		void PlayPatch(const core::Name<core::CaseSensitiveKey>& patch, const core::Name<core::CaseSensitiveKey>& group,
-			int unknown1, int unknown2);
+			int unknown1, bool unknown2);
 		// Runs the audio subsystems for a frame, and the registered objects when time passes
 		void Update(UpdateContext context);
 		// 0x108452B0 / 0x10845310: puts an object at the end of the list of the objects that are told the time step / takes

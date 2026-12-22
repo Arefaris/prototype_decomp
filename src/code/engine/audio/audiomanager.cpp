@@ -1,4 +1,5 @@
 #include "code/engine/audio/audiomanager.h"
+#include "code/engine/audio/audiomessage.h"
 
 namespace engine
 {
@@ -39,6 +40,21 @@ namespace engine
 		}
 		AudioClock::Get()->Update();
 		gAudioEmitterSystem->Update(context);
+	}
+
+	// FUNCTION: ENGINE 0x108459A0
+	// Playing on the play group with a mode picks the sound of that mode
+	void AudioManager::PlayPatch(const core::Name<core::CaseSensitiveKey>& patch,
+		const core::Name<core::CaseSensitiveKey>& group, int unknown1, bool unknown2)
+	{
+		if (group == gAudioPlay && unknown1 != 0)
+		{
+			Get()->Unknown10845760(patch, unknown1, unknown2);
+		}
+		else
+		{
+			Get()->Unknown108457D0(patch, group, unknown2);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108452B0

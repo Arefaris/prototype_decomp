@@ -1,9 +1,80 @@
 #include "code/core/strings.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/scenariomessage.h"
+#include "code/engine/animation/behaviours/puppetbehaviour.h"
+#include "code/engine/physics/physicsmessages.h"
+#include "code/math/vector.h"
+#include <math.h>
+
+namespace fight
+{
+	// 0x1009E120: another unit's
+	bool CompareFloats(int op, const float* lhs, const float* rhs);
+
+	// FUNCTION: ENGINE 0x107F1BB0
+	// Compares one measure of a vector with a value: a component (0 - 2), the length over the ground plane (3), the
+	// length (4) or the size of a component (5 - 7)
+	bool CompareVectorMeasure(int op, const math::Vector* vector, int selector, float value)
+	{
+		float measure;
+		switch (selector)
+		{
+		case 0:
+		case 1:
+		case 2:
+			measure = (&vector->x)[selector];
+			break;
+		case 3:
+		{
+			math::Vector flat(vector->x, 0.0f, vector->z);
+			measure = sqrtf(flat.z * flat.z + flat.x * flat.x);
+		}
+			break;
+		case 4:
+			measure = sqrtf(vector->y * vector->y + vector->z * vector->z + vector->x * vector->x);
+			break;
+		case 5:
+		case 6:
+		case 7:
+			measure = fabsf((&vector->x)[selector - 5]);
+			break;
+		default:
+			return false;
+		}
+		return CompareFloats(op, &measure, &value);
+	}
+}
 
 namespace engine
 {
+	// FUNCTION: ENGINE 0x107F19D0
+	// The velocity of an object: of the motion it plays (0) or of its physics (1)
+	bool GetObjectVelocity(GameObject* object, int type, math::Vector* velocity)
+	{
+		switch (type)
+		{
+		case 0:
+		{
+			AnimationQueryLocomotionStateMessage message;
+			object->PostMessage(&message);
+			velocity->x = message.state.linearVelocity[0];
+			velocity->y = message.state.linearVelocity[1];
+			velocity->z = message.state.linearVelocity[2];
+			return true;
+		}
+		case 1:
+		{
+			PhysicsGetLinearVelocityMessage message;
+			object->PostMessage(&message);
+			velocity->x = message.velocity.x;
+			velocity->y = message.velocity.y;
+			velocity->z = message.velocity.z;
+			return true;
+		}
+		}
+		return false;
+	}
+
 	// FUNCTION: ENGINE 0x107F09E0
 	content::ClassInfo* EnterTriggerMessage::GetClassInfo()
 	{

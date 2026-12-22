@@ -1,8 +1,12 @@
 #include "code/engine/characterintentionbehaviour.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/gameobject/gameobjectmessages.h"
 
 namespace engine
 {
+	extern core::Name<core::CaseSensitiveKey> gPlayer;
+	extern core::Name<core::CaseSensitiveKey> gNpc;
+
 	// What the control message and the answered queries look like to this behaviour (member names guessed)
 	struct PlayerControlMessageView : public IntrusiveMessage
 	{
@@ -70,6 +74,21 @@ namespace engine
 	void CharacterIntentionBehaviour::SetPlayerSlot(int newSlot)
 	{
 		control.slot = newSlot;
+	}
+
+	// FUNCTION: ENGINE 0x1091C620
+	void CharacterIntentionBehaviour::Slot1()
+	{
+		int slot = GetPlayerSlot();
+		GameObjectHandle handle = GetHandle(owner);
+		if (slot >= 0)
+		{
+			handle.RouterRemove(*(const MessageListeners*)&gPlayer);
+		}
+		else
+		{
+			handle.RouterRemove(*(const MessageListeners*)&gNpc);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x1091C660

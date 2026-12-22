@@ -30,6 +30,14 @@ namespace engine
 		return behaviour;
 	}
 
+	// FUNCTION: ENGINE 0x108301E0
+	SetLuaEnvironmentMessage::SetLuaEnvironmentMessage() : ScenarioMessage(10), reference(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10830210
+	// The deleting destructor, emitted with the vftable
+
 	// FUNCTION: ENGINE 0x10830200
 	ScenarioMessage* SetLuaEnvironmentMessage::Clone(void* memory, int unused)
 	{
