@@ -27,6 +27,14 @@ namespace ravenphysics
 
 namespace proto
 {
+	class GetGrabbedObjectMessage;
+	struct GetGrabSlotsMessage;
+	struct GetMountableSlotNameMessage;
+	struct GetSlotNameForGrabbedObjectMessage;
+	struct ReleaseGrabbedObjectMessage;
+	struct SetGrabbedObjectMessage;
+	struct SwapGrabSlotsMessage;
+
 	// 0x10D977EC
 	extern const float gTen;
 
@@ -94,6 +102,23 @@ namespace proto
 		engine::HandleBase GetSlotHandle(const core::Name<core::CaseSensitiveKey>& name);
 		// 0x102C80D0: hands a message to every object the slots hold
 		void SendToHeld(engine::Message* message);
+		// The handlers of the grab messages (names from the message classes; the id of each is a guess)
+		// 0x102C71E0 / 0x102C7AD0 / 0x102C7ED0 / 0x102C6990 / 0x102C7270 / 0x102C7210 / 0x102C7F30
+		void GetGrabbedObject(GetGrabbedObjectMessage* message);
+		void SetGrabbedObject(SetGrabbedObjectMessage* message);
+		void ReleaseGrabbedObject(ReleaseGrabbedObjectMessage* message);
+		void GetGrabSlots(GetGrabSlotsMessage* message);
+		void GetMountableSlotName(GetMountableSlotNameMessage* message);
+		void GetSlotNameForGrabbedObject(GetSlotNameForGrabbedObjectMessage* message);
+		void SwapGrabSlots(SwapGrabSlotsMessage* message);
+		// 0x102C8070: lets the temporary objects go (name guess)
+		void ReleaseTemporary();
+		// 0x102C8140: hands a message to the held objects without an active LOD behaviour (name guess)
+		void SendToHeldWithoutLod(engine::Message* message);
+		// 0x102C7940: lets the object of a slot go (name guess)
+		void Release(int index, bool value);
+		// 0x102C78D0 (meaning unknown)
+		void Unknown102C78D0();
 		// vftable slot 1 (0x102C7110): nothing
 		virtual void Slot1()
 		{
