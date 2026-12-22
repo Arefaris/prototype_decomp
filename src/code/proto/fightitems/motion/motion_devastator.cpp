@@ -1521,6 +1521,30 @@ namespace proto
 				engine::AssignRefCountedDevastatorCopy(&record, owner);
 			}
 
+			// FUNCTION: ENGINE 0x100B2DC0
+			fight::Sequencer* TendrilDevastatorAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2DD0
+			void TendrilDevastatorAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100B2E20
+			fight::Sequencer* DevastatorTargetSpawnAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x100B2E30
+			void DevastatorTargetSpawnAction::Slot6()
+			{
+				sequencer.Reset();
+			}
+
 			// FUNCTION: ENGINE 0x100B3D50
 			TendrilDevastatorAction::~TendrilDevastatorAction()
 			{

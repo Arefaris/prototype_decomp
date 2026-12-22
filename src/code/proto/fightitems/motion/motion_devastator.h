@@ -550,6 +550,20 @@ namespace proto
 				fight::Sequencer sequencer;  // +0x30
 			};
 
+			// RTTI: proto::fightitems::motion::DevastatorTargetSpawnAction (9 vftable slots); only the accessors of its
+			// sequencer are recovered
+			class DevastatorTargetSpawnAction : public fight::Action
+			{
+			public:
+				virtual ~DevastatorTargetSpawnAction();
+				virtual fight::Sequencer* GetChild();  // 0x100B2E20
+				virtual bool Slot5(int arg, float value);  // 0x100B3E30, not reconstructed
+				virtual void Slot6();  // 0x100B2E30
+
+				unsigned char unknown1C[0x30 - 0x1C];
+				fight::Sequencer sequencer;  // +0x30
+			};
+
 			// ---- actions end
 		}
 	}
