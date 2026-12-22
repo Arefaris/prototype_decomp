@@ -558,8 +558,6 @@ namespace content
 		Read(vector, 3, 4, 1);
 	}
 
-	// FUNCTION: ENGINE 0x106DD8A0 @ unsigned int __cdecl ravenphysics::ReadWord(class content::ChunkReader *)
-
 	// FUNCTION: ENGINE 0x10127DB0 @ public: class ravenphysics::IntersectionPropertiesLoader * __thiscall content::LoadInventory::Find<class ravenphysics::IntersectionPropertiesLoader>(class core::Name<struct core::CaseSensitiveKey> const &)
 }
 
