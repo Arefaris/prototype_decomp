@@ -149,6 +149,14 @@ namespace engine
 
 namespace container
 {
+	// The engine's Reserve of the joints stores the begin pointer before the end pointer
+	template<> struct ArrayReserveBeginFirst<engine::SecondaryPhysicsProperties::JointData>
+	{
+		enum
+		{
+			value = 1
+		};
+	};
 	// The joints are too large for the compiler to inline the assignment of their elements
 	template<> struct ArrayEraseInline<engine::SecondaryPhysicsProperties::JointData>
 	{
