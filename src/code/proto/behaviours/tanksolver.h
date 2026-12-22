@@ -13,6 +13,7 @@
 #include "code/content/metatype.h"
 #include "code/content/vectormetatype.h"
 #include "code/core/name.h"
+#include "code/engine/render/async/drawable.h"
 #include "code/engine/gameobject/behaviour.h"
 #include "code/proto/arrayhelper.h"
 #include "code/math/vector.h"
@@ -422,11 +423,17 @@ namespace proto
 		Tread left;  // +8
 		Tread right;  // +0x18
 		unsigned char unknown28[0x50];
+
+		// 0x102F5650: given the drawable of the tank when it becomes active (name guessed)
+		void Unknown102F5650(engine::render::Drawable drawable);
 	};
 
 	class TankSolverBehaviour : public engine::Behaviour
 	{
 	public:
+		// vftable slot 3 (0x102F56C0): finds the drawable and listens for message 0x10
+		virtual void OnActiveChanged(bool active);
+
 		// One joint of a tread or of a sensor (0x50 bytes)
 		struct JointData
 		{

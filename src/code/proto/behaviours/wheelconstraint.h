@@ -6,6 +6,8 @@
 #ifndef PROTO_BEHAVIOURS_WHEELCONSTRAINT_H
 #define PROTO_BEHAVIOURS_WHEELCONSTRAINT_H
 
+#include "code/container/arraydynamic.h"
+#include "code/container/arraydynamicallocatornew.h"
 #include "code/content/loadinventory.h"
 #include "code/content/metatype.h"
 #include "code/content/vectormetatype.h"

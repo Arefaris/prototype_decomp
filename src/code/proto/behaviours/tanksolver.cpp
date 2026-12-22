@@ -1690,6 +1690,17 @@ namespace proto
 	{
 		return true;
 	}
+	// FUNCTION: ENGINE 0x102F56C0
+	void TankSolverBehaviour::OnActiveChanged(bool active)
+	{
+		Behaviour::OnActiveChanged(active);
+		if (active)
+		{
+			engine::render::Drawable drawable(owner);
+			treadEffects.Unknown102F5650(drawable);
+		}
+		Listen2(0x10, active);
+	}
 }
 
 // FUNCTION: ENGINE 0x10306160

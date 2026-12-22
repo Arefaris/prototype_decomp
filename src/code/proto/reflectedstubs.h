@@ -726,8 +726,12 @@ namespace proto
 		explicit ThreatBallBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// vftable slot 1 (0x10407590)
+		virtual void Slot1();
 	
-		unsigned char unknownTail[0x100 - sizeof(engine::TriggerBehaviour)];
+		unsigned char unknownC[0xB0 - sizeof(engine::TriggerBehaviour)];
+		engine::HandleBase unknownB0;  // +0xB0
+		unsigned char unknownTail[0x100 - 0xB4];
 	};
 
 	class TransformationBehaviour : public engine::Behaviour

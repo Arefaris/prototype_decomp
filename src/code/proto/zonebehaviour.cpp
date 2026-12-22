@@ -75,6 +75,21 @@ namespace proto
 		}
 	}
 
+	// FUNCTION: ENGINE 0x10572FA0
+	void ZoneBehaviour::OnActiveChanged(bool active)
+	{
+		Behaviour::OnActiveChanged(active);
+		if (initialised && active != unknown29)
+		{
+			unknown29 = active;
+			if (active)
+			{
+				ResetEffects();
+			}
+			UpdateEffects();
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10573190
 	content::MemberList* ZoneBehaviour::GetMembers()
 	{

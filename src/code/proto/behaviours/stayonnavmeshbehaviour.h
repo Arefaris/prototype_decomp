@@ -51,6 +51,10 @@ namespace proto
 		explicit SquadPerceptionBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// vftable slot 6 (0x103FA790)
+		virtual void OnMessage(engine::Message* message);
+		// 0x103FA600: empties the list at +0xC
+		void Unknown103FA600();
 
 		unsigned char unknownTail[0x1C - sizeof(engine::Behaviour)];
 	};
