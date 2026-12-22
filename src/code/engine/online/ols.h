@@ -152,8 +152,9 @@ namespace engine
 	class OLSUserTable
 	{
 	public:
-		unsigned char unknown0[0x18];
-		int count;
+		unsigned char unknown0[0x14];
+		int count;  // +0x14
+		int unknown18;
 		unsigned char* items;  // +0x1C
 		unsigned char unknown20[4];
 		int current;  // +0x24

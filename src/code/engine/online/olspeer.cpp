@@ -9,6 +9,21 @@ namespace engine
 	struct OnlineManagerView;
 	extern OnlineManagerView* gOnlineManager;
 
+	// FUNCTION: ENGINE 0x108E7F60
+	// Whether every entry's state is 0, 1 or 6 (name unknown)
+	bool OLSUserTable::Unknown108E7F60()
+	{
+		for (int i = 0; i < count; ++i)
+		{
+			int state = *reinterpret_cast<int*>(items + i * 0x40);
+			if (state != 0 && state != 1 && state != 6)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	// RTTI: engine::OLSPeerMessage (member names guessed): tells the online services about a request
 	struct OLSPeerMessage : public OLSMessage
 	{

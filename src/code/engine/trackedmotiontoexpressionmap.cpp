@@ -58,6 +58,12 @@ namespace engine
 #define ENGINE_NAME_OFFSET(type, member) \
 	content::MemberOffset((core::Name<core::CaseSensitiveKey>*)&((type*)0)->member, (int)&((type*)0)->member)
 
+	// FUNCTION: ENGINE 0x107F6990
+	TrackedMotionToExpressionMap::JointData::Offset::Offset() : handle(0xffff), flag(false), unknown48(0xffff)
+	{
+		transform.Identity();
+	}
+
 	// FUNCTION: ENGINE 0x10911880
 	content::ClassInfo* Map::PropertyMappingKeyValuePair::GetClassInfo()
 	{

@@ -3,12 +3,24 @@
 // records are reconstructed so far.
 #include "code/engine/fight/effecttrack.h"
 #include "code/engine/gameobject/gameobject.h"
+#include "code/core/refptr.h"
+#include "code/engine/reflectedclasses.h"
 #include "code/engine/reflectedclasses2.h"
+
+#define ENGINE_OFFSET(type, member) \
+	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
 namespace engine
 {
 	namespace animation
 	{
+		// FUNCTION: ENGINE 0x1083C070
+		AttachableBehaviour::~AttachableBehaviour()
+		{
+			Unknown1083BC90();
+			core::SafeRelease(physicsProperties);
+		}
+
 		// FUNCTION: ENGINE 0x1083C980
 		void AttachableBehaviour::Slot1()
 		{
@@ -41,7 +53,7 @@ namespace engine
 					static_cast<AttachmentMessage*>(message)->value = Unknown1083C3C0();
 					break;
 				case 8:
-					static_cast<AttachmentMessage*>(message)->value = unknown38;
+					static_cast<AttachmentMessage*>(message)->value = reinterpret_cast<int>(physicsProperties);
 					break;
 				}
 			}
@@ -66,6 +78,23 @@ namespace engine
 #endif
 	}
 
+	// FUNCTION: ENGINE 0x1083CB80
+	content::MemberList* animation::AttachableBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<Behaviour>();
+		static content::BaseClassCasterImpl<Behaviour, AttachableBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetReferenceMetaType<AttachableBehaviour, AttachmentPhysicsProperties>("pn"),
+				ENGINE_OFFSET(AttachableBehaviour, physicsProperties), "physicsProperties" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x1083BBA0
 	// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game
 #ifdef NONMATCHING
@@ -79,3 +108,10 @@ namespace engine
 	}
 #endif
 }
+
+// Kept copies (the meta type of the member, a template instance of this unit):
+// FUNCTION: ENGINE 0x1083CAD0
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x1083C000
+// FUNCTION: ENGINE 0x1083C7D0

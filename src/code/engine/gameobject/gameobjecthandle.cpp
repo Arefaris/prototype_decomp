@@ -1,3 +1,4 @@
+#include "code/engine/gameobject/gameobjectparams.h"
 #include "code/engine/gameobject/details/mastertable.h"
 #include "code/engine/gameobject/gameobjecthandle.h"
 #include "code/engine/gameobject/messagerouter.h"
@@ -25,6 +26,17 @@ namespace engine
 	void GameObjectHandle::DeferUpdate(bool force) const
 	{
 		engine::DeferUpdate(*this, force);
+	}
+
+	// FUNCTION: ENGINE 0x107FC6D0
+	bool GameObjectHandle::Unknown107FC6D0() const
+	{
+		return Get() != 0;
+	}
+
+	// FUNCTION: ENGINE 0x107FC710
+	GameObjectParams::GameObjectParams(int value) : fight::Params(value), unknown10(0), unknown14(0)
+	{
 	}
 
 	// FUNCTION: ENGINE 0x10885E10

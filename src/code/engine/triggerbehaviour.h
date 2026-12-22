@@ -70,6 +70,10 @@ namespace engine
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
+		explicit MovingTriggerBehaviour(GameObject* newOwner) : TriggerBehaviour(newOwner)
+		{
+		}
+
 		// vftable slot 4 (0x1083B200): follows the transform of the owner
 		virtual void Update(float dt, unsigned short mask);
 	};

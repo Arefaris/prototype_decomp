@@ -16,6 +16,7 @@
 #include "code/core/time.h"
 #include "code/engine/function.h"
 #include "code/lua/lua.h"
+#include "code/lua/lauxlib.h"
 #include <string.h>
 
 namespace engine
@@ -1369,7 +1370,7 @@ namespace engine
 	// library in a state
 	void LuaOpenVector(lua_State* L);
 	int LuaOpenUid(lua_State* L);
-	void LuaOpenGame(lua_State* L);
+	int LuaOpenGame(lua_State* L);
 	// 0x10098F50 (another unit): stores value in slot, taking a reference on it and releasing the old one
 	void AssignRefCounted(core::IRefCount** slot, core::IRefCount* value);
 	// 0x10B77640 / 0x10B78990 (other unit): write / read the table on top of a state with the given arguments
@@ -3449,3 +3450,18 @@ bool GetFloatField(lua_State* a0, char const* a1, float* a2)
 // Kept copies of inline, template and compiler-generated functions of this unit:
 // FUNCTION: ENGINE 0x107FE860
 // FUNCTION: ENGINE 0x107FEC10
+
+namespace engine
+{
+	// 0x10E78E68: the functions of the game's own library (another unit's data)
+	extern const luaL_Reg gGameLuaLibrary[];
+
+	// FUNCTION: ENGINE 0x108A6FA0
+	int LuaOpenGame(lua_State* L)
+	{
+		lua_pushvalue(L, LUA_GLOBALSINDEX);
+		luaI_openlib(L, 0, gGameLuaLibrary, 0);
+		lua_settop(L, -2);
+		return 0;
+	}
+}

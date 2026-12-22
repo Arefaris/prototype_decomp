@@ -26,12 +26,18 @@ namespace engine
 			void Unknown108D6170(StreamPackageInstance* instance);
 			void Unknown108D61E0(StreamPackageInstance* instance);
 
+			// The accessors the reflection reads the two drawables through
+			render::DrawableArchetype* GetSkybox() const;
+			render::DrawableArchetype* GetLowDetailWorld() const;
+			void SetSkybox(render::DrawableArchetype* value);
+			void SetLowDetailWorld(render::DrawableArchetype* value);
+
 			// vftable slot 3 (0x108D5FC0): makes the instances of the two drawables
 			virtual void Slot3(int unused);
 
-			render::DrawableArchetype* unknown8;
+			render::DrawableArchetype* lowDetailWorld;
 			render::Drawable unknownC;
-			render::DrawableArchetype* unknown10;
+			render::DrawableArchetype* skybox;
 			render::Drawable unknown14;
 			unsigned char unknown18[0x2C];
 		};

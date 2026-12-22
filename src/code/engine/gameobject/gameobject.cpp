@@ -4,6 +4,7 @@
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/message.h"
+#include "code/engine/attributemessage.h"
 #include "code/engine/system/enginememory.h"
 
 namespace core
@@ -455,6 +456,14 @@ namespace engine
 	// FUNCTION: ENGINE 0x107E0CB0
 	// FUNCTION: ENGINE 0x107E0CD0
 	// FUNCTION: ENGINE 0x107E0CF0
+	// FUNCTION: ENGINE 0x107E1CD0
+	template<class T> void AttributeWriter<T>::Notify()
+	{
+		AttributeUpdatedMessage message(name);
+		object->SendMessage(&message);
+	}
+	template void AttributeWriter<int>::Notify();
+
 	// FUNCTION: ENGINE 0x107E1250
 	// FUNCTION: ENGINE 0x107E1280
 	// FUNCTION: ENGINE 0x107E1410

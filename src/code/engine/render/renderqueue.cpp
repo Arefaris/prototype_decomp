@@ -28,6 +28,20 @@ namespace engine
 
 namespace engine
 {
+	// 0x108E1240: turns the drawing of the front end on or off
+	void SetFrontEndDrawEnabled(bool enabled);
+	// 0x11315999: the byte the front end's switch was last called with (name guessed)
+	extern unsigned char gFrontEndHidden;
+
+	// FUNCTION: ENGINE 0x1085FC10
+	// Hides the front end (name unknown)
+	void Unknown1085FC10(int value)
+	{
+		unsigned char hidden = (unsigned char)value;
+		gFrontEndHidden = hidden;
+		SetFrontEndDrawEnabled(hidden == 0);
+	}
+
 	namespace render
 	{
 		// FUNCTION: ENGINE 0x1085FDB0

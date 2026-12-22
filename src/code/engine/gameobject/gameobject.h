@@ -245,7 +245,7 @@ namespace engine
 		template<class T> AttributePtr<T> GetAttributePtr(const content::ObjectName& name);
 		// Sets the attribute of that name to value, making it when the object has none (out of line in other units:
 		// int 0x102DC220, float 0x105927C0, math::Vector 0x10592640)
-		template<class T> void SetAttribute(const content::ObjectName& name, const T& value, bool unknown);
+		template<class T> Attribute<T>* SetAttribute(const content::ObjectName& name, const T& value, bool unknown);
 		// The same, answering the attribute (out of line in other units: math::Matrix 0x1028CE40; name guessed)
 		template<class T> Attribute<T>* SetAttributeAndGet(const content::ObjectName& name, const T& value, bool unknown);
 		// The same without overwriting an existing attribute's value (out of line in the PropBehaviour's unit: 0x10841490)

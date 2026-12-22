@@ -62,8 +62,15 @@ namespace engine
 	{
 		unsigned char unknown0[0x14];
 		unsigned int* localAddress;  // +0x14
-		unsigned char unknown18[8];
+		unsigned int* hostAddress;  // +0x18
+		unsigned int unknown1C;
 		int unknown20;
+
+		// whether this machine runs the session
+		bool IsHost() const
+		{
+			return localAddress == hostAddress;
+		}
 	};
 	// 0x108C4260
 	NetSystem* GetNetSystem();

@@ -1,6 +1,14 @@
 // engine::driving::VehicleIntentionBehaviour: see the header.
 #include "code/engine/driving/vehicleintentionbehaviour.h"
 #include "code/engine/message.h"
+#include "code/engine/driving/carattributes.h"
+#include "code/math/mathutils.h"
+
+namespace choreo
+{
+	// -1.0f in the pooled constants (name guess)
+	extern const float gMinusOne;
+}
 
 namespace engine
 {
@@ -19,6 +27,40 @@ namespace engine
 {
 	namespace driving
 	{
+		// FUNCTION: ENGINE 0x10937870
+		CarIntention::CarIntention()
+		{
+			steering = 0.0f;
+			throttle = 0.0f;
+			brake = 0.0f;
+		}
+
+		// FUNCTION: ENGINE 0x10937890
+		void CarIntention::Reset()
+		{
+			steering = 0.0f;
+			throttle = 0.0f;
+			brake = 0.0f;
+		}
+
+		// FUNCTION: ENGINE 0x109378C0
+		void CarIntention::SetSteering(float value)
+		{
+			steering = math::Clamp(value, choreo::gMinusOne, gOne);
+		}
+
+		// FUNCTION: ENGINE 0x10937920
+		void CarIntention::SetThrottle(float value)
+		{
+			throttle = math::Clamp(value, choreo::gMinusOne, gOne);
+		}
+
+		// FUNCTION: ENGINE 0x10937980
+		void CarIntention::SetBrake(float value)
+		{
+			brake = math::Clamp(value, 0.0f, gOne);
+		}
+
 		// FUNCTION: ENGINE 0x109379C0
 		content::ClassInfo* VehicleIntentionBehaviour::GetClassInfo()
 		{

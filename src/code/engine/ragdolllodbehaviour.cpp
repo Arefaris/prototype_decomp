@@ -1,4 +1,5 @@
 #include "code/engine/ragdolllodbehaviour.h"
+#include "code/core/refptr.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/ravenphysics/collision/collisionobject.h"
@@ -9,6 +10,8 @@
 
 namespace engine
 {
+	// 0x10925700: destroys the physics object of the handle, putting it to sleep first (name guess)
+	void DestroyRagdollObject(ravenphysics::ObjectHandle handle);
 	// The collision objects of the handle are emptied (defined in render/decals.cpp)
 	void ResetObjectCollisions(ravenphysics::ObjectHandle handle);
 	// 0x1085C5A0 / 0x1085C620: enter a character into the list of the low-detail ragdolls and take it out (names guessed)
@@ -119,6 +122,15 @@ namespace engine
 			OnActiveChanged(false);
 		}
 		return true;
+	}
+
+	// FUNCTION: ENGINE 0x10927080
+	RagdollLODBehaviour::~RagdollLODBehaviour()
+	{
+		unknown1C = -1;
+		Unknown109263C0(false);
+		DestroyRagdollObject(*(ravenphysics::ObjectHandle*)&unknown18);
+		core::SafeRelease(lowLODRagdollFactory);
 	}
 
 	// FUNCTION: ENGINE 0x109270C0
@@ -266,3 +278,6 @@ namespace engine
 // FUNCTION: ENGINE 0x10925040
 // FUNCTION: ENGINE 0x109252A0
 // FUNCTION: ENGINE 0x109252C0
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x10927990

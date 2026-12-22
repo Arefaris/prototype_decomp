@@ -225,6 +225,8 @@ namespace content
 		// 0x10602DF0: empties the name table (under the inventory lock; meaning guessed)
 		void Clear();
 		void SetUnknown8(bool value);
+		// 0x10601BD0: puts object at +0x10 under the inventory lock, releasing the one there (name guessed)
+		void SetUnknown10(core::IRefCount* object);
 
 		bool unknown8;
 		bool unknown9;
@@ -409,6 +411,16 @@ public:
 namespace content
 {
 	template<class C, class T> ReferenceMetaType* GetReferenceMemberMetaType(T* (C::*getter)() const,
+		void (C::*setter)(T*), const char* code)
+	{
+		static ReferenceMemberGetSetter<C, T> sGetSetter(getter, setter);
+		static LoadInventory::DynamicCaster<T> sCaster;
+		static ReferenceMetaTypeGetSet sType(&sCaster, &sGetSetter, code);
+		return &sType;
+	}
+
+	// The same for a class that reflects several members of one type through accessors (Id tells them apart)
+	template<class C, class T, int Id> ReferenceMetaType* GetReferenceMemberMetaTypeAt(T* (C::*getter)() const,
 		void (C::*setter)(T*), const char* code)
 	{
 		static ReferenceMemberGetSetter<C, T> sGetSetter(getter, setter);

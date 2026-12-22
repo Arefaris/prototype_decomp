@@ -1,4 +1,5 @@
 #include "code/engine/nis/nis.h"
+#include "code/engine/controller/inputsystem.h"
 #include <new>
 
 namespace engine
@@ -379,6 +380,28 @@ namespace engine
 	// FUNCTION: ENGINE 0x10723B20
 	void Unknown10723B20()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x1088C370
+	// Whether any player presses one of the first four controls or control 28 (name unknown)
+	bool Unknown1088C370()
+	{
+		for (controller::PlayerInput* player = controller::InputSystem::Get()->GetFirstActive(); player != 0;
+			player = player->GetNext())
+		{
+			for (int control = 0; control <= 3; control++)
+			{
+				if (player->GetControlState(control, 1) == 1)
+				{
+					return true;
+				}
+			}
+			if (player->GetControlState(28, 1) == 1)
+			{
+				return true;
+			}
+		}
+		return false;
 	}
 }
 
