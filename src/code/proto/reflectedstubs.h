@@ -457,6 +457,15 @@ namespace proto
 		unsigned char unknownTail[0xAC - 0x79];
 	};
 
+	// One drawable of the billboard behaviour (reflected name; the members are not recovered)
+	struct AttachBillboardBehaviourData
+	{
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		unsigned char unknown0[0x40];
+	};
+
 	class AttachBillboardBehaviour : public engine::Behaviour
 	{
 	public:
@@ -464,7 +473,14 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x38 - sizeof(engine::Behaviour)];
+		unsigned char unknownC[0x10 - sizeof(engine::Behaviour)];
+		container::ArrayDynamic<AttachBillboardBehaviourData, container::AllocatorNew> drawables;  // +0x10
+		unsigned char unknown1C[0x20 - 0x10 - sizeof(container::ArrayDynamic<AttachBillboardBehaviourData,
+			container::AllocatorNew>)];
+		core::Name<core::CaseSensitiveKey> sourcePackage;  // +0x20
+		unsigned char unknown28[0x34 - 0x20 - sizeof(core::Name<core::CaseSensitiveKey>)];
+		bool disableOnDeform;  // +0x34
+		unsigned char unknownTail[0x38 - 0x35];
 	};
 
 	class LightDecalBehaviour : public engine::Behaviour
