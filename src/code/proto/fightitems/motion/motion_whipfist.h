@@ -624,6 +624,32 @@ namespace proto
 			fight::TrackFactory* CreateWhipFistMakeTautTrackFactory(const char* name);
 			void RegisterWhipFistMakeTautTrackFactory(fight::TrackRegistry* registry, const char* name);
 
+			// RTTI: proto::fightitems::motion::ITendrilNameParams: the names a tendril behaviour reads from its track (the
+			// method names are guesses)
+			struct ITendrilNameParams
+			{
+				virtual const fight::Name& GetDrawable(const fight::Track* track) = 0;
+				virtual const fight::Name& GetStartJoint(const fight::Track* track) = 0;
+				virtual const fight::Name& GetGrabSlotJoint(const fight::Track* track) = 0;
+			};
+
+			// RTTI: proto::fightitems::motion::TendrilNameParams<Track> (3 vftable slots)
+			template<class T> struct TendrilNameParams : public ITendrilNameParams
+			{
+				virtual const fight::Name& GetDrawable(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->drawable;
+				}
+				virtual const fight::Name& GetStartJoint(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->startJoint;
+				}
+				virtual const fight::Name& GetGrabSlotJoint(const fight::Track* track)
+				{
+					return static_cast<const T*>(track)->grabSlotJoint;
+				}
+			};
+
 			// ---- actions begin
 			// RTTI: proto::fightitems::motion::WhipFistRetractAction (9 vftable slots, 0x2C bytes)
 			class WhipFistRetractAction : public fight::Action
