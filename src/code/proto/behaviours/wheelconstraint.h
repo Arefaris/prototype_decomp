@@ -53,7 +53,7 @@ namespace proto
 		float rayOffset;  // +0x3C
 	};
 
-	// One wheel of the landing gear (0x70 bytes)
+	// One wheel of the landing gear (0x40 bytes)
 	class WheelConstraint
 	{
 	public:
@@ -66,7 +66,7 @@ namespace proto
 		core::Name<core::CaseSensitiveKey> wheelJointName;  // +0x18
 		unsigned char unknown20[8];
 		core::Name<core::CaseSensitiveKey> parentJointName;  // +0x28
-		unsigned char unknown30[0x40];
+		unsigned char unknown30[0x10];
 	};
 
 	// The wheels of the landing gear (reflected as "array")

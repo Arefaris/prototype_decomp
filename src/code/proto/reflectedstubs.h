@@ -207,6 +207,8 @@ namespace proto
 	// One light of the decal light behaviour (reflected name)
 	struct ProtoLightManagerDecalLight
 	{
+		// 0x102F0390
+		ProtoLightManagerDecalLight();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 

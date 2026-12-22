@@ -1,5 +1,17 @@
 #include "code/proto/reflectedstubs.h"
 
+// Left to the engine: what makes, copies or destroys the elements, whose reference and storage are not declared
+namespace container
+{
+	template<> void ArrayDynamic<proto::AttachBillboardBehaviourData, AllocatorNew>::Reserve(int count);
+}
+
+namespace content
+{
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::AttachBillboardBehaviourData, container::AllocatorNew> >::Insert(void* array, int index, int unused);
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::AttachBillboardBehaviourData, container::AllocatorNew> >::Erase(void* array, int index, int unused);
+}
+
 // The reflection of the behaviour that attaches billboards (unit 0x102EA000 - 0x102ED400; no assert path names it, the
 // file name is a guess)
 namespace proto

@@ -1,11 +1,40 @@
 #include "code/proto/reflectedstubs.h"
 #include "code/content/colourmetatype.h"
+#include "code/proto/arrayhelper.h"
+
+// The arrays of the lights and of their drawables erase through a range copy
+namespace container
+{
+	template<> struct ArrayEraseInline<proto::LightDecalInfo::DrawableInfo>
+	{
+		enum
+		{
+			value = 4
+		};
+	};
+	template<> struct ArrayEraseInline<proto::ProtoLightManagerDecalLight>
+	{
+		enum
+		{
+			value = 4
+		};
+	};
+}
+
+PROTO_ARRAY_HELPER(proto::ProtoLightManagerDecalLight)
 
 // The reflection of the decal lights (unit 0x102EF600 - 0x102F0E50; no assert path names it, the file name is a guess)
 namespace proto
 {
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
+
+	// FUNCTION: ENGINE 0x102F0390
+	ProtoLightManagerDecalLight::ProtoLightManagerDecalLight() :
+		transform(math::Matrix::IDENTITY), colour(1.0f, 1.0f, 1.0f, 1.0f), intensity(1.0f), umbra(1.0f), penumbra(0.25f),
+		innerDecay(15.0f), outerDecay(30.0f), ambientShade(0.0f)
+	{
+	}
 
 	// FUNCTION: ENGINE 0x102EF600
 	content::ClassInfo* ProtoLightManagerDecalLight::GetClassInfo()

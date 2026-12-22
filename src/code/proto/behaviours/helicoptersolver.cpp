@@ -3,6 +3,18 @@
 #include "code/proto/behaviours/wheelconstraint.h"
 #include "code/ravenphysics/physicsobjectfactory.h"
 
+// Left to the engine: what makes, copies or destroys the elements, whose reference and storage are not declared
+namespace container
+{
+	template<> void ArrayDynamic<proto::WheelConstraint, AllocatorNew>::Reserve(int count);
+}
+
+namespace content
+{
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::WheelConstraint, container::AllocatorNew> >::Insert(void* array, int index, int unused);
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::WheelConstraint, container::AllocatorNew> >::Erase(void* array, int index, int unused);
+}
+
 namespace proto
 {
 	// FUNCTION: ENGINE 0x10312760
