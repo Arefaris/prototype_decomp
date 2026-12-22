@@ -298,6 +298,41 @@ namespace om
 		return 0;
 	}
 
+	// FUNCTION: ENGINE 0x105C09F0
+	MetaClassBase* TreeHead::FindMetaClassByName(const ClassName* name)
+	{
+		TreeNode* found = root;
+		while (found != &nil)
+		{
+			MetaClassBase* other = ObjectOfNameNode<MetaClassBase>(found);
+			int difference = CompareNames(*name, other->GetName());
+			if (difference < 0)
+			{
+				found = found->left;
+			}
+			else if (difference > 0)
+			{
+				found = found->right;
+			}
+			else
+			{
+				TreeNode* before = Previous(found);
+				while (before != 0)
+				{
+					MetaClassBase* earlier = ObjectOfNameNode<MetaClassBase>(before);
+					if (CompareNames(*name, earlier->GetName()) != 0)
+					{
+						break;
+					}
+					found = before;
+					before = Previous(before);
+				}
+				return ObjectOfNameNode<MetaClassBase>(found);
+			}
+		}
+		return 0;
+	}
+
 	// FUNCTION: ENGINE 0x105C07E0
 	template MetaAttribBase* TreeHead::FindByClassName<MetaAttribBase>(const ClassName*);
 	// FUNCTION: ENGINE 0x105C0890

@@ -1,5 +1,7 @@
 // The enumeration reflection's base (0x105EB8C0 - 0x105EBCD0): the constructor, the lookups of an entry by value and
 // by name, and the destructor that deletes the entries.
+#include "code/om/treeinsert.h"
+#include "code/om/treesearch.h"
 #include "code/om/metaenum.h"
 
 namespace om
@@ -247,3 +249,34 @@ namespace om
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x105EBCD0
 // FUNCTION: ENGINE 0x105EB880
+
+namespace
+{
+	// How the objects of this registry are found from their tree nodes and ordered
+	struct EnumValueByName
+	{
+		typedef om::EnumValue Object;
+		static om::TreeNode* NodeOf(Object* object)
+		{
+			return &object->nameNode;
+		}
+		static Object* ObjectOf(om::TreeNode* node)
+		{
+			return node != 0 ? reinterpret_cast<Object*>(reinterpret_cast<char*>(node) - 0x10) : 0;
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+	};
+}
+
+// FUNCTION: ENGINE 0x105EBAC0
+bool om::TreeHead::InsertEnumValueByName(om::EnumValue* entry)
+{
+	OM_INSERT_INTO_TREE(EnumValueByName, entry)
+}

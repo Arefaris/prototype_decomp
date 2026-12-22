@@ -1,4 +1,6 @@
 // The base of the node types of the mgraph library (0x10AD1180, 0x10AD1840 - 0x10AD18A0).
+#include "code/om/treeinsert.h"
+#include "code/om/treesearch.h"
 #include "code/mgraph/nodes.h"
 
 namespace engine
@@ -107,3 +109,34 @@ namespace mgraph
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10AD18A0
+
+namespace
+{
+	// How the objects of this registry are found from their tree nodes and ordered
+	struct NodeTypeByName
+	{
+		typedef mgraph::NodeTypeBase Object;
+		static om::TreeNode* NodeOf(Object* object)
+		{
+			return &object->treeNode;
+		}
+		static Object* ObjectOf(om::TreeNode* node)
+		{
+			return node != 0 ? reinterpret_cast<Object*>(reinterpret_cast<char*>(node) - 0x1C) : 0;
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			return om::CompareNames(object->name, other->name);
+		}
+	};
+}
+
+// FUNCTION: ENGINE 0x10AD1290
+bool om::TreeHead::InsertNodeTypeKey(void* object)
+{
+	OM_INSERT_INTO_TREE(NodeTypeByName, static_cast<mgraph::NodeTypeBase*>(object))
+}

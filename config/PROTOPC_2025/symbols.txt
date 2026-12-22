@@ -119228,3 +119228,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?SetPropertyValue@?$PropertyNode@V?$Packet@V?$DynamicArray@VVector@om@@G@om@@@mgraph@@@mgraph@@UAEXIPBVDynamicPropertyBase@om@@H@Z = 0x10B3EB10 ; function size:0x4D | mgraph::PropertyNode<vector array>::SetPropertyValue
 ?SetPropertyValue@?$PropertyNode@V?$Packet@V?$DynamicArray@_KG@om@@@mgraph@@@mgraph@@UAEXIPBVDynamicPropertyBase@om@@H@Z = 0x10B3BA90 ; function size:0x4C | mgraph::PropertyNode<uint64 array>::SetPropertyValue
 ?SetPropertyValue@?$PropertyNode@V?$Packet@VEnvelopeData@mgraph@@@mgraph@@@mgraph@@UAEXIPBVDynamicPropertyBase@om@@H@Z = 0x10B501F0 ; function size:0x62 | mgraph::PropertyNode<envelope>::SetPropertyValue
+?CompareNameToMetaType@om@@YAHPBV?$Name@UCaseSensitive64BitKey@om@@@1@PAVMetaTypeBase@1@@Z = 0x105B6FB0 ; function size:0x3C | om::CompareNameToMetaType (name guess)
