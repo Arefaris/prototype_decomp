@@ -37,6 +37,9 @@ namespace proto
 		void SetRegistered(bool registered);
 		void DestroyDrawable();
 		void SetDrawableValue(float value);
+		// 0x1047ABC0 / 0x1047AE00 (meaning unknown)
+		void Unknown1047ABC0();
+		void Unknown1047AE00(int value);
 
 		NPCInstance instance;  // +0xC
 		NPCRender* npcRender;  // +0x30

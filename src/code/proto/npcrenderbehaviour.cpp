@@ -4,6 +4,22 @@
 
 namespace proto
 {
+	// The messages the behaviour answers (members at the offsets used; class names guessed)
+	struct NPCRegisterMessage : public engine::Message
+	{
+		bool registered;  // +0xC
+	};
+
+	struct NPCValueMessage : public engine::Message
+	{
+		float value;  // +0xC
+	};
+
+	struct NPCNumberMessage : public engine::Message
+	{
+		int number;  // +0xC
+	};
+
 #define PROTO_OFFSET(type, member) 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
 	// FUNCTION: ENGINE 0x1047A8D0
@@ -77,6 +93,48 @@ namespace proto
 		{
 			instance.Create(true);
 			instance.SetTransform(owner->transform->value);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1047AF00
+	void NPCRenderBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x3d:
+			switch ((unsigned short)message->id)
+			{
+			case 0xd:
+				DestroyDrawable();
+				break;
+			case 0xc:
+				SetRegistered(static_cast<NPCRegisterMessage*>(message)->registered);
+				break;
+			}
+			break;
+		case 0x3a:
+			switch ((unsigned short)message->id)
+			{
+			case 0x13:
+				instance.SetUnknown10(static_cast<NPCNumberMessage*>(message)->number);
+				Unknown1047ABC0();
+				break;
+			case 0x12:
+				Unknown1047AE00(static_cast<NPCNumberMessage*>(message)->number);
+				break;
+			}
+			break;
+		case 7:
+			switch ((unsigned short)message->id)
+			{
+			case 7:
+				SetDrawableValue(static_cast<NPCValueMessage*>(message)->value);
+				break;
+			case 6:
+				instance.drawable.SetUnknownBC(static_cast<NPCValueMessage*>(message)->value);
+				break;
+			}
+			break;
 		}
 	}
 

@@ -37,7 +37,7 @@ namespace proto
 		// 0x10479360 / 0x10479370 / 0x10479380
 		void SetObject(engine::GameObject* newObject);
 		void SetLod(int newLod);
-		void SetUnknown10(char newValue);
+		void SetUnknown10(int newValue);
 		// 0x10479400: the shader palette of the render type
 		ShaderPalette* GetShaderPalette() const;
 		// 0x10479420: the animation the instance shows
