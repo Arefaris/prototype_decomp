@@ -292,6 +292,9 @@ namespace proto
 				// 0x100B22E0
 				virtual ~DetectAction();
 
+				// 0x100B25C0 (not reconstructed; name guess): handles the object the detection found
+				void Unknown100B25C0(engine::GameObject* object);
+
 				// vftable slot 7 (0x100B2730)
 				virtual bool Slot7(int arg, float value);
 				virtual bool Slot9();

@@ -1,5 +1,7 @@
 // Fight items of the proplogic group: OnCollisionTrack, WaitOnCollisionTrack (unit 0x1025EFA0 - 0x1025FC60; no assert path, the file name is a guess).
 #include "code/proto/fightitems/proplogic/proplogic_oncollision.h"
+#include "code/engine/physics/physicsmanager.h"
+#include "code/engine/fight/fightsystem.h"
 
 namespace proto
 {
@@ -8,6 +10,30 @@ namespace proto
 		namespace proplogic
 		{
 			fight::Property** gOnCollisionTrackProperties;  // 0x11255D38
+
+			// FUNCTION: ENGINE 0x1025E2C0
+			bool WaitOnCollisionAction::Slot5(int arg, float value)
+			{
+				engine::AddPostStepCallback((ravenphysics::PhysicsContextCallBack*)&callback);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x1025E2E0
+			bool WaitOnCollisionAction::Slot7(int arg, float value)
+			{
+				return !collided;
+			}
+
+			// FUNCTION: ENGINE 0x1025E2F0
+			void WaitOnCollisionAction::Slot6()
+			{
+				engine::RemovePostStepCallback((ravenphysics::PhysicsContextCallBack*)&callback);
+			}
+
+			// FUNCTION: ENGINE 0x1025E4D0
+			WaitOnCollisionAction::~WaitOnCollisionAction()
+			{
+			}
 
 			// FUNCTION: ENGINE 0x1025EFA0
 			bool OnCollisionTrack::SetTimeBegin(float newValue)
@@ -243,6 +269,14 @@ namespace proto
 			template class fight::PropertyBitfieldConstList<WaitOnCollisionTrack>;
 			template class fight::TrackFactoryTemplate<WaitOnCollisionTrack>;
 			template class fight::TrackFactoryCasterTemplate<WaitOnCollisionTrack>;
+				// FUNCTION: ENGINE 0x1025EB50
+				void WaitOnCollisionAction::WaitOnCollisionCallback::OnCollision(int first, int second, int third)
+				{
+					int heap = core::SetCurrentHeap(fight::GetHeapId(2));
+					owner->OnCollision(first, second, third);
+					core::SetCurrentHeap(heap);
+				}
+
 				// FUNCTION: ENGINE 0x1025EB00
 				fight::Action* WaitOnCollisionTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 				{

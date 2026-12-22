@@ -387,7 +387,7 @@ namespace ai
 	void RegisterHasFixedDestinationConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHasFixedAreaDestinationConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHasPatrolPathConditionFactory(fight::TrackRegistry* registry, const char* name);
-	void RegisterRequestSuspicionFactories(fight::TrackRegistry* registry);
+	bool RegisterRequestSuspicionFactories(fight::TrackRegistry* registry);
 	void RegisterInAlertModeConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterDriverStateConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterTargetFreeHeightRadiusConditionFactory(fight::TrackRegistry* registry, const char* name);
@@ -580,7 +580,7 @@ namespace alert
 	void RegisterDisablePoliceTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterReportBackToIdleTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterReportEnterBeginCombatTrackFactory(fight::TrackRegistry* registry, const char* name);
-	void RegisterAlertVariableFactories(fight::TrackRegistry* registry);
+	bool RegisterAlertVariableFactories(fight::TrackRegistry* registry);
 	void RegisterDisguiseReactionConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHoldOnAlertEventsTrackFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterCallStrikeTeamTrackFactory(fight::TrackRegistry* registry, const char* name);

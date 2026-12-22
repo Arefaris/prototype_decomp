@@ -1,6 +1,8 @@
 // Fight items of the motion group: WallRunTrack, WallOrientTrack, WallRunEnterTrack (unit 0x101CE030 - 0x101D0240; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_wallrun.h"
 #include <math.h>
+#include "code/engine/gameobject/gameobjectmessages.h"
+#include "code/engine/nis/nis.h"
 
 namespace proto
 {
@@ -704,6 +706,30 @@ namespace proto
 				engine::AssignRefCountedCopy2(&surfaceEvent, newEvent);
 			}
 
+			// FUNCTION: ENGINE 0x10130410
+			void WallRunAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					engine::SupportingLimbGetActiveMessage limbMessage;
+					object->SendMessage(&limbMessage);
+					if (limbMessage.limb != 0)
+					{
+						*reinterpret_cast<engine::NISTransform*>(reinterpret_cast<char*>(limbMessage.limb) + 0x28) = reinterpret_cast<const engine::NISTransform&>(math::Matrix::IDENTITY);
+					}
+					if (driver != 0)
+					{
+						choreo::Puppet* puppet = engine::GetPuppet(object);
+						if (puppet != 0)
+						{
+							puppet->RemoveDriver(driver, false);
+						}
+						engine::ReleaseDriverCopy3(driver);
+					}
+				}
+			}
+
 			// FUNCTION: ENGINE 0x101303C0
 			WallRunAction::~WallRunAction()
 			{
@@ -847,6 +873,13 @@ namespace proto
 				return true;
 			}
 #endif
+
+			// FUNCTION: ENGINE 0x10133670
+			fight::Action* WallRunEnterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = AsActionOwner(owner)->handle;
+				return new WallRunEnterAction(listener, effect, this, handle, AsSurfaceEventOwner(owner));
+			}
 
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<WallRunTrack>;

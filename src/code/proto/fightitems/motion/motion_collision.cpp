@@ -261,6 +261,15 @@ namespace proto
 				}
 			}
 
+			// FUNCTION: ENGINE 0x100A59A0
+			void CollisionAction::Slot16(int a, int b)
+			{
+				if (b == 0)
+				{
+					Unknown100A41A0(a, jointIndex, &offset);
+				}
+			}
+
 			// FUNCTION: ENGINE 0x100A5B90
 			bool CollisionAction::Slot9()
 			{

@@ -840,6 +840,47 @@ namespace proto
 			{
 				return friendlyFire;
 			}
+
+			// FUNCTION: ENGINE 0x1011FBB0
+			fight::Sequencer* HitReactionThrowAction::GetChild()
+			{
+				return &sequencer;
+			}
+
+			// FUNCTION: ENGINE 0x1011FBE0
+			void HitReactionThrowAction::Slot6()
+			{
+				sequencer.Reset();
+				core::SafeReleaseRefCopy3(&hit);
+			}
+
+			// FUNCTION: ENGINE 0x1011FD70
+			HitReactionThrowAction::~HitReactionThrowAction()
+			{
+				core::SafeReleaseRefCopy3(&hit);
+				sequencer.End();
+			}
+
+			// FUNCTION: ENGINE 0x10120820
+			HitReactionThrowAction::HitReactionThrowAction(HitReactionThrowTrack* newTrack, core::IRefCount* newOwner, core::IRefCount* newEffect) : fight::Action(0x760), link(newTrack), hit(0), effect(newEffect)
+			{
+				TrackOwner* event = (TrackOwner*)AsHitEventOwner(newOwner);
+				engine::AssignRefCountedCopy3(&hit, event);
+				if (hit != 0)
+				{
+					target = event->handle;
+				}
+				else
+				{
+					target = AsActionOwner(newOwner)->handle;
+				}
+			}
+
+			// FUNCTION: ENGINE 0x101211D0
+			fight::Action* HitReactionThrowTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new HitReactionThrowAction(this, owner, effect);
+			}
 		}
 	}
 }

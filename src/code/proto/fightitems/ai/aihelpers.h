@@ -46,6 +46,8 @@ namespace proto
 
 		// 0x10383FF0: gives the object a token for a time (name guess)
 		bool Unknown10383FF0(engine::GameObjectHandle handle, float time);
+		// 0x10381DB0: (name unknown)
+		void Unknown10381DB0();
 		// 0x10381E10 / 0x10381E20: counts a commander in or out of combat (name guess)
 		void Unknown10381E10();
 		void Unknown10381E20();

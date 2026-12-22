@@ -704,6 +704,16 @@ namespace proto
 			};
 
 
+			// RTTI: proto::fightitems::motion::SupportingLimbTestAction (9 vftable slots, 0x44 bytes)
+			class SupportingLimbTestAction : public fight::Action
+			{
+			public:
+				// 0x1011C5E0 (not reconstructed)
+				SupportingLimbTestAction(SupportingLimbTestTrack* newTrack, fight::Track* listener, core::IRefCount* effect, engine::GameObjectHandle newTarget, core::IRefCount* event);
+
+				unsigned char unknown1C[0x44 - 0x1C];
+			};
+
 			// ---- actions end
 		}
 	}

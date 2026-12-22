@@ -91,6 +91,8 @@ namespace proto
 				core::Link<EffectChameleonicSkinTrack> link;  // +0x20
 
 			public:
+				// 0x100BAA50 (not reconstructed; name guess)
+				void Unknown100BAA50();
 				int Unknown100BA990();
 				int Unknown100BA9A0();
 			};

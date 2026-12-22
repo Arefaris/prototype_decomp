@@ -1766,6 +1766,20 @@ namespace proto
 				return new WhipFistRetractAction(this, engine::GameObjectHandle(AsActionOwner(owner)->handle));
 			}
 
+			// FUNCTION: ENGINE 0x1013BC20
+			fight::Action* TendrilTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				TrackOwner* trackOwner = AsActionOwner(owner);
+				return new TendrilAction(this, trackOwner, effect, listener);
+			}
+
+			// FUNCTION: ENGINE 0x1013BCD0
+			fight::Action* TendrilFromParentTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				TrackOwner* trackOwner = AsActionOwner(owner);
+				return new TendrilFromParentAction(this, trackOwner, effect, listener);
+			}
+
 			// FUNCTION: ENGINE 0x1013B790
 			WhipFistFreezeSegmentsAction::WhipFistFreezeSegmentsAction(WhipFistFreezeSegmentsTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x600), link(newTrack), target(newTarget)
 			{

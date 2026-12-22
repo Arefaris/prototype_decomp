@@ -469,6 +469,22 @@ namespace proto
 				registry->AddFactory(fight::FindConditionFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x101EBE90
+			bool RegisterRequestSuspicionFactories(fight::TrackRegistry* registry)
+			{
+				RegisterRequestSuspicionConditionFactory(registry, "requestSuspicion");
+				RegisterRequestPointingConditionFactory(registry, "requestPointing");
+				RegisterRequestLostHimConditionFactory(registry, "requestLostHim");
+				RegisterRequestCheckBodyConditionFactory(registry, "requestCheckBody");
+				RegisterRequestRadioHQConditionFactory(registry, "requestRadioHQ");
+				RegisterRequestCallStrikeTeamConditionFactory(registry, "requestCallStrikeTeam");
+				RegisterRequestStopPursuitConditionFactory(registry, "requestStopPursuit");
+				RegisterRequestRecognizePatsyConditionFactory(registry, "requestRecognizePatsy");
+				RegisterRequestDenyPatsyConditionFactory(registry, "requestDenyPatsy");
+				RegisterRequestPlayerDiversionConditionFactory(registry, "requestPlayerDiversion");
+				return true;
+			}
+
 			fight::Property** gRequestDenyPatsyConditionProperties;  // 0x11255958
 
 			// FUNCTION: ENGINE 0x1022AF60

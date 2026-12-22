@@ -1,6 +1,24 @@
 // Fight items of the motion group: GroundSpikeParentConditionGroupCondition, GroundSpikeTestStateCondition, GroundSpikeClusterDescendTrack, GroundSpikeConfigureAutoOffshootsTrack, GroundSpikeSpawnClusterTrack, GroundSpikeAnimateClusterRadiiTrack, GroundSpikeSpawnOffshootTrack (unit 0x101753C0 - 0x10177EA0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_groundspike.h"
+#include "code/math/random.h"
 #include "code/proto/fightitems/motion/motionmessages3.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/gameobject/gameobjectparams.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace proto
+{
+	// RTTI: proto::GroundSpikeGetParentMessage: the spike answers its parent object
+	class GroundSpikeGetParentMessage : public GroundSpikeMessage
+	{
+	public:
+		GroundSpikeGetParentMessage() : GroundSpikeMessage(0xb)
+		{
+		}
+
+		engine::GameObjectHandle parent;  // +0xC
+	};
+}
 
 namespace proto
 {
@@ -9,6 +27,28 @@ namespace proto
 		namespace motion
 		{
 			fight::Property** gGroundSpikeParentConditionGroupConditionProperties;  // 0x1125469C
+
+			// FUNCTION: ENGINE 0x100CF6D0
+			bool GroundSpikeParentConditionGroupCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GroundSpikeGetParentMessage message;
+				object->SendMessage(&message);
+				if (message.parent.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObjectParams* params = new engine::GameObjectParams(0x10001);
+				params->handle = message.parent;
+				params->AddRef();
+				bool result = conditions.Evaluate(a, 0, (int)params, d);
+				params->Release();
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x101753C0
 			fight::ConditionList* GroundSpikeParentConditionGroupCondition::SetConditions()
@@ -957,6 +997,37 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new GroundSpikeSpawnOffshootAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100D09A0
+			bool GroundSpikeSpawnOffshootAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0 || target.Get() == 0)
+				{
+					return false;
+				}
+				int high = link.Get()->numMax;
+				int low = link.Get()->numMin;
+				unknown3C = math::gRandom->Range(low, high);
+				float end = link.Get()->timeEnd;
+				float duration = end - link.Get()->GetTimeBegin();
+				int count = unknown3C;
+				unknown2C = count > 1 ? duration / (count - 1) : 1.0f;
+				unknown30 = value;
+				Unknown100CFC80();
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x100D0A80
+			bool GroundSpikeSpawnOffshootAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+				{
+					return false;
+				}
+				unknown30 += value;
+				Unknown100CFC80();
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x100D0620

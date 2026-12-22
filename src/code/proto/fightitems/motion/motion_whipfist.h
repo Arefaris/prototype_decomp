@@ -5,6 +5,7 @@
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/behaviours/tendrilbehaviour.h"
 
 namespace proto
 {
@@ -75,6 +76,17 @@ namespace proto
 			extern fight::Property** gWhipFistResetTargetTrackProperties;
 			fight::TrackFactory* CreateWhipFistResetTargetTrackFactory(const char* name);
 			void RegisterWhipFistResetTargetTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			class TendrilTrack;
+
+			// RTTI: proto::fightitems::motion::TendrilAction (0x178 bytes; the members are not reconstructed)
+			class TendrilAction : public AbstractTendrilAction
+			{
+			public:
+				TendrilAction(TendrilTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
+
+				unsigned char unknown164[0x178 - 0x164];
+			};
 
 			// RTTI: proto::fightitems::motion::TendrilTrack (16 vftable slots, 0xB0 bytes)
 			class TendrilTrack : public fight::Track
@@ -304,6 +316,17 @@ namespace proto
 			extern fight::Property** gWhipFistSegmentFixToJointTrackProperties;
 			fight::TrackFactory* CreateWhipFistSegmentFixToJointTrackFactory(const char* name);
 			void RegisterWhipFistSegmentFixToJointTrackFactory(fight::TrackRegistry* registry, const char* name);
+
+			class TendrilFromParentTrack;
+
+			// RTTI: proto::fightitems::motion::TendrilFromParentAction (0x178 bytes; the members are not reconstructed)
+			class TendrilFromParentAction : public AbstractTendrilAction
+			{
+			public:
+				TendrilFromParentAction(TendrilFromParentTrack* newTrack, TrackOwner* newOwner, core::IRefCount* newEffect, fight::Track* listener);
+
+				unsigned char unknown164[0x178 - 0x164];
+			};
 
 			// RTTI: proto::fightitems::motion::TendrilFromParentTrack (16 vftable slots, 0xA8 bytes)
 			class TendrilFromParentTrack : public fight::Track

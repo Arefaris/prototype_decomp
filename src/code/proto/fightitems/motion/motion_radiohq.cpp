@@ -1,5 +1,13 @@
 // Fight items of the motion group: RadioHQTrack, ScenarioEventRadioAttemptTrack (unit 0x101A0B00 - 0x101A1160; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_radiohq.h"
+#include "code/proto/scenariomessages.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
+
+namespace engine
+{
+	// 0x11253BB8: the listeners of the scenario messages ("scenario")
+	extern MessageListeners gScenario33;
+}
 
 namespace proto
 {
@@ -8,6 +16,16 @@ namespace proto
 		namespace motion
 		{
 			fight::Property** gRadioHQTrackProperties;  // 0x1125495C
+
+			// FUNCTION: ENGINE 0x10105A80
+			bool ScenarioEventRadioAttemptAction::Slot5(int arg, float value)
+			{
+				engine::GameObjectHandle handle = target;
+				RadioAttemptScenarioMsg message;
+				message.handles[0] = handle;
+				engine::SendMessage(&message, &engine::gScenario33);
+				return false;
+			}
 
 			// FUNCTION: ENGINE 0x101A0B00
 			bool RadioHQTrack::SetTimeBegin(float newValue)

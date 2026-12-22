@@ -1,5 +1,6 @@
 // Fight items of the motion group: EffectChameleonicSkinTrack (unit 0x1015C310 - 0x1015CB40; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_effectchameleonicskin.h"
+#include "code/engine/render/async/drawable.h"
 
 namespace proto
 {
@@ -166,6 +167,34 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100BABA0
+			bool EffectChameleonicSkinAction::Slot7(int arg, float value)
+			{
+				EffectChameleonicSkinTrack* track = link.object;
+				if (track == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (track->actionOnBegin != 2)
+				{
+					engine::render::Drawable drawable(object);
+					if (!drawable.IsValid())
+					{
+						return false;
+					}
+					if (link.object->actionOnBegin == 0)
+					{
+						Unknown100BAA50();
+					}
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100BA910
 			EffectChameleonicSkinAction::~EffectChameleonicSkinAction()
 			{
@@ -182,6 +211,23 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new EffectChameleonicSkinAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100BAC30
+			void EffectChameleonicSkinAction::Slot6()
+			{
+				if (link.Get() != 0)
+				{
+					engine::GameObject* object = target.Get();
+					if (object != 0 && link.Get()->actionOnEnd != 2)
+					{
+						engine::render::Drawable drawable(object);
+						if (drawable.IsValid() && link.Get()->actionOnEnd == 0)
+						{
+							Unknown100BAA50();
+						}
+					}
+				}
 			}
 
 			// FUNCTION: ENGINE 0x100BA7B0

@@ -15,6 +15,12 @@ namespace engine
 
 namespace proto
 {
+	// 0x10216430 (not reconstructed): the defense of the object (name guess)
+	float GetTargetDefense(engine::GameObject* object);
+}
+
+namespace proto
+{
 	namespace fightitems
 	{
 		namespace ai
@@ -146,7 +152,52 @@ namespace proto
 				registry->AddFactory(fight::FindConditionFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x102156F0
+			void RegisterTargetingFactories(fight::TrackRegistry* registry)
+			{
+				RegisterTargetingConditionFactory(registry, "targeting");
+				RegisterTargetConditionGroupConditionFactory(registry, "targetConditionGroup");
+				RegisterAutoTargetingConditionFactory(registry, "autoTargeting");
+				RegisterAutoTargetConditionGroupConditionFactory(registry, "autoTargetConditionGroup");
+				RegisterTargetHostileConditionFactory(registry, "targetHostile");
+				RegisterTargetAlertStateConditionFactory(registry, "targetAlertState");
+				RegisterTargetAlertSubStateConditionFactory(registry, "targetAlertSubState");
+				RegisterTargetCanSeeConditionFactory(registry, "targetCanSee");
+				RegisterTargetDefenseConditionFactory(registry, "targetDefense");
+				RegisterTargetIsPlayerConditionFactory(registry, "targetIsPlayer");
+				RegisterChangedTargetSinceConditionFactory(registry, "changedTargetSince");
+				RegisterTargetIsTankConditionFactory(registry, "targetIsTank");
+				RegisterTargetIsHelicopterConditionFactory(registry, "targetIsHelicopter");
+				RegisterTargetableConditionFactory(registry, "targetable");
+				RegisterTargetClassConditionFactory(registry, "targetClass");
+			}
+
 			fight::Property** gTargetDefenseConditionProperties;  // 0x11255BD4
+
+			// FUNCTION: ENGINE 0x102165B0
+			bool TargetDefenseCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetTargetMessage message;
+				object->SendMessage(&message);
+				bool result = false;
+				if (defense == 0)
+				{
+					engine::GameObject* target = message.target.Get();
+					if (target != 0)
+					{
+						float current = GetTargetDefense(target);
+						float wanted = value;
+						int op = compare;
+						result = fight::CompareFloats(op, &current, &wanted);
+					}
+				}
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x1024F890
 			bool TargetDefenseCondition::SetDefense(int newValue)

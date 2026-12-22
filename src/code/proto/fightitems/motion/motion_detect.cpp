@@ -633,6 +633,25 @@ namespace proto
 				return new DetectAction(listener, this, effect, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100B2730
+			bool DetectAction::Slot7(int arg, float value)
+			{
+				hits.Reset();
+				bool result = CollisionAction::Slot7(arg, value);
+				if (result)
+				{
+					// Room for the handle the call writes (it is not constructed first)
+					int storage;
+					Slot26(reinterpret_cast<engine::HandleBase*>(&storage));
+					engine::GameObject* object = reinterpret_cast<engine::GameObjectHandle&>(storage).Get();
+					if (object != 0)
+					{
+						Unknown100B25C0(object);
+					}
+				}
+				return result;
+			}
+
 			// FUNCTION: ENGINE 0x100B2310
 			bool DetectAction::Slot9()
 			{

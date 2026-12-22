@@ -1,6 +1,42 @@
 // Fight items of the motion group: ShootCheckAmmoCountCondition, ShootCheckCooldownTimeCondition, ShootCurrentWeaponConfigurationCondition, ShootCheckOverheatingCondition, ShootSwitchWeaponConfigurationTrack, ShootSetUserProfileTrack, ShootCalculateHitPositionTrack, ShootSetAmmoProfileTrack, ReloadTrack, ShootTrack, ShootAutoTargetTrack, SetFireRateTimerTrack, ShootSelectWeaponConfigurationTrack, ShootTakeAmmoFromParentTrack (unit 0x101ACEE0 - 0x101B22B0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_shoot.h"
 #include "code/math/worldbounds.h"
+#include "code/engine/message.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace proto
+{
+	// RTTI: proto::ShootingMessage: the base of the weapon messages (message type 0x22)
+	struct ShootingMessage : public engine::IntrusiveMessage
+	{
+		explicit ShootingMessage(short newId) : engine::IntrusiveMessage(0x22, newId)
+		{
+		}
+	};
+
+	// RTTI: proto::GetOverheatInfoMessage: the weapon answers whether it is overheating (the other members are guesses)
+	struct GetOverheatInfoMessage : public ShootingMessage
+	{
+		GetOverheatInfoMessage() : ShootingMessage(0x1D), overheating(false), unknown10(0.0f), unknown14(0.0f), unknown18(0.0f), unknown1C(0.0f), unknown20(0.0f), unknown24(0.0f)
+		{
+		}
+
+		bool overheating;  // +0xC
+		float unknown10;
+		float unknown14;
+		float unknown18;
+		float unknown1C;
+		float unknown20;
+		float unknown24;
+	};
+
+	// 0x101114F0 / 0x10110D00 / 0x101115C0 (not reconstructed; name guesses): the object whose weapon is checked (the
+	// owner of the handle or the one it is attached to), the grab slot the weapon entry names and the weapon held there
+	engine::GameObject* GetWeaponOwner(engine::GameObjectHandle handle, bool useParent);
+	core::Name<core::CaseSensitiveKey> GetWeaponSlotName(engine::GameObject* owner, const core::Name<core::CaseSensitiveKey>& grabSlot, const core::Name<core::CaseSensitiveKey>& weaponEntry);
+	engine::GameObject* GetWeaponInSlot(engine::GameObject* owner, const core::Name<core::CaseSensitiveKey>& slot);
+}
 
 namespace proto
 {
@@ -268,6 +304,25 @@ namespace proto
 			}
 
 			fight::Property** gShootCheckOverheatingConditionProperties;  // 0x11254A94
+
+			// FUNCTION: ENGINE 0x101118D0
+			bool ShootCheckOverheatingCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool useParent = testOnParent;
+				engine::GameObject* owner = GetWeaponOwner(engine::GetObjectHandle(AsOwner(c)), useParent);
+				if (owner != 0)
+				{
+					core::Name<core::CaseSensitiveKey> slot = GetWeaponSlotName(owner, grabSlot, weaponEntry);
+					engine::GameObject* weapon = GetWeaponInSlot(owner, slot);
+					if (weapon != 0)
+					{
+						GetOverheatInfoMessage message;
+						weapon->SendMessage(&message);
+						return message.overheating == match;
+					}
+				}
+				return false;
+			}
 
 			// FUNCTION: ENGINE 0x101ACF60
 			bool ShootCheckOverheatingCondition::SetTestOnParent(bool newValue)

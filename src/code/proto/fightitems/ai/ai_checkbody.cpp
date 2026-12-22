@@ -1,5 +1,6 @@
 // Fight items of the ai group: CheckBodyTrack (unit 0x1021C920 - 0x1021CD90; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_checkbody.h"
+#include "code/proto/fightitems/ai/aihelpers.h"
 #include "code/proto/heightmap.h"
 
 namespace proto
@@ -115,6 +116,16 @@ namespace proto
 			// FUNCTION: ENGINE 0x101DFAA0
 			CheckBodyAction::~CheckBodyAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x101DFAD0
+			void CheckBodyAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					Unknown103B82F0(object);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x101E0030

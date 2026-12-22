@@ -1,5 +1,22 @@
 // Fight items of the vehicle group: StateCondition, SpeedCondition, WaitingForObjectCondition (unit 0x1027A6F0 - 0x1027B0F0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/vehicle/vehicle_state.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/messages/ambientmessages.h"
+#include "code/engine/fight/fightcommon.h"
+
+namespace proto
+{
+	// RTTI: proto::GetCollsionInfoMessage: the car answers the object it collides with
+	struct GetCollsionInfoMessage : public AmbientMessage
+	{
+		GetCollsionInfoMessage() : AmbientMessage(8)
+		{
+		}
+
+		engine::GameObjectHandle other;  // +0xC
+	};
+}
 
 namespace proto
 {
@@ -135,6 +152,22 @@ namespace proto
 			}
 
 			fight::Property** gWaitingForObjectConditionProperties;  // 0x11256198
+
+			// FUNCTION: ENGINE 0x10277260
+			bool WaitingForObjectCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(motion::AsOwner(c)).Get();
+				if (object != 0)
+				{
+					GetCollsionInfoMessage message;
+					object->SendMessage(&message);
+					bool wanted = waiting;
+					bool found = message.other.Get() != 0;
+					result = wanted == found;
+				}
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x1027A730
 			bool WaitingForObjectCondition::SetWaiting(bool newValue)

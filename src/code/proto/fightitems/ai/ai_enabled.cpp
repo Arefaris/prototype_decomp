@@ -226,6 +226,14 @@ namespace proto
 				return goal == message.goal;
 			}
 
+			// FUNCTION: ENGINE 0x101FCDA0
+			void RegisterEnabledFactories(fight::TrackRegistry* registry)
+			{
+				RegisterEnabledConditionFactory(registry, "autonomous");
+				RegisterTaskConditionFactory(registry, "task");
+				RegisterGoalConditionFactory(registry, "goal");
+			}
+
 			// ---- actions end
 			template class fight::PropertyBool<EnabledCondition>;
 			template class fight::ConditionFactoryTemplate<EnabledCondition>;

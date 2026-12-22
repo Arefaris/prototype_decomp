@@ -69,6 +69,8 @@ namespace proto
 			extern fight::Property** gTargetClassConditionProperties;
 			fight::ConditionFactory* CreateTargetClassConditionFactory(const char* name);
 			void RegisterTargetClassConditionFactory(fight::TrackRegistry* registry, const char* name);
+			// 0x102156F0: registers the factories of the unit
+			void RegisterTargetingFactories(fight::TrackRegistry* registry);
 
 			// RTTI: proto::fightitems::ai::TargetDefenseCondition (10 vftable slots, 0x18 bytes)
 			class TargetDefenseCondition : public fight::Condition

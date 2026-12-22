@@ -131,6 +131,8 @@ namespace proto
 				virtual int Slot14();
 				virtual float Slot15(int unused);
 				virtual void Slot16(int a, int b);
+				// 0x100A41A0 (not reconstructed; name guess)
+				void Unknown100A41A0(int a, int joint, math::Vector* jointOffset);
 				virtual int GetJointIndex();
 				virtual math::Vector* GetOffset(math::Vector* offset);
 				virtual bool GetUseMotion();

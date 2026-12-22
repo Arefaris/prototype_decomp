@@ -1,5 +1,17 @@
 // Fight items of the motion group: EffectConsumeTrack (unit 0x1015CB40 - 0x1015D620; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_effectconsume.h"
+#include "code/engine/render/async/private/drawableimpl.h"
+#include "code/engine/render/async/renderevent.h"
+
+namespace proto
+{
+	// RTTI: proto::StopConsumeEffect, the modifier that ends the consume effect of a drawable (its Apply, 0x102E8C40, is not reconstructed)
+	class StopConsumeEffect : public engine::render::DrawableModifier
+	{
+	public:
+		virtual void Apply(engine::render::DrawableImpl* drawable);
+	};
+}
 
 namespace proto
 {
@@ -212,8 +224,17 @@ namespace proto
 			// ---- actions begin
 			// FUNCTION: ENGINE 0x100BB030
 			// EQUIVALENT: scheduling; the engine stores the vftable before it takes the link's address, ours after it (94.6 %)
-			EffectConsumeAction::EffectConsumeAction(EffectConsumeTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), target(newTarget), unknown20(-1), link(newTrack)
+			EffectConsumeAction::EffectConsumeAction(EffectConsumeTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), target(newTarget), unknown20(), link(newTrack)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100BB0E0
+			void EffectConsumeAction::Slot6()
+			{
+				if (unknown20.IsValid() && link.Get()->revealMode != 3)
+				{
+					unknown20.ApplyModifier(new (engine::render::AllocRenderEvent(sizeof(StopConsumeEffect))) StopConsumeEffect);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x100BAF40

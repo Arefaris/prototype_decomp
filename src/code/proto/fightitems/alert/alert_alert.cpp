@@ -922,6 +922,28 @@ namespace proto
 				registry->AddFactory(fight::FindConditionFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x102696D0
+			bool RegisterAlertVariableFactories(fight::TrackRegistry* registry)
+			{
+				RegisterAlertVariableConditionFactory(registry, "alertVariable");
+				RegisterFriendlyFireVariableConditionFactory(registry, "friendlyFireVariable");
+				RegisterAlertVariableIncreasedSinceConditionFactory(registry, "alertVariableIncreasedSince");
+				RegisterSeenConditionFactory(registry, "seen");
+				RegisterGraceSwitchDisguisesConditionFactory(registry, "graceSwitchDisguises");
+				RegisterPursuitTimeConditionFactory(registry, "pursuitTime");
+				RegisterPursuitGuysConditionFactory(registry, "pursuitGuys");
+				RegisterBeginCombatGuysConditionFactory(registry, "beginCombatGuys");
+				RegisterAlertCircleDistanceConditionFactory(registry, "alertCircleDistance");
+				RegisterInsideAlertCircleConditionFactory(registry, "insideAlertCircle");
+				RegisterShouldCallStrikeTeamConditionFactory(registry, "shouldCallStrikeTeam");
+				RegisterAllyWithMilitaryConditionFactory(registry, "allyWithMilitary");
+				RegisterHostileWithMilitaryConditionFactory(registry, "hostileWithMilitary");
+				RegisterRadioedConditionFactory(registry, "radioed");
+				RegisterInsideAlertedAreaConditionFactory(registry, "insideAlertedArea");
+				RegisterValidMilitaryDisguiseConditionFactory(registry, "validMilitaryDisguise");
+				return true;
+			}
+
 			fight::Property** gSeenConditionProperties;  // 0x11256084
 
 			// FUNCTION: ENGINE 0x1026E2B0
@@ -2512,6 +2534,17 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x1026A430
+			bool StartStrikeTeamMeterAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x1026D080
 			fight::Action* StartStrikeTeamMeterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{
@@ -2643,6 +2676,17 @@ namespace proto
 			// FUNCTION: ENGINE 0x1026A480
 			StopStrikeTeamMeterAction::~StopStrikeTeamMeterAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x1026A4B0
+			bool StopStrikeTeamMeterAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x1026D0D0

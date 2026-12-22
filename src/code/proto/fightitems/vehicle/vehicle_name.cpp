@@ -1,5 +1,22 @@
 // Fight items of the vehicle group: VehicleNameCondition (unit 0x1027D9F0 - 0x1027DCE0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/vehicle/vehicle_name.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/messages/ambientmessages.h"
+
+namespace proto
+{
+	// RTTI: proto::GetVehicleNameMessage: the vehicle answers its name
+	struct GetVehicleNameMessage : public AmbientMessage
+	{
+		GetVehicleNameMessage() : AmbientMessage(0x10), name("", 1)
+		{
+		}
+
+		int unknownC;
+		core::Name<core::CaseSensitiveKey> name;
+	};
+}
 
 namespace proto
 {
@@ -8,6 +25,19 @@ namespace proto
 		namespace vehicle
 		{
 			fight::Property** gVehicleNameConditionProperties;  // 0x112561C8
+
+			// FUNCTION: ENGINE 0x1027A130
+			bool VehicleNameCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(motion::AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetVehicleNameMessage message;
+				object->SendMessage(&message);
+				return message.name == name;
+			}
 
 			// FUNCTION: ENGINE 0x1027DA20
 			bool VehicleNameCondition::SetName(const fight::Name& newValue)
