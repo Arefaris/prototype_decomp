@@ -68,6 +68,9 @@ namespace pure3d
 	// 0x110BC3B8 / 0x110BC3B4: how many vertex buffers the stream keeps and how many bytes each holds
 	extern int gStreamBufferCount;
 	extern unsigned int gStreamBufferLength;
+	// 0x110BC3A0: a value per primitive type of a draw (name guess)
+	extern int gPrimitiveValues[5];
+	void Unknown1062B7B0(int format, int* declaration, int* unknown);
 
 	// FUNCTION: ENGINE 0x1062AA90
 	dxPrimStream::dxPrimStream(unsigned int bufferLength)
@@ -170,6 +173,45 @@ namespace pure3d
 	}
 
 
+
+	// FUNCTION: ENGINE 0x1062A8F0
+	void dxDrawTracker::Unknown1062A8F0(int a, int b, int vertexCount)
+	{
+		count = vertexCount;
+		format = b;
+		Unknown1062B7B0(b, &unknown134, reinterpret_cast<int*>(&stride));
+		unknown148 = (b & 0x20) ? 1 : ((b & 0x4000) ? ((static_cast<unsigned int>(b) >> 15) & 7) : 0);
+		unknown14C = b & 0xF;
+		unknown1C = static_cast<int>(gStreamBufferLength / stride) / 6 * 6;
+		int type;
+		switch (a)
+		{
+		case 1:
+			type = 5;
+			break;
+		case 2:
+			type = 2;
+			break;
+		case 3:
+			type = 3;
+			break;
+		case 4:
+			type = 1;
+			break;
+		case 0:
+			type = 4;
+			break;
+		default:
+			type = 4;
+			break;
+		}
+		primitiveType = type;
+		format = b;
+		unknown24 = gPrimitiveValues[a];
+		unknown20 = 0;
+		Slot0(0);
+		counters->draws += 1.0f;
+	}
 
 	// FUNCTION: ENGINE 0x1062AA00
 	void dxDrawTracker::Unknown1062AA00()

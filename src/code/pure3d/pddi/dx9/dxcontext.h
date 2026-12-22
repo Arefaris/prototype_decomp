@@ -266,11 +266,31 @@ namespace pure3d
 		void Unknown1062A8F0(int a, int b, int count);
 		// 0x1062AA00
 		void Unknown1062AA00();
-		virtual void Slot0();
+		// Slot 0 takes the pass to start with
+		virtual void Slot0(int pass);
 		virtual void Slot1();
 
-		unsigned char unknown4[0x134 - 4];
+		unsigned int stride;          // +0x04
+		unsigned char unknown8[0x14];
+		int unknown1C;
+		int unknown20;
+		int unknown24;
+		unsigned char unknown28[0x100];
+		// The draw counters of the frame
+		struct Counters
+		{
+			unsigned char unknown0[0x8C];
+			float draws;          // +0x8C
+		}* counters;                  // +0x128
+		unsigned char unknown12C[8];
 		int unknown134;
+		unsigned char unknown138[4];
+		int primitiveType;            // +0x13C
+		int format;                   // +0x140
+		unsigned char unknown144[4];
+		int unknown148;
+		int unknown14C;
+		int count;                    // +0x150
 	};
 
 	class dxContext : public pddiBaseContext
