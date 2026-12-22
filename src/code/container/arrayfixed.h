@@ -119,6 +119,13 @@ namespace container
 			}
 			return position;
 		}
+		void PopBack()
+		{
+			if (!IsEmpty())
+			{
+				end--;
+			}
+		}
 		bool PushBack(const T& value)
 		{
 			if (Size() != N)
