@@ -119248,3 +119248,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_G?$MetaEnum@W4Platform@om@@@om@@UAEPAXI@Z = 0x10A9D8D0 ; function size:0x28 | om::MetaEnum<enum om::Platform>::`scalar deleting destructor' (name guess)
 ??_G?$MetaSimpleType@V?$Name@UCaseInsensitive64BitKey@om@@@om@@@om@@UAEPAXI@Z = 0x10A9E040 ; function size:0x22 | om::MetaSimpleType<om::Name<om::CaseInsensitive64BitKey> >::`scalar deleting destructor' (name guess)
 ??_G?$MetaSimpleType@V?$Name@UCaseSensitive32BitKey@om@@@om@@@om@@UAEPAXI@Z = 0x10A9E0A0 ; function size:0x22 | om::MetaSimpleType<om::Name<om::CaseSensitive32BitKey> >::`scalar deleting destructor' (name guess)
+?ClearTargets@AbstractOutputPinBase@mgraph@@QAEXXZ = 0x10B6A000 ; function size:0x30 | referred to by atgstreams.cpp (name guess)

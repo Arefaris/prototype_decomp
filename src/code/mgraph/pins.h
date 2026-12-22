@@ -94,9 +94,10 @@ namespace mgraph
 		virtual void Slot3();
 		// 0x10B69E50: adds an input pin to the list of the pins it hands packets to (name guessed)
 		void AddTarget(AbstractInputPinBase* target);
+		// 0x10B6A000: empties the list of those pins (name guessed)
+		void ClearTargets();
 
-		unsigned int unknown20;
-		unsigned int unknown24;
+		NodeLinkList targets;  // 0x20
 		char unknown28[8];
 	};
 
