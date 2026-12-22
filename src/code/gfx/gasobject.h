@@ -669,6 +669,12 @@ public:
 	virtual ~GASMovieClipLoader();
 	GASMovieClipLoader(GASEnvironment* environment);
 	virtual int GetObjectType() const;
+	// The loader's events, appended to the first vftable
+	virtual void Loader18(GASEnvironment* environment, void* target);  // 0x10A5C660
+	virtual void Loader1C(GASEnvironment* environment, void* target, int argument);  // 0x10A5CAE0
+	virtual void Loader20(GASEnvironment* environment, void* target);  // 0x10A5C720
+	virtual void Loader24(GASEnvironment* environment, void* target, int argument1, int argument2);  // 0x10A5CBB0
+	virtual void Loader28(GASEnvironment* environment, void* target, int argument1, int argument2);  // 0x10A5D8B0
 
 	unsigned char unknown30[0x34 - 0x30];
 };
