@@ -31,6 +31,46 @@ namespace mgraph
 		return "";
 	}
 
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6AD80
+	template<> void DynamicArray<mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::FillElements(mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel* destination, unsigned short count, const mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel(value);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B6ADB0
+	template<> void DynamicArray<mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::CopyElements(mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel* destination, const mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel* source, unsigned short count)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::PropertyNode<mgraph::Packet<mgraph::TriggerData> >::Channel(source[i]);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
 	// FUNCTION: ENGINE 0x10B6B130
 	void TriggerNode::PostInputEvent(EventQueue* queue, unsigned int channel, unsigned int value)
 	{
