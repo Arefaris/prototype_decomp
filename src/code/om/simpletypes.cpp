@@ -777,3 +777,53 @@ namespace om
 // FUNCTION: ENGINE 0x105B9A90
 // FUNCTION: ENGINE 0x105B9AA0
 // FUNCTION: ENGINE 0x10AE8C20
+
+namespace om
+{
+	// The descriptions of the two other kinds of name, of the byte orders and of the platforms, made when the om library
+	// starts (names guessed)
+
+	// FUNCTION: ENGINE 0x10AA2E30
+	void CreateCaseInsensitiveNameType(const ClassName& name)
+	{
+		MetaTypeBase* type = FindMetaType(typeid(Name<CaseInsensitive64BitKey>));
+		if (type == 0)
+		{
+			type = new MetaSimpleType<Name<CaseInsensitive64BitKey> >(name);
+		}
+		ThreadSafeRefCount::AddRef(&type->count);
+	}
+
+	// FUNCTION: ENGINE 0x10AA2FD0
+	void CreateCaseSensitive32NameType(const ClassName& name)
+	{
+		MetaTypeBase* type = FindMetaType(typeid(Name<CaseSensitive32BitKey>));
+		if (type == 0)
+		{
+			type = new MetaSimpleType<Name<CaseSensitive32BitKey> >(name);
+		}
+		ThreadSafeRefCount::AddRef(&type->count);
+	}
+
+	// FUNCTION: ENGINE 0x10AA3150
+	void CreateEndianType(const ClassName& name)
+	{
+		MetaTypeBase* type = FindMetaType(typeid(Endian));
+		if (type == 0)
+		{
+			type = new MetaEnum<Endian>(name);
+		}
+		ThreadSafeRefCount::AddRef(&type->count);
+	}
+
+	// FUNCTION: ENGINE 0x10AA31E0
+	void CreatePlatformType(const ClassName& name)
+	{
+		MetaTypeBase* type = FindMetaType(typeid(Platform));
+		if (type == 0)
+		{
+			type = new MetaEnum<Platform>(name);
+		}
+		ThreadSafeRefCount::AddRef(&type->count);
+	}
+}
