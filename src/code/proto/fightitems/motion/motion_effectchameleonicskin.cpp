@@ -167,6 +167,34 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100BABA0
+			bool EffectChameleonicSkinAction::Slot7(int arg, float value)
+			{
+				EffectChameleonicSkinTrack* track = link.object;
+				if (track == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				if (track->actionOnBegin != 2)
+				{
+					engine::render::Drawable drawable(object);
+					if (!drawable.IsValid())
+					{
+						return false;
+					}
+					if (link.object->actionOnBegin == 0)
+					{
+						Unknown100BAA50();
+					}
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100BA910
 			EffectChameleonicSkinAction::~EffectChameleonicSkinAction()
 			{

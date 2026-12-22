@@ -5,6 +5,16 @@
 
 namespace proto
 {
+	// RTTI: proto::ActivateScaryMonsterMessage
+	struct ActivateScaryMonsterMessage : public MovementMessage
+	{
+		explicit ActivateScaryMonsterMessage(bool newActivate) : MovementMessage(0x40), activate(newActivate)
+		{
+		}
+
+		bool activate;  // +0xC
+	};
+
 	// RTTI: proto::ConfigureScaryMonsterMessage (the member names follow the track's)
 	struct ConfigureScaryMonsterMessage : public MovementMessage
 	{
@@ -257,6 +267,33 @@ namespace proto
 			// FUNCTION: ENGINE 0x101DDB00
 			ActivateScaryMonsterBehaviourAction::ActivateScaryMonsterBehaviourAction(ActivateScaryMonsterBehaviourTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x101DDBB0
+			bool ActivateScaryMonsterBehaviourAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0 && link.object != 0)
+				{
+					engine::GameObject* receiver = target.Get();
+					ActivateScaryMonsterMessage message(link.object->activate);
+					receiver->SendMessage(&message);
+					return true;
+				}
+				return false;
+			}
+
+			// FUNCTION: ENGINE 0x101DDC70
+			void ActivateScaryMonsterBehaviourAction::Slot6()
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0 && link.object != 0)
+				{
+					engine::GameObject* receiver = target.Get();
+					bool current = link.object->activate;
+					ActivateScaryMonsterMessage message(!current);
+					receiver->SendMessage(&message);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x101DD9B0
