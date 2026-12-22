@@ -11,6 +11,7 @@
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/luascriptmanager.h"
 #include "code/engine/online/ols.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/engine/online/replay.h"
 #include "code/engine/audio/audiomanager.h"
 #include "code/engine/render/effectmanager.h"
@@ -95,14 +96,6 @@ namespace engine
 			UpdateGameObjects(*(UpdateContext*)&driver->time3, 8);
 		}
 	}
-
-	// The online manager (another unit, the global at 0x11318530; the type name is the one the global is mapped with)
-	struct OnlineManagerView
-	{
-		// 0x108BF430
-		void Unknown108BF430();
-	};
-	extern OnlineManagerView* gOnlineManager;
 
 	// FUNCTION: ENGINE 0x1085E770
 	// Leaves the game once the time the command line option "TimedExit" names (in seconds) has passed

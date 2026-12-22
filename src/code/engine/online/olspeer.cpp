@@ -2,13 +2,11 @@
 // path, the file name is a guess. The member and method names are guesses.
 #include "code/engine/online/consolemanagercallback.h"
 #include "code/engine/online/ols.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/engine/online/olsgame.h"
 
 namespace engine
 {
-	struct OnlineManagerView;
-	extern OnlineManagerView* gOnlineManager;
-
 	// FUNCTION: ENGINE 0x108E7F60
 	// Whether every entry's state is 0, 1 or 6 (name unknown)
 	bool OLSUserTable::Unknown108E7F60()
@@ -143,7 +141,7 @@ namespace engine
 		{
 			state = 5;
 			OLS::Get()->GetLocalUser()->Slot8();
-			((OnlineManager*)gOnlineManager)->Shutdown();
+			gOnlineManager->Shutdown();
 			Unknown108E86E0();
 			state = 0;
 		}

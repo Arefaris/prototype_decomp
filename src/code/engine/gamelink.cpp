@@ -2,6 +2,7 @@
 #include "code/core/report.h"
 #include "code/engine/gamelink.h"
 #include "code/engine/luascriptmanager.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/engine/system/enginememory.h"
 #include "code/lua/lua.h"
 
@@ -125,13 +126,6 @@ namespace engine
 	extern GameLinkDebugOutput gGameLinkDebugOutput;
 	extern const char* gGameLinkScript;
 	extern GameLinkManager* gGameLinkManager;
-	// The online manager (the global at 0x11318530; the session is the pointer at +0x70)
-	struct OnlineManagerView
-	{
-		unsigned char unknown0[0x70];
-		NetSession* session;
-	};
-	extern OnlineManagerView* gOnlineManager;
 	// 0x10899F60, 0x10838900, 0x10837AB0: other units'
 	void Unknown10899F60();
 	void AddSimulationTask(IRealTimeTask* task, unsigned int mask, int priority, unsigned int data);
@@ -161,7 +155,7 @@ namespace engine
 	{
 		if (connection == 0)
 		{
-			session = gOnlineManager->session;
+			session = reinterpret_cast<NetSession*>(gOnlineManager->channels);
 			connection = session->Open(6, -1, 0x2000);
 		}
 	}

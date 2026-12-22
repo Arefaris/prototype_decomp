@@ -11,14 +11,6 @@ namespace engine
 		return AllocateManagerObject(size, 0, "OnlineManager");
 	}
 
-	// The online manager as the other units see it (the type the global is mapped with); the manager's clock update
-	// is another unit's function of the same object
-	struct OnlineManagerView
-	{
-		// 0x108BF430
-		void Unknown108BF430();
-	};
-
 	// FUNCTION: ENGINE 0x108BF160
 	OnlineManager::OnlineManager() : channels(0), console(0), inner(0), clock(0, 0), unknown94(0)
 	{
@@ -36,7 +28,7 @@ namespace engine
 		inner->Slot1();
 		time6 = inner->time6;
 		time5 = inner->time5;
-		((OnlineManagerView*)this)->Unknown108BF430();
+		Unknown108BF430();
 	}
 
 	// FUNCTION: ENGINE 0x108BF4A0

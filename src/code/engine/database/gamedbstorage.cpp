@@ -3,6 +3,7 @@
 #include <string.h>
 #include "code/engine/database/gamedatabase.h"
 #include "code/engine/online/ols.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/core/strings.h"
 #include "code/core/time.h"
 
@@ -82,13 +83,6 @@ namespace engine
 		}
 	}
 #endif
-
-	struct OnlineManagerView
-	{
-		// 0x108BF410: name unknown
-		bool Unknown108BF410();
-	};
-	extern OnlineManagerView* gOnlineManager;
 
 	// FUNCTION: ENGINE 0x108A5B00
 	// Writes the time stamp of the day into a 32 byte buffer (both ways of the test write the same)

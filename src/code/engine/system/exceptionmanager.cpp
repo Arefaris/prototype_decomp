@@ -4,6 +4,7 @@
 #include "code/core/interlocked.h"
 #include "code/core/thread.h"
 #include "code/engine/online/olsgame.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/engine/system/engineflags.h"
 #include "code/engine/system/enginememory.h"
 #include "code/engine/system/gamestatetable.h"
@@ -23,13 +24,6 @@ namespace engine
 		unsigned char unknown0[0x4C];
 		container::SListLite<ConsoleManager::Callback> callbacks;
 	};
-	struct OnlineManagerView
-	{
-		unsigned char unknown0[0x74];
-		ConsoleManagerView* console;
-	};
-	extern OnlineManagerView* gOnlineManager;
-
 	// The pop-up dialog texts: one button with no text (0x111D2BB4)
 	const char* gExceptionButtons[1] = { "" };
 
@@ -256,7 +250,7 @@ namespace engine
 		OLS::Get()->RemoveCallback(this);
 		if (gOnlineManager != 0)
 		{
-			ConsoleManagerView* console = gOnlineManager->console;
+			ConsoleManagerView* console = reinterpret_cast<ConsoleManagerView*>(gOnlineManager->console);
 			if (console != 0)
 			{
 				console->callbacks.Remove(this);

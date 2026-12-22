@@ -57,6 +57,10 @@ namespace engine
 		void Shutdown();
 		// 0x108BF520: keeps the clock in step with the real one
 		void UpdateClock();
+		// 0x108BF410: name unknown
+		bool Unknown108BF410();
+		// 0x108BF430: another unit's function of the same object
+		void Unknown108BF430();
 
 		ChannelManager* channels;  // +0x70
 		ConsoleManagerPeer* console;  // +0x74
@@ -68,6 +72,9 @@ namespace engine
 		void* unknown94;
 		void* unknown98;
 	};
+
+	// The global at 0x11318530
+	extern OnlineManager* gOnlineManager;
 
 	class ConsoleManager
 	{

@@ -6,6 +6,7 @@
 #include "code/engine/database/gamedatabase.h"
 #include "code/engine/gamelink.h"
 #include "code/engine/online/replay.h"
+#include "code/engine/online/onlinemanager.h"
 #include "code/engine/system/engineflags.h"
 
 namespace engine
@@ -29,14 +30,6 @@ namespace engine
 		unsigned char unknown0[0x4C];
 		container::SListLite<OnlineListener> listeners;  // +0x4C
 	};
-	struct OnlineManagerView
-	{
-		unsigned char unknown0[0x70];
-		NetSession* session;  // +0x70
-		OnlineTransport* transport;  // +0x74
-	};
-	extern OnlineManagerView* gOnlineManager;
-
 	// FUNCTION: ENGINE 0x10893240
 	DBSubjectBase::DBSubjectBase()
 	{
@@ -147,8 +140,8 @@ namespace engine
 	{
 		if (connection == 0)
 		{
-			session = gOnlineManager->session;
-			gOnlineManager->transport->AddListener(this, 10);
+			session = reinterpret_cast<NetSession*>(gOnlineManager->channels);
+			reinterpret_cast<OnlineTransport*>(gOnlineManager->console)->AddListener(this, 10);
 			connection = session->Open(port, -1, capacity);
 			*(int**)(*(int*)connection + 0x1C) = allocator;
 			state = 1;
