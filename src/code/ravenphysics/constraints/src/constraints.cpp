@@ -8,6 +8,85 @@
 
 namespace ravenphysics
 {
+	// The functions the constraint solver picks by constraint type: three tables filled at start-up (names guessed)
+	typedef void (*ConstraintFunction)();
+	// 0x110BE078
+	extern ConstraintFunction gConstraintFunctionsA[22];
+	// 0x110BE0D0
+	extern ConstraintFunction gConstraintFunctionsB[22];
+	// 0x1127CD00
+	extern ConstraintFunction gConstraintFunctionsC[22];
+
+	void Unknown1065CE60();
+	void Unknown1065CE70();
+	void Unknown1065CE80();
+	void Unknown1065CEF0();
+	void Unknown1065CF60();
+	void Unknown1065CF70();
+	void Unknown1065D040();
+	void Unknown1065D050();
+	void Unknown1065D060();
+	void Unknown1065D070();
+	void Unknown1065D0D0();
+	void Unknown1065D100();
+	void Unknown1065D110();
+	void Unknown1065D120();
+	void Unknown1065D130();
+	void Unknown1065D140();
+	void Unknown1065D150();
+	void Unknown1065D160();
+	void Unknown1065D170();
+	void Unknown1065D1A0();
+	void Unknown1065D1B0();
+	void Unknown1065D1C0();
+	void Unknown1065D1D0();
+	void Unknown1065D1E0();
+	void Unknown1065D1F0();
+	void Unknown1065D200();
+	void Unknown1065D210();
+	void Unknown1065D220();
+	void Unknown106A1520();
+	void Unknown106A0B30();
+	void Unknown106A01D0();
+	void Unknown1069FDA0();
+	void Unknown1069F980();
+	void Unknown1069F5C0();
+	void Unknown1069ED90();
+	void Unknown1069DDC0();
+	void Unknown1069D320();
+	void Unknown1069CA70();
+	void Unknown1069C730();
+	void Unknown1069C230();
+	void Unknown1069BA60();
+	void Unknown1069B230();
+	void Unknown1069ABF0();
+	void Unknown10699FA0();
+	void Unknown10699390();
+	void Unknown106980B0();
+	void Unknown10696C20();
+	void Unknown10696290();
+	void Unknown10695A50();
+	void Unknown10695650();
+	void Unknown1065E580();
+	void Unknown1065CDF0();
+	void Unknown1065CE20();
+	void Unknown1065CE90();
+	void Unknown1065CEB0();
+	void Unknown1065CF00();
+	void Unknown1065CF20();
+	void Unknown1065CF40();
+	void Unknown1065CF80();
+	void Unknown1065CFA0();
+	void Unknown1065CFF0();
+	void Unknown1065D080();
+	void Unknown1065D0E0();
+	void Unknown1065D180();
+	void Unknown1065E6B0();
+	void Unknown1065D230();
+}
+
+namespace ravenphysics
+{
 	extern const CollisionHandle gInvalidCollisionHandle;
 
 	// FUNCTION: ENGINE 0x1065CDE0
@@ -17,6 +96,33 @@ namespace ravenphysics
 		{
 			Slot5(query);
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1065D250
+	void Unknown1065D250()
+	{
+		gConstraintFunctionsA[0] = Unknown106A1520;
+		gConstraintFunctionsA[1] = Unknown106A0B30;
+		gConstraintFunctionsA[2] = Unknown106A01D0;
+		gConstraintFunctionsA[3] = Unknown1069FDA0;
+		gConstraintFunctionsA[4] = Unknown1069F980;
+		gConstraintFunctionsA[5] = Unknown1069F5C0;
+		gConstraintFunctionsA[6] = Unknown1069ED90;
+		gConstraintFunctionsA[7] = Unknown1069DDC0;
+		gConstraintFunctionsA[8] = Unknown1069D320;
+		gConstraintFunctionsA[9] = Unknown1069CA70;
+		gConstraintFunctionsA[10] = Unknown1069C730;
+		gConstraintFunctionsA[11] = Unknown1069C230;
+		gConstraintFunctionsA[12] = Unknown1069BA60;
+		gConstraintFunctionsA[13] = Unknown1069B230;
+		gConstraintFunctionsA[14] = Unknown1069ABF0;
+		gConstraintFunctionsA[15] = Unknown10699FA0;
+		gConstraintFunctionsA[16] = Unknown10699390;
+		gConstraintFunctionsA[17] = Unknown106980B0;
+		gConstraintFunctionsA[18] = Unknown10696C20;
+		gConstraintFunctionsA[19] = Unknown10696290;
+		gConstraintFunctionsA[20] = Unknown10695A50;
+		gConstraintFunctionsA[21] = Unknown10695650;
 	}
 
 	// FUNCTION: ENGINE 0x1065E3E0
@@ -64,6 +170,60 @@ namespace ravenphysics
 			static_cast<BroadPhaseDetector*>(detector)->AddConstraintRef((&firstObject)[side]);
 			static_cast<BroadPhaseDetector*>(detector)->UpdateConstraint(this);
 		}
+	}
+
+	// FUNCTION: ENGINE 0x1065E5D0
+	void Unknown1065E5D0()
+	{
+		gConstraintFunctionsB[0] = Unknown1065E580;
+		gConstraintFunctionsB[1] = Unknown1065CDF0;
+		gConstraintFunctionsB[2] = Unknown1065CE20;
+		gConstraintFunctionsB[3] = Unknown1065CE60;
+		gConstraintFunctionsB[4] = Unknown1065CE70;
+		gConstraintFunctionsB[5] = Unknown1065CE80;
+		gConstraintFunctionsB[6] = Unknown1065CE90;
+		gConstraintFunctionsB[7] = Unknown1065CEB0;
+		gConstraintFunctionsB[8] = Unknown1065CEF0;
+		gConstraintFunctionsB[9] = Unknown1065CF00;
+		gConstraintFunctionsB[10] = Unknown1065CF20;
+		gConstraintFunctionsB[11] = Unknown1065CF40;
+		gConstraintFunctionsB[12] = Unknown1065CF60;
+		gConstraintFunctionsB[13] = Unknown1065CF70;
+		gConstraintFunctionsB[14] = Unknown1065CF80;
+		gConstraintFunctionsB[15] = Unknown1065CFA0;
+		gConstraintFunctionsB[16] = Unknown1065CFF0;
+		gConstraintFunctionsB[17] = Unknown1065D040;
+		gConstraintFunctionsB[18] = Unknown1065D050;
+		gConstraintFunctionsB[19] = Unknown1065D060;
+		gConstraintFunctionsB[20] = Unknown1065D070;
+		gConstraintFunctionsB[21] = Unknown1065D080;
+	}
+
+	// FUNCTION: ENGINE 0x1065E6D0
+	void Unknown1065E6D0()
+	{
+		gConstraintFunctionsC[0] = Unknown1065D0D0;
+		gConstraintFunctionsC[1] = Unknown1065D0E0;
+		gConstraintFunctionsC[2] = Unknown1065D100;
+		gConstraintFunctionsC[3] = Unknown1065D110;
+		gConstraintFunctionsC[4] = Unknown1065D120;
+		gConstraintFunctionsC[5] = Unknown1065D130;
+		gConstraintFunctionsC[6] = Unknown1065D140;
+		gConstraintFunctionsC[7] = Unknown1065D150;
+		gConstraintFunctionsC[8] = Unknown1065D160;
+		gConstraintFunctionsC[9] = Unknown1065D170;
+		gConstraintFunctionsC[10] = Unknown1065D180;
+		gConstraintFunctionsC[11] = Unknown1065E6B0;
+		gConstraintFunctionsC[12] = Unknown1065D1A0;
+		gConstraintFunctionsC[13] = Unknown1065D1B0;
+		gConstraintFunctionsC[14] = Unknown1065D1C0;
+		gConstraintFunctionsC[15] = Unknown1065D1D0;
+		gConstraintFunctionsC[16] = Unknown1065D1E0;
+		gConstraintFunctionsC[17] = Unknown1065D1F0;
+		gConstraintFunctionsC[18] = Unknown1065D200;
+		gConstraintFunctionsC[19] = Unknown1065D210;
+		gConstraintFunctionsC[20] = Unknown1065D220;
+		gConstraintFunctionsC[21] = Unknown1065D230;
 	}
 
 	// FUNCTION: ENGINE 0x10661540
