@@ -15,6 +15,12 @@ namespace engine
 
 namespace proto
 {
+	// 0x10216430 (not reconstructed): the defense of the object (name guess)
+	float GetTargetDefense(engine::GameObject* object);
+}
+
+namespace proto
+{
 	namespace fightitems
 	{
 		namespace ai
@@ -147,6 +153,31 @@ namespace proto
 			}
 
 			fight::Property** gTargetDefenseConditionProperties;  // 0x11255BD4
+
+			// FUNCTION: ENGINE 0x102165B0
+			bool TargetDefenseCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GetTargetMessage message;
+				object->SendMessage(&message);
+				bool result = false;
+				if (defense == 0)
+				{
+					engine::GameObject* target = message.target.Get();
+					if (target != 0)
+					{
+						float current = GetTargetDefense(target);
+						float wanted = value;
+						int op = compare;
+						result = fight::CompareFloats(op, &current, &wanted);
+					}
+				}
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x1024F890
 			bool TargetDefenseCondition::SetDefense(int newValue)
