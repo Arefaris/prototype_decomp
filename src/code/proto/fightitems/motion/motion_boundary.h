@@ -22,6 +22,8 @@ namespace proto
 		bool IsInCameraFloor() const;
 		void EnterCameraFloor();
 		void LeaveCameraFloor();
+		// 0x103B5980: how far the object is from the water surface (name guess)
+		float GetWaterDistance(engine::GameObjectHandle handle);
 
 		unsigned char unknown0[0x34];
 		int cameraFloorCount;  // +0x34
@@ -405,11 +407,11 @@ namespace proto
 				float GetGravity(float height, float time);
 				// 0x1009F290: the forward speed for a distance in a flight time
 				float GetForwardSpeed(float distance, float time);
-				// 0x1009F2C0 (left to the engine: it loads the track's four limits before the speed): the turning velocity that goes with a forward speed
+				// 0x1009F2C0: the turning velocity that goes with a forward speed
 				float GetTurningVelocity(float forwardSpeed);
 				// 0x1009F310: the distance in the xz plane between two points kept between the track's limits
 				float GetForwardDistance(const math::Vector* from, const math::Vector* to);
-				// 0x1009F390 (left to the engine: it keeps the track in another register): the flight time that goes with a forward distance
+				// 0x1009F390: the flight time that goes with a forward distance
 				float GetFlightTime(float distance);
 
 				engine::GameObjectHandle target;  // +0x1C

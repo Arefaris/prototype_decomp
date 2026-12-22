@@ -118774,3 +118774,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?SpawnCopsOffScreen@AmbientManager@proto@@QAEH_NH@Z = 0x1041EAB0 ; function size:0x1D8 | referred to by vehicle_panic.cpp (name guess)
 ?GetName@WeaponConfiguration@proto@@QBEABV?$Name@UCaseSensitiveKey@core@@@core@@XZ = 0x10474BC0 ; function size:0x3 | proto::WeaponConfiguration::GetName (name guess)
 ??_R0?AUGetCurrentWeaponConfigurationMessage@proto@@@8 = 0x10FFA5C8 ; data size:0x8 | proto::GetCurrentWeaponConfigurationMessage RTTI type descriptor
+?GetWaterDistance@WorldTriggerCollisionCallback@proto@@QAEMVGameObjectHandle@engine@@@Z = 0x103B5980 ; function size:0x29 | proto::WorldTriggerCollisionCallback::GetWaterDistance (name guess)
+?HeliBoundaryStatus@AISystem@proto@@QAEHPBVVector@math@@@Z = 0x10360C20 ; function size:0x4C | proto::AISystem::HeliBoundaryStatus (name guess)
