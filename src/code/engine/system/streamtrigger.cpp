@@ -355,6 +355,21 @@ namespace container
 	template class ArrayDynamic<math::Plane, AllocatorCoreStatic<12, 16> >;
 }
 
+namespace content
+{
+	// FUNCTION: ENGINE 0x10836590
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<engine::StreamTriggerHull, container::AllocatorCoreStatic<12, 16> > >::Insert(void* array, int index, int unused)
+	{
+		A* a = (A*)array;
+		if (a->Size() >= a->Capacity())
+		{
+			a->Reserve(a->Size() + 1);
+		}
+		engine::StreamTriggerHull* position = a->Begin() + index;
+		a->Insert(position, Default());
+	}
+}
+
 // the default element the reflection helper's Insert used; kept as the engine kept it
 template engine::StreamTriggerHull&
 	content::ArrayDynamicHelper<container::ArrayDynamic<engine::StreamTriggerHull, container::AllocatorCoreStatic<12, 16> > >::Default();
