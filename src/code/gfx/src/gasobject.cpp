@@ -1,6 +1,114 @@
 // The objects of the script of the Scaleform GFx library inside the engine DLL (see gasobject.h).
 #include "code/gfx/gasobject.h"
 
+static inline bool GetMemberByName(GASObject* object, GASStringContext* context, const GASString& name, GASValue* value)
+{
+	return object->Object2C(context, (void*)&name, value);
+}
+
+// The templates of the classes' prototypes; the functions below are instantiated per class
+template<class T, class E>
+bool GASPrototype<T, E>::Value0C(void* argument0, void* argument1)
+{
+	if (this == argument1)
+	{
+		return true;
+	}
+	if (mInterfaces)
+	{
+		for (unsigned int i = 0, count = mInterfaces->mSize; i < count; ++i)
+		{
+			GASObject* object = mInterfaces->mData[i].Get();
+			if (object)
+			{
+				object->AddRef();
+				object->AddRef();
+				object->Release();
+				if (object->Object48(argument0, argument1, (void*)1))
+				{
+					object->Release();
+					return true;
+				}
+				object->Release();
+			}
+		}
+	}
+	return false;
+}
+
+template<class T, class E>
+bool GASPrototype<T, E>::Object2C(GASStringContext* context, void* name, void* value)
+{
+	const GASString& memberName = *(const GASString*)name;
+	bool isConstructorProp = context->CompareBuiltin(context->mGlobal->mConstructorPropName, memberName);
+	if (isConstructorProp || context->CompareBuiltin(context->mGlobal->mConstructorName, memberName))
+	{
+		GASMember member;
+		GASValue found(GASValue::Unset);
+		if (this->T::Object14(context, name, &member))
+		{
+			found = member.mValue;
+		}
+		if (found.mType != GASValue::Unset)
+		{
+			*(GASValue*)value = found;
+		}
+		else
+		{
+			GASFunctionRef constructor(mConstructor, 0);
+			if (isConstructorProp)
+			{
+				constructor = mConstructorProp;
+			}
+			else
+			{
+				GASFunctionRef other(mConstructor, 0);
+				constructor = other;
+			}
+			if (constructor.mFunction == 0)
+			{
+				GASObject* proto = (GASObject*)this->mUnknown04;
+				if (proto)
+				{
+					GASObjectInterface* object = proto;
+					return object->Object2C(context, name, value);
+				}
+			}
+			((GASValue*)value)->SetAsFunction(constructor);
+		}
+		return true;
+	}
+	return this->T::Object2C(context, name, value);
+}
+
+template<class T, class E>
+void GASPrototype<T, E>::Object44(int argument0, int argument1, int argument2)
+{
+	GASStringContext* context = (GASStringContext*)argument0;
+	GASFunctionObject* constructor = (GASFunctionObject*)argument2;
+	if (mInterfaces || constructor)
+	{
+		GASValue prototype;
+		if (GetMemberByName(constructor, context, context->mGlobal->mPrototype, &prototype))
+		{
+			GASObject* object = prototype.ToObject(0);
+			if (object)
+			{
+				object->AddRef();
+			}
+			mInterfaces->mData[argument1].Set(object);
+			if (object)
+			{
+				object->Release();
+			}
+		}
+	}
+	else
+	{
+		mInterfaces = new GArray<GWeakPtr<GASObject> >(argument1);
+	}
+}
+
 // FUNCTION: ENGINE 0x109BABA0
 const char* GASObject::GetTextValue(GASEnvironment* environment) const
 {
@@ -72,6 +180,15 @@ template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object10(GASEnvi
 
 // FUNCTION: ENGINE 0x109C32B0
 template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x109C33B0
+template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x109C3610
+template bool GASPrototype<GASTextFieldObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x109C3720
+template void GASPrototype<GASTextFieldObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x109C3910
 GASObject* GASTextFieldCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -163,6 +280,15 @@ template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object10(GASEnvi
 // FUNCTION: ENGINE 0x10A022A0
 template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A022E0
+template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A024A0
+template bool GASPrototype<GASMovieClipObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A02570
+template void GASPrototype<GASMovieClipObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A05FF0
 int GASButtonObject::GetObjectType() const
 {
@@ -180,6 +306,15 @@ template bool GASPrototype<GASButtonObject, GASEnvironment>::Object10(GASEnviron
 
 // FUNCTION: ENGINE 0x10A08100
 template bool GASPrototype<GASButtonObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A08140
+template bool GASPrototype<GASButtonObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A08300
+template bool GASPrototype<GASButtonObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A083D0
+template void GASPrototype<GASButtonObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A23650
 void* GASCFunctionObject::GetEnvironment(const GASFnCall& fn, void* argument1) const
@@ -247,6 +382,15 @@ template bool GASPrototype<GASObject, GASEnvironment>::Object10(GASEnvironment* 
 // FUNCTION: ENGINE 0x10A258F0
 template bool GASPrototype<GASObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A25910
+template bool GASPrototype<GASObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A25A00
+template bool GASPrototype<GASObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A25BC0
+template void GASPrototype<GASObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A34490
 void GASObject::SetValue(GASEnvironment* environment, const GASValue& value)
 {
@@ -276,6 +420,15 @@ template bool GASPrototype<GASTextFormatObject, GASEnvironment>::Object10(GASEnv
 // FUNCTION: ENGINE 0x10A49820
 template bool GASPrototype<GASTextFormatObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A49860
+template bool GASPrototype<GASTextFormatObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A49A20
+template bool GASPrototype<GASTextFormatObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A49B00
+template void GASPrototype<GASTextFormatObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A49D80
 GASObject* GASTextFormatCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -293,6 +446,15 @@ template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object10(GASEnviro
 
 // FUNCTION: ENGINE 0x10A4AED0
 template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A4AF10
+template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A4B0D0
+template bool GASPrototype<GASAsBroadcaster, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A4B1A0
+template void GASPrototype<GASAsBroadcaster, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A4B380
 GASObject* GASAsBroadcasterCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -312,6 +474,15 @@ template bool GASPrototype<GASBitmapData, GASEnvironment>::Object10(GASEnvironme
 // FUNCTION: ENGINE 0x10A4BE80
 template bool GASPrototype<GASBitmapData, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A4BEC0
+template bool GASPrototype<GASBitmapData, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A4C080
+template bool GASPrototype<GASBitmapData, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A4C150
+template void GASPrototype<GASBitmapData, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A4CAA0
 GASObject* GASBitmapDataCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -329,6 +500,15 @@ template bool GASPrototype<GASRectangleObject, GASEnvironment>::Object10(GASEnvi
 
 // FUNCTION: ENGINE 0x10A4F760
 template bool GASPrototype<GASRectangleObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A4F7A0
+template bool GASPrototype<GASRectangleObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A4F960
+template bool GASPrototype<GASRectangleObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A4FA30
+template void GASPrototype<GASRectangleObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A4FCB0
 GASObject* GASRectangleCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -360,6 +540,15 @@ template bool GASPrototype<GASNumberObject, GASEnvironment>::Object10(GASEnviron
 // FUNCTION: ENGINE 0x10A510C0
 template bool GASPrototype<GASNumberObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A51100
+template bool GASPrototype<GASNumberObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A512C0
+template bool GASPrototype<GASNumberObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A51390
+template void GASPrototype<GASNumberObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A51570
 GASObject* GASNumberCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -384,6 +573,15 @@ template bool GASPrototype<GASStringObject, GASEnvironment>::Object10(GASEnviron
 // FUNCTION: ENGINE 0x10A541A0
 template bool GASPrototype<GASStringObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A541E0
+template bool GASPrototype<GASStringObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A543A0
+template bool GASPrototype<GASStringObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A54470
+template void GASPrototype<GASStringObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A54B60
 int GASArrayObject::GetObjectType() const
 {
@@ -395,6 +593,15 @@ template bool GASPrototype<GASArrayObject, GASEnvironment>::Object10(GASEnvironm
 
 // FUNCTION: ENGINE 0x10A57F00
 template bool GASPrototype<GASArrayObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A57F40
+template bool GASPrototype<GASArrayObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A58100
+template bool GASPrototype<GASArrayObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A581D0
+template void GASPrototype<GASArrayObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A585A0
 GASObject* GASArrayCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -432,6 +639,15 @@ template bool GASPrototype<GASBooleanObject, GASEnvironment>::Object10(GASEnviro
 // FUNCTION: ENGINE 0x10A58F80
 template bool GASPrototype<GASBooleanObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A58FC0
+template bool GASPrototype<GASBooleanObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A59180
+template bool GASPrototype<GASBooleanObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A59250
+template void GASPrototype<GASBooleanObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A59470
 GASObject* GASBooleanCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -450,6 +666,15 @@ template bool GASPrototype<GASSoundObject, GASEnvironment>::Object10(GASEnvironm
 // FUNCTION: ENGINE 0x10A59C00
 template bool GASPrototype<GASSoundObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A59C40
+template bool GASPrototype<GASSoundObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A59E00
+template bool GASPrototype<GASSoundObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A59ED0
+template void GASPrototype<GASSoundObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A5ADB0
 int GASColorObject::GetObjectType() const
 {
@@ -461,6 +686,15 @@ template bool GASPrototype<GASColorObject, GASEnvironment>::Object10(GASEnvironm
 
 // FUNCTION: ENGINE 0x10A5B0B0
 template bool GASPrototype<GASColorObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A5B0F0
+template bool GASPrototype<GASColorObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A5B2B0
+template bool GASPrototype<GASColorObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A5B380
+template void GASPrototype<GASColorObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A5B5C0
 GASObject* GASColorCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -480,6 +714,15 @@ template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object10(GASEnvi
 // FUNCTION: ENGINE 0x10A5D3D0
 template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A5D410
+template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A5D5D0
+template bool GASPrototype<GASMovieClipLoader, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A5D6A0
+template void GASPrototype<GASMovieClipLoader, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A5D880
 GASObject* GASMovieClipLoaderCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -497,6 +740,15 @@ template bool GASPrototype<GASLoadVarsObject, GASEnvironment>::Object10(GASEnvir
 
 // FUNCTION: ENGINE 0x10A5EE60
 template bool GASPrototype<GASLoadVarsObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A5EEA0
+template bool GASPrototype<GASLoadVarsObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A5F060
+template bool GASPrototype<GASLoadVarsObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A5F130
+template void GASPrototype<GASLoadVarsObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A5F350
 GASObject* GASLoadVarsLoaderCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -522,6 +774,15 @@ template bool GASPrototype<GASStageObject, GASEnvironment>::Object10(GASEnvironm
 // FUNCTION: ENGINE 0x10A60630
 template bool GASPrototype<GASStageObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A60670
+template bool GASPrototype<GASStageObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A60830
+template bool GASPrototype<GASStageObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A60900
+template void GASPrototype<GASStageObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A611D0
 GASObject* GASSelectionCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -534,6 +795,15 @@ template bool GASPrototype<GASSelection, GASEnvironment>::Object10(GASEnvironmen
 // FUNCTION: ENGINE 0x10A620E0
 template bool GASPrototype<GASSelection, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A62120
+template bool GASPrototype<GASSelection, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A622E0
+template bool GASPrototype<GASSelection, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A623B0
+template void GASPrototype<GASSelection, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A63790
 GASObject* GASMouseCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -545,6 +815,15 @@ template bool GASPrototype<GASMouse, GASEnvironment>::Object10(GASEnvironment* e
 
 // FUNCTION: ENGINE 0x10A63F20
 template bool GASPrototype<GASMouse, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A63F60
+template bool GASPrototype<GASMouse, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A64120
+template bool GASPrototype<GASMouse, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A641F0
+template void GASPrototype<GASMouse, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A64600
 const char* GASDate::GetTextValue(GASEnvironment* environment) const
@@ -564,6 +843,15 @@ template bool GASPrototype<GASDate, GASEnvironment>::Object10(GASEnvironment* en
 // FUNCTION: ENGINE 0x10A66E00
 template bool GASPrototype<GASDate, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A66E40
+template bool GASPrototype<GASDate, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A67000
+template bool GASPrototype<GASDate, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A670D0
+template void GASPrototype<GASDate, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A67440
 GASObject* GASDateCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -581,6 +869,15 @@ template bool GASPrototype<GASTransformObject, GASEnvironment>::Object10(GASEnvi
 
 // FUNCTION: ENGINE 0x10A68590
 template bool GASPrototype<GASTransformObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A685D0
+template bool GASPrototype<GASTransformObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A68790
+template bool GASPrototype<GASTransformObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A68860
+template void GASPrototype<GASTransformObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A68AA0
 GASObject* GASTransformCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -600,6 +897,15 @@ template bool GASPrototype<GASMatrixObject, GASEnvironment>::Object10(GASEnviron
 // FUNCTION: ENGINE 0x10A6AAB0
 template bool GASPrototype<GASMatrixObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A6AAF0
+template bool GASPrototype<GASMatrixObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A6ACB0
+template bool GASPrototype<GASMatrixObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A6AD80
+template void GASPrototype<GASMatrixObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A6B000
 GASObject* GASMatrixCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -618,6 +924,15 @@ template bool GASPrototype<GASPointObject, GASEnvironment>::Object10(GASEnvironm
 // FUNCTION: ENGINE 0x10A6C750
 template bool GASPrototype<GASPointObject, GASEnvironment>::Object40();
 
+// FUNCTION: ENGINE 0x10A6C790
+template bool GASPrototype<GASPointObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A6C950
+template bool GASPrototype<GASPointObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A6CA20
+template void GASPrototype<GASPointObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
+
 // FUNCTION: ENGINE 0x10A6CF10
 GASObject* GASPointCtorFunction::CreateNewObject(GASEnvironment* environment) const
 {
@@ -635,6 +950,15 @@ template bool GASPrototype<GASColorTransformObject, GASEnvironment>::Object10(GA
 
 // FUNCTION: ENGINE 0x10A6DF30
 template bool GASPrototype<GASColorTransformObject, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A6DF70
+template bool GASPrototype<GASColorTransformObject, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A6E130
+template bool GASPrototype<GASColorTransformObject, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A6E200
+template void GASPrototype<GASColorTransformObject, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A6E420
 GASObject* GASColorTransformCtorFunction::CreateNewObject(GASEnvironment* environment) const
@@ -659,6 +983,15 @@ template bool GASPrototype<GASExternalInterface, GASEnvironment>::Object10(GASEn
 
 // FUNCTION: ENGINE 0x10A70950
 template bool GASPrototype<GASExternalInterface, GASEnvironment>::Object40();
+
+// FUNCTION: ENGINE 0x10A70990
+template bool GASPrototype<GASExternalInterface, GASEnvironment>::Object2C(GASStringContext* context, void* name, void* value);
+
+// FUNCTION: ENGINE 0x10A70B50
+template bool GASPrototype<GASExternalInterface, GASEnvironment>::Value0C(void* argument0, void* argument1);
+
+// FUNCTION: ENGINE 0x10A70C20
+template void GASPrototype<GASExternalInterface, GASEnvironment>::Object44(int argument0, int argument1, int argument2);
 
 // FUNCTION: ENGINE 0x10A70E40
 GASObject* GASExternalInterfaceCtorFunction::CreateNewObject(GASEnvironment* environment) const

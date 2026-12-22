@@ -8,15 +8,50 @@
 // A string of the script, counted by whoever keeps it
 struct GASStringNode
 {
+	// 0x10A23290: makes the lower case twin used by the old movies' comparisons
+	void ResolveLowercase();
+
 	const char* mData;        // 0x00
-	unsigned char unknown04[0x0C - 0x04];
+	void* mUnknown04;         // 0x04
+	GASStringNode* mLower;    // 0x08
 	int mRefCount;            // 0x0C
 };
 
-// What the script's strings are made with
+// The handle the script passes a string by
+struct GASString
+{
+	GASStringNode* mNode;
+};
+
+// The global state of the script (RTTI: GASGlobalContext); only the built in names that are used here
+struct GASGlobalContext
+{
+	unsigned char unknown00[0x11C];
+	GASString mPrototype;            // 0x11C
+	GASString mUnknown120;           // 0x120
+	GASString mConstructorName;      // 0x124
+	GASString mConstructorPropName;  // 0x128
+};
+
+// What the script's strings are made with (RTTI: GASStringContext)
 struct GASStringContext
 {
-	void* mUnknown00;
+	// movies of version 7 and later compare names exactly, older ones ignore case
+	bool CompareBuiltin(const GASString& builtin, const GASString& name) const
+	{
+		if (mSWFVersion > 6)
+		{
+			return builtin.mNode == name.mNode;
+		}
+		if (!name.mNode->mLower)
+		{
+			name.mNode->ResolveLowercase();
+		}
+		return builtin.mNode->mLower == name.mNode->mLower;
+	}
+
+	GASGlobalContext* mGlobal;  // 0x00
+	unsigned char mSWFVersion;  // 0x04
 };
 
 class GASEnvironment
@@ -36,6 +71,10 @@ public:
 
 // A value of the script
 #pragma pack(push, 4)
+class GASObject;
+class GASFunctionObject;
+class GASFunctionRef;
+
 class GASValue
 {
 public:
@@ -44,12 +83,19 @@ public:
 		Undefined = 0,
 		Boolean = 2,
 		Number = 3,
-		String = 5
+		String = 5,
+		Unset = 10
 	};
 
 	// 0x10A271C0 / 0x10A26650
 	double ToNumber(GASEnvironment* environment) const;
 	bool ToBool(GASEnvironment* environment) const;
+	// 0x10A26880
+	GASObject* ToObject(GASEnvironment* environment) const;
+	// 0x10A26BF0 / 0x10A276A0 / 0x10A26AC0
+	GASValue& operator=(const GASValue& value);
+	void SetAsFunction(const GASFunctionRef& function);
+	void DropRefs();
 
 	GASValue()
 	{
@@ -71,10 +117,23 @@ public:
 		mType = String;
 		mString = value;
 	}
+	GASValue(Type type)
+	{
+		mType = (unsigned char)type;
+	}
+	~GASValue()
+	{
+		if (mType >= String)
+		{
+			DropRefs();
+		}
+	}
 
-	unsigned char mType; // 0x00
+	unsigned char mType;      // 0x00
+	unsigned char mPropFlags; // 0x01
 	union
 	{
+		unsigned char mRaw[0x0C];
 		bool mBool;
 		double mNumber;
 		GASStringNode* mString;
@@ -82,8 +141,16 @@ public:
 };
 #pragma pack(pop)
 
-class GASObject;
-class GASFunctionObject;
+// A member of an object: the value and its property flags
+struct GASMember
+{
+	GASMember()
+	{
+		mValue.mPropFlags = 0;
+	}
+
+	GASValue mValue; // 0x00
+};
 
 // A function of the script and the frame it was made in
 class GASFunctionRef
@@ -92,6 +159,9 @@ public:
 	// 0x10A23690 / 0x10A23B40
 	GASFunctionRef(GASFunctionObject* function, void* localFrame);
 	GASFunctionRef(const GASFunctionRef& source, void* localFrame);
+	// 0x10A236E0 / 0x10A23B90
+	~GASFunctionRef();
+	GASFunctionRef& operator=(const GASFunctionRef& source);
 
 	GASFunctionObject* mFunction;
 	void* mLocalFrame;
@@ -268,6 +338,7 @@ public:
 	virtual bool Object0C(GASStringContext* context, void* argument1, void* argument2, void* argument3);
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
 
+	unsigned char unknown30[0x34 - 0x30];
 };
 
 // (RTTI: GASRectangleObject)
@@ -713,6 +784,74 @@ public:
 	virtual GASObject* CreateNewObject(GASEnvironment* environment) const;
 };
 
+// A pointer to an object that is told when the object goes away (name guessed)
+template<class T>
+class GWeakPtr
+{
+public:
+	T* Get()
+	{
+		if (mObject && !mProxy->mAlive)
+		{
+			if (mProxy)
+			{
+				mProxy->Release();
+			}
+			mProxy = 0;
+			mObject = 0;
+		}
+		return mObject;
+	}
+	__forceinline void Set(T* object)
+	{
+		mObject = object;
+		if (object)
+		{
+			GWeakProxy* proxy = object->GetWeakProxy();
+			if (mProxy)
+			{
+				mProxy->Release();
+			}
+			mProxy = proxy;
+		}
+		else
+		{
+			if (mProxy)
+			{
+				mProxy->Release();
+			}
+			mProxy = 0;
+		}
+	}
+
+	GWeakProxy* mProxy; // 0x00
+	T* mObject;         // 0x04
+};
+
+// A growing array (name guessed)
+template<class T>
+class GArray : public GNewOverrideBase
+{
+public:
+	GArray(unsigned int size) : mData(0), mSize(0), mCapacity(0)
+	{
+		Resize(size);
+	}
+	~GArray()
+	{
+		Resize(0);
+		if (mData)
+		{
+			GMemory::Free(mData);
+		}
+	}
+	void Resize(unsigned int size);
+
+	T* mData;            // 0x00
+	unsigned int mSize;  // 0x04
+	unsigned int mCapacity;
+};
+
 // The object a class of the script hands to its instances
 template<class T, class E>
 class GASPrototype : public T
@@ -729,6 +868,10 @@ public:
 		return true;
 	}
 	virtual void Object44(int argument0, int argument1, int argument2);
+
+	GASFunctionRef mConstructor;               // after the base
+	GASFunctionRef mConstructorProp;
+	GArray<GWeakPtr<GASObject> >* mInterfaces;
 };
 
 #endif
