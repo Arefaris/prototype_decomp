@@ -1551,3 +1551,6 @@ void VectorMetaTypeGetSet::Set(void* a0, math::Vector const* a1)
 // FUNCTION: ENGINE 0x1054C880
 // FUNCTION: ENGINE 0x105503C0
 // FUNCTION: ENGINE 0x10550450
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x102EA910

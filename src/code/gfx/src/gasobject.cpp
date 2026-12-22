@@ -1877,3 +1877,6 @@ GASObject* GASExternalInterfaceCtorFunction::CreateNewObject(GASEnvironment* env
 // FUNCTION: ENGINE 0x10A6CBE0
 // FUNCTION: ENGINE 0x10A6E3C0
 // FUNCTION: ENGINE 0x10A70DE0
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x109B81B0

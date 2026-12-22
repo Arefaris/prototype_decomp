@@ -289,3 +289,8 @@ namespace engine
 	// FUNCTION: ENGINE 0x10310AB0
 	template Attribute<bool>* GameObject::SetAttribute<bool>(const content::ObjectName&, bool const&, bool);
 }
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10481CD0
+// FUNCTION: ENGINE 0x10591300
+// FUNCTION: ENGINE 0x10591ED0
