@@ -118772,3 +118772,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?IsReservedAt@ReserveVolumeAction@ai@fightitems@proto@@QBE_NPBVVector@math@@@Z = 0x101FED70 ; function size:0x3F | proto::fightitems::ai::ReserveVolumeAction::IsReservedAt (name guess)
 ??0PlayBranchMessage@engine@@QAE@PAVBranch@fight@@HH_N@Z = 0x100A6B20 ; function size:0x41 | engine::0PlayBranchMessage (name guess)
 ?SpawnCopsOffScreen@AmbientManager@proto@@QAEH_NH@Z = 0x1041EAB0 ; function size:0x1D8 | referred to by vehicle_panic.cpp (name guess)
+?GetName@WeaponConfiguration@proto@@QBEABV?$Name@UCaseSensitiveKey@core@@@core@@XZ = 0x10474BC0 ; function size:0x3 | proto::WeaponConfiguration::GetName (name guess)
+??_R0?AUGetCurrentWeaponConfigurationMessage@proto@@@8 = 0x10FFA5C8 ; data size:0x8 | proto::GetCurrentWeaponConfigurationMessage RTTI type descriptor

@@ -4,6 +4,7 @@
 #include "code/engine/message.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/behaviours/weaponconfigurationbehaviour.h"
 
 namespace proto
 {
@@ -40,6 +41,19 @@ namespace proto
 
 namespace proto
 {
+	// RTTI: proto::GetCurrentWeaponConfigurationMessage: the object answers with the set of weapons it uses
+	struct GetCurrentWeaponConfigurationMessage : public ShootingMessage
+	{
+		GetCurrentWeaponConfigurationMessage() : ShootingMessage(0x11), configuration(0)
+		{
+		}
+		virtual ~GetCurrentWeaponConfigurationMessage()
+		{
+		}
+
+		const WeaponConfiguration* configuration;  // +0xC
+	};
+
 	namespace fightitems
 	{
 		namespace motion
@@ -1715,6 +1729,25 @@ namespace proto
 				return true;
 			}
 #endif
+
+			// FUNCTION: ENGINE 0x101119E0
+			bool ShootCurrentWeaponConfigurationCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(reinterpret_cast<core::IRefCount*>(c)).Get();
+				if (object != 0)
+				{
+					GetCurrentWeaponConfigurationMessage message;
+					object->SendMessage(&message);
+					if (message.configuration != 0)
+					{
+						const fight::Name& name = message.configuration->GetName();
+						fight::Name wanted(weaponConfiguration);
+						result = match == (name == wanted);
+					}
+				}
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x10111D80
 			ShootAutoTargetAction::~ShootAutoTargetAction()
