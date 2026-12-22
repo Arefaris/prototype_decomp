@@ -1,6 +1,5 @@
 #include "code/core/heap.h"
 #include "code/core/strings.h"
-#include "code/engine/animation/behaviours/puppetbehaviour.h"
 #include "code/engine/controller/inputsystem.h"
 #include "code/engine/system/enginememory.h"
 
@@ -592,23 +591,6 @@ namespace engine
 		unsigned char PlayerInput::Unknown107DF450()
 		{
 			return *(unsigned char*)((char*)this + 0x0);
-		}
-	}
-}
-
-namespace engine
-{
-	namespace animation
-	{
-		// FUNCTION: ENGINE 0x107E05A0
-		void LocomotionState::Reset()
-		{
-			linearVelocity[2] = 0;
-			linearVelocity[1] = 0;
-			linearVelocity[0] = 0;
-			angularVelocity[2] = 0;
-			angularVelocity[1] = 0;
-			angularVelocity[0] = 0;
 		}
 	}
 }

@@ -6,6 +6,7 @@
 #include "code/engine/message.h"
 #include "code/engine/attributemessage.h"
 #include "code/engine/system/enginememory.h"
+#include "code/engine/animation/behaviours/puppetbehaviour.h"
 
 namespace core
 {
@@ -434,6 +435,26 @@ namespace engine
 			}
 		}
 		attributes.Reset();
+	}
+
+	namespace animation
+	{
+		// FUNCTION: ENGINE 0x107E05A0
+		void LocomotionState::Reset()
+		{
+			linearVelocity[2] = 0;
+			linearVelocity[1] = 0;
+			linearVelocity[0] = 0;
+			angularVelocity[2] = 0;
+			angularVelocity[1] = 0;
+			angularVelocity[0] = 0;
+		}
+
+		// FUNCTION: ENGINE 0x107E05D0
+		LocomotionState::LocomotionState()
+		{
+			Reset();
+		}
 	}
 
 	// Kept copies of inline functions: the message bit and listening test, the message classes, IsRegistered,
