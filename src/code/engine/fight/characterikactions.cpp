@@ -3,6 +3,9 @@
 #include "code/engine/fight/characterikactions.h"
 #include "code/engine/fight/driverrefs.h"
 #include "code/engine/physics/supportinglimbmessages.h"
+#include "code/choreo/rootdriver.h"
+#include "code/core/utility.h"
+#include "code/engine/fight/supportingsurface.h"
 
 namespace engine
 {
@@ -179,6 +182,39 @@ namespace engine
 				ReleaseDriverRef(driver);
 			}
 		}
+	}
+
+	// FUNCTION: ENGINE 0x10931880
+	bool CharacterJumpAction::Slot7(int arg, float value)
+	{
+		if (link.object == 0)
+		{
+			return false;
+		}
+		GameObject* object = target.Get();
+		driver->mDelta.SetVelocity(velocity, object->transform->value);
+		CharacterQueryCollisionStateMessage message;
+		object->SendMessage(&message);
+		const SupportingLimb::Support* support = message.support;
+		if (support == 0)
+		{
+			return false;
+		}
+		if (!landed)
+		{
+			velocity.y -= link.object->gravity * value;
+			velocity.y = core::Max(-50.0f, velocity.y);
+		}
+		else
+		{
+			velocity.y = 0.0f;
+		}
+		if (support->supported && velocity.y < 0.0f)
+		{
+			landed = true;
+			velocity.y = 0.0f;
+		}
+		return !landed;
 	}
 
 	// FUNCTION: ENGINE 0x10931980
