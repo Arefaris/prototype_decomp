@@ -36,6 +36,12 @@
 #include "code/engine/secondaryphysicsjoints.h"
 #include "code/engine/scenariomessage.h"
 #include "code/engine/trackedmotiontoexpressionmap.h"
+#include "code/engine/triggerbehaviour.h"
+
+namespace engine
+{
+	template Behaviour* MetaBehaviourCreatorImpl<MovingTriggerBehaviour>::CreateBehaviour(GameObject* owner);
+}
 
 namespace content
 {
@@ -70,3 +76,4 @@ namespace content
 // FUNCTION: ENGINE 0x108DE410
 // FUNCTION: ENGINE 0x108DE430
 // FUNCTION: ENGINE 0x108DE450
+// FUNCTION: ENGINE 0x108DB6B0
