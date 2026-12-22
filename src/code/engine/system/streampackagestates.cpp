@@ -275,6 +275,31 @@ namespace engine
 			return unknown10;
 		}
 
+		// FUNCTION: ENGINE 0x108A6490
+		int Evictable::Update()
+		{
+			if (instance->inventory != 0)
+			{
+				instance->ReleaseLoaders();
+				instance->inventory->SetUnknown10(0);
+				ReleaseInventoryResources(instance->inventory);
+				instance->ReleaseInventory();
+				if (StreamManager::IsBusy())
+				{
+					StreamManager::AdvanceState();
+				}
+			}
+			if (!instance->slot->IsHeapEmpty())
+			{
+				if ((!instance->group->shared || gStreamCounter < deadline) && gStreamCounter < deadline)
+				{
+					return StreamPackageInstance::STATE_NONE;
+				}
+			}
+			unknown10 = true;
+			return StreamPackageInstance::STATE_UNLOADED;
+		}
+
 		// FUNCTION: ENGINE 0x108A6070
 		Loading::Loading(StreamPackageInstance* newInstance) : StreamPackageState("Loading", newInstance), total(0), unknown10(0)
 		{

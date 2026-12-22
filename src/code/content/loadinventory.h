@@ -225,6 +225,8 @@ namespace content
 		// 0x10602DF0: empties the name table (under the inventory lock; meaning guessed)
 		void Clear();
 		void SetUnknown8(bool value);
+		// 0x10601BD0: puts object at +0x10 under the inventory lock, releasing the one there (name guessed)
+		void SetUnknown10(core::IRefCount* object);
 
 		bool unknown8;
 		bool unknown9;
