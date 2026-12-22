@@ -651,6 +651,24 @@ namespace engine
 		}
 	}
 
+	// FUNCTION: ENGINE 0x1082D1F0
+	// Loads the packages of the one array and unloads those of the other, then the arrays change places
+	void Unknown1082D1F0(StreamPackageArray** from, StreamPackageArray** to)
+	{
+		for (unsigned int i = (*from)->Size(); i != 0;)
+		{
+			(**from)[--i]->Load(0, 0xFFFF, gNoSlotGroup, false);
+		}
+		for (unsigned int j = (*to)->Size(); j != 0;)
+		{
+			(**to)[--j]->Unload(0, false);
+		}
+		(*to)->Clear();
+		StreamPackageArray* loaded = *from;
+		*from = *to;
+		*to = loaded;
+	}
+
 	// FUNCTION: ENGINE 0x1082C190
 	void Unknown1082C190()
 	{
