@@ -118791,3 +118791,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??1GrabSlotDetachThrowAction@motion@fightitems@proto@@UAE@XZ = 0x100C66A0 ; function size:0x23 | proto::fightitems::motion::1GrabSlotDetachThrowAction (name guess)
 ?Slot5@GrabSlotDetachThrowAction@motion@fightitems@proto@@UAE_NHM@Z = 0x100C9CE0 ; function size:0xA9 | GrabSlotDetachThrowAction::Slot5 (name guess)
 ?Remove@?$LinkList@VGrabSlotDetachThrowTrack@motion@fightitems@proto@@@core@@QAEXPAU?$Link@VGrabSlotDetachThrowTrack@motion@fightitems@proto@@@2@@Z = 0x10095300 ; function size:0x51 | core::LinkList<>::Remove (the engine's shared copy)
+??_R0?AUReloadShootingMessage@proto@@@8 = 0x10FFA3EC ; data | data RTTI type descriptor of ReloadShootingMessage
