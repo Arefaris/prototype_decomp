@@ -459,7 +459,7 @@ namespace music
 	}
 
 	// FUNCTION: ENGINE 0x105D30F0
-	CueEventSetCurrentCuePlayer::~CueEventSetCurrentCuePlayer()
+	inline CueEventSetCurrentCuePlayer::~CueEventSetCurrentCuePlayer()
 	{
 	}
 
@@ -477,7 +477,7 @@ namespace music
 	}
 
 	// FUNCTION: ENGINE 0x105D31C0
-	CueEventSetCurrentCell::~CueEventSetCurrentCell()
+	inline CueEventSetCurrentCell::~CueEventSetCurrentCell()
 	{
 	}
 
@@ -506,7 +506,7 @@ namespace music
 	}
 
 	// FUNCTION: ENGINE 0x105D5590
-	CueEventSetCurrentCue::~CueEventSetCurrentCue()
+	inline CueEventSetCurrentCue::~CueEventSetCurrentCue()
 	{
 	}
 
@@ -523,7 +523,7 @@ namespace music
 	}
 
 	// FUNCTION: ENGINE 0x105D5680
-	CueEventSync::~CueEventSync()
+	inline CueEventSync::~CueEventSync()
 	{
 	}
 
@@ -2723,6 +2723,11 @@ namespace music
 	template void CueEventDerived<CueEventSetBPM>::operator delete(void*);
 	// FUNCTION: ENGINE 0x105EC890
 	template void CueEventDerived<CueEventCueState>::operator delete(void*);
+
+	// FUNCTION: ENGINE 0x105D3100 @ public: virtual void * __thiscall music::CueEventSetCurrentCuePlayer::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x105D31D0 @ public: virtual void * __thiscall music::CueEventSetCurrentCell::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x105D55A0 @ public: virtual void * __thiscall music::CueEventSetCurrentCue::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x105D5690 @ public: virtual void * __thiscall music::CueEventSync::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
