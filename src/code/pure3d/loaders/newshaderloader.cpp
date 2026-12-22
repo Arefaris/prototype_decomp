@@ -249,3 +249,6 @@ namespace pure3d
 // The dynamic initialisers and atexit stubs of the unit's names:
 // FUNCTION: ENGINE 0x10D6A0A0
 // FUNCTION: ENGINE 0x10D87690
+
+// Kept copies of inline functions, template members and compiler-generated destructors this unit emits
+// FUNCTION: ENGINE 0x10B96260
