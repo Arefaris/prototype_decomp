@@ -101,6 +101,15 @@ void Unknown109594D0()
 }
 
 
+// FUNCTION: ENGINE 0x10964BC0
+void GAllocator::FreeAligned(void* block)
+{
+	if (block)
+	{
+		Free((char*)block - ((unsigned short*)block)[-1]);
+	}
+}
+
 // FUNCTION: ENGINE 0x10965830
 void GDebugAllocator::Unknown1C()
 {}

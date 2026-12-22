@@ -1,6 +1,13 @@
 // The script side of the characters of the Scaleform GFx library inside the engine DLL (see gfxascharacter.h).
 #include "code/gfx/gasobject.h"
 
+#include "code/gfx/gfxsprite.h"
+
+#include <math.h>
+
+// 0x10A0C160: whether a name may be that of a built in member
+bool GASIsBuiltinMemberName(void* name, void* value);
+
 // FUNCTION: ENGINE 0x109B8990
 const char* GASObjectInterface::GetTextValue(GASEnvironment* environment) const
 {
@@ -95,6 +102,15 @@ void GFxASCharacter::UnknownC4()
 bool GFxASCharacter::UnknownC8(int argument0, int argument1)
 {
 	return true;
+}
+
+// FUNCTION: ENGINE 0x109B8C70
+GRectF GFxASCharacter::UnknownCC() const
+{
+	float values[6];
+	GMatrix2D& matrix = *(GMatrix2D*)values;
+	matrix.SetIdentity();
+	return GetBounds(matrix);
 }
 
 // FUNCTION: ENGINE 0x109B8CA0
@@ -214,15 +230,183 @@ int GFxASCharacter::Unknown120() const
 }
 
 // FUNCTION: ENGINE 0x109B8E30
-void GFxASCharacter::Unknown9C(int argument)
+void GFxASCharacter::Unknown9C(unsigned char argument)
 {
-	mUnknown8E = (unsigned char)argument;
+	mUnknown8E = argument;
 }
 
 // FUNCTION: ENGINE 0x109B8E40
 unsigned char GFxASCharacter::UnknownA0() const
 {
 	return mUnknown8E;
+}
+
+// FUNCTION: ENGINE 0x109BA6A0
+GASFunctionRef GASObjectInterface::Object38(GASEnvironment* environment)
+{
+	GASStringContext* context = (GASStringContext*)environment;
+	GASValue value;
+	const GASString* name = &context->mGlobal->mConstructorPropName;
+	if (Object2C(context, (void*)name, &value))
+	{
+		return value.ToFunction(0);
+	}
+	return GASFunctionRef(0, 0);
+}
+
+// FUNCTION: ENGINE 0x10A0B8E0
+void GFxASCharacter::Unknown04()
+{
+	if (fabsf(mUnknown40) < 0.001f && fabsf(mUnknown44) < 1.0f)
+	{
+		mASFlags |= 2;
+	}
+	else
+	{
+		mASFlags &= ~2;
+	}
+}
+
+// FUNCTION: ENGINE 0x10A0C370
+bool GFxASCharacter::Object1C(void* argument0, void* argument1, void* argument2)
+{
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object1C(argument0, argument1, argument2);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A0C3D0
+bool GFxASCharacter::Object14(void* argument0, void* argument1, void* argument2)
+{
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object14(argument0, argument1, argument2);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A0C430
+void GFxASCharacter::Object34(void* argument0, void* argument1)
+{
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		object->Object34(argument0, argument1);
+		GASObject* proto = (GASObject*)argument1;
+		if (proto)
+		{
+			proto->AddRef();
+		}
+		if (mProto)
+		{
+			mProto->Release();
+		}
+		mProto = proto;
+		object->Release();
+	}
+}
+
+// FUNCTION: ENGINE 0x10A0C4A0
+bool GFxASCharacter::Object48(void* argument0, void* argument1, void* argument2)
+{
+	GASObject* object = (GASObject*)UnknownD4();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object48(argument0, argument1, argument2);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A0C500
+bool GFxASCharacter::Object4C(void* argument0, void* argument1, void* argument2, void* argument3)
+{
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object4C(argument0, argument1, argument2, argument3);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A0C560
+bool GFxASCharacter::Object50(void* argument0, void* argument1)
+{
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object50(argument0, argument1);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A0CD30
+void GFxASCharacter::Unknown74()
+{
+	GFxCharacter::Unknown74();
+	GFxMovieRoot* root = GetMovieRoot();
+	if (root && root->Unknown9C5820(this))
+	{
+		root->mUnknownAC8 = 0;
+		if (root->mUnknownAC4)
+		{
+			root->mUnknownAC4->Release();
+		}
+		root->mUnknownAC4 = 0;
+	}
+}
+
+// FUNCTION: ENGINE 0x10A10130
+bool GFxASCharacter::Object24(void* argument0, void* argument1, void* argument2)
+{
+	if (GASIsBuiltinMemberName(argument1, 0))
+	{
+		int index = FindBuiltinMember(argument1);
+		if (index != -1 && index <= 0x1F && (UnknownEC() & (1 << index)))
+		{
+			return true;
+		}
+	}
+	GASObject* object = (GASObject*)UnknownD8();
+	if (object)
+	{
+		object->AddRef();
+		bool result = object->Object24(argument0, argument1, argument2);
+		object->Release();
+		return result;
+	}
+	return false;
+}
+
+// FUNCTION: ENGINE 0x10A343E0
+GFxASCharacter* GASObjectInterface::ToSprite()
+{
+	return GetObjectType() == 2 ? static_cast<GFxASCharacter*>(this) : 0;
+}
+
+// FUNCTION: ENGINE 0x10A34440
+GFxSprite* GASObjectInterface::ToGFxSprite()
+{
+	return GetObjectType() == 2 ? static_cast<GFxSprite*>(this) : 0;
 }
 
 // FUNCTION: ENGINE 0x10A34460

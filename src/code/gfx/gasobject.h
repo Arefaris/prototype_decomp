@@ -55,13 +55,19 @@ struct GASGlobalContext
 {
 	unsigned char unknown00[0x10];
 	GASString mEmptyString;          // 0x10
-	unsigned char unknown14[0x11C - 0x14];
+	unsigned char unknown14[0xE8 - 0x14];
+	GASString mUnknownE8;            // 0xE8
+	unsigned char unknownEC[0x11C - 0xEC];
 	GASString mPrototype;            // 0x11C
 	GASString mUnknown120;           // 0x120
 	GASString mConstructorName;      // 0x124
 	GASString mConstructorPropName;  // 0x128
-	unsigned char unknown12C[0x238 - 0x12C];
+	unsigned char unknown12C[0x1D4 - 0x12C];
+	GASString mUnknown1D4;           // 0x1D4
+	unsigned char unknown1D8[0x238 - 0x1D8];
 	GASString mLengthName;           // 0x238
+	unsigned char unknown23C[0x290 - 0x23C];
+	class GASObject* mUnknown290;    // 0x290
 };
 
 // What the script's strings are made with (RTTI: GASStringContext)
@@ -134,9 +140,13 @@ public:
 	// 0x10A26BF0 / 0x10A276A0 / 0x10A26AC0
 	GASValue& operator=(const GASValue& value);
 	void SetAsFunction(const GASFunctionRef& function);
+	// 0x10A279F0: keeps the object (a function object as the function it is)
+	void SetAsObject(GASObject* object);
 	void DropRefs();
 	// 0x10A27120
 	GASString ToString(GASEnvironment* environment, int precision) const;
+	// 0x10A26760
+	GASFunctionRef ToFunction(GASEnvironment* environment) const;
 	void SetInt(int value)
 	{
 		if (mType >= String)
@@ -610,11 +620,16 @@ public:
 	virtual bool Object28(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual void Object34(void* argument0, void* argument1);
 
+	// 0x10A01AC0
+	GASMovieClipObject(void* context, GFxASCharacter* character);
 	// 0x109F95B0 (name guess)
 	void InitTracking();
+	// 0x109FB1E0: whether this object or a movie clip object it descends from has one of the two flags
+	bool Unknown9FB1E0() const;
 
 	GWeakPtr<GASObject> mPrototypeObject; // 0x30
-	unsigned char unknown38[0x3C - 0x38];
+	bool mUnknown38;                      // 0x38
+	bool mUnknown39;                      // 0x39
 };
 
 // (RTTI: GASButtonObject)
