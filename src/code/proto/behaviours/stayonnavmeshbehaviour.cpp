@@ -121,6 +121,28 @@ namespace proto
 		sList.count = 6;
 		return &sList;
 	}
+	// The message that asks for the list the squad perceives with (name guessed)
+	struct SquadPerceptionListMessage : public engine::Message
+	{
+		void* list;  // +0xC
+	};
+
+	// FUNCTION: ENGINE 0x103FA790
+	void SquadPerceptionBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 2:
+			Unknown103FA600();
+			break;
+		case 0x25:
+			if (message->id == 0)
+			{
+				static_cast<SquadPerceptionListMessage*>(message)->list = unknownTail;
+			}
+			break;
+		}
+	}
 }
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):
 // FUNCTION: ENGINE 0x103FAA80

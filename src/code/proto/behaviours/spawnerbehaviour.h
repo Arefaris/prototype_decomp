@@ -17,6 +17,9 @@
 
 namespace proto
 {
+	struct CheckpointStream;
+	struct GetSpawnedObjectInfoMessage;
+
 	// A spawned object and a number kept with it (8 bytes; names guessed)
 	struct SpawnedEntry
 	{
@@ -49,14 +52,18 @@ namespace proto
 		virtual void OnMessage(engine::Message* message);
 		// vftable slot 8 (0x1055A430)
 		virtual bool Slot8(engine::GameObjectHandle spawnedObject, engine::GameObjectHandle holder, int index, int value);
-		virtual void Slot9() = 0;
-		virtual void Slot10() = 0;
+		virtual void Slot9(CheckpointStream* stream) = 0;
+		virtual void Slot10(CheckpointStream* stream) = 0;
 		// vftable slot 11 (0x1055A820): nothing to do
 		virtual void Slot11();
 
 		// 0x1055A620 / 0x1055A6E0: drops the spawned objects that are gone (or, with the flag, those without health)
 		// and answers how many are left
 		int PruneSpawned();
+		// 0x1055A570: forgets a spawned object and gives its soldier budget entry back (name guess)
+		bool RemoveSpawned(engine::GameObjectHandle object);
+		// 0x1055A080: answers the number kept with a spawned object (name guess)
+		void AnswerSpawnedObjectInfo(GetSpawnedObjectInfoMessage* message);
 		int PruneSpawnedByHealth(bool removeDead);
 
 		// 0x10559ED0 / 0x10559F10: the branch played on the spawned objects (watched, so that it is released

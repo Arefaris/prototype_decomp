@@ -1,3 +1,4 @@
+#include "code/engine/message.h"
 #include "code/proto/behaviours/alertbehaviour.h"
 
 namespace proto
@@ -53,6 +54,40 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 5;
 		return &sList;
+	}
+	// The message the handles are answered with (name guessed)
+	struct AlertHandlesMessage : public engine::Message
+	{
+		engine::HandleBase first;  // +0xC
+		engine::HandleBase second;  // +0x10
+	};
+
+	// FUNCTION: ENGINE 0x1042E4D0
+	void AlertBehaviour::Unknown1042E4D0(engine::Message* message)
+	{
+		AlertHandlesMessage* answer = static_cast<AlertHandlesMessage*>(message);
+		answer->first = unknown24;
+		answer->second = unknown28;
+	}
+
+	// FUNCTION: ENGINE 0x1042EB40
+	void AlertBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x24:
+			if (message->id == 0x14)
+			{
+				Unknown1042E4D0(message);
+			}
+			break;
+		case 0x25:
+			if (message->id == 2)
+			{
+				Unknown1042EA90(message);
+			}
+			break;
+		}
 	}
 }
 

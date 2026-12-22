@@ -67,9 +67,23 @@ namespace ravenphysics
 	class PhysicsObjectFactory;
 }
 
+namespace engine
+{
+	class StreamPackage;
+	struct SupportingLimbDefinitionList;
+}
+
+namespace ravenphysics
+{
+	class PhysicsObject;
+	class SimplePhysicsObjectFactory;
+}
+
 namespace proto
 {
 	struct TargetSelectionWeights;
+
+	class Power;
 
 	class TransformationDescription : public content::MetaLoadObject
 	{
@@ -77,8 +91,25 @@ namespace proto
 		TransformationDescription();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x68 - sizeof(content::MetaLoadObject)];
+
+		core::Name<core::CaseSensitiveKey> name;  // +0x8
+		engine::StreamPackage* streamPackage;  // +0x10
+		unsigned char unknown14[0x18 - 0x14];
+		core::Name<core::CaseSensitiveKey> drawable;  // +0x18
+		core::Name<core::CaseSensitiveKey> bodyTemplate;  // +0x20
+		core::Name<core::CaseSensitiveKey> bodyGrabSlot;  // +0x28
+		core::Name<core::CaseSensitiveKey> overrideLeftArmTemplate;  // +0x30
+		bool leftArmNeeded;  // +0x38
+		ravenphysics::PhysicsObject* physicsObject;  // +0x3C
+		ravenphysics::SimplePhysicsObjectFactory* physicsObjectFactory;  // +0x40
+		engine::SupportingLimbDefinitionList* supportingLimbListObject;  // +0x44
+		Power* power;  // +0x48
+		unsigned char unknown4C[0x50 - 0x4C];
+		unsigned char faction[0x58 - 0x50];  // +0x50 (a Faction)
+		float healthDamageScale;  // +0x58
+		float damageMultiplier;  // +0x5C
+		float damageAttackerAmount;  // +0x60
+		int hudPower;  // +0x64 (a HUDPower)
 	};
 
 	class NPCAnimation : public content::MetaLoadObject
@@ -157,8 +188,36 @@ namespace proto
 		LightDecalInfo();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x20 - sizeof(content::MetaLoadObject)];
+
+		// A drawable the decal light is for (reflected name; the only member is the name)
+		class DrawableInfo
+		{
+		public:
+			static content::ClassInfo* GetClassInfo();
+			static content::MemberList* GetMembers();
+
+			core::Name<core::CaseSensitiveKey> name;
+		};
+
+		core::Name<core::CaseSensitiveKey> lightName;  // +0x8
+		container::ArrayDynamic<DrawableInfo, container::AllocatorNew> drawables;  // +0x10
+		unsigned char unknownTail[0x10 - sizeof(container::ArrayDynamic<DrawableInfo, container::AllocatorNew>)];
+	};
+
+	// One light of the decal light behaviour (reflected name)
+	struct ProtoLightManagerDecalLight
+	{
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		math::Matrix transform;
+		math::Colour128 colour;  // +0x40
+		float intensity;  // +0x50
+		float umbra;  // +0x54
+		float penumbra;  // +0x58
+		float innerDecay;  // +0x5C
+		float outerDecay;  // +0x60
+		float ambientShade;  // +0x64
 	};
 
 	class PedBehaviourTunables : public content::MetaLoadObject
@@ -381,6 +440,9 @@ namespace proto
 		unsigned char unknownTail[0x84 - sizeof(proto::WeaponBehaviour)];
 	};
 
+	class HelicopterSolverGenericProperties;
+	class HelicopterSolverProperties;
+
 	class HelicopterSolverBehaviour : public engine::Behaviour
 	{
 	public:
@@ -388,7 +450,18 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x180 - sizeof(engine::Behaviour)];
+		unsigned char unknownC[0x84 - sizeof(engine::Behaviour)];
+		HelicopterSolverGenericProperties* genericProperties;  // +0x84
+		HelicopterSolverProperties* humanProperties;  // +0x88
+		HelicopterSolverProperties* aiProperties;  // +0x8C
+		unsigned char unknown90[0xE8 - 0x90];
+		ravenphysics::AbstractPhysicsObjectFactory* rotorPhysicsObject;  // +0xE8
+		unsigned char unknownEC[0xF0 - 0xEC];
+		core::Name<core::CaseSensitiveKey> rotorJointName;  // +0xF0
+		unsigned char unknownF4[0xFC - 0xF0 - sizeof(core::Name<core::CaseSensitiveKey>)];
+		unsigned char wheels[0x128 - 0xFC];  // +0xFC (a WheelWeightDistributionContainer)
+		core::Name<core::CaseSensitiveKey> rotorPitchControlJointName;  // +0x128
+		unsigned char unknownTail[0x180 - 0x128 - sizeof(core::Name<core::CaseSensitiveKey>)];
 	};
 
 	class LODAIBehaviour : public engine::Behaviour
@@ -415,6 +488,15 @@ namespace proto
 		unsigned char unknownTail[0xAC - 0x79];
 	};
 
+	// One drawable of the billboard behaviour (reflected name; the members are not recovered)
+	struct AttachBillboardBehaviourData
+	{
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		unsigned char unknown0[0x40];
+	};
+
 	class AttachBillboardBehaviour : public engine::Behaviour
 	{
 	public:
@@ -422,7 +504,14 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x38 - sizeof(engine::Behaviour)];
+		unsigned char unknownC[0x10 - sizeof(engine::Behaviour)];
+		container::ArrayDynamic<AttachBillboardBehaviourData, container::AllocatorNew> drawables;  // +0x10
+		unsigned char unknown1C[0x20 - 0x10 - sizeof(container::ArrayDynamic<AttachBillboardBehaviourData,
+			container::AllocatorNew>)];
+		core::Name<core::CaseSensitiveKey> sourcePackage;  // +0x20
+		unsigned char unknown28[0x34 - 0x20 - sizeof(core::Name<core::CaseSensitiveKey>)];
+		bool disableOnDeform;  // +0x34
+		unsigned char unknownTail[0x38 - 0x35];
 	};
 
 	class LightDecalBehaviour : public engine::Behaviour
@@ -431,8 +520,10 @@ namespace proto
 		explicit LightDecalBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x20 - sizeof(engine::Behaviour)];
+
+		container::ArrayDynamic<ProtoLightManagerDecalLight, container::AllocatorNew> lights;  // +0xC
+		unsigned char unknownTail[0x20 - sizeof(engine::Behaviour) -
+			sizeof(container::ArrayDynamic<ProtoLightManagerDecalLight, container::AllocatorNew>)];
 	};
 
 	class MissileBehaviour : public proto::WeaponBehaviour
@@ -635,8 +726,12 @@ namespace proto
 		explicit ThreatBallBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+		// vftable slot 1 (0x10407590)
+		virtual void Slot1();
 	
-		unsigned char unknownTail[0x100 - sizeof(engine::TriggerBehaviour)];
+		unsigned char unknownC[0xB0 - sizeof(engine::TriggerBehaviour)];
+		engine::HandleBase unknownB0;  // +0xB0
+		unsigned char unknownTail[0x100 - 0xB4];
 	};
 
 	class TransformationBehaviour : public engine::Behaviour

@@ -68,9 +68,9 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x10479380
-	void NPCInstance::SetUnknown10(char newValue)
+	void NPCInstance::SetUnknown10(int newValue)
 	{
-		unknown10 = newValue;
+		unknown10 = (char)newValue;
 	}
 
 	// FUNCTION: ENGINE 0x10479390

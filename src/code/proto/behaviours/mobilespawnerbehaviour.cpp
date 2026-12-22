@@ -76,15 +76,15 @@ namespace proto
 	}
 
 	// FUNCTION: ENGINE 0x10559AA0
-	void MobileSpawnerBehaviour::Slot9()
+	void MobileSpawnerBehaviour::Slot9(CheckpointStream* stream)
 	{
-		EncounterSpawnerBehaviour::Slot9();
+		EncounterSpawnerBehaviour::Slot9(stream);
 	}
 
 	// FUNCTION: ENGINE 0x10559AB0
-	void MobileSpawnerBehaviour::Slot10()
+	void MobileSpawnerBehaviour::Slot10(CheckpointStream* stream)
 	{
-		EncounterSpawnerBehaviour::Slot10();
+		EncounterSpawnerBehaviour::Slot10(stream);
 	}
 
 	// FUNCTION: ENGINE 0x10559C40

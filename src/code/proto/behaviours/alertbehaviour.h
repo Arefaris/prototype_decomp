@@ -33,6 +33,11 @@ namespace proto
 		// vftable slot 6 (0x1042EB40)
 		virtual void OnMessage(engine::Message* message);
 
+		// 0x1042E4D0: answers the message with the two handles (name guessed)
+		void Unknown1042E4D0(engine::Message* message);
+		// 0x1042EA90 (not reconstructed)
+		void Unknown1042EA90(engine::Message* message);
+
 		int alertType;  // +0xC
 		float alertRadius;  // +0x10
 		float unknown14;  // +0x14

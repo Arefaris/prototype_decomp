@@ -483,6 +483,22 @@ namespace proto
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x104124B0
+	void AmbientManager::Unknown104124B0(void* element)
+	{
+		unknown5A8.PushBack(*(AmbientElement4E*)&element);
+	}
+
+	// FUNCTION: ENGINE 0x104124E0
+	void AmbientManager::Unknown104124E0(const void* element)
+	{
+		AmbientElement4E* item = unknown5A8.Find(*(const AmbientElement4E*)&element);
+		if (item != unknown5A8.end)
+		{
+			unknown5A8.EraseFast(item);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x104120F0
 	// NONMATCHING: the list tail after the find: the engine reloads the list end from memory after the decrement (84.4 %)
 #ifdef NONMATCHING

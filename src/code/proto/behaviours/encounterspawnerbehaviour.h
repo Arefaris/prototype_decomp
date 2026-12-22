@@ -32,8 +32,8 @@ namespace proto
 		// vftable slot 8 (0x10558570)
 		virtual bool Slot8(engine::GameObjectHandle spawnedObject, engine::GameObjectHandle holder, int index, int value);
 		// vftable slots 9 and 10 (0x10557200, 0x10559580)
-		virtual void Slot9();
-		virtual void Slot10();
+		virtual void Slot9(CheckpointStream* stream);
+		virtual void Slot10(CheckpointStream* stream);
 		// vftable slot 11 (0x10558920): nothing to do
 		virtual void Slot11();
 		// vftable slot 12 (0x10558B30): forgets the spawned objects
@@ -88,8 +88,8 @@ namespace proto
 		// 0x105599F0 (name unknown)
 		void Unknown105599F0(engine::Message* message);
 		// vftable slots 9, 10 and 12 (0x10559AA0, 0x10559AB0, 0x10559A90): the encounter spawner's
-		virtual void Slot9();
-		virtual void Slot10();
+		virtual void Slot9(CheckpointStream* stream);
+		virtual void Slot10(CheckpointStream* stream);
 		virtual void Slot12();
 
 		// 0x105599F0

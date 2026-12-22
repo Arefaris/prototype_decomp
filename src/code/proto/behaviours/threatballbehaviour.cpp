@@ -1,3 +1,4 @@
+#include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/proto/reflectedstubs.h"
 
 // proto::ThreatBallBehaviour (RTTI name "ThreatBallBehaviour" without the namespace in its ClassInfo; base
@@ -23,6 +24,12 @@ namespace proto
 		static content::BaseClassCasterImpl<engine::TriggerBehaviour, ThreatBallBehaviour> sCaster;
 		sList.baseCaster = &sCaster;
 		return &sList;
+	}
+	// FUNCTION: ENGINE 0x10407590
+	void ThreatBallBehaviour::Slot1()
+	{
+		unknownB0 = engine::GetHandle(owner);
+		TriggerBehaviour::Slot1();
 	}
 }
 

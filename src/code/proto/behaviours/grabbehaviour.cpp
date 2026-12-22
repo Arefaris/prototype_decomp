@@ -5,8 +5,55 @@
 #include "code/core/refptr.h"
 #include "code/ravenphysics/context.h"
 
+namespace engine
+{
+	// RTTI: engine::AttachmentParentTeleportedMessage: the attachments of a teleported object hear of it
+	struct AttachmentParentTeleportedMessage : public IntrusiveMessage
+	{
+		AttachmentParentTeleportedMessage() : IntrusiveMessage(0xf, 0xa)
+		{
+		}
+	};
+}
+
 namespace proto
 {
+	// RTTI: the grab messages the behaviour answers (members at the offsets the handlers use; names guessed)
+	struct GetGrabSlotsMessage : public GrabMessage
+	{
+		GrabBehaviour::SlotArray* slots;  // +0xC
+	};
+
+	struct GetMountableSlotNameMessage : public GrabMessage
+	{
+		int unknownC;
+		core::Name<core::CaseSensitiveKey> slot;  // +0x10
+	};
+
+	struct GetSlotNameForGrabbedObjectMessage : public GrabMessage
+	{
+		engine::HandleBase object;  // +0xC
+		core::Name<core::CaseSensitiveKey> slot;  // +0x10
+	};
+
+	struct ReleaseGrabbedObjectMessage : public GrabMessage
+	{
+		engine::HandleBase object;  // +0xC
+	};
+
+	struct SetGrabbedObjectMessage : public GrabMessage
+	{
+	};
+
+	struct SwapGrabSlotsMessage : public GrabMessage
+	{
+	};
+
+	// Only its type is looked for here
+	class LODAIBehaviour : public engine::Behaviour
+	{
+	};
+
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 #define PROTO_NAME_OFFSET(type, member) \
@@ -348,6 +395,149 @@ namespace proto
 			return grabSlots[index].held;
 		}
 		return engine::HandleBase();
+	}
+
+	// FUNCTION: ENGINE 0x102C6990
+	void GrabBehaviour::GetGrabSlots(GetGrabSlotsMessage* message)
+	{
+		message->slots = &grabSlots;
+	}
+
+	// FUNCTION: ENGINE 0x102C71E0
+	void GrabBehaviour::GetGrabbedObject(GetGrabbedObjectMessage* message)
+	{
+		message->grabbed = (const engine::GameObjectHandle&)GetSlotHandle(*message->slot);
+	}
+
+	// FUNCTION: ENGINE 0x102C7270
+	void GrabBehaviour::GetMountableSlotName(GetMountableSlotNameMessage* message)
+	{
+		message->slot = mountableSlot;
+	}
+
+	// FUNCTION: ENGINE 0x102C7210
+	void GrabBehaviour::GetSlotNameForGrabbedObject(GetSlotNameForGrabbedObjectMessage* message)
+	{
+		int count = grabSlots.Size();
+		for (int i = 0; i < count; i++)
+		{
+			if (grabSlots[i].held == message->object)
+			{
+				message->slot = grabSlots[i].name;
+				return;
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102C7ED0
+	void GrabBehaviour::ReleaseGrabbedObject(ReleaseGrabbedObjectMessage* message)
+	{
+		GrabSlot* end = grabSlots.end;
+		engine::HandleBase object = message->object;
+		int index = 0;
+		for (GrabSlot* slot = grabSlots.begin; slot != end; slot++, index++)
+		{
+			if (slot->held == object)
+			{
+				Release(index, true);
+			}
+		}
+		Unknown102C78D0();
+	}
+
+	// FUNCTION: ENGINE 0x102C8070
+	void GrabBehaviour::ReleaseTemporary()
+	{
+		int count = grabSlots.Size();
+		for (int i = 0; i < count; i++)
+		{
+			if (grabSlots[i].temporary)
+			{
+				Release(i, false);
+			}
+		}
+		Unknown102C78D0();
+	}
+
+	// FUNCTION: ENGINE 0x102C8140
+	void GrabBehaviour::SendToHeldWithoutLod(engine::Message* message)
+	{
+		for (GrabSlot* slot = grabSlots.begin; slot != grabSlots.end; slot++)
+		{
+			engine::GameObject* object = ((const engine::GameObjectHandle&)slot->held).Get();
+			if (object != 0 && !object->behaviours.IsActiveOfType(typeid(LODAIBehaviour)))
+			{
+				object->SendMessage(message);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102C8840
+	void GrabBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x1f:
+			switch ((unsigned short)message->id)
+			{
+			case 0:
+				GetGrabbedObject(static_cast<GetGrabbedObjectMessage*>(message));
+				break;
+			case 1:
+				SetGrabbedObject(static_cast<SetGrabbedObjectMessage*>(message));
+				break;
+			case 2:
+				ReleaseGrabbedObject(static_cast<ReleaseGrabbedObjectMessage*>(message));
+				break;
+			case 3:
+				GetGrabSlots(static_cast<GetGrabSlotsMessage*>(message));
+				break;
+			case 4:
+				GetMountableSlotName(static_cast<GetMountableSlotNameMessage*>(message));
+				break;
+			case 5:
+				GetSlotNameForGrabbedObject(static_cast<GetSlotNameForGrabbedObjectMessage*>(message));
+				break;
+			case 6:
+				SwapGrabSlots(static_cast<SwapGrabSlotsMessage*>(message));
+				break;
+			}
+			break;
+		case 0xf:
+			switch (message->id)
+			{
+			case 4:
+			{
+				engine::IntrusiveMessage forward(0xf, 5);
+				SendToHeld(&forward);
+				SendToHeld(message);
+				break;
+			}
+			}
+			break;
+		case 0x1a:
+		{
+			engine::AttachmentParentTeleportedMessage forward;
+			SendToHeld(&forward);
+			break;
+		}
+		case 2:
+			ReleaseTemporary();
+			break;
+		case 0x19:
+			SendToHeld(message);
+			break;
+		case 7:
+			if (message->id == 7)
+			{
+				SendToHeld(message);
+			}
+			else if (message->id == 6)
+			{
+				SendToHeldWithoutLod(message);
+			}
+			break;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x102C80D0
