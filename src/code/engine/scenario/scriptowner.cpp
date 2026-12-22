@@ -4,15 +4,6 @@ namespace engine
 {
 	// GLOBAL: ENGINE 0x1130D3A8
 	int ScriptOwner::sCurrentId;
-	// GLOBAL: ENGINE 0x1130D3AC
-	int ScriptOwner::sNextId;
-
-	// FUNCTION: ENGINE 0x1082EAF0
-	ScriptOwner::ScriptOwner(ScenarioMessage* message, int newKind) : fight::Params(newKind)
-	{
-		message->Clone(unknown10, sizeof(unknown10));
-		id = ++sNextId;
-	}
 
 	// FUNCTION: ENGINE 0x1082EB70
 	ScriptOwner* ScriptOwner::Clone()

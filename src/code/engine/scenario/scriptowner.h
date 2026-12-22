@@ -30,8 +30,6 @@ namespace engine
 
 		// 0x1130D3A8: the id of the node the scripts run for now
 		static int sCurrentId;
-		// 0x1130D3AC: the last id handed to a node
-		static int sNextId;
 
 		int id;  // +0xC
 		unsigned char unknown10[0x80];
