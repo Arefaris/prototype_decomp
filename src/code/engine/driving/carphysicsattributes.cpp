@@ -1,9 +1,50 @@
+#include "code/math/mathutils.h"
 #include "code/engine/driving/physicsattributes.h"
 
 namespace engine
 {
 	namespace driving
 	{
+		// FUNCTION: ENGINE 0x10936B40
+		void CarAttributesGroup3::Unknown10936B40()
+		{
+			unknown40 = math::Clamp(unknown40, 0.0f, 1.0f);
+			unknown44 = math::Clamp(unknown44, 0.0f, 1.0f);
+			unknown54 = unknown50 * (1.0f / 3.6f);
+			unknown58 = math::Max(unknown50 + 0.1f, unknown58);
+			unknown5C = unknown58 * (1.0f / 3.6f);
+		}
+
+		// FUNCTION: ENGINE 0x10936BD0
+		CarAttributesGroup3::CarAttributesGroup3()
+		{
+			pairs[0].first = 1.0f;
+			pairs[0].second = 0.8f;
+			pairs[1].second = 0.8f;
+			pairs[2].second = 0.8f;
+			pairs[3].second = 0.8f;
+			pairs[4].second = 0.8f;
+			pairs[5].second = 0.8f;
+			pairs[6].second = 0.8f;
+			pairs[7].second = 0.8f;
+			unknown48 = 20.0f;
+			pairs[1].first = 1.0f;
+			pairs[2].first = 1.0f;
+			pairs[3].first = 1.0f;
+			pairs[4].first = 1.0f;
+			pairs[5].first = 1.0f;
+			pairs[6].first = 1.0f;
+			pairs[7].first = 1.0f;
+			unknown40 = 1.0f;
+			unknown44 = 1.0f;
+			unknown4C = 1.0f;
+			unknown50 = 10.0f;
+			unknown58 = 40.0f;
+			unknown60 = 1.0f;
+			unknown64 = 0.0f;
+			Unknown10936B40();
+		}
+
 		// FUNCTION: ENGINE 0x10906C40
 		content::ClassInfo* CarPhysicsAttributes::GetClassInfo()
 		{
