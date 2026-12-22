@@ -387,7 +387,7 @@ namespace ai
 	void RegisterHasFixedDestinationConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHasFixedAreaDestinationConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterHasPatrolPathConditionFactory(fight::TrackRegistry* registry, const char* name);
-	void RegisterRequestSuspicionFactories(fight::TrackRegistry* registry);
+	bool RegisterRequestSuspicionFactories(fight::TrackRegistry* registry);
 	void RegisterInAlertModeConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterDriverStateConditionFactory(fight::TrackRegistry* registry, const char* name);
 	void RegisterTargetFreeHeightRadiusConditionFactory(fight::TrackRegistry* registry, const char* name);

@@ -117,6 +117,8 @@ namespace proto
 			extern fight::Property** gRequestPlayerDiversionConditionProperties;
 			fight::ConditionFactory* CreateRequestPlayerDiversionConditionFactory(const char* name);
 			void RegisterRequestPlayerDiversionConditionFactory(fight::TrackRegistry* registry, const char* name);
+			// 0x101EBE90: registers the factories of the unit
+			bool RegisterRequestSuspicionFactories(fight::TrackRegistry* registry);
 
 			// RTTI: proto::fightitems::ai::RequestDenyPatsyCondition (10 vftable slots, 0xC bytes)
 			class RequestDenyPatsyCondition : public fight::Condition

@@ -152,6 +152,26 @@ namespace proto
 				registry->AddFactory(fight::FindConditionFactory(name, &caster));
 			}
 
+			// FUNCTION: ENGINE 0x102156F0
+			void RegisterTargetingFactories(fight::TrackRegistry* registry)
+			{
+				RegisterTargetingConditionFactory(registry, "targeting");
+				RegisterTargetConditionGroupConditionFactory(registry, "targetConditionGroup");
+				RegisterAutoTargetingConditionFactory(registry, "autoTargeting");
+				RegisterAutoTargetConditionGroupConditionFactory(registry, "autoTargetConditionGroup");
+				RegisterTargetHostileConditionFactory(registry, "targetHostile");
+				RegisterTargetAlertStateConditionFactory(registry, "targetAlertState");
+				RegisterTargetAlertSubStateConditionFactory(registry, "targetAlertSubState");
+				RegisterTargetCanSeeConditionFactory(registry, "targetCanSee");
+				RegisterTargetDefenseConditionFactory(registry, "targetDefense");
+				RegisterTargetIsPlayerConditionFactory(registry, "targetIsPlayer");
+				RegisterChangedTargetSinceConditionFactory(registry, "changedTargetSince");
+				RegisterTargetIsTankConditionFactory(registry, "targetIsTank");
+				RegisterTargetIsHelicopterConditionFactory(registry, "targetIsHelicopter");
+				RegisterTargetableConditionFactory(registry, "targetable");
+				RegisterTargetClassConditionFactory(registry, "targetClass");
+			}
+
 			fight::Property** gTargetDefenseConditionProperties;  // 0x11255BD4
 
 			// FUNCTION: ENGINE 0x102165B0
