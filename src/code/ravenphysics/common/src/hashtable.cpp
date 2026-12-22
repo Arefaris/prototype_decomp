@@ -1,3 +1,4 @@
+#include "code/ravenphysics/chaintable.h"
 #include "code/core/heap.h"
 #include "code/ravenphysics/common/hashtable.h"
 #include "code/ravenphysics/context.h"
@@ -91,6 +92,24 @@ namespace ravenphysics
 		next[slot] = head;
 		keys[slot] = key;
 		return slot;
+	}
+
+	// FUNCTION: ENGINE 0x10686980
+	void ObjectRegistry::Remove(PhysicsObject* object)
+	{
+		unsigned short index = table.Find(reinterpret_cast<unsigned int>(object));
+		if (index == 0xffff)
+		{
+			return;
+		}
+		unsigned short bucket = slotBuckets[index];
+		reinterpret_cast<ChainLinks*>(this)->Unlink(bucket, index);
+		slotBuckets[index] = 0xffff;
+		table.Remove(reinterpret_cast<unsigned int>(object));
+		if (buckets[bucket] == 0xffff)
+		{
+			unknown44--;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x10686790

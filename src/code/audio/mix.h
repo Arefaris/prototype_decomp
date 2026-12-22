@@ -16,6 +16,8 @@ namespace audio
 	class MixStrip
 	{
 	public:
+		// 0x105CEE70 (not reconstructed)
+		~MixStrip();
 
 		// 0x105CFCC0 (moves the strip within the mixer's tree)
 		void SetName(const om::Name<om::CaseSensitive64BitKey>& newName);

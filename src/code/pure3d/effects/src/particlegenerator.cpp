@@ -30,6 +30,21 @@ namespace engine
 	}
 }
 
+namespace engine
+{
+	namespace render
+	{
+		// 0x1127F290: the name "horizGridSpacing"
+		extern core::Name<core::CaseInsensitiveKey32> gHorizGridSpacing;
+	}
+}
+
+namespace pure3d
+{
+	// 0x1127F27C: the name "vertGridSpacing"
+	extern core::Name<core::CaseInsensitiveKey32> gVertGridSpacing;
+}
+
 namespace pure3d
 {
 	// FUNCTION: ENGINE 0x10740460
@@ -392,6 +407,304 @@ namespace pure3d
 	bool ParticleGenerator::Unknown10741080()
 	{
 		return indices.end != indices.capacity;
+	}
+
+	// FUNCTION: ENGINE 0x10741250
+	void ParticleGenerator::SetParameter5(const core::Name<core::CaseInsensitiveKey32>& key, int type,
+		const void* value)
+	{
+		if (key == gParticleKey1127F214)
+		{
+			unknown254 = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F208)
+		{
+			unknown268 = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F0B8)
+		{
+			ParticleWord4 range;
+			attributes.GetRange3Part(0, 2, &range);
+			*reinterpret_cast<float*>(&range.words[0]) = *static_cast<const float*>(value);
+			attributes.SetPart<4>(0, 2, &range);
+		}
+		else if (key == gParticleKey1127F284)
+		{
+			ParticleWord4 range;
+			attributes.GetRange3Part(0, 2, &range);
+			*reinterpret_cast<float*>(&range.words[1]) = *static_cast<const float*>(value);
+			attributes.SetPart<4>(0, 2, &range);
+		}
+		else if (key == gParticleKey1127F1CC)
+		{
+			ParticleWord4 range;
+			attributes.GetRange3Part(0, 2, &range);
+			*reinterpret_cast<float*>(&range.words[2]) = *static_cast<const float*>(value);
+			attributes.SetPart<4>(0, 2, &range);
+		}
+		else if (key == gParticleKey1127F144)
+		{
+			ParticleWord4 range;
+			attributes.GetRange3Part(0, 2, &range);
+			*reinterpret_cast<float*>(&range.words[3]) = *static_cast<const float*>(value);
+			attributes.SetPart<4>(0, 2, &range);
+		}
+		else if (key == gParticleKey1127F320)
+		{
+			ParticleSphereGenerator* sphere = dynamic_cast<ParticleSphereGenerator*>(this);
+			if (sphere != 0)
+			{
+				sphere->unknown41C = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F29C)
+		{
+			if (ParticleSphereGenerator* sphere = dynamic_cast<ParticleSphereGenerator*>(this))
+			{
+				sphere->unknown420 = *static_cast<const float*>(value);
+			}
+			else if (ParticlePointGenerator* point = dynamic_cast<ParticlePointGenerator*>(this))
+			{
+				point->unknown428 = *static_cast<const float*>(value);
+			}
+			else if (ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this))
+			{
+				plane->unknown438 = *static_cast<const float*>(value);
+			}
+			else if (ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this))
+			{
+				grid->unknown448 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F2D8)
+		{
+			if (ParticlePointGenerator* point = dynamic_cast<ParticlePointGenerator*>(this))
+			{
+				point->unknown420 = *static_cast<const float*>(value);
+			}
+			else if (ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this))
+			{
+				plane->unknown430 = *static_cast<const float*>(value);
+			}
+			else if (ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this))
+			{
+				grid->unknown440 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F210)
+		{
+			if (ParticlePointGenerator* point = dynamic_cast<ParticlePointGenerator*>(this))
+			{
+				point->unknown424 = *static_cast<const float*>(value);
+			}
+			else if (ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this))
+			{
+				plane->unknown434 = *static_cast<const float*>(value);
+			}
+			else if (ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this))
+			{
+				grid->unknown444 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F338)
+		{
+			if (ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this))
+			{
+				plane->unknown428 = *static_cast<const float*>(value);
+			}
+			else if (ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this))
+			{
+				grid->unknown438 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F158)
+		{
+			if (ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this))
+			{
+				plane->unknown42C = *static_cast<const float*>(value);
+			}
+			else if (ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this))
+			{
+				grid->unknown43C = *static_cast<const float*>(value);
+			}
+		}
+		else
+		{
+			switch (type)
+			{
+			case 2:
+			{
+				unsigned int index = GetParticleManager()->FindParameter(key);
+				attributes.SetPart<3>(index, 2, value);
+				break;
+			}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10741730
+	void ParticleGenerator::SetParameter(const core::Name<core::CaseInsensitiveKey32>& key, int type, const void* value)
+	{
+		if (key == gParticleKey1127F204)
+		{
+			ParticleMeshGenerator* mesh = dynamic_cast<ParticleMeshGenerator*>(this);
+			if (mesh != 0)
+			{
+				const float* components = static_cast<const float*>(value);
+				mesh->unknown410 = components[0];
+				mesh->unknown414 = components[1];
+				mesh->unknown418 = components[2];
+			}
+		}
+		else if (type == 0)
+		{
+			unsigned int index = GetParticleManager()->FindParameter(key);
+			attributes.SetPart<1>(index, 2, value);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10741850
+	void ParticleGenerator::SetParameter2(const core::Name<core::CaseInsensitiveKey32>& key, int type,
+		const void* value)
+	{
+		if (key == gParticleKey1127F208)
+		{
+			unknown270 = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F218)
+		{
+			attributes.SetPart<3>(0xE, 3, value);
+		}
+		else if (key == gParticleKey1127F144)
+		{
+			attributes.SetPart<3>(0xF, 3, value);
+		}
+		else
+		{
+			switch (type)
+			{
+			case 2:
+			{
+				unsigned int index = GetParticleManager()->FindParameter(key);
+				attributes.SetPart<3>(index, 3, value);
+				break;
+			}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10741990
+	void ParticleGenerator::SetParameter4(const core::Name<core::CaseInsensitiveKey32>& key, int type,
+		const void* value)
+	{
+		if (key == gParticleKey1127F214)
+		{
+			unknown258 = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F2C8)
+		{
+			unknown25C = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F208)
+		{
+			unknown26C = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F0B8 || key == gParticleKey1127F284 || key == gParticleKey1127F1CC
+			|| key == gParticleKey1127F144)
+		{
+			ParticleWord4 range;
+			attributes.GetRange3Part(0, 4, &range);
+			if (key == gParticleKey1127F0B8)
+			{
+				*reinterpret_cast<float*>(&range.words[0]) = *static_cast<const float*>(value);
+			}
+			else if (key == gParticleKey1127F284)
+			{
+				*reinterpret_cast<float*>(&range.words[1]) = *static_cast<const float*>(value);
+			}
+			else if (key == gParticleKey1127F1CC)
+			{
+				*reinterpret_cast<float*>(&range.words[2]) = *static_cast<const float*>(value);
+			}
+			else if (key == gParticleKey1127F144)
+			{
+				*reinterpret_cast<float*>(&range.words[3]) = *static_cast<const float*>(value);
+			}
+			attributes.SetPart<4>(0, 4, &range);
+		}
+		else if (key == engine::render::gHorizGridSpacing)
+		{
+			ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this);
+			if (grid != 0)
+			{
+				grid->unknown430 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gVertGridSpacing)
+		{
+			ParticleGridGenerator* grid = dynamic_cast<ParticleGridGenerator*>(this);
+			if (grid != 0)
+			{
+				grid->unknown434 = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F338)
+		{
+			ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this);
+			if (plane != 0)
+			{
+				plane->unknown43C = *static_cast<const float*>(value);
+			}
+		}
+		else if (key == gParticleKey1127F158)
+		{
+			ParticlePlaneGenerator* plane = dynamic_cast<ParticlePlaneGenerator*>(this);
+			if (plane != 0)
+			{
+				plane->unknown440 = *static_cast<const float*>(value);
+			}
+		}
+		else
+		{
+			switch (type)
+			{
+			case 2:
+			{
+				unsigned int index = GetParticleManager()->FindParameter(key);
+				attributes.SetPart<3>(index, 4, value);
+				break;
+			}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10741CE0
+	void ParticleGenerator::SetParameter3(const core::Name<core::CaseInsensitiveKey32>& key, int type,
+		const void* value)
+	{
+		if (key == gParticleKey1127F208)
+		{
+			unknown274 = *static_cast<const float*>(value);
+		}
+		else if (key == gParticleKey1127F218)
+		{
+		}
+		else if (key == gParticleKey1127F144)
+		{
+			attributes.SetPart<3>(0xF, 4, value);
+		}
+		else
+		{
+			switch (type)
+			{
+			case 2:
+			{
+				unsigned int index = GetParticleManager()->FindParameter(key);
+				attributes.SetPart<3>(index, 5, value);
+				break;
+			}
+			}
+		}
 	}
 
 	// FUNCTION: ENGINE 0x107407A0

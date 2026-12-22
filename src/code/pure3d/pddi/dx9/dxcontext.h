@@ -266,6 +266,31 @@ namespace pure3d
 		void Unknown1062A8F0(int a, int b, int count);
 		// 0x1062AA00
 		void Unknown1062AA00();
+		// Slot 0 takes the pass to start with
+		virtual void Slot0(int pass);
+		virtual void Slot1();
+
+		unsigned int stride;          // +0x04
+		unsigned char unknown8[0x14];
+		int unknown1C;
+		int unknown20;
+		int unknown24;
+		unsigned char unknown28[0x100];
+		// The draw counters of the frame
+		struct Counters
+		{
+			unsigned char unknown0[0x8C];
+			float draws;          // +0x8C
+		}* counters;                  // +0x128
+		unsigned char unknown12C[8];
+		int unknown134;
+		unsigned char unknown138[4];
+		int primitiveType;            // +0x13C
+		int format;                   // +0x140
+		unsigned char unknown144[4];
+		int unknown148;
+		int unknown14C;
+		int count;                    // +0x150
 	};
 
 	class dxContext : public pddiBaseContext
@@ -297,7 +322,7 @@ namespace pure3d
 		void Unknown10622980();
 		// 0x1061F8B0: clears the buffers the flags name (1 colour, 2 z, 4 stencil) to that colour, depth and stencil,
 		// inside the rectangle when there is one (the answers of the device are dropped)
-		void Unknown1061F8B0(unsigned int flags, unsigned int colour, const int* rect, float z, unsigned int stencil);
+		void Unknown1061F8B0(unsigned int flags, unsigned int colour, float z, unsigned int stencil, const int* rect);
 		// 0x1061F940: tells the tracker (its argument is not used)
 		void Unknown1061F940(int unused);
 		// 0x1061F950: the viewport's rectangle (name guess)

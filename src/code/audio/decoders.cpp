@@ -18,6 +18,12 @@ namespace engine
 
 namespace audio
 {
+	// FUNCTION: ENGINE 0x105C7DB0
+	void FileManager::RemoveDecoder(FileDecoder* decoder)
+	{
+		decoders.Erase(decoder != 0 ? reinterpret_cast<om::TreeNode*>(&decoder->unknown10) : 0);
+	}
+
 	// FUNCTION: ENGINE 0x105C8360
 	void FileManager::AddDecoder(FileDecoder* decoder)
 	{

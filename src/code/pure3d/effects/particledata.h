@@ -202,6 +202,11 @@ namespace pure3d
 		ParticleArray offset;
 		ParticleSlotTable slots;
 		bool apply;
+
+		// Stores one value of a kind in the region the parameter counts: the first (0x1074AC00), the third (0x1074AD80),
+		// or one of the four words of the fourth (0x1074AE70) (names guessed)
+		template <int Region>
+		void SetPart(unsigned int kind, int part, const void* value);
 	};
 
 	// What a system state is advanced with (RTTI pure3d::ParticleUpdateData): the time of the frame, the time step

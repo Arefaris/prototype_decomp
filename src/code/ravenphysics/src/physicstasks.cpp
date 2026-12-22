@@ -31,6 +31,45 @@ namespace ravenphysics
 	void SimulatorKernelTask(void* data);
 	void RigidBodyBrokeringTask(void* data);
 
+	// 0x106AD4F0: the check of the internal constraints (another unit; name guess)
+	void Unknown106AD4F0(void* data, void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h,
+		void* i);
+
+	// Three results of the internal constraint check, copied to its owner when it is done (names are guesses)
+	struct ConstraintResult4
+	{
+		int words[4];
+	};
+	struct ConstraintResult3
+	{
+		int words[3];
+	};
+	struct ConstraintOwner
+	{
+		unsigned char unknown0[0xB8];
+		ConstraintResult4 first;   // +0xB8
+		ConstraintResult3 second;  // +0xC8
+		ConstraintResult3 third;   // +0xD4
+	};
+
+	// What the internal constraint task is started on (name guess)
+	struct InternalConstraintData
+	{
+		unsigned char unknown0[8];
+		unsigned char unknown8[0x20];
+		unsigned char unknown28[8];
+		unsigned char unknown30[8];
+		unsigned char unknown38[8];
+		unsigned char unknown40[0x20];
+		unsigned char unknown60[0x14];
+		core::AsyncTask task;      // +0x74
+		ConstraintOwner* owner;    // +0x94
+		unsigned char unknown98[0x10];
+		ConstraintResult4 first;   // +0xA8
+		ConstraintResult3 second;  // +0xB8
+		ConstraintResult3 third;   // +0xC4
+	};
+
 	// The words the rest detector's task starts from
 	struct RestDetectorData
 	{
@@ -62,6 +101,19 @@ namespace ravenphysics
 	void DetectRestTask(DetectRestData* data)
 	{
 		Unknown106AC980(data, data->unknown14, data->unknownC, data->unknown80);
+	}
+
+	// FUNCTION: ENGINE 0x106AD8B0
+	void Unknown106AD8B0(void* data)
+	{
+		InternalConstraintData* check = static_cast<InternalConstraintData*>(data);
+		Unknown106AD4F0(check, check->unknown8, check->unknown30, check->unknown28, check->unknown38, check->unknown60,
+			check->unknown40, &check->first, &check->second, &check->third);
+		ConstraintOwner* owner = check->owner;
+		owner->first = check->first;
+		owner->second = check->second;
+		owner->third = check->third;
+		core::SpawnAsyncTasks(&check->task, 1);
 	}
 
 	// FUNCTION: ENGINE 0x106B58A0

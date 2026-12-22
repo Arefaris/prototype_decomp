@@ -2,6 +2,7 @@
 // guessed, no assert path survives).
 #include <new>
 #include <string.h>
+#include "code/pure3d/pass.h"
 #include "code/pure3d/visibility.h"
 
 namespace pure3d
@@ -205,6 +206,15 @@ namespace pure3d
 		{
 			unsigned int* word = &words[bit >> 5];
 			*word |= 1 << (bit & 0x1F);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1060F820
+	void PassEntries::SetBit(int bit)
+	{
+		if (static_cast<unsigned int>(bit) < 32)
+		{
+			unknown0 |= 1 << bit;
 		}
 	}
 }

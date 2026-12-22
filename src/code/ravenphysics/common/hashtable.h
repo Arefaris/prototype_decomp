@@ -22,6 +22,8 @@ namespace ravenphysics
 		void Reset();
 		// Gives the five blocks the table keeps back to the heap (0x10686390)
 		void Release(EmptyArgument& unused);
+		// Takes a key out again (0x10686610)
+		void Remove(unsigned int key);
 		// Files a key under the next free slot and returns the slot (0x10686510)
 		unsigned short Insert(unsigned int key);
 

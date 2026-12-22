@@ -1,5 +1,8 @@
 // pure3d::RenderScheme (unit around 0x1074D860 - 0x1074DD00; the file name is guessed from the class). Names are guesses.
 #include "code/pure3d/renderscheme.h"
+#include "code/pure3d/context.h"
+#include "code/pure3d/pass.h"
+#include "code/pure3d/protorenderscheme.h"
 
 namespace pure3d
 {
@@ -112,6 +115,18 @@ namespace pure3d
 	// FUNCTION: ENGINE 0x1074D850
 	void Unknown1074D850()
 	{
+	}
+
+	// A render context of the context's tree is a scheme of passes to this lookup
+	// FUNCTION: ENGINE 0x1074DB10
+	ParameterHandlerTypeless* RenderContext::Unknown1074DB10(const core::Name<core::CaseSensitiveKey>* name)
+	{
+		Pass* pass = reinterpret_cast<ProtoRenderScheme*>(this)->FindPass(*name);
+		if (pass != 0)
+		{
+			return pass->GetParameterHandler();
+		}
+		return 0;
 	}
 }
 

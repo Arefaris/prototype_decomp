@@ -19,9 +19,26 @@ namespace pure3d
 	{
 	public:
 		void Resize(unsigned int count, Light* const& fill);
+		// 0x10717A90: makes room for count lights when there is no block yet (name guess)
+		void Reserve(unsigned int count);
+		// 0x10756470: puts count copies of fill before where (name guess)
+		void Insert(Light** where, unsigned int count, Light* const& fill);
 		int Size() const
 		{
 			return end - begin;
+		}
+		static Light** Copy(Light** from, Light** last, Light** to)
+		{
+			while (from != last)
+			{
+				*to++ = *from++;
+			}
+			return to;
+		}
+		// Takes the lights from first up to last out of the list
+		void Erase(Light** first, Light** last)
+		{
+			end = Copy(last, end, first);
 		}
 
 		Light** begin;
@@ -98,14 +115,18 @@ namespace pure3d
 		int GetBoundedCount();
 		int GetUnboundedCount();
 		// 0x10756890 / 0x10756500: takes a light into the scene / out of it (names guessed)
-		void AddLight(Light* light);
+		bool AddLight(Light* light);
 		bool RemoveLight(Light* light);
+		// 0x107566A0: gives the light's visibility client the light's bounds (not reconstructed)
+		void Unknown107566A0(Light* light);
 		// 0x10756630: puts the lights the scene lights up into the list, returns how many it took (name guess)
 		int CollectLights(LightList* out);
 		// 0x107565C0: the same over the unbounded lights (name guess)
 		int CollectUnboundedLights(LightList* out);
 
-		unsigned char unknown0[8];
+		unsigned char unknown0[4];
+		// The server the lights' visibility clients are taken from
+		visibility::Server* server;
 		// The lights with a decay range (the ones the visibility regions know) and the ones without; the light's
 		// region index (0xFFFF for none) says which list holds it
 		LightArray bounded;

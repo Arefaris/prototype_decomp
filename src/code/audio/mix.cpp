@@ -861,6 +861,23 @@ namespace audio
 	{
 		return stripsByName.InsertByClassName<MixStrip>(strip);
 	}
+
+	// The strips are not entities, so the mix deletes them itself
+	// FUNCTION: ENGINE 0x105CF7C0
+	void Mix::Unknown105CF7C0()
+	{
+		for (;;)
+		{
+			om::TreeNode* node = stripsByName.First();
+			MixStrip* strip = node != 0 ? reinterpret_cast<MixStrip*>(reinterpret_cast<char*>(node) - 0x2C) : 0;
+			if (strip == 0)
+			{
+				break;
+			}
+			strip->~MixStrip();
+			om::Release(strip, sizeof(MixStrip), 8);
+		}
+	}
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

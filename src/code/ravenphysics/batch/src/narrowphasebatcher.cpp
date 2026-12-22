@@ -1,4 +1,5 @@
 #include "code/core/debug.h"
+#include "code/core/asynctask.h"
 #include "code/core/interlocked.h"
 #include "code/ravenphysics/batch/narrowphasebatcher.h"
 #include "code/ravenphysics/physicsobject.h"
@@ -7,6 +8,9 @@
 
 namespace ravenphysics
 {
+	// 0x1127E478: the ids of the batcher's task functions (name guess)
+	extern int gNarrowPhaseTaskIds[6];
+
 	// FUNCTION: ENGINE 0x10690100
 	void PairDetails::Set(const int& idA, void* pointerA, const int& idB, void* objectA, unsigned char typeA,
 		void* volumeA, const int& idC, void* bodyB, const int& idD, void* objectB, unsigned char typeB, void* volumeB,
@@ -38,6 +42,15 @@ namespace ravenphysics
 		ids[0] = newIds[0];
 		ids[1] = newIds[1];
 		counter = newCounter;
+	}
+
+	// FUNCTION: ENGINE 0x10690730
+	void Unknown10690730()
+	{
+		for (unsigned int i = 0; i < 6; i++)
+		{
+			core::UnregisterAsyncTaskFunction(gNarrowPhaseTaskIds[i]);
+		}
 	}
 
 	// FUNCTION: ENGINE 0x106909A0

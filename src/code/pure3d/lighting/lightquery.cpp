@@ -1,9 +1,17 @@
 // pure3d::LightQuery (unit around 0x1060F840 - 0x1060FE00, next to the container helpers). Names are guesses.
 #include <string.h>
 #include "code/pure3d/lighting.h"
+#include "code/pure3d/primitive.h"
 
 namespace pure3d
 {
+	// FUNCTION: ENGINE 0x10610020
+	void MatrixPaletteList::Indices::Resize(unsigned int count)
+	{
+		unsigned int fill = 0;
+		Allocate(count, fill);
+	}
+
 	// FUNCTION: ENGINE 0x1060F840
 	// EQUIVALENT: the original keeps the four output counters in separate stack slots and reloads them; our compiler
 	// keeps the base in a register and derives the word offsets from it

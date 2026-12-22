@@ -9,6 +9,7 @@
 #include "code/pure3d/pddi/vertexdeclaration.h"
 #include "code/pure3d/shaderconstants.h"
 #include "code/core/namecopy.h"
+#include "code/math/matrix.h"
 
 namespace pure3d
 {
@@ -672,6 +673,26 @@ namespace pure3d
 		SetRenderState(D3DRS_FILLMODE, gD3DFillModes[mode]);
 	}
 
+	// Uploads the transposed matrices of the bones a skin names, from register 105 on
+	// FUNCTION: ENGINE 0x106229B0
+	void dxContext::Unknown106229B0(int a, int b)
+	{
+		struct Indices
+		{
+			const int* begin;
+			const int* end;
+		};
+		const Indices* indices = reinterpret_cast<const Indices*>(b);
+		const math::Matrix* matrices = reinterpret_cast<const math::Matrix*>(a);
+		for (unsigned int i = 0; i < static_cast<unsigned int>(indices->end - indices->begin); ++i)
+		{
+			math::Matrix transposed;
+			transposed.Transpose(matrices[indices->begin[i]]);
+			gD3DDevice->lpVtbl->SetVertexShaderConstantF(gD3DDevice, 0x69 + i * 3,
+				reinterpret_cast<const float*>(&transposed), 3);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x106219C0
 	void dxContext::EnableAlphaTest(bool enable)
 	{
@@ -982,9 +1003,9 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1061F8B0
-	// EQUIVALENT: register allocation: the engine loads the colour into a register before the rectangle is copied and keeps three registers over the call, 33.1 %
-	void dxContext::Unknown1061F8B0(unsigned int flags, unsigned int colour, const int* rect, float z,
-		unsigned int stencil)
+	// EQUIVALENT: register allocation: the engine loads the colour into a register before the rectangle is copied and keeps three registers over the call, 33.8 %
+	void dxContext::Unknown1061F8B0(unsigned int flags, unsigned int colour, float z, unsigned int stencil,
+		const int* rect)
 	{
 		unsigned int d3dFlags = 0;
 		if (flags & 1)

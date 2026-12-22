@@ -8,6 +8,17 @@ namespace audio
 	// 0x10AB6B10 (name guessed): the description of the formats of the audio files
 	void CreateAudioFileTypeType(const om::ClassName& name);
 
+	// FUNCTION: ENGINE 0x10AB6B10
+	void CreateAudioFileTypeType(const om::ClassName& name)
+	{
+		om::MetaTypeBase* type = om::FindMetaType(typeid(AudioFileType));
+		if (type == 0)
+		{
+			type = new om::MetaEnum<AudioFileType>(name);
+		}
+		om::ThreadSafeRefCount::AddRef(&type->count);
+	}
+
 	// FUNCTION: ENGINE 0x10AB7110
 	void RegisterAudioFile()
 	{
