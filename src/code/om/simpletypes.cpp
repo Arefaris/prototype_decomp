@@ -1,6 +1,7 @@
 // The description of the whole numbers and the other plain values the om library reflects (0x10AA2770 - 0x10AA2E90): the
 // functions that make one description when there is none yet and let go of a user of it, per type, in the order the
 // compiler emitted them (a guess: the translation unit of the dynamic properties).
+#include "code/om/memorytracker.h"
 #include "code/om/dictionary.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/metaenum.h"
@@ -262,6 +263,36 @@ namespace om
 
 	// FUNCTION: ENGINE 0x10A9BFC0
 	void Unknown10A9BFC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9BFE0
+	void MemoryTracker::Slot4()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C000
+	void AtgCoreMemoryMonitorMemoryTracker::Slot1(int a, int b)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C010
+	void AtgCoreMemoryMonitorMemoryTracker::Slot4()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C050
+	void AtgCoreMemoryMonitorMemoryTracker::Slot0(int a, int b, int c, int d, int e)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C060
+	void AtgCoreMemoryMonitorMemoryTracker::Slot2(int a, int b, int c)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C070
+	void AtgCoreMemoryMonitorMemoryTracker::Slot3(int a)
 	{
 	}
 
