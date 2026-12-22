@@ -118032,3 +118032,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??_R0?AVGFxActionLogger@@@8 = 0x111EF8CC ; data | data RTTI type descriptor of GFxActionLogger
 ??_R0?AVGFxFontManagerStates@@@8 = 0x111EFBE4 ; data | data RTTI type descriptor of GFxFontManagerStates
 ??_R0?AVGFxTextClipboard@@@8 = 0x111EEED4 ; data | data RTTI type descriptor of GFxTextClipboard
+?gFlashMaskRef@scaleformp3d@@3HA = 0x1131FD6C ; data | scaleformp3d::gFlashMaskRef (name guess)
