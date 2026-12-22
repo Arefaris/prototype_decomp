@@ -28,7 +28,7 @@ namespace engine
 		virtual void Slot2(int a);
 		virtual void Slot3(int a, int b);
 		// 0x108C4900 (another unit): asks the manager
-		virtual void Slot4();
+		virtual void Slot4(int a);
 		// 0x10882C10: does nothing
 		virtual void Slot5(int a);
 
