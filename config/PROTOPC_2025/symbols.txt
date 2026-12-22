@@ -117043,3 +117043,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Set@?$FightBranchRefMemberGetSetter@VHunterMovementBehaviour@proto@@@engine@@UAEXPAXPAVBranch@fight@@@Z = 0x103E4380 ; function size:0x16 | slot of ??_7?$FightBranchRefMemberGetSetter@VHunterMovementBehaviour@proto@@@engine@@6B@
 ??_R0?AV?$FightBranchRefMemberGetSetter@VHunterMovementBehaviour@proto@@@engine@@@8 = 0x11086EF0 ; data size:0x8 | RTTI type descriptor
 ??_R0?AV?$PrimitiveMemberGetSetter@VHunterMovementBehaviour@proto@@M@@@8 = 0x11086F58 ; data size:0x8 | RTTI type descriptor
+??_R0?AVGameDatabaseBitRecord@proto@@@8 = 0x110A0C04 ; data size:0x8 | RTTI type descriptor
