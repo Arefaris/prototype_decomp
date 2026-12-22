@@ -5,6 +5,12 @@
 #include <math.h>
 #include "code/math/worldbounds.h"
 #include "code/engine/physics/supportinglimbmessages.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/gameobject/gameobjectparams.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
+#include "code/ravenphysics/collision/collisionobject.h"
+#include "code/ravenphysics/physicsobject.h"
 
 namespace proto
 {
@@ -20,6 +26,20 @@ namespace proto
 					return 0;
 				}
 				return (((TrackOwner*)owner)->kind == 0x21006) ? owner : 0;
+			}
+
+			// The game object the collision object of a supporting surface belongs to, null when it has none
+			static __forceinline engine::GameObject* GetSurfaceObject(const ravenphysics::ObjectHandle& handle)
+			{
+				if (handle.IsValid())
+				{
+					ravenphysics::PhysicsObject* body = handle.GetObject();
+					if (body != 0)
+					{
+						return reinterpret_cast<engine::GameObject*>(body->GetUnknown48());
+					}
+				}
+				return 0;
 			}
 
 			fight::Property** gSupportingLimbTestSurfaceNormalVelocityArcConditionProperties;  // 0x11254B10
@@ -489,6 +509,37 @@ namespace proto
 			}
 
 			fight::Property** gSupportingSurfaceConditionGroupConditionProperties;  // 0x11254B28
+
+			// FUNCTION: ENGINE 0x1011BF40
+			bool SupportingSurfaceConditionGroupCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObjectHandle handle0 = engine::GetObjectHandle(AsOwner(c));
+				engine::GameObject* object = handle0.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				engine::CharacterQueryCollisionStateMessage message;
+				object->SendMessage(&message);
+				const engine::SupportingLimb::Support* support = reinterpret_cast<const engine::SupportingLimb::Support*>(message.state);
+				if (support == 0)
+				{
+					return false;
+				}
+				const ravenphysics::ObjectHandle& handle = *reinterpret_cast<const ravenphysics::ObjectHandle*>(&support->unknown20);
+				engine::GameObject* surface = GetSurfaceObject(handle);
+				if (surface == 0)
+				{
+					return false;
+				}
+				engine::GameObjectHandle surfaceHandle = engine::GetHandle(surface);
+				engine::GameObjectParams* params = new engine::GameObjectParams(0x10001);
+				params->handle = surfaceHandle;
+				params->AddRef();
+				bool result = conditions.Evaluate(a, 0, (int)params, d);
+				params->Release();
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x101B7310
 			fight::ConditionList* SupportingSurfaceConditionGroupCondition::SetConditions()
