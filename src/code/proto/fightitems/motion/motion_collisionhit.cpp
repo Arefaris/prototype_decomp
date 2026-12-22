@@ -774,6 +774,26 @@ namespace proto
 				return arcRange;
 			}
 
+			// The collision event of a throw (kind 0x21003): who threw the object
+			struct ThrowEventOwner : TrackOwner
+			{
+				int unknown10;
+				int unknown14;
+				engine::GameObjectHandle thrower;  // +0x18
+			};
+
+			// FUNCTION: ENGINE 0x100AACF0
+			fight::Action* CollisionHitTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
+				engine::GameObjectHandle thrower;
+				if (isThrown && owner != 0 && ((TrackOwner*)owner)->kind == 0x21003)
+				{
+					thrower = ((ThrowEventOwner*)owner)->thrower;
+				}
+				return new CollisionHitAction(listener, this, handle, effect, thrower);
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<CollisionHitTrack>;
 			template class fight::PropertyBool<CollisionHitTrack>;

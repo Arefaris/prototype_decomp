@@ -5,6 +5,7 @@
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/fightitems/motion/motion_collision.h"
 
 namespace proto
 {
@@ -192,6 +193,18 @@ namespace proto
 
 			// ---- actions begin
 
+			// RTTI: proto::fightitems::motion::CollisionHitAction (31 vftable slots, 0xFC bytes)
+			class CollisionHitAction : public CollisionAction
+			{
+			public:
+				// 0x100AA8A0 (not reconstructed)
+				CollisionHitAction(fight::Track* listener, CollisionHitTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* effect, engine::GameObjectHandle thrower);
+
+				// vftable slot 24 (not reconstructed)
+				virtual void Slot24(engine::GameObject* object);
+
+				unsigned char unknown9C[0xFC - 0x9C];
+			};
 			// ---- actions end
 		}
 	}

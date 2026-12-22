@@ -249,6 +249,16 @@ namespace proto
 				return (trackOwner->kind == 0x21006) ? owner : 0;
 			}
 
+			// RTTI: proto::fightitems::motion::WallRunEnterAction (9 vftable slots, 0x80 bytes)
+			class WallRunEnterAction : public fight::Action
+			{
+			public:
+				// 0x101319D0 (not reconstructed)
+				WallRunEnterAction(fight::Track* listener, core::IRefCount* effect, WallRunEnterTrack* newTrack, engine::GameObjectHandle newTarget, core::IRefCount* event);
+
+				unsigned char unknown1C[0x80 - 0x1C];
+			};
+
 			// The supporting surface event as the wall orient action reads it (kind 0x21006; the normal of the surface)
 			struct SupportingSurfaceNormalEvent : ReactionEvent
 			{

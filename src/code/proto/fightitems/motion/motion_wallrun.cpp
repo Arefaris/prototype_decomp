@@ -848,6 +848,13 @@ namespace proto
 			}
 #endif
 
+			// FUNCTION: ENGINE 0x10133670
+			fight::Action* WallRunEnterTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				engine::GameObjectHandle handle = AsActionOwner(owner)->handle;
+				return new WallRunEnterAction(listener, effect, this, handle, AsSurfaceEventOwner(owner));
+			}
+
 			// ---- actions end
 			template class fight::PropertyFloatConstRange<WallRunTrack>;
 			template class fight::PropertyName<WallRunTrack>;

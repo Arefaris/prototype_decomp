@@ -1563,6 +1563,12 @@ namespace proto
 			}
 
 
+			// FUNCTION: ENGINE 0x1011DE40
+			fight::Action* SupportingLimbTestTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				return new SupportingLimbTestAction(this, listener, effect, engine::GetObjectHandle(owner), AsSupportingLimbEventOwner(owner));
+			}
+
 			// ---- actions end
 			template class fight::PropertyEnumConstList<SupportingLimbTestSurfaceNormalVelocityArcCondition>;
 			template class fight::PropertyFloatConstRange<SupportingLimbTestSurfaceNormalVelocityArcCondition>;
