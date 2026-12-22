@@ -906,6 +906,8 @@ namespace content
 	template ClassMetaType* GetClassMetaType<ravenphysics::PhysicsObjectFactory::VolumeDescription>();
 	template ClassMetaType* GetClassMetaType<ravenphysics::PhysicsObjectFactory::ObjectDescription>();
 	template ClassMetaType* GetClassMetaType<ravenphysics::CollisionVolumeFactory>();
+
+	// FUNCTION: ENGINE 0x10462070 @ public: __thiscall container::ArrayDynamic<struct ravenphysics::PhysicsObjectFactory::ObjectDescription,struct container::AllocatorNew>::ArrayDynamic<struct ravenphysics::PhysicsObjectFactory::ObjectDescription,struct container::AllocatorNew>(unsigned int,struct container::AllocatorNew const &)
 }
 
 // Kept copies of the unit's inline functions and template instances

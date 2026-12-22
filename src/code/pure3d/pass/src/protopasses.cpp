@@ -798,6 +798,10 @@ namespace pure3d
 {
 	core::Name<core::CaseInsensitiveKey32> gShaderShadowDepth = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("shadowDepth", 0)));
 	core::Name<core::CaseInsensitiveKey32> gShaderLitPR = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("lit_PR", 0)));
+
+	// FUNCTION: ENGINE 0x10765E10 @ public: __thiscall container::ArrayFixed<class pure3d::DrawablePart *,5000>::ArrayFixed<class pure3d::DrawablePart *,5000>(void)
+
+	// FUNCTION: ENGINE 0x10765E20 @ public: int __thiscall container::ArrayFixed<class pure3d::DrawablePart *,5000>::Size(void)const 
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

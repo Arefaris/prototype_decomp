@@ -1663,6 +1663,24 @@ namespace engine
 		z = 0.0f;
 	}
 
+
+	// FUNCTION: ENGINE 0x10A9F140 @ public: virtual __thiscall om::Command1<void,unsigned char>::~Command1<void,unsigned char>(void)
+
+	// FUNCTION: ENGINE 0x10A9F940 @ public: virtual __thiscall om::Command1<void,unsigned short>::~Command1<void,unsigned short>(void)
+
+	// FUNCTION: ENGINE 0x10A9FF60 @ public: virtual __thiscall om::Command1<void,unsigned int>::~Command1<void,unsigned int>(void)
+
+	// FUNCTION: ENGINE 0x105CCB00 @ void __cdecl om::WriteValueText<unsigned int>(class om::TextValue *,unsigned int const &)
+
+	// FUNCTION: ENGINE 0x105ED130 @ void __cdecl om::WriteValueText<unsigned __int64>(class om::TextValue *,unsigned __int64 const &)
+
+	// FUNCTION: ENGINE 0x10AC9060 @ void __cdecl om::WriteValueText<int>(class om::TextValue *,int const &)
+
+	// FUNCTION: ENGINE 0x10462230 @ void __cdecl om::WriteValueText<float>(class om::TextValue *,float const &)
+
+	// FUNCTION: ENGINE 0x10462200 @ bool __cdecl om::WriteValueBinary<float>(class om::BinaryStream *,float const &)
+
+	// FUNCTION: ENGINE 0x105B9490 @ void __cdecl om::WriteValueText<bool>(class om::TextValue *,bool const &)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -300,6 +300,8 @@ namespace pure3d
 	{
 		AddSampler(kind, InputName(name, 1), value);
 	}
+
+	// FUNCTION: ENGINE 0x10611F50 @ public: __thiscall pure3d::ShaderInputValue::ShaderInputValue(struct pure3d::ShaderInputValue const &)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

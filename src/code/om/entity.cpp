@@ -767,6 +767,10 @@ namespace om
 	om::TreeHead gEntityTypesByName;
 	om::TreeHead gEntityTypesByType;
 	om::TreeHead gEntitiesByName;
+
+	// FUNCTION: ENGINE 0x105B4CC0 @ public: __thiscall om::CriticalSectionLock::CriticalSectionLock(void *)
+
+	// FUNCTION: ENGINE 0x105B4CE0 @ public: __thiscall om::CriticalSectionLock::~CriticalSectionLock(void)
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:

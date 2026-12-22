@@ -2103,4 +2103,10 @@ namespace om
 	// FUNCTION: ENGINE 0x10B53400 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class om::Vector> >::`scalar deleting destructor'(unsigned int)
 	// FUNCTION: ENGINE 0x10B53880 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class mgraph::TriggerData> >::`scalar deleting destructor'(unsigned int)
 	// FUNCTION: ENGINE 0x10B32D60 @ public: virtual void * __thiscall mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >::`scalar deleting destructor'(unsigned int)
+
+	// FUNCTION: ENGINE 0x10AD6360 @ public: __thiscall mgraph::PacketBlock<unsigned int>::PacketBlock<unsigned int>(void)
+
+	// FUNCTION: ENGINE 0x10AB07A0 @ public: __thiscall mgraph::PacketBlock<class mgraph::EnvelopeData>::PacketBlock<class mgraph::EnvelopeData>(void)
+
+	// FUNCTION: ENGINE 0x10B303E0 @ public: class mgraph::Packet<bool> * __thiscall om::DynamicArray<class mgraph::Packet<bool>,unsigned short>::Allocate(unsigned short)
 }

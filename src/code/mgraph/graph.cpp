@@ -591,6 +591,10 @@ namespace om
 	template mgraph::ConnectionData const& DynamicArray<mgraph::ConnectionData,unsigned short>::operator[](unsigned short) const;
 	// FUNCTION: ENGINE 0x10AC68C0
 	template mgraph::ConnectionData* DynamicArray<mgraph::ConnectionData,unsigned short>::Allocate(unsigned short);
+
+	// FUNCTION: ENGINE 0x10AC7440 @ public: __thiscall om::DynamicArray<class mgraph::ConnectionData,unsigned short>::~DynamicArray<class mgraph::ConnectionData,unsigned short>(void)
+
+	// FUNCTION: ENGINE 0x10AC75D0 @ public: void __thiscall om::DynamicArray<class mgraph::ConnectionData,unsigned short>::Empty(void)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

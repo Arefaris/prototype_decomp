@@ -280,6 +280,8 @@ namespace pure3d
 	void Unknown1062B130()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102E8990 @ public: __thiscall pure3d::ShaderParameter::ShaderParameter(void)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

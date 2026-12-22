@@ -9236,6 +9236,12 @@ namespace mgraph
 	// FUNCTION: ENGINE 0x10AE58D0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class mgraph::TriggerData,unsigned short> >::`scalar deleting destructor'(unsigned int)
 	// FUNCTION: ENGINE 0x10AE5960 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class om::Complex,unsigned short> >::`scalar deleting destructor'(unsigned int)
 	// FUNCTION: ENGINE 0x10AE59F0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >::`scalar deleting destructor'(unsigned int)
+
+	// FUNCTION: ENGINE 0x10AD4080 @ public: virtual __thiscall mgraph::PinDataTypeBase::~PinDataTypeBase(void)
+
+	// FUNCTION: ENGINE 0x105CD880 @ void __cdecl om::WriteResult(class om::BinaryStream *,bool)
+
+	// FUNCTION: ENGINE 0x105C1280 @ void __cdecl om::WriteResult<int>(class om::BinaryStream *,int const &)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

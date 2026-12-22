@@ -655,4 +655,8 @@ namespace ravenphysics
 	// FUNCTION: ENGINE 0x10653780 @ class content::NameMetaType * __cdecl content::GetMemberNameMetaType<class ravenphysics::IntersectionPropertiesLoader,3>(bool,bool,char const *)
 	// FUNCTION: ENGINE 0x10653BD0 @ class content::ArrayDynamicMetaType * __cdecl content::GetMemberArrayDynamicMetaType<class ravenphysics::IntersectionPropertiesLoader,class container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>,2>(class content::MetaType *,char const *)
 	// FUNCTION: ENGINE 0x10653C20 @ class content::ArrayDynamicMetaType * __cdecl content::GetMemberArrayDynamicMetaType<class ravenphysics::IntersectionPropertiesLoader,class container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>,3>(class content::MetaType *,char const *)
+
+	// FUNCTION: ENGINE 0x102F0110 @ class core::Name<struct core::CaseSensitiveKey> * __cdecl container::CopyRangeEnd<class core::Name<struct core::CaseSensitiveKey> >(class core::Name<struct core::CaseSensitiveKey> *,class core::Name<struct core::CaseSensitiveKey> *,class core::Name<struct core::CaseSensitiveKey> *)
+
+	// FUNCTION: ENGINE 0x102ED280 @ public: class core::Name<struct core::CaseSensitiveKey> * __thiscall container::ArrayDynamic<class core::Name<struct core::CaseSensitiveKey>,struct container::AllocatorNew>::Insert(class core::Name<struct core::CaseSensitiveKey> *,class core::Name<struct core::CaseSensitiveKey> const &)
 }

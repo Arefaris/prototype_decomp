@@ -420,6 +420,8 @@ namespace om
 		return "";
 	}
 
+
+	// FUNCTION: ENGINE 0x105CD040 @ public: static float __cdecl om::ArgumentReader<float>::Read(class om::BinaryStream *,class om::GarbageList *)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

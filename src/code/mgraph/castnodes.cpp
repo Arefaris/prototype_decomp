@@ -210,6 +210,8 @@ namespace mgraph
 	void Unknown10B6BC90()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x10B2E640 @ public: virtual __thiscall mgraph::InputPin<class mgraph::Packet<class mgraph::TriggerData> >::~InputPin<class mgraph::Packet<class mgraph::TriggerData> >(void)
 }
 
 using namespace om;

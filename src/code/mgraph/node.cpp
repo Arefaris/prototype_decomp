@@ -322,6 +322,14 @@ namespace om
 	template const char* DynamicArray<mgraph::InputPinBase*,unsigned short>::AllocationTag();
 	// FUNCTION: ENGINE 0x10AC9040
 	template const char* DynamicArray<mgraph::OutputPinBase*,unsigned short>::AllocationTag();
+
+	// FUNCTION: ENGINE 0x10AC9B40 @ public: class mgraph::InputPinBase * * __thiscall om::DynamicArray<class mgraph::InputPinBase *,unsigned short>::Allocate(unsigned short)
+
+	// FUNCTION: ENGINE 0x10AC9B60 @ public: class mgraph::OutputPinBase * * __thiscall om::DynamicArray<class mgraph::OutputPinBase *,unsigned short>::Allocate(unsigned short)
+
+	// FUNCTION: ENGINE 0x10ACA220 @ public: void __thiscall om::DynamicArray<class mgraph::InputPinBase *,unsigned short>::Reserve(unsigned short)
+
+	// FUNCTION: ENGINE 0x10ACA250 @ public: void __thiscall om::DynamicArray<class mgraph::OutputPinBase *,unsigned short>::Reserve(unsigned short)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

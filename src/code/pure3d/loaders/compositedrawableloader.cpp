@@ -243,6 +243,20 @@ namespace pure3d
 		drawable->Release();
 		*name = content::ObjectName(text, 1);
 	}
+
+	// FUNCTION: ENGINE 0x1009CF90 @ public: bool __thiscall container::ArrayDynamic<class pure3d::DrawablePart,struct container::AllocatorNew>::Create(unsigned int)
+
+	// FUNCTION: ENGINE 0x1009D090 @ public: void * __thiscall pure3d::DrawablePart::`scalar deleting destructor'(unsigned int)
+
+	// FUNCTION: ENGINE 0x10B90C60 @ public: class pure3d::Skeleton * __thiscall content::LoadInventory::Find<class pure3d::Skeleton>(char const *)
+
+	// FUNCTION: ENGINE 0x1009D300 @ void __cdecl container::Destroy<class pure3d::DrawablePart>(class pure3d::DrawablePart *)
+
+	// FUNCTION: ENGINE 0x1009D470 @ void __cdecl container::Destroy<class pure3d::DrawablePart>(class pure3d::DrawablePart *,class pure3d::DrawablePart *)
+
+	// FUNCTION: ENGINE 0x1009D5D0 @ public: void __thiscall container::ArrayDynamic<class pure3d::DrawablePart,struct container::AllocatorNew>::Clear(void)
+
+	// FUNCTION: ENGINE 0x1009D6D0 @ public: __thiscall container::ArrayDynamic<class pure3d::DrawablePart,struct container::AllocatorNew>::~ArrayDynamic<class pure3d::DrawablePart,struct container::AllocatorNew>(void)
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

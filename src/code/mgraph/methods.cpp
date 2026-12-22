@@ -297,6 +297,28 @@ namespace om
 		return "";
 	}
 
+
+	// FUNCTION: ENGINE 0x10AF5A40 @ public: static class om::Vector __cdecl om::ArgumentReader<class om::Vector>::Read(class om::BinaryStream *,class om::GarbageList *)
+
+	// FUNCTION: ENGINE 0x108574A0 @ public: unsigned int * __thiscall om::DynamicArray<unsigned int,unsigned short>::Allocate(unsigned short)
+
+	// FUNCTION: ENGINE 0x10AEE9A0 @ public: __thiscall om::DynamicArray<bool,unsigned short>::DynamicArray<bool,unsigned short>(class om::DynamicArray<bool,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x108578A0 @ public: __thiscall om::DynamicArray<unsigned int,unsigned short>::DynamicArray<unsigned int,unsigned short>(class om::DynamicArray<unsigned int,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AEEAF0 @ public: __thiscall om::DynamicArray<unsigned __int64,unsigned short>::DynamicArray<unsigned __int64,unsigned short>(class om::DynamicArray<unsigned __int64,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AEECA0 @ public: __thiscall om::DynamicArray<class mgraph::TriggerData,unsigned short>::DynamicArray<class mgraph::TriggerData,unsigned short>(class om::DynamicArray<class mgraph::TriggerData,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AEED50 @ public: __thiscall om::DynamicArray<class om::Complex,unsigned short>::DynamicArray<class om::Complex,unsigned short>(class om::DynamicArray<class om::Complex,unsigned short> const &)
+
+	// FUNCTION: ENGINE 0x10AA61B0 @ public: float & __thiscall om::DynamicArray<float,unsigned short>::Append(void)
+
+	// FUNCTION: ENGINE 0x10858BA0 @ public: unsigned int & __thiscall om::DynamicArray<unsigned int,unsigned short>::Append(void)
+
+	// FUNCTION: ENGINE 0x10858B70 @ public: void __thiscall om::DynamicArray<unsigned int,unsigned short>::Reserve(unsigned short)
+
+	// FUNCTION: ENGINE 0x10AE8820 @ public: class mgraph::TriggerData & __thiscall om::DynamicArray<class mgraph::TriggerData,unsigned short>::Append(void)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

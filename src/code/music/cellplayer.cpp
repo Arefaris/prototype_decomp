@@ -473,6 +473,8 @@ namespace music
 		}
 		return ok;
 	}
+
+	// FUNCTION: ENGINE 0x105E29E0 @ public: virtual __thiscall music::CellPlayer::~CellPlayer(void)
 }
 
 // Kept copies of the scalar deleting destructors the compiler makes for the classes of this unit (their

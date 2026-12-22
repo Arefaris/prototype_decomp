@@ -766,4 +766,6 @@ namespace ravenphysics
 	{
 		return handle;
 	}
+
+	// FUNCTION: ENGINE 0x102F3890 @ public: __thiscall content::VectorMetaTypeGetSet::VectorMetaTypeGetSet(struct content::VectorMetaTypeGetSetter *,char const *)
 }

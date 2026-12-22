@@ -921,6 +921,8 @@ namespace pure3d
 	template void container::Destroy<ContextKey>(ContextKey* p);
 	// FUNCTION: ENGINE 0x10710110
 	template void container::Destroy<EntryTree::MapNode>(EntryTree::MapNode* p);
+
+	// FUNCTION: ENGINE 0x10606FB0 @ public: __thiscall pure3d::FontLoadRequest::FontLoadRequest(void)
 }
 
 // The members of the lookups of the debug font and of drawables

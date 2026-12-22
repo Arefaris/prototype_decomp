@@ -1497,6 +1497,10 @@ namespace pure3d
 	void Unknown10433D80()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x106DFC00 @ public: bool __thiscall pure3d::Primitive::GetFlag3(void)const 
+
+	// FUNCTION: ENGINE 0x106DFC10 @ public: bool __thiscall pure3d::Primitive::GetFlag8(void)const 
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

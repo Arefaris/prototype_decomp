@@ -497,6 +497,10 @@ namespace core
 		file->Release();
 		*library = created;
 	}
+
+	// FUNCTION: ENGINE 0x1064FAE0 @ public: void __thiscall core::SafeRefCount::AddRef(void)
+
+	// FUNCTION: ENGINE 0x1064FB00 @ public: void __thiscall core::SafeRefCount::Release(void)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

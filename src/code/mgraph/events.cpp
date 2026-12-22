@@ -601,6 +601,8 @@ namespace mgraph
 		return "";
 	}
 
+
+	// FUNCTION: ENGINE 0x10878880 @ public: void * __thiscall mgraph::GraphController::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

@@ -1252,6 +1252,8 @@ namespace container
 namespace pure3d
 {
 	core::Name<core::CaseInsensitiveKey32> gShaderFallback = core::PassName32(core::PassName32(core::Name<core::CaseInsensitiveKey32>("error", 0)));
+
+	// FUNCTION: ENGINE 0x1061B460 @ public: void * __thiscall engine::Display::`scalar deleting destructor'(unsigned int)
 }
 
 // The dynamic initialisers and atexit stubs of the unit's names:
