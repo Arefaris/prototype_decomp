@@ -1,5 +1,22 @@
 // Fight items of the ai group: ConfigureScaryMonsterBehaviourTrack, ActivateScaryMonsterBehaviourTrack (unit 0x1021AB50 - 0x1021B3C0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_scarymonster.h"
+#include "code/proto/fightitems/ai/aicodemessages.h"
+#include "code/engine/gameobject/gameobject.h"
+
+namespace proto
+{
+	// RTTI: proto::ConfigureScaryMonsterMessage (the member names follow the track's)
+	struct ConfigureScaryMonsterMessage : public MovementMessage
+	{
+		ConfigureScaryMonsterMessage(float newIntensity, float newVelocityOffset, int newFrequency) : MovementMessage(0x41), intensity(newIntensity), velocityOffset(newVelocityOffset), frequency(newFrequency)
+		{
+		}
+
+		float intensity;  // +0xC
+		float velocityOffset;  // +0x10
+		int frequency;  // +0x14
+	};
+}
 
 namespace proto
 {
@@ -207,6 +224,22 @@ namespace proto
 			// FUNCTION: ENGINE 0x101DDD20
 			ConfigureScaryMonsterBehaviourAction::ConfigureScaryMonsterBehaviourAction(ConfigureScaryMonsterBehaviourTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x101DDDD0
+			bool ConfigureScaryMonsterBehaviourAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object != 0)
+				{
+					ConfigureScaryMonsterBehaviourTrack* track = link.object;
+					int frequency = track->frequency;
+					float velocityOffset = track->velocityOffset;
+					float intensity = track->intensity;
+					ConfigureScaryMonsterMessage message(intensity, velocityOffset, frequency);
+					object->SendMessage(&message);
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x101DDA00

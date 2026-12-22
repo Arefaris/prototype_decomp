@@ -1,6 +1,25 @@
 // Fight items of the online group: OnlineFlagPlayerDeathTrack, OnlineSetPairingVolumeStateTrack, OnlineSetRespawnStateTrack, OnlineSyncLocalWorldCellStreamingTrack (unit 0x10267A90 - 0x102689E0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/online/online_tracks.h"
 #include "code/proto/fightitems/online/online_conditions.h"
+#include "code/proto/messages/coopmessages.h"
+#include "code/engine/gameobject/gameobject.h"
+
+namespace proto
+{
+	// RTTI: proto::CoOpMessagePlayerDead: tells an object that a player died
+	class CoOpMessagePlayerDead : public CoOpMessage
+	{
+	public:
+		CoOpMessagePlayerDead(int newPlayer) : CoOpMessage(0), player(newPlayer)
+		{
+		}
+
+		int player;  // +0xC
+	};
+
+	// 0x1009D310 (not reconstructed; name guess): the index of the player behind a handle
+	int GetPlayerIndex(engine::GameObjectHandle handle);
+}
 
 namespace proto
 {
@@ -332,6 +351,24 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x10265ED0
+			bool OnlineFlagPlayerDeathAction::Slot5(int arg, float value)
+			{
+				OnlineFlagPlayerDeathTrack* track = link.object;
+				if (track != 0)
+				{
+					engine::GameObjectHandle toTell = FindPlayerHandle(target, track->playerToTell);
+					engine::GameObjectHandle died = FindPlayerHandle(target, link.object->playerThatDied);
+					engine::GameObject* object = toTell.Get();
+					if (object != 0)
+					{
+						CoOpMessagePlayerDead message(GetPlayerIndex(died));
+						object->SendMessage(&message);
+					}
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x10265E30
 			OnlineFlagPlayerDeathAction::OnlineFlagPlayerDeathAction(OnlineFlagPlayerDeathTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack)
 			{
