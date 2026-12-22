@@ -1,5 +1,6 @@
 // Fight items of the motion group: FXLight_PointTrack (unit 0x10162970 - 0x10163BA0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_fxlight.h"
+#include "code/engine/render/effectmanager.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 
 namespace proto
@@ -586,6 +587,17 @@ namespace proto
 			// FUNCTION: ENGINE 0x100C1490
 			FXLight_PointAction::~FXLight_PointAction()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100C14C0
+			void FXLight_PointAction::Slot6()
+			{
+				if (link.Get() != 0 && link.Get()->abortWhenInterrupted)
+				{
+					engine::render::Light& light = reinterpret_cast<engine::render::Light&>(unknown2C);
+					if (light.IsValid())
+						engine::render::GetEffectManager()->ClearLightReferences(light);
+				}
 			}
 
 			// FUNCTION: ENGINE 0x100C1560

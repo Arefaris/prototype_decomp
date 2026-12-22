@@ -1,4 +1,5 @@
 // Fight items of the vehicle group: SetPanicStateTrack, PanicTrack, SpawnCopsBesideCarTrack, SpawnCopsOffScreenTrack, TerminateTrack, ReturnToNormalTrack (unit 0x1027BF20 - 0x1027D9F0; no assert path, the file name is a guess).
+#include "code/proto/ai/ambientmanager/ambientmanager.h"
 #include "code/proto/fightitems/vehicle/vehicle_panic.h"
 
 namespace proto
@@ -614,6 +615,18 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new PanicAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x10279D10
+			bool SpawnCopsOffScreenAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				int remaining = link.Get()->numCops - unknown2C;
+				if (remaining <= 0)
+					return false;
+				unknown2C += gAmbientManager->SpawnCopsOffScreen(true, remaining);
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x10279D50

@@ -675,6 +675,18 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x100D4090
+			fight::Sequencer* HitReactionAction::GetChild()
+			{
+				return reinterpret_cast<fight::Sequencer*>(unknown1C + 0x14);
+			}
+
+			// FUNCTION: ENGINE 0x100D40A0
+			fight::Sequencer* ReactionHitExecuteAction::GetChild()
+			{
+				return reinterpret_cast<fight::Sequencer*>(unknown1C + 0x24);
+			}
+
 			// FUNCTION: ENGINE 0x100D40B0
 			fight::Sequencer* ReactionTimeExecuteAction::GetChild()
 			{

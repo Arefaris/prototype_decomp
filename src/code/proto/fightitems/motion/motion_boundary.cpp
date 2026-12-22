@@ -786,6 +786,17 @@ namespace proto
 				return speed * link.Get()->forwardVelocityScale;
 			}
 
+			// FUNCTION: ENGINE 0x1009F2C0
+			float JumpFromWaterAction::GetTurningVelocity(float forwardSpeed)
+			{
+				JumpFromWaterTrack* track = link.object;
+float max = track->turningVelocityMax;
+float maxCap = track->turningVelocityMaxForwardSpeedCap;
+float min = track->turningVelocityMin;
+float minCap = track->turningVelocityMinForwardSpeedCap;
+return InterpolateClamped(minCap, min, maxCap, max, forwardSpeed);
+			}
+
 			// FUNCTION: ENGINE 0x1009F310
 			float JumpFromWaterAction::GetForwardDistance(const math::Vector* from, const math::Vector* to)
 			{
@@ -869,6 +880,31 @@ namespace proto
 			// FUNCTION: ENGINE 0x1009ECB0
 			OrientTowardsJumpInPositionAction::OrientTowardsJumpInPositionAction(OrientTowardsJumpInPositionTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), target(newTarget), link(newTrack), driver(0), unknown30(false), found(false), unknown44(0.0f)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x1009E620
+			bool HeliBoundaryStatusCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(reinterpret_cast<core::IRefCount*>(c)).Get();
+				if (object == 0)
+					return false;
+				math::Matrix& world = object->transform->value;
+				math::Vector position;
+				position.Set(world.m[3][0], world.m[3][1], world.m[3][2]);
+				int wanted = heliBoundaryStatus;
+				return gAISystem->HeliBoundaryStatus(&position) == wanted ? true : false;
+			}
+
+			// FUNCTION: ENGINE 0x1009E6D0
+			bool DistanceFromWaterSurfaceCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObjectHandle handle = engine::GetObjectHandle(reinterpret_cast<core::IRefCount*>(c));
+				if (handle.Get() == 0)
+					return false;
+				float distance = gWorldTriggerCollisionCallback->GetWaterDistance(handle);
+				int op = compare;
+				float wanted = distanceFromSurface;
+				return fight::CompareFloats(op, &distance, &wanted);
 			}
 
 			// FUNCTION: ENGINE 0x1009E790

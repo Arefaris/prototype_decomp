@@ -1,5 +1,7 @@
 // Fight items of the motion group: EdgeNormalCondition, EdgePositionCondition, EdgeDetectTrack, EdgeSynchronizeTrack (unit 0x1015AC70 - 0x1015C310; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_edge.h"
+#include "code/engine/gameobject/gameobjectparams.h"
+#include "code/choreo/rootdriver.h"
 #include <new>
 
 namespace engine
@@ -615,6 +617,22 @@ namespace proto
 			{
 				engine::ReleaseDriverCopy2(&driver);
 				core::SafeReleaseRefEdgeCopy(&record);
+			}
+
+			// FUNCTION: ENGINE 0x100B9660
+			bool EdgeSynchronizeAction::Slot7(int arg, float value)
+			{
+				if (arg == 0)
+				{
+					if (record == 0)
+						return false;
+					engine::GameObjectHandle handle = static_cast<const engine::GameObjectHandle&>(static_cast<engine::GameObjectParams*>(record)->handle);
+						engine::GameObject* object = handle.Get();
+					if (object == 0 || driver == 0)
+						return false;
+					static_cast<choreo::RootDriver*>(driver)->mDelta.SetPosition(unknown30, object->transform->value);
+				}
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x100B9830

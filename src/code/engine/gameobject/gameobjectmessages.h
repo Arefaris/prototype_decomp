@@ -243,6 +243,9 @@ namespace engine
 	// Plays a branch of the fight tree (type 0xb); the members are guesses
 	struct PlayBranchMessage : public IntrusiveMessage
 	{
+		// 0x100A6B20: also sets the word after the branch (name guess)
+		PlayBranchMessage(fight::Branch* newBranch, int newUnknown10, int newMode, bool newFlag);
+
 		PlayBranchMessage(fight::Branch* newBranch, int newMode, bool newFlag) : IntrusiveMessage(0xb, 2)
 		{
 			branch = newBranch;

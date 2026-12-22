@@ -2,6 +2,7 @@
 #ifndef PROTO_FIGHTITEMS_MOTION_MOTION_GRABTRACK_H
 #define PROTO_FIGHTITEMS_MOTION_MOTION_GRABTRACK_H
 
+#include "code/engine/nis/nis.h"
 #include "code/engine/fight/bitfieldproperty.h"
 #include "code/proto/fightitems/motion/motiondata.h"
 #include "code/proto/fightitems/motion/motionaction.h"
@@ -1648,8 +1649,21 @@ namespace proto
 			public:
 				// 0x100C95E0
 				GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget);
+				virtual ~GrabSlotDetachThrowAction();  // 0x100C66A0
+				virtual bool Slot5(int arg, float value);  // 0x100C9CE0
+				virtual void Slot6();  // 0x100C9E80
+				// 0x100C97A0: lets go of what the object throws (name guess)
+				void Unknown100C97A0(engine::GameObject* object);
 
-				unsigned char unknown1C[0x5C];
+				core::Link<GrabSlotDetachThrowTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				engine::GameObjectHandle unknown2C;  // +0x2C
+				engine::NISTransform unknown30;  // +0x30
+				float unknown70;  // +0x70
+				float unknown74;  // +0x74
+				virtual bool Slot7(int arg, float value);  // 0x100C9DC0
+				// 0x100C9C80 (name guess)
+				bool Unknown100C9C80(float value, engine::GameObject* object);
 			};
 
 			// RTTI: proto::fightitems::motion::GrabbedExecuteUsingParentAction (0x78 bytes); its constructor stays the engine's

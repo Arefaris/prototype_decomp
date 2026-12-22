@@ -1,5 +1,6 @@
 // Fight items of the motion group: FootstepTrack, JawFlapTrack (unit 0x101B3FC0 - 0x101B4CC0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/motion/motion_footstep.h"
+#include "code/choreo/drivers.h"
 
 namespace proto
 {
@@ -292,6 +293,39 @@ namespace proto
 			// FUNCTION: ENGINE 0x101167E0
 			void FootstepAction::Slot6()
 			{
+			}
+
+			// FUNCTION: ENGINE 0x10116EE0
+			bool JawFlapAction::Slot5(int arg, float value)
+			{
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				choreo::Puppet* puppet = engine::GetPuppet(object);
+				if (puppet == 0)
+					return false;
+				pure3d::Skeleton* skeleton = puppet->GetSkeleton();
+				if (skeleton == 0)
+					return false;
+				core::Name<core::CaseSensitiveKey> joint(link.Get()->joint);
+				{
+					core::Name<core::CaseSensitiveKey> none(static_cast<const char*>(0), 1);
+					if (joint != none)
+					{
+						unknown34 = skeleton->FindJoint(joint);
+						if (unknown34 == 0xFFFF)
+							return false;
+					}
+				}
+				driver = new choreo::JointDriver(1);
+				{
+					core::Name<core::CaseSensitiveKey> driverName("jawFlap", 1);
+					driver->SetName(driverName);
+				}
+				driver->AddRef();
+				static_cast<choreo::JointDriver*>(driver)->SetRootParts(2);
+				static_cast<choreo::JointDriver*>(driver)->SetJoint(unknown34);
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x101173A0

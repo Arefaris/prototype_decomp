@@ -36,6 +36,27 @@ engine::GameObjectHandle engine::GetAttachmentParent(engine::GameObject* object)
 	return *message.parent;
 }
 
+namespace engine
+{
+	// RTTI: engine::PlaybackMessage (code/engine/playbackmessage.h, which cannot be included next to gameobjectmessages.h): only the
+	// constructor the unit calls (0x100C5140, another unit's kept copy)
+	struct PlaybackMessage : public IntrusiveMessage
+	{
+		PlaybackMessage(const core::Name<core::CaseSensitiveKey>& newName, const core::Name<core::CaseSensitiveKey>& newOther,
+			bool newFlagA, bool newFlagB, float newValue);
+		virtual ~PlaybackMessage()
+		{
+		}
+
+		int unknownC;
+		core::Name<core::CaseSensitiveKey> name;
+		core::Name<core::CaseSensitiveKey> other;
+		bool flagA;
+		bool flagB;
+		float value;
+	};
+}
+
 namespace proto
 {
 	namespace fightitems
@@ -3264,6 +3285,29 @@ namespace proto
 			}
 
 			// ---- actions begin
+			// FUNCTION: ENGINE 0x100CB7E0
+			bool GrabbedPlaybackAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				core::Name<core::CaseSensitiveKey> grabSlot(link.Get()->grabSlot);
+				engine::GameObject* grabbed;
+				{
+					GetGrabbedObjectMessage query(&grabSlot);
+					object->SendMessage(&query);
+					grabbed = query.grabbed.Get();
+				}
+				if (grabbed != 0)
+				{
+					engine::PlaybackMessage message(link.Get()->state, link.Get()->specificPlaybackSet, link.Get()->notifyOnPlaybackFinished, false, 0.0f);
+					grabbed->SendMessage(&message);
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x100CB920
 			GrabSetGrabbingTimerAction::GrabSetGrabbingTimerAction(GrabSetGrabbingTimerTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), target(newTarget), link(newTrack)
 			{
@@ -3332,6 +3376,37 @@ namespace proto
 				return new AllowGrabbingAction(this, handle);
 			}
 
+			// The handle by value: the caller keeps its own copy in a register
+			inline bool IsHandleAlive(engine::GameObjectHandle handle)
+			{
+				return handle.Exists();
+			}
+
+			// FUNCTION: ENGINE 0x100CB310
+			bool GrabObjectFromChildGrabSlotAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				GetGrabbedObjectMessage childQuery(&link.Get()->child);
+				object->SendMessage(&childQuery);
+				engine::GameObject* child = childQuery.grabbed.Get();
+				if (child == 0)
+					return false;
+				GetGrabbedObjectMessage query(&link.Get()->childGrabSlot);
+				child->SendMessage(&query);
+				engine::GameObjectHandle grabbed = query.grabbed;
+				if (!IsHandleAlive(grabbed))
+					return false;
+				SetGrabbedObjectMessage release(&link.Get()->childGrabSlot, engine::GameObjectHandle(), 0);
+				child->SendMessage(&release);
+				SetGrabbedObjectMessage take(&link.Get()->grabSlot, grabbed, 0);
+				object->SendMessage(&take);
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100CB4A0
 			DelayCollisionWithGrabbedAction::DelayCollisionWithGrabbedAction(DelayCollisionWithGrabbedTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget), unknown2C(0)
 			{
@@ -3352,6 +3427,24 @@ namespace proto
 			// FUNCTION: ENGINE 0x100CAA00
 			GrabbedExecuteOnParentAction::GrabbedExecuteOnParentAction(GrabbedExecuteOnParentTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
+			}
+
+			// FUNCTION: ENGINE 0x100CAAB0
+			bool GrabbedExecuteOnParentAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				engine::GameObject* parent = engine::GetAttachmentParent(object).Get();
+				fight::Branch* branch = link.Get()->receiverBranch.GetBranch();
+				if (parent != 0 && branch != 0)
+				{
+					engine::PlayBranchMessage message(branch, 0, link.Get()->interruptPriority, false);
+					parent->SendMessage(&message);
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x100CAB90
@@ -3377,6 +3470,27 @@ namespace proto
 			void GrabbedExecuteUsingParentAction::Slot6()
 			{
 				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100CAC90
+			bool GrabbedExecuteUsingParentAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				if (target.Get() == 0)
+					return false;
+				fight::Branch* branch = link.Get()->branch.GetBranch();
+				if (branch == 0)
+					return false;
+				engine::GameObjectHandle parent = engine::GetAttachmentParent(target.Get());
+				if (!parent.Exists())
+					return false;
+				static_cast<engine::GameObjectParams*>(params)->handle = parent;
+				fight::Branch* started = branch->Slot10(&sequencer, params, 0, false);
+				if (started == 0)
+					return false;
+				sequencer.SetPending(started, (int)&sequencer, params, 0);
+				return sequencer.Unknown105A45A0(true);
 			}
 
 			// FUNCTION: ENGINE 0x100CADB0
@@ -3448,6 +3562,27 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new GrabSlotSwapAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100C9F90
+			bool GrabSlotExecuteAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				core::Name<core::CaseSensitiveKey> grabSlot(link.Get()->grabSlot);
+				GetGrabbedObjectMessage query(&grabSlot);
+				object->SendMessage(&query);
+				engine::GameObjectHandle grabbed = query.grabbed;
+				fight::Branch* branch = link.Get()->receiverBranch.GetBranch();
+				if (grabbed.Get() != 0 && branch != 0)
+				{
+					engine::PlayBranchMessage message(branch, 0, link.Get()->interruptPriority, false);
+					grabbed.Get()->SendMessage(&message);
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x100CA0D0
@@ -3524,6 +3659,32 @@ namespace proto
 				return new GrabButtonStruggleAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100CB070
+			bool GrabObjectFromParentGrabSlotAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				engine::GameObject* parent = engine::GetAttachmentParent(object).Get();
+				if (parent == 0)
+					return false;
+				GrabObjectFromParentGrabSlotTrack* track = link.Get();
+				core::Name<core::CaseSensitiveKey> parentSlot(track->parentSlot);
+				core::Name<core::CaseSensitiveKey> childSlot(track->childSlot);
+				GetGrabbedObjectMessage query(&parentSlot);
+				parent->SendMessage(&query);
+				if (query.grabbed.Get() != 0)
+				{
+					SetGrabbedObjectMessage release(&parentSlot, engine::GameObjectHandle(), 0);
+					parent->SendMessage(&release);
+					SetGrabbedObjectMessage take(&childSlot, query.grabbed, 0);
+					object->SendMessage(&take);
+				}
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100CB260
 			GrabObjectFromChildGrabSlotAction::GrabObjectFromChildGrabSlotAction(GrabObjectFromChildGrabSlotTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
@@ -3541,8 +3702,67 @@ namespace proto
 				return new GrabObjectFromChildGrabSlotAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C95E0
+			GrabSlotDetachThrowAction::GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
+			{
+				unknown30.SetIdentity();
+				float none = choreo::gMinusOne;
+				unknown70 = none;
+				unknown74 = none;
+			}
+
+			// FUNCTION: ENGINE 0x100C9CE0
+			bool GrabSlotDetachThrowAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				unknown74 = link.Get()->latestDetachTime;
+				GetGrabbedObjectMessage query(&link.Get()->grabSlot);
+				object->SendMessage(&query);
+				unknown2C = query.grabbed;
+				return !Unknown100C9C80(value, object);
+			}
+
+			// FUNCTION: ENGINE 0x100C9DC0
+			bool GrabSlotDetachThrowAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				if (Unknown100C9C80(value, object))
+					return false;
+				engine::GameObject* thrown = unknown2C.Get();
+				if (thrown != 0)
+				{
+					unknown70 = value;
+					unknown30 = reinterpret_cast<const engine::NISTransform&>(thrown->transform->value);
+				}
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x100C9E80
+			void GrabSlotDetachThrowAction::Slot6()
+			{
+				if (link.Get() != 0)
+				{
+					engine::GameObject* object = target.Get();
+					if (object != 0 && unknown74 >= choreo::gZero)
+						Unknown100C97A0(object);
+				}
+			}
+
 			// FUNCTION: ENGINE 0x100C9EE0
 			GrabSlotExecuteAction::GrabSlotExecuteAction(GrabSlotExecuteTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
+			{
+			}
+
+			// FUNCTION: ENGINE 0x100C66A0
+			GrabSlotDetachThrowAction::~GrabSlotDetachThrowAction()
 			{
 			}
 
@@ -3592,6 +3812,31 @@ namespace proto
 				return new GrabbedPlaybackAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100CAEB0
+			bool GrabSlotExecuteUsingChildAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				fight::Branch* branch = link.Get()->branch.GetBranch();
+				if (branch == 0)
+					return false;
+				GetGrabbedObjectMessage message(&link.Get()->grabSlot);
+				object->SendMessage(&message);
+				engine::GameObjectHandle child = message.grabbed;
+				engine::GameObjectHandle tested = child;
+				if (!tested.Exists())
+					return false;
+				static_cast<engine::GameObjectParams*>(params)->handle = child;
+				fight::Branch* started = branch->Slot10(&sequencer, params, 0, false);
+				if (started == 0)
+					return false;
+				sequencer.SetPending(started, (int)&sequencer, params, 0);
+				return sequencer.Unknown105A45A0(true);
+			}
+
 			// FUNCTION: ENGINE 0x100CAFC0
 			GrabObjectFromParentGrabSlotAction::GrabObjectFromParentGrabSlotAction(GrabObjectFromParentGrabSlotTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
@@ -3624,6 +3869,25 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new GrabbedUpdateAttachmentAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x100C8CB0
+			void GrabPlayerAction::Slot6()
+			{
+				const GrabPlayerTrack* track = link.Get();
+				if (track != 0)
+				{
+					switch (track->actionOnEnd)
+					{
+					case 1:
+						if (grabbingObject.Exists())
+						{
+							SetGrabbedObjectMessage message(&track->grabSlot, engine::GameObjectHandle(), 0);
+							grabbingObject.Get()->SendMessage(&message);
+						}
+						break;
+					}
+				}
 			}
 
 			// FUNCTION: ENGINE 0x100C8D90

@@ -4,6 +4,9 @@
 #include "code/engine/message.h"
 #include "code/engine/gameobject/gameobject.h"
 #include "code/proto/fightitems/motion/motionaction.h"
+#include "code/proto/behaviours/weaponconfigurationbehaviour.h"
+#include "code/proto/behaviours/weaponbehaviour.h"
+#include "code/content/loadinventory.h"
 
 namespace proto
 {
@@ -40,6 +43,32 @@ namespace proto
 
 namespace proto
 {
+	// RTTI: proto::ReloadShootingMessage: the weapon reloads, with a given ammunition profile or its own
+	struct ReloadShootingMessage : public ShootingMessage
+	{
+		explicit ReloadShootingMessage(AmmoProfileBase* newProfile) : ShootingMessage(3), profile(newProfile)
+		{
+		}
+		virtual ~ReloadShootingMessage()
+		{
+		}
+
+		AmmoProfileBase* profile;  // +0xC
+	};
+
+	// RTTI: proto::GetCurrentWeaponConfigurationMessage: the object answers with the set of weapons it uses
+	struct GetCurrentWeaponConfigurationMessage : public ShootingMessage
+	{
+		GetCurrentWeaponConfigurationMessage() : ShootingMessage(0x11), configuration(0)
+		{
+		}
+		virtual ~GetCurrentWeaponConfigurationMessage()
+		{
+		}
+
+		const WeaponConfiguration* configuration;  // +0xC
+	};
+
 	namespace fightitems
 	{
 		namespace motion
@@ -1682,6 +1711,26 @@ namespace proto
 				return new ShootSwitchWeaponConfigurationAction(this, engine::GetObjectHandle(owner));
 			}
 
+			// FUNCTION: ENGINE 0x10112F10
+			fight::Action* ReloadTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
+			{
+				bool useParent = applyOnParent;
+				engine::GameObject* object = GetWeaponOwner(engine::GetObjectHandle(owner), useParent);
+				if (object != 0)
+				{
+					engine::GameObject* weapon = GetWeaponInSlot(object, grabSlot);
+					if (weapon != 0)
+					{
+						AmmoProfileBase* profile = 0;
+						if (!ammoProfile.IsEmpty())
+							profile = content::gRootInventory->Find<AmmoProfileBase>(ammoProfile);
+						ReloadShootingMessage message(profile);
+						weapon->SendMessage(&message);
+					}
+				}
+				return 0;
+			}
+
 			// FUNCTION: ENGINE 0x10113510
 			// EQUIVALENT: scheduling, the engine stores the flag byte after the three floats (81.6 %)
 			ShootAutoTargetAction::ShootAutoTargetAction(ShootAutoTargetTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xA00), link(newTrack), target(newTarget), unknown2C(0.0f), unknown30(0.0f), unknown34(0.0f)
@@ -1715,6 +1764,25 @@ namespace proto
 				return true;
 			}
 #endif
+
+			// FUNCTION: ENGINE 0x101119E0
+			bool ShootCurrentWeaponConfigurationCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(reinterpret_cast<core::IRefCount*>(c)).Get();
+				if (object != 0)
+				{
+					GetCurrentWeaponConfigurationMessage message;
+					object->SendMessage(&message);
+					if (message.configuration != 0)
+					{
+						const fight::Name& name = message.configuration->GetName();
+						fight::Name wanted(weaponConfiguration);
+						result = match == (name == wanted);
+					}
+				}
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x10111D80
 			ShootAutoTargetAction::~ShootAutoTargetAction()

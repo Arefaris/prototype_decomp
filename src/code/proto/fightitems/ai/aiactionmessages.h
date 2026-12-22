@@ -290,6 +290,8 @@ namespace proto
 	// (the layout is the engine's constructor's, 0x1020B2E0; the member names are guesses)
 	struct GetStrafeRunInfoEngageMessage : public EngageMessage
 	{
+		// 0x101FEC20: with any delta (-1) and not the farthest
+		GetStrafeRunInfoEngageMessage(float newTimeTolerance, float newDistanceTolerance);
 		GetStrafeRunInfoEngageMessage(float newTimeTolerance, float newDistanceTolerance, int newMinDelta, int newMaxDelta, bool newFarthestPossible)
 			: EngageMessage(0), unknownC(0.0f), unknown10(0.0f), unknown14(0.0f), unknown18(0.0f), unknown1C(0.0f), unknown20(0.0f), unknown24(0.0f), unknown28(0.0f), unknown2C(0.0f),
 			unknown30(0.0f), unknown34(choreo::gMinusOne), unknown38(5), unknown3C(0x28), canStrafeRun(false), unknown44(0.0f), unknown48(0.0f), unknown4C(0.0f),

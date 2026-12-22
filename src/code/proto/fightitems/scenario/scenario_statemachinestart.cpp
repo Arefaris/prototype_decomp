@@ -171,6 +171,11 @@ namespace proto
 			template class fight::PropertyBranch<StateMachineStartTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineStartTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineStartTrack>;
+			// FUNCTION: ENGINE 0x101D78B0
+			void StateMachineStartAction::Slot6()
+			{
+			}
+
 			// FUNCTION: ENGINE 0x101D79D0
 			StateMachineStartAction::~StateMachineStartAction()
 			{

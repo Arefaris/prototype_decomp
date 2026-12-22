@@ -1,5 +1,6 @@
 // Fight items of the ai group: InReservedAreaCondition, DestinationDistanceCondition, GroundDistanceCondition, DestinationTargetOrientationCondition, InsideReservedVolumeCondition, InBlastAreaCondition, StuckCondition, HaveDestinationCondition, InHotZoneCondition, DestinationHaveArrivedCondition, SetAvoidanceGapAnywhereTrack, SpeedTrack, DestinationJumpToTrack, DestinationFlyToTrack, SetIntersectionPropertiesTrack, DisableStayOnNavmeshTrack, TargetGoToTrack, ForceMotionTrack, ForceRecalculatePathTrack, ReserveVolumeTrack, DestinationSetDeadBodyTrack, StopTrack, TempSpeedTrack, SetBrakeDistanceTrack, AimTrack, DestinationGoToTrack (unit 0x1023BC30 - 0x102432A0; no assert path, the file name is a guess).
 #include "code/proto/fightitems/ai/ai_destination.h"
+#include <float.h>
 #include "code/proto/fightitems/ai/aimessages.h"
 #include "code/proto/fightitems/ai/aiactionmessages.h"
 #include "code/proto/fightitems/ai/aicodecommon.h"
@@ -2603,6 +2604,60 @@ namespace proto
 			void ReserveVolumeAction::Slot6()
 			{
 				gAISystem->strafeRunTokens->Unknown10385420(target);
+			}
+
+			// FUNCTION: ENGINE 0x10204230
+			bool ReserveVolumeAction::Slot5(int arg, float value)
+			{
+				if (link.Get()->strafeRun)
+				{
+					engine::GameObject* object = target.Get();
+					if (object == 0)
+						return false;
+					GetStrafeRunInfoEngageMessage message(FLT_MAX, FLT_MAX);
+					object->SendMessage(&message);
+					ReserveStrafeRun(reinterpret_cast<const math::Vector*>(&message.unknownC));
+					return true;
+				}
+				if (!GetDestination(&unknown2C))
+					return false;
+				gAISystem->strafeRunTokens->ReserveVolume(&unknown2C, link.Get()->radius, target);
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x10202CA0
+			bool ReserveVolumeAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				if (link.Get()->strafeRun)
+				{
+					engine::GameObject* object = target.Get();
+					if (object == 0)
+						return false;
+					GetStrafeRunInfoEngageMessage message(FLT_MAX, FLT_MAX);
+					object->SendMessage(&message);
+					const math::Vector* ends = reinterpret_cast<const math::Vector*>(&message.unknownC);
+					if (!IsReservedAt(ends))
+					{
+						gAISystem->strafeRunTokens->Unknown10385420(target);
+						ReserveStrafeRun(ends);
+					}
+				}
+				else
+				{
+					math::Vector position;
+					if (!GetDestination(&position))
+						return false;
+					if (!position.IsNearOther(unknown2C, 1.0f))
+					{
+						StrafeRunTokens* tokens = gAISystem->strafeRunTokens;
+						tokens->Unknown10385420(target);
+						unknown2C.Set(position.x, position.y, position.z);
+						tokens->ReserveVolume(&unknown2C, link.Get()->radius, target);
+					}
+				}
+				return true;
 			}
 
 			// FUNCTION: ENGINE 0x102041E0

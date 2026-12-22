@@ -455,8 +455,14 @@ namespace proto
 			public:
 				// 0x100CFE50
 				GroundSpikeSpawnClusterAction(GroundSpikeSpawnClusterTrack* newTrack, engine::GameObjectHandle newTarget, engine::GameObjectHandle newEvent);
+				virtual bool Slot7(int arg, float value);  // 0x100D0E40
+				// 0x100CFF30: spawns what is due (name guess)
+				void Unknown100CFF30();
 
-				unsigned char unknown1C[0x5C];
+				core::Link<GroundSpikeSpawnClusterTrack> link;  // +0x1C
+				unsigned char unknown28[0x6C - 0x28];
+				float time;  // +0x6C
+				unsigned char unknown70[0x78 - 0x70];
 			};
 
 			// ---- actions end

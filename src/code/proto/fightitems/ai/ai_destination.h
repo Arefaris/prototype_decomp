@@ -1146,6 +1146,13 @@ namespace proto
 				core::Link<ReserveVolumeTrack> link;  // +0x1C
 				engine::GameObjectHandle target;  // +0x28
 				math::Vector unknown2C;  // +0x2C
+
+				// 0x101FFFA0: the place the object wants reserved (name guess)
+				bool GetDestination(math::Vector* position);
+				// 0x101FED70: whether the first end of the run is where the volume is (name guess)
+				bool IsReservedAt(const math::Vector* ends) const;
+				// 0x10202AB0: reserves the volume of a strafe run between the two ends (name guess)
+				void ReserveStrafeRun(const math::Vector* ends);
 			};
 			// RTTI: proto::fightitems::ai::SetIntersectionPropertiesAction (9 vftable slots, 0x38 bytes)
 			class SetIntersectionPropertiesAction : public fight::Action

@@ -213,6 +213,8 @@ namespace proto
 		// puts the object's visibility client right
 		bool Unknown104138E0(engine::GameObjectHandle handle);
 		void Unknown10411D20(engine::GameObjectHandle handle);
+		// 0x1041EAB0: spawns police where no one sees it, answers how many (name guess)
+		int SpawnCopsOffScreen(bool chase, int count);
 		// 0x10411FF0: adds the car to the list its record points at (this is not read)
 		void AddVehicle(VehicleBehaviourAmbient* vehicle);
 		// 0x104120F0: takes the car out of the manager's list

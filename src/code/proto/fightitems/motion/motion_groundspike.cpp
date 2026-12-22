@@ -958,6 +958,16 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100D0E40
+			bool GroundSpikeSpawnClusterAction::Slot7(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				time += value;
+				Unknown100CFF30();
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100D0EA0
 			fight::Action* GroundSpikeAnimateClusterRadiiTrack::CreateAction(fight::Track* listener, core::IRefCount* effect, core::IRefCount* owner)
 			{

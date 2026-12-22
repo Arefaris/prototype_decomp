@@ -1635,6 +1635,18 @@ namespace proto
 			template class fight::TrackFactoryTemplate<DevastatorTargetHitTrack>;
 			template class fight::TrackFactoryCasterTemplate<DevastatorTargetHitTrack>;
 
+			// FUNCTION: ENGINE 0x100B2E40
+			bool DevastatorTargetExecuteAction::Slot5(int arg, float value)
+			{
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x100B2E50
+			bool DevastatorTargetHitAction::Slot5(int arg, float value)
+			{
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x100B3110
 			void Unknown100B3110()
 			{
