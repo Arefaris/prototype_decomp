@@ -44,6 +44,7 @@ namespace proto
 		class CameraParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x103231B0
 			CameraParams(); //@0x1031E3E0
 			static content::ClassInfo* GetClassInfo(); //@0x1031DFE0
 
@@ -72,6 +73,7 @@ namespace proto
 		class EffectsParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10320DF0
 			EffectsParams(); //@0x1031E500
 			static content::ClassInfo* GetClassInfo(); //@0x1031E020
 
@@ -92,6 +94,7 @@ namespace proto
 		class HealthParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323350
 			HealthParams(); //@0x1031E790
 			static content::ClassInfo* GetClassInfo(); //@0x1031E060
 
@@ -108,6 +111,7 @@ namespace proto
 		class PowerParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10320F60
 			PowerParams(); //@0x1031E800
 			static content::ClassInfo* GetClassInfo(); //@0x1031E0A0
 
@@ -130,6 +134,7 @@ namespace proto
 		class RotorParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323420
 			RotorParams(); //@0x1031E8B0
 			static content::ClassInfo* GetClassInfo(); //@0x1031E0E0
 
@@ -229,6 +234,7 @@ namespace proto
 		class AIParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10321100
 			AIParams(); //@0x1031E9F0
 			static content::ClassInfo* GetClassInfo(); //@0x1031E160
 
@@ -243,6 +249,7 @@ namespace proto
 		class HoverParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x103211D0
 			HoverParams(); //@0x1031EA20
 			static content::ClassInfo* GetClassInfo(); //@0x1031E1A0
 
@@ -278,7 +285,12 @@ namespace proto
 		class LateralAxisLinearParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x103235C0
 			LateralAxisLinearParams(); //@0x1031EB50
+			void SetLowSpeedDragTimeToStopFromMaxVelocity(float value); //@0x103216A0
+			void SetLowspeedDragMaxVelocityKph(float value); //@0x10321670
+			void SetMaxLateralSpeedKph(float value); //@0x10321640
+			void SetMaxLateralAcceleration(float value); //@0x10321620
 			static content::ClassInfo* GetClassInfo(); //@0x1031E1E0
 
 			float GetMaxLateralAcceleration() const; //@0x1031EBA0
@@ -306,6 +318,7 @@ namespace proto
 		class LateralAxisAngularParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323730
 			LateralAxisAngularParams(); //@0x1031EC40
 			static content::ClassInfo* GetClassInfo(); //@0x1031E220
 
@@ -324,7 +337,14 @@ namespace proto
 		class LongitudinalAxisLinearParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323810
 			LongitudinalAxisLinearParams(); //@0x1031ECF0
+			void SetLowSpeedDragTimeToStopFromMaxVelocity(float value); //@0x103217C0
+			void SetLowspeedDragMaxVelocityKph(float value); //@0x10321790
+			void SetMaxBackwardAcceleration(float value); //@0x10321770
+			void SetMaxForwardAcceleration(float value); //@0x10321750
+			void SetMaxBackwardSpeedKph(float value); //@0x10321720
+			void SetMaxForwardSpeedKph(float value); //@0x103216F0
 			static content::ClassInfo* GetClassInfo(); //@0x1031E260
 
 			float GetMaxSpeedForDirection(float direction) const; //@0x1031ED60
@@ -359,6 +379,7 @@ namespace proto
 		class LongitudinalAxisAngularParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x103239F0
 			LongitudinalAxisAngularParams(); //@0x1031EE60
 			static content::ClassInfo* GetClassInfo(); //@0x1031E2A0
 
@@ -398,7 +419,13 @@ namespace proto
 		class VerticalAxisParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323C00
 			VerticalAxisParams(); //@0x1031F080
+			void SetMaxDownVelocityWithPitchKph(float value); //@0x10321880
+			void SetMaxDownVelocityKph(float value); //@0x10321850
+			void SetMaxUpVelocityKph(float value); //@0x10321820
+			void SetMaxDownAcceleration(float value); //@0x10321800
+			void SetMaxUpAcceleration(float value); //@0x103217E0
 			static content::ClassInfo* GetClassInfo(); //@0x1031E2E0
 
 			float GetMaxUpSpeedForDirection(float direction) const; //@0x1031F130
@@ -458,7 +485,12 @@ namespace proto
 		class YawAxisParams
 		{
 		public:
+			static content::MemberList* GetMembers(); //@0x10323F40
 			YawAxisParams(); //@0x1031F350
+			void SetLowSpeedDragTimeToStopFromMaxVelocity(float value); //@0x10321930
+			void SetLowspeedDragMaxVelocityDegrees(float value); //@0x10321900
+			void SetMaxVelocityDegrees(float value); //@0x103218D0
+			void SetMaxYawAccelerationDegrees(float value); //@0x103218B0
 			static content::ClassInfo* GetClassInfo(); //@0x1031E320
 
 			float GetMaxYawAccelerationDegrees() const; //@0x1031F3B0

@@ -3,6 +3,7 @@
 #include "code/engine/gameobject/gameobject.h"
 #include "code/engine/message.h"
 #include "code/proto/fightitems/ai/aicodemessages.h"
+#include "code/proto/faction.h"
 
 namespace choreo
 {
@@ -22,6 +23,9 @@ namespace engine
 
 namespace proto
 {
+	// 0x103BE3E0 (name guess)
+	Faction GetObjectFaction(engine::GameObject* object);
+
 	// 0x10DA3664
 	extern const float gFifty;
 
@@ -138,6 +142,15 @@ namespace proto
 			unknown34 = false;
 			unknown2C = handle;
 		}
+	}
+
+	// FUNCTION: ENGINE 0x103FEEB0
+	void TargetSelectionBehaviour::Slot1()
+	{
+		Listen2(0x10, true);
+		Remove(8);
+		Faction faction = GetObjectFaction(owner);
+		unknown29 = faction.IsMilitary();
 	}
 
 	// FUNCTION: ENGINE 0x10401680

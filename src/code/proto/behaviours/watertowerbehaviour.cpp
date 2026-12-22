@@ -4,6 +4,12 @@
 
 namespace proto
 {
+	// The messages (type 0x16, id 7) that reads the tower's state out of a byte (names guessed)
+	struct PackedStateMessage : public engine::Message
+	{
+		unsigned char value;  // +0xC
+	};
+
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
@@ -94,6 +100,22 @@ namespace proto
 		sList.count = 1;
 		return &sList;
 	}
+
+	// FUNCTION: ENGINE 0x10406FE0
+	void WaterTowerBehaviour::OnMessage(engine::Message* message)
+	{
+		if (message->type == 0x16 && message->id == 7)
+		{
+			PackedStateMessage* packed = (PackedStateMessage*)message;
+			unsigned char infected = packed->value % 5;
+			packed->value = (packed->value - infected) / 5;
+			unsigned char scanState = packed->value % 3;
+			packed->value = (packed->value - scanState) / 3;
+			SetInfected(infected);
+			SetScanState(scanState);
+		}
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

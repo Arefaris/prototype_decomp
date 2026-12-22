@@ -93,6 +93,29 @@ namespace proto
 		virtual void Clear();
 		virtual void ResetKey(float time);
 
+		// 0x102A3460 and 0x102A3C60 (both left to the engine: a definition here would change the code of the callers)
+		bool HasKeys();
+		FogAreaValues Evaluate(float time);
+		void SetKey(float time, const FogAreaValues& value)
+		{
+			for (unsigned int i = 0; i < keys.Size(); i++)
+			{
+				if (time == keys[i].time)
+				{
+					FogAreaValues& destination = keys[i].value;
+					destination.darkTint = value.darkTint;
+					destination.lightTint = value.lightTint;
+					destination.fogTilingX = value.fogTilingX;
+					destination.fogTilingY = value.fogTilingY;
+					destination.speed = value.speed;
+					destination.fogFalloff = value.fogFalloff;
+					destination.falloffModifier = value.falloffModifier;
+					destination.fogVariation = value.fogVariation;
+					destination.noiseStrength = value.noiseStrength;
+				}
+			}
+		}
+
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 

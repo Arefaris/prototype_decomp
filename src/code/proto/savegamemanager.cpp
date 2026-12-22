@@ -4,6 +4,23 @@
 
 namespace proto
 {
+	// The save manager (the global at 0x1126B474; names guessed)
+	class SaveManager
+	{
+	public:
+		// 0x1047FD10
+		void Unknown1047FD10();
+
+		unsigned char unknown0[0x1C];
+		int unknown1C;
+	};
+
+	// FUNCTION: ENGINE 0x1047FD10
+	void SaveManager::Unknown1047FD10()
+	{
+		unknown1C = 1;
+	}
+
 	// FUNCTION: ENGINE 0x1047FEE0
 	bool SaveGameManager::Slot0(int argument0, int argument1, int argument2)
 	{

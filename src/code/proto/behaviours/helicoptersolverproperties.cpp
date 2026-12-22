@@ -1,4 +1,5 @@
 #include "code/proto/behaviours/helicoptersolverproperties.h"
+#include "code/content/vectormetatype.h"
 #include "code/core/refptr.h"
 #include "code/engine/driving/carattributes.h"
 #include "code/ravenphysics/massproperties.h"
@@ -20,6 +21,10 @@ namespace ravenphysics
 
 namespace proto
 {
+#define PROTO_OFFSET(type, member) \
+	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
+#define PROTO_RAW_OFFSET(type, member) \
+	((int)&((type*)0)->member)
 #define PROTO_NAME_OFFSET(type, member) 	content::MemberOffset((core::Name<core::CaseSensitiveKey>*)&((type*)0)->member, (int)&((type*)0)->member)
 
 	typedef HelicopterSolverGenericProperties Generic;
@@ -1228,6 +1233,116 @@ namespace proto
 		return dragCoefficient;
 	}
 
+	// FUNCTION: ENGINE 0x103231B0
+	content::MemberList* Generic::CameraParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Generic::CameraParams, float, 0>(
+				&Generic::CameraParams::GetMaxElevationAngleDegrees, &Generic::CameraParams::SetMaxElevationAngleDegrees, "p"), 0, "maxElevationAngleDegrees" },
+			{ content::GetMemberMetaType<Generic::CameraParams, float, 1>(
+				&Generic::CameraParams::GetMinElevationAngleDegrees, &Generic::CameraParams::SetMinElevationAngleDegrees, "p"), 0, "minElevationAngleDegrees" },
+			{ content::GetMemberPrimitiveMetaType<Generic::CameraParams, float, 2>("p"),
+				PROTO_OFFSET(Generic::CameraParams, elevationVelocity), "elevationVelocity" },
+			{ content::GetMemberPrimitiveMetaType<Generic::CameraParams, float, 3>("p"),
+				PROTO_OFFSET(Generic::CameraParams, rollPercentage), "rollPercentage" },
+			{ content::GetMemberPrimitiveMetaType<Generic::CameraParams, float, 4>("p"),
+				PROTO_OFFSET(Generic::CameraParams, rollTime), "rollTime" },
+			{ content::GetMemberPrimitiveMetaType<Generic::CameraParams, float, 5>("p"),
+				PROTO_OFFSET(Generic::CameraParams, heightOffset), "heightOffset" }
+		};
+		sList.members = sMembers;
+		sList.count = 6;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10320DF0
+	content::MemberList* Generic::EffectsParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<Generic::EffectsParams, float, 0>("p"),
+				PROTO_OFFSET(Generic::EffectsParams, washEffectFrequency), "washEffectFrequency" },
+			{ content::GetMemberPrimitiveMetaType<Generic::EffectsParams, float, 1>("p"),
+				PROTO_OFFSET(Generic::EffectsParams, maxWashEffectHeight), "maxWashEffectHeight" },
+			{ content::GetMemberPrimitiveMetaType<Generic::EffectsParams, float, 2>("p"),
+				PROTO_OFFSET(Generic::EffectsParams, bloodtoxSpawnFrequency), "bloodtoxSpawnFrequency" },
+			{ content::GetMemberPrimitiveMetaType<Generic::EffectsParams, float, 3>("p"),
+				PROTO_OFFSET(Generic::EffectsParams, rotorCollisionEffectFrequency), "rotorCollisionEffectFrequency" },
+			{ content::GetMemberPrimitiveMetaType<Generic::EffectsParams, float, 4>("p"),
+				PROTO_OFFSET(Generic::EffectsParams, offsetForRaycast), "offsetForRaycast" }
+		};
+		sList.members = sMembers;
+		sList.count = 5;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323350
+	content::MemberList* Generic::HealthParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Generic::HealthParams, float, 0>(
+				&Generic::HealthParams::GetDamagePerKph, &Generic::HealthParams::SetDamagePerKph, "p"), 0, "damagePerKph" },
+			{ content::GetMemberPrimitiveMetaType<Generic::HealthParams, float, 1>("p"),
+				PROTO_OFFSET(Generic::HealthParams, rotorDamageTimeTillZeroHealth), "rotorDamageTimeTillZeroHealth" }
+		};
+		sList.members = sMembers;
+		sList.count = 2;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10320F60
+	content::MemberList* Generic::PowerParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 0>("p"),
+				PROTO_OFFSET(Generic::PowerParams, powerUpTime), "powerUpTime" },
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 1>("p"),
+				PROTO_OFFSET(Generic::PowerParams, powerDownTime), "powerDownTime" },
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 2>("p"),
+				PROTO_OFFSET(Generic::PowerParams, holdLastIntentionTime), "holdLastIntentionTime" },
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 3>("p"),
+				PROTO_OFFSET(Generic::PowerParams, timeOnGroundForPhysicsOff), "timeOnGroundForPhysicsOff" },
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 4>("p"),
+				PROTO_OFFSET(Generic::PowerParams, timeInAirToClearTimeOnGround), "timeInAirToClearTimeOnGround" },
+			{ content::GetMemberPrimitiveMetaType<Generic::PowerParams, float, 5>("p"),
+				PROTO_OFFSET(Generic::PowerParams, timeOnGroundForPowerDown), "timeOnGroundForPowerDown" }
+		};
+		sList.members = sMembers;
+		sList.count = 6;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323420
+	content::MemberList* Generic::RotorParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Generic::RotorParams, float, 0>(
+				&Generic::RotorParams::GetMaxPitchAngleDegrees, &Generic::RotorParams::SetMaxPitchAngleDegrees, "p"), 0, "maxPitchAngle" },
+			{ content::GetMemberPrimitiveMetaType<Generic::RotorParams, float, 1>("p"),
+				PROTO_OFFSET(Generic::RotorParams, timeToMaxPitch), "timeToMaxPitch" },
+			{ content::GetMemberMetaType<Generic::RotorParams, float, 2>(
+				&Generic::RotorParams::GetMaxRollAngleDegrees, &Generic::RotorParams::SetMaxRollAngleDegrees, "p"), 0, "maxRollAngle" },
+			{ content::GetMemberPrimitiveMetaType<Generic::RotorParams, float, 3>("p"),
+				PROTO_OFFSET(Generic::RotorParams, timeToMaxRoll), "timeToMaxRoll" },
+			{ content::GetMemberPrimitiveMetaType<Generic::RotorParams, bool, 4>("p"),
+				PROTO_OFFSET(Generic::RotorParams, invertPitch), "invertPitch" },
+			{ content::GetMemberPrimitiveMetaType<Generic::RotorParams, bool, 5>("p"),
+				PROTO_OFFSET(Generic::RotorParams, invertRoll), "invertRoll" }
+		};
+		sList.members = sMembers;
+		sList.count = 6;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x1031F740
 	content::MemberList* Generic::SoundParams::GetMembers()
 	{
@@ -1247,6 +1362,296 @@ namespace proto
 		};
 		sList.members = sMembers;
 		sList.count = 5;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10324450
+	content::MemberList* Generic::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetClassMetaType<Generic::CameraParams>(),
+				PROTO_OFFSET(Generic, cameraParams), "cameraParams" },
+			{ content::GetClassMetaType<Generic::EffectsParams>(),
+				PROTO_OFFSET(Generic, effectsParams), "effectsParams" },
+			{ content::GetClassMetaType<Generic::HealthParams>(),
+				PROTO_OFFSET(Generic, healthParams), "healthParams" },
+			{ content::GetClassMetaType<Generic::PowerParams>(),
+				PROTO_OFFSET(Generic, powerParams), "powerParams" },
+			{ content::GetClassMetaType<Generic::RotorParams>(),
+				PROTO_OFFSET(Generic, rotorParams), "rotorParams" },
+			{ content::GetClassMetaType<Generic::SoundParams>(),
+				PROTO_OFFSET(Generic, soundParams), "soundParams" },
+			{ content::GetMemberMetaType<Generic, float, 6>(
+				&Generic::GetInertiaScaleXX, &Generic::SetInertiaScaleXX, "p"), 0, "inertiaScaleXX" },
+			{ content::GetMemberMetaType<Generic, float, 7>(
+				&Generic::GetInertiaScaleYY, &Generic::SetInertiaScaleYY, "p"), 0, "inertiaScaleYY" },
+			{ content::GetMemberMetaType<Generic, float, 8>(
+				&Generic::GetInertiaScaleZZ, &Generic::SetInertiaScaleZZ, "p"), 0, "inertiaScaleZZ" },
+			{ content::GetMemberMetaType<Generic, float, 9>(
+				&Generic::GetInertiaScaleXY, &Generic::SetInertiaScaleXY, "p"), 0, "inertiaScaleXY" },
+			{ content::GetMemberMetaType<Generic, float, 10>(
+				&Generic::GetInertiaScaleXZ, &Generic::SetInertiaScaleXZ, "p"), 0, "inertiaScaleXZ" },
+			{ content::GetMemberMetaType<Generic, float, 11>(
+				&Generic::GetInertiaScaleYZ, &Generic::SetInertiaScaleYZ, "p"), 0, "inertiaScaleYZ" },
+			{ content::GetMemberPrimitiveMetaType<Generic, bool, 12>("p"),
+				PROTO_OFFSET(Generic, isJet), "isJet" },
+			{ content::GetMemberVectorMetaType<Generic, 13>(
+				&Generic::GetCenterOfMass, &Generic::SetCenterOfMass, "p"), 0, "centerOfMass" },
+			{ content::GetMemberPrimitiveMetaType<Generic, bool, 14>("p"),
+				PROTO_OFFSET(Generic, centerOfMassDraw), "centerOfMassDraw" },
+			{ content::GetMemberPrimitiveMetaType<Generic, float, 15>("p"),
+				PROTO_OFFSET(Generic, forwardDeadzoneSizeAtMaxStrafe), "forwardDeadzoneSizeAtMaxStrafe" },
+			{ content::GetMemberPrimitiveMetaType<Generic, float, 16>("p"),
+				PROTO_OFFSET(Generic, strafeDeadzoneSizeAtMaxForward), "strafeDeadzoneSizeAtMaxForward" },
+			{ content::GetReferenceMetaType<Generic, ravenphysics::MassProperties>("p"),
+				PROTO_OFFSET(Generic, restingMassProperties), "restingMassProperties" }
+		};
+		sList.members = sMembers;
+		sList.count = 18;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10321100
+	content::MemberList* Solver::AIParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<Solver::AIParams, bool, 0>("p"),
+				PROTO_OFFSET(Solver::AIParams, useDrag), "useDrag" },
+			{ content::GetMemberPrimitiveMetaType<Solver::AIParams, bool, 1>("p"),
+				PROTO_OFFSET(Solver::AIParams, intentionSpeed), "intentionSpeed" }
+		};
+		sList.members = sMembers;
+		sList.count = 2;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x103211D0
+	content::MemberList* Solver::HoverParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 0>("p"),
+				PROTO_OFFSET(Solver::HoverParams, hoverOffsetAtMaxForwardSpeed), "hoverOffsetAtMaxForwardSpeed" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 1>("p"),
+				PROTO_OFFSET(Solver::HoverParams, hoverOffsetAtMaxForwardAcceleration), "hoverOffsetAtMaxForwardAcceleration" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 2>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleForHover), "throttleForHover" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 3>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleHoverDeadzoneNoTarget), "throttleHoverDeadzoneNoTarget" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 4>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleHoverDeadzoneTarget), "throttleHoverDeadzoneTarget" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 5>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleForHoverPS3), "throttleForHoverPS3" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 6>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleHoverDeadzoneNoTargetPS3), "throttleHoverDeadzoneNoTargetPS3" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 7>("p"),
+				PROTO_OFFSET(Solver::HoverParams, throttleHoverDeadzoneTargetPS3), "throttleHoverDeadzoneTargetPS3" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 8>("p"),
+				PROTO_OFFSET(Solver::HoverParams, hoverHeight), "hoverHeight" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 9>("p"),
+				PROTO_OFFSET(Solver::HoverParams, hoverForce), "hoverForce" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 10>("p"),
+				PROTO_OFFSET(Solver::HoverParams, heightForHorizontalControl), "heightForHorizontalControl" },
+			{ content::GetMemberVectorMetaType<Solver::HoverParams, 11>("p"),
+				PROTO_RAW_OFFSET(Solver::HoverParams, driftAmount), "driftAmount" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 12>("p"),
+				PROTO_OFFSET(Solver::HoverParams, timeToDriftMax), "timeToDriftMax" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 13>("p"),
+				PROTO_OFFSET(Solver::HoverParams, timeToDriftMin), "timeToDriftMin" },
+			{ content::GetMemberPrimitiveMetaType<Solver::HoverParams, float, 14>("p"),
+				PROTO_OFFSET(Solver::HoverParams, timeToStartDrift), "timeToStartDrift" }
+		};
+		sList.members = sMembers;
+		sList.count = 15;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x103235C0
+	content::MemberList* Solver::LateralAxisLinearParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::LateralAxisLinearParams, float, 0>(
+				&Solver::LateralAxisLinearParams::GetMaxLateralAcceleration, &Solver::LateralAxisLinearParams::SetMaxLateralAcceleration, "p"), 0, "maxLateralAcceleration_mpss" },
+			{ content::GetMemberMetaType<Solver::LateralAxisLinearParams, float, 1>(
+				&Solver::LateralAxisLinearParams::GetMaxLateralSpeedKph, &Solver::LateralAxisLinearParams::SetMaxLateralSpeedKph, "p"), 0, "maxLateralSpeed_kph" },
+			{ content::GetMemberMetaType<Solver::LateralAxisLinearParams, float, 2>(
+				&Solver::LateralAxisLinearParams::GetLowspeedDragMaxVelocityKph, &Solver::LateralAxisLinearParams::SetLowspeedDragMaxVelocityKph, "p"), 0, "lowspeedDragMaxVelocity" },
+			{ content::GetMemberMetaType<Solver::LateralAxisLinearParams, float, 3>(
+				&Solver::LateralAxisLinearParams::GetLowSpeedDragTimeToStopFromMaxVelocity, &Solver::LateralAxisLinearParams::SetLowSpeedDragTimeToStopFromMaxVelocity, "p"), 0, "lowSpeedDragTimeToStopFromMaxVelocity" },
+			{ content::GetMemberPrimitiveMetaType<Solver::LateralAxisLinearParams, float, 4>("p"),
+				PROTO_OFFSET(Solver::LateralAxisLinearParams, maxInputForLowspeedDrag), "maxInputForLowspeedDrag" }
+		};
+		sList.members = sMembers;
+		sList.count = 5;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323730
+	content::MemberList* Solver::LateralAxisAngularParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::LateralAxisAngularParams, float, 0>(
+				&Solver::LateralAxisAngularParams::GetMaxRollAccelerationDegrees, &Solver::LateralAxisAngularParams::SetMaxRollAccelerationDegrees, "p"), 0, "maxRollAcceleration_dpss" },
+			{ content::GetMemberMetaType<Solver::LateralAxisAngularParams, float, 1>(
+				&Solver::LateralAxisAngularParams::GetMaxRollAngleDegrees, &Solver::LateralAxisAngularParams::SetMaxRollAngleDegrees, "p"), 0, "maxRollAngle_d" }
+		};
+		sList.members = sMembers;
+		sList.count = 2;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323810
+	content::MemberList* Solver::LongitudinalAxisLinearParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 0>(
+				&Solver::LongitudinalAxisLinearParams::GetMaxForwardAcceleration, &Solver::LongitudinalAxisLinearParams::SetMaxForwardAcceleration, "p"), 0, "maxForwardAcceleration_mpss" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 1>(
+				&Solver::LongitudinalAxisLinearParams::GetMaxBackwardAcceleration, &Solver::LongitudinalAxisLinearParams::SetMaxBackwardAcceleration, "p"), 0, "maxBackwardAcceleration_mpss" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 2>(
+				&Solver::LongitudinalAxisLinearParams::GetMaxForwardSpeedKph, &Solver::LongitudinalAxisLinearParams::SetMaxForwardSpeedKph, "p"), 0, "maxForwardSpeed_kph" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 3>(
+				&Solver::LongitudinalAxisLinearParams::GetMaxBackwardSpeedKph, &Solver::LongitudinalAxisLinearParams::SetMaxBackwardSpeedKph, "p"), 0, "maxBackwardSpeed_kph" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 4>(
+				&Solver::LongitudinalAxisLinearParams::GetLowspeedDragMaxVelocityKph, &Solver::LongitudinalAxisLinearParams::SetLowspeedDragMaxVelocityKph, "p"), 0, "lowspeedDragMaxVelocity" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisLinearParams, float, 5>(
+				&Solver::LongitudinalAxisLinearParams::GetLowSpeedDragTimeToStopFromMaxVelocity, &Solver::LongitudinalAxisLinearParams::SetLowSpeedDragTimeToStopFromMaxVelocity, "p"), 0, "lowSpeedDragTimeToStopFromMaxVelocity" },
+			{ content::GetMemberPrimitiveMetaType<Solver::LongitudinalAxisLinearParams, float, 6>("p"),
+				PROTO_OFFSET(Solver::LongitudinalAxisLinearParams, maxInputForLowspeedDrag), "maxInputForLowspeedDrag" }
+		};
+		sList.members = sMembers;
+		sList.count = 7;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x103239F0
+	content::MemberList* Solver::LongitudinalAxisAngularParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 0>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxPitchAccelerationDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxPitchAccelerationDegrees, "p"), 0, "maxPitchAcceleration_dpss" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 1>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxPitchSpeedDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxPitchSpeedDegrees, "p"), 0, "maxPitchSpeed_dps" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 2>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxAccelerationForwardPitchDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxAccelerationForwardPitchDegrees, "p"), 0, "maxAccelerationForwardPitch_d" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 3>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxVelocityForwardPitchDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxVelocityForwardPitchDegrees, "p"), 0, "maxVelocityForwardPitch_d" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 4>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxAccelerationBackwardPitchDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxAccelerationBackwardPitchDegrees, "p"), 0, "maxAccelerationBackwardPitch_d" },
+			{ content::GetMemberMetaType<Solver::LongitudinalAxisAngularParams, float, 5>(
+				&Solver::LongitudinalAxisAngularParams::GetMaxVelocityBackwardPitchDegrees, &Solver::LongitudinalAxisAngularParams::SetMaxVelocityBackwardPitchDegrees, "p"), 0, "maxVelocityBackwardPitch_d" },
+			{ content::GetMemberPrimitiveMetaType<Solver::LongitudinalAxisAngularParams, float, 6>("p"),
+				PROTO_OFFSET(Solver::LongitudinalAxisAngularParams, forwardPitchVelocityFactor), "forwardPitchVelocityFactor" },
+			{ content::GetMemberPrimitiveMetaType<Solver::LongitudinalAxisAngularParams, float, 7>("p"),
+				PROTO_OFFSET(Solver::LongitudinalAxisAngularParams, forwardPitchAccelerationFactor), "forwardPitchAccelerationFactor" }
+		};
+		sList.members = sMembers;
+		sList.count = 8;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323C00
+	content::MemberList* Solver::VerticalAxisParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 0>(
+				&Solver::VerticalAxisParams::GetMaxUpAcceleration, &Solver::VerticalAxisParams::SetMaxUpAcceleration, "p"), 0, "maxUpAcceleration_mpss" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 1>(
+				&Solver::VerticalAxisParams::GetMaxUpAccelerationWithPitch, &Solver::VerticalAxisParams::SetMaxUpAccelerationWithPitch, "p"), 0, "maxUpAccelerationWithPitch_mpss" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 2>(
+				&Solver::VerticalAxisParams::GetMaxDownAcceleration, &Solver::VerticalAxisParams::SetMaxDownAcceleration, "p"), 0, "maxDownAcceleration_mpss" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 3>(
+				&Solver::VerticalAxisParams::GetMaxDownAccelerationWithPitch, &Solver::VerticalAxisParams::SetMaxDownAccelerationWithPitch, "p"), 0, "maxDownAccelerationWithPitch_mpss" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 4>(
+				&Solver::VerticalAxisParams::GetMaxUpVelocityKph, &Solver::VerticalAxisParams::SetMaxUpVelocityKph, "p"), 0, "maxUpVelocity_kph" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 5>(
+				&Solver::VerticalAxisParams::GetMaxDownVelocityKph, &Solver::VerticalAxisParams::SetMaxDownVelocityKph, "p"), 0, "maxDownVelocity_kph" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 6>(
+				&Solver::VerticalAxisParams::GetMaxDownVelocityWithPitchKph, &Solver::VerticalAxisParams::SetMaxDownVelocityWithPitchKph, "p"), 0, "maxDownVelocityWithPitch_kph" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 7>(
+				&Solver::VerticalAxisParams::GetLowspeedDragMaxVelocityKph, &Solver::VerticalAxisParams::SetLowspeedDragMaxVelocityKph, "p"), 0, "lowspeedDragMaxVelocity" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 8>(
+				&Solver::VerticalAxisParams::GetLowSpeedDragTimeToStopFromMaxVelocity, &Solver::VerticalAxisParams::SetLowSpeedDragTimeToStopFromMaxVelocity, "p"), 0, "lowSpeedDragTimeToStopFromMaxVelocity" },
+			{ content::GetMemberPrimitiveMetaType<Solver::VerticalAxisParams, float, 9>("p"),
+				PROTO_OFFSET(Solver::VerticalAxisParams, maxInputForLowspeedDrag), "maxInputForLowspeedDrag" },
+			{ content::GetMemberPrimitiveMetaType<Solver::VerticalAxisParams, float, 10>("p"),
+				PROTO_OFFSET(Solver::VerticalAxisParams, maxHeight), "maxHeight" },
+			{ content::GetMemberPrimitiveMetaType<Solver::VerticalAxisParams, float, 11>("p"),
+				PROTO_OFFSET(Solver::VerticalAxisParams, dragCoefficientMaxHeight), "dragCoefficientMaxHeight" },
+			{ content::GetMemberMetaType<Solver::VerticalAxisParams, float, 12>(
+				&Solver::VerticalAxisParams::GetMaxTiltFromVerticalDegrees, &Solver::VerticalAxisParams::SetMaxTiltFromVerticalDegrees, "p"), 0, "maxTiltFromVertical" },
+			{ content::GetMemberPrimitiveMetaType<Solver::VerticalAxisParams, float, 13>("p"),
+				PROTO_OFFSET(Solver::VerticalAxisParams, maxAutomaticDownwardAcceleration), "maxAutomaticDownwardAcceleration" }
+		};
+		sList.members = sMembers;
+		sList.count = 14;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10323F40
+	content::MemberList* Solver::YawAxisParams::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetMemberMetaType<Solver::YawAxisParams, float, 0>(
+				&Solver::YawAxisParams::GetMaxYawAccelerationDegrees, &Solver::YawAxisParams::SetMaxYawAccelerationDegrees, "p"), 0, "maxYawAcceleration_dpss" },
+			{ content::GetMemberMetaType<Solver::YawAxisParams, float, 1>(
+				&Solver::YawAxisParams::GetMaxVelocityDegrees, &Solver::YawAxisParams::SetMaxVelocityDegrees, "p"), 0, "maxVelocity_dps" },
+			{ content::GetMemberMetaType<Solver::YawAxisParams, float, 2>(
+				&Solver::YawAxisParams::GetYawAmountAtMaxForwardAndSidewayVelocity, &Solver::YawAxisParams::SetYawAmountAtMaxForwardAndSidewayVelocity, "p"), 0, "yawAmountAtMaxForwardAndSidewayVelocity" },
+			{ content::GetMemberMetaType<Solver::YawAxisParams, float, 3>(
+				&Solver::YawAxisParams::GetLowspeedDragMaxVelocityDegrees, &Solver::YawAxisParams::SetLowspeedDragMaxVelocityDegrees, "p"), 0, "lowspeedDragMaxVelocity" },
+			{ content::GetMemberMetaType<Solver::YawAxisParams, float, 4>(
+				&Solver::YawAxisParams::GetLowSpeedDragTimeToStopFromMaxVelocity, &Solver::YawAxisParams::SetLowSpeedDragTimeToStopFromMaxVelocity, "p"), 0, "lowSpeedDragTimeToStopFromMaxVelocity" },
+			{ content::GetMemberPrimitiveMetaType<Solver::YawAxisParams, float, 5>("p"),
+				PROTO_OFFSET(Solver::YawAxisParams, maxInputForLowspeedDrag), "maxInputForLowspeedDrag" }
+		};
+		sList.members = sMembers;
+		sList.count = 6;
+		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10324850
+	content::MemberList* Solver::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetClassMetaType<Solver::AIParams>(),
+				PROTO_OFFSET(Solver, aiParams), "aiParams" },
+			{ content::GetClassMetaType<Solver::HoverParams>(),
+				PROTO_OFFSET(Solver, hoverParams), "hoverParams" },
+			{ content::GetClassMetaType<Solver::LateralAxisLinearParams>(),
+				PROTO_OFFSET(Solver, lateralAxisLinearParams), "lateralAxisLinearParams" },
+			{ content::GetClassMetaType<Solver::LateralAxisAngularParams>(),
+				PROTO_OFFSET(Solver, lateralAxisAngularParams), "lateralAxisAngularParams" },
+			{ content::GetClassMetaType<Solver::LongitudinalAxisLinearParams>(),
+				PROTO_OFFSET(Solver, longitudinalAxisLinearParams), "longitudinalAxisLinearParams" },
+			{ content::GetClassMetaType<Solver::LongitudinalAxisAngularParams>(),
+				PROTO_OFFSET(Solver, longitudinalAxisAngularParams), "longitudinalAxisAngularParams" },
+			{ content::GetClassMetaType<Solver::VerticalAxisParams>(),
+				PROTO_OFFSET(Solver, verticalAxisParams), "verticalAxisParams" },
+			{ content::GetClassMetaType<Solver::YawAxisParams>(),
+				PROTO_OFFSET(Solver, yawAxisParams), "yawAxisParams" }
+		};
+		sList.members = sMembers;
+		sList.count = 8;
 		return &sList;
 	}
 
@@ -1357,6 +1762,139 @@ namespace proto
 		dragCoefficient = maxYawAcceleration / (maxVelocity * maxVelocity);
 	}
 
+	// FUNCTION: ENGINE 0x10321620
+	void Solver::LateralAxisLinearParams::SetMaxLateralAcceleration(float value)
+	{
+		maxLateralAcceleration = value;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321640
+	void Solver::LateralAxisLinearParams::SetMaxLateralSpeedKph(float value)
+	{
+		maxLateralSpeed = value * 0.27777779f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321670
+	void Solver::LateralAxisLinearParams::SetLowspeedDragMaxVelocityKph(float value)
+	{
+		lowspeedDragMaxVelocity = value * 0.27777779f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x103216A0
+	void Solver::LateralAxisLinearParams::SetLowSpeedDragTimeToStopFromMaxVelocity(float value)
+	{
+		lowSpeedDragTimeToStopFromMaxVelocity = value;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x103216F0
+	void Solver::LongitudinalAxisLinearParams::SetMaxForwardSpeedKph(float value)
+	{
+		maxForwardSpeed = value * 0.27777779f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321720
+	void Solver::LongitudinalAxisLinearParams::SetMaxBackwardSpeedKph(float value)
+	{
+		maxBackwardSpeed = value * 0.27777779f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321750
+	void Solver::LongitudinalAxisLinearParams::SetMaxForwardAcceleration(float value)
+	{
+		maxForwardAcceleration = value;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321770
+	void Solver::LongitudinalAxisLinearParams::SetMaxBackwardAcceleration(float value)
+	{
+		maxBackwardAcceleration = value;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321790
+	void Solver::LongitudinalAxisLinearParams::SetLowspeedDragMaxVelocityKph(float value)
+	{
+		lowspeedDragMaxVelocity = value * 0.27777779f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x103217C0
+	void Solver::LongitudinalAxisLinearParams::SetLowSpeedDragTimeToStopFromMaxVelocity(float value)
+	{
+		lowSpeedDragTimeToStopFromMaxVelocity = value;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x103217E0
+	void Solver::VerticalAxisParams::SetMaxUpAcceleration(float value)
+	{
+		maxUpAcceleration = value;
+		UpdateUpDragCoefficient();
+	}
+
+	// FUNCTION: ENGINE 0x10321800
+	void Solver::VerticalAxisParams::SetMaxDownAcceleration(float value)
+	{
+		maxDownAcceleration = value;
+		UpdateDownDragCoefficients();
+	}
+
+	// FUNCTION: ENGINE 0x10321820
+	void Solver::VerticalAxisParams::SetMaxUpVelocityKph(float value)
+	{
+		maxUpVelocity = value * 0.27777779f;
+		UpdateUpDragCoefficient();
+	}
+
+	// FUNCTION: ENGINE 0x10321850
+	void Solver::VerticalAxisParams::SetMaxDownVelocityKph(float value)
+	{
+		maxDownVelocity = value * 0.27777779f;
+		UpdateDownDragCoefficients();
+	}
+
+	// FUNCTION: ENGINE 0x10321880
+	void Solver::VerticalAxisParams::SetMaxDownVelocityWithPitchKph(float value)
+	{
+		maxDownVelocityWithPitch = value * 0.27777779f;
+		UpdateDownDragCoefficients();
+	}
+
+	// FUNCTION: ENGINE 0x103218B0
+	void Solver::YawAxisParams::SetMaxYawAccelerationDegrees(float value)
+	{
+		maxYawAcceleration = value * 0.017453292f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x103218D0
+	void Solver::YawAxisParams::SetMaxVelocityDegrees(float value)
+	{
+		maxVelocity = value * 0.017453292f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321900
+	void Solver::YawAxisParams::SetLowspeedDragMaxVelocityDegrees(float value)
+	{
+		lowspeedDragMaxVelocity = value * 0.017453292f;
+		UpdateDerivedValues();
+	}
+
+	// FUNCTION: ENGINE 0x10321930
+	void Solver::YawAxisParams::SetLowSpeedDragTimeToStopFromMaxVelocity(float value)
+	{
+		lowSpeedDragTimeToStopFromMaxVelocity = value;
+		UpdateDerivedValues();
+	}
+
 	// FUNCTION: ENGINE 0x1031E540
 	void Unknown1031E540()
 	{
@@ -1390,6 +1928,19 @@ namespace content
 	template int MemberOffset<Solver::VerticalAxisParams>(Solver::VerticalAxisParams* member, int offset);
 	template int MemberOffset<Solver::YawAxisParams>(Solver::YawAxisParams* member, int offset);
 	template ClassMetaType* GetClassMetaType<Generic::SoundParams>();
+	template ClassMetaType* GetClassMetaType<Generic::CameraParams>();
+	template ClassMetaType* GetClassMetaType<Generic::EffectsParams>();
+	template ClassMetaType* GetClassMetaType<Generic::HealthParams>();
+	template ClassMetaType* GetClassMetaType<Generic::PowerParams>();
+	template ClassMetaType* GetClassMetaType<Generic::RotorParams>();
+	template ClassMetaType* GetClassMetaType<Solver::AIParams>();
+	template ClassMetaType* GetClassMetaType<Solver::HoverParams>();
+	template ClassMetaType* GetClassMetaType<Solver::LateralAxisLinearParams>();
+	template ClassMetaType* GetClassMetaType<Solver::LateralAxisAngularParams>();
+	template ClassMetaType* GetClassMetaType<Solver::LongitudinalAxisLinearParams>();
+	template ClassMetaType* GetClassMetaType<Solver::LongitudinalAxisAngularParams>();
+	template ClassMetaType* GetClassMetaType<Solver::VerticalAxisParams>();
+	template ClassMetaType* GetClassMetaType<Solver::YawAxisParams>();
 	template PrimitiveMetaType<float>* GetMemberPrimitiveMetaType<Generic::CameraParams, float, 2>(const char* code);
 	template PrimitiveMetaType<float>* GetMemberPrimitiveMetaType<Generic::CameraParams, float, 3>(const char* code);
 	template PrimitiveMetaType<float>* GetMemberPrimitiveMetaType<Generic::CameraParams, float, 4>(const char* code);
@@ -1438,3 +1989,27 @@ template class content::LoadInventory::DynamicCaster<proto::HelicopterSolverProp
 // FUNCTION: ENGINE 0x1031FF90
 // FUNCTION: ENGINE 0x1031FFD0
 // FUNCTION: ENGINE 0x10316B30
+
+// Kept copies of this unit's member getter and setter classes (content/metatype.h)
+// FUNCTION: ENGINE 0x10320D50
+// FUNCTION: ENGINE 0x10320D70
+// FUNCTION: ENGINE 0x103209F0
+// FUNCTION: ENGINE 0x10320A10
+// FUNCTION: ENGINE 0x10320A50
+// FUNCTION: ENGINE 0x10320A70
+// FUNCTION: ENGINE 0x10320AB0
+// FUNCTION: ENGINE 0x10320AD0
+// FUNCTION: ENGINE 0x10320B70
+// FUNCTION: ENGINE 0x10320B90
+// FUNCTION: ENGINE 0x10320B10
+// FUNCTION: ENGINE 0x10320B30
+// FUNCTION: ENGINE 0x10320C30
+// FUNCTION: ENGINE 0x10320C50
+// FUNCTION: ENGINE 0x10320BD0
+// FUNCTION: ENGINE 0x10320BF0
+// FUNCTION: ENGINE 0x10320C90
+// FUNCTION: ENGINE 0x10320CB0
+// FUNCTION: ENGINE 0x10320CF0
+// FUNCTION: ENGINE 0x10320D10
+// FUNCTION: ENGINE 0x10320DB0
+// FUNCTION: ENGINE 0x10320DD0

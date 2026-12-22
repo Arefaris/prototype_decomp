@@ -9,6 +9,21 @@ namespace engine
 	extern content::ObjectName gPoseAwakeName;
 }
 
+namespace content
+{
+	// Insert and Erase are left to the engine
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::Rotor, container::AllocatorNew> >::Insert(void* array, int index, int unused);
+	template<> void ArrayDynamicHelper<container::ArrayDynamic<proto::Rotor, container::AllocatorNew> >::Erase(void* array, int index, int unused);
+}
+
+// Kept copies of the Rotor array's element access
+// FUNCTION: ENGINE 0x103102A0
+// FUNCTION: ENGINE 0x10310440
+// FUNCTION: ENGINE 0x103102D0
+// FUNCTION: ENGINE 0x10311510
+// FUNCTION: ENGINE 0x10310460
+template class content::ArrayDynamicHelper<container::ArrayDynamic<proto::Rotor, container::AllocatorNew> >;
+
 namespace proto
 {
 #define PROTO_OFFSET(type, member) \

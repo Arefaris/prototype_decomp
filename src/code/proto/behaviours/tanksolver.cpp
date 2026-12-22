@@ -949,6 +949,14 @@ namespace proto
 		return &sList;
 	}
 
+	// FUNCTION: ENGINE 0x102F6850
+	AlignedAxleConstraintProperties::AlignedAxleConstraintProperties() :
+		rotationAxis(0.0f, 1.0f, 0.0f), facingAxis(0.0f, 0.0f, -1.0f), maxForce(0.0f), maxVelocity(0.0f),
+		dampingConstant(0.0f), springConstant(0.0f), maxAngle(0.0f), minAngle(0.0f), distanceForDamper(0.0f),
+		damperFactor(0.0f)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x102F65F0
 	content::MemberList* TankSolverBehaviour::JointData::GetMembers()
 	{

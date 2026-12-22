@@ -166,6 +166,17 @@ namespace proto
 		return true;
 	}
 
+	// FUNCTION: ENGINE 0x1042F090
+	bool CopPedBehaviour::Slot11()
+	{
+		bool result = PedBehaviour::Slot11();
+		if (result && !unknownE4 && state != 0xD && state != 0xB)
+		{
+			state = 0xF;
+		}
+		return result;
+	}
+
 	// FUNCTION: ENGINE 0x1042EFE0
 	void CopPedBehaviour::Slot12()
 	{

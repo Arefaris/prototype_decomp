@@ -56,6 +56,89 @@ namespace proto
 	void Unknown104DAF70()
 	{
 	}
+	// FUNCTION: ENGINE 0x104DAF60
+	bool RespawnState::Unknown104DAF60(float dt)
+	{
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104DB020
+	bool Unknown104DB020(RespawnState*& state, float dt)
+	{
+		if (state != 0)
+		{
+			if (state->Unknown104DAF60(dt))
+			{
+				delete state;
+				state = 0;
+			}
+			else
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104DB6E0
+	bool Unknown104DB6E0(PlayerDeadState*& state, float dt)
+	{
+		if (state != 0)
+		{
+			if (state->Unknown104DB2B0(dt))
+			{
+				delete state;
+				state = 0;
+			}
+			else
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104DB730
+	bool Unknown104DB730(PairingVolumeState*& state, float dt)
+	{
+		if (state != 0)
+		{
+			if (state->Unknown104DB410(dt))
+			{
+				delete state;
+				state = 0;
+			}
+			else
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x104DB8C0
+	void CoOpBehaviour::Unknown104DB8C0()
+	{
+		Unknown104DB270();
+		Unknown104DAF30();
+	}
+
+	// FUNCTION: ENGINE 0x104DB8E0
+	void CoOpBehaviour::Update(float dt, unsigned short mask)
+	{
+		if (!Unknown104DB020(respawnPendingState, dt) && !Unknown104DB6E0(partnerDeadState, dt)
+			&& !Unknown104DB730(pairingVolumeState, dt))
+		{
+			Listen2(4, false);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x104DB960
+	CoOpBehaviour::~CoOpBehaviour()
+	{
+		Unknown104DB8C0();
+	}
+
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

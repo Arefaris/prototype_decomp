@@ -1,4 +1,5 @@
 #include "code/proto/gamedatabasehelper.h"
+#include "code/proto/gamedatabasebitrecord.h"
 
 #include "code/core/name.h"
 #include "code/core/strings.h"
@@ -167,6 +168,24 @@ namespace proto
 	// FUNCTION: ENGINE 0x104DF2B0
 	void GameDatabaseHelper::OnDBSlot1(int a, int b)
 	{
+	}
+
+	// FUNCTION: ENGINE 0x104E07C0
+	GameDatabaseBitRecord::GameDatabaseBitRecord(core::Name<core::CaseSensitiveKey> newName, int newCount) :
+		subjectName(newName), count(newCount)
+	{
+		engine::GameDatabase* database = engine::gGameDatabase;
+		engine::DBSubjectInfo info(true, (newCount + 31) >> 5, -1);
+		database->AddIntSubject(newName, 0, 0, info);
+		subject = database->AddObserver(subjectName, this, 1, 0);
+	}
+
+	// FUNCTION: ENGINE 0x104E0860
+	GameDatabaseBitRecord::~GameDatabaseBitRecord()
+	{
+		engine::GameDatabase* database = engine::gGameDatabase;
+		database->RemoveObserver(subjectName, this);
+		database->ReleaseSubject(subjectName);
 	}
 
 	// FUNCTION: ENGINE 0x104E0790
