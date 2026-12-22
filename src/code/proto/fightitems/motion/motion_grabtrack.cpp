@@ -3823,6 +3823,25 @@ namespace proto
 				return new GrabbedUpdateAttachmentAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C8CB0
+			void GrabPlayerAction::Slot6()
+			{
+				const GrabPlayerTrack* track = link.Get();
+				if (track != 0)
+				{
+					switch (track->actionOnEnd)
+					{
+					case 1:
+						if (grabbingObject.Exists())
+						{
+							SetGrabbedObjectMessage message(&track->grabSlot, engine::GameObjectHandle(), 0);
+							grabbingObject.Get()->SendMessage(&message);
+						}
+						break;
+					}
+				}
+			}
+
 			// FUNCTION: ENGINE 0x100C8D90
 			GrabGrabTargetAction::GrabGrabTargetAction(GrabGrabTargetTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{
