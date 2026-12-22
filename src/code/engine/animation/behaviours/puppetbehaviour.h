@@ -29,19 +29,24 @@ namespace engine
 			float angularVelocity[3];  // +0xC
 		};
 
-		// The message (type 10, id 5) that asks for the locomotion state, and (type 0x11, id 8) for whether the limbs
-		// are inverse kinematics driven
-		struct GetLocomotionMessage : public NonintrusiveMessage
-		{
-			GetLocomotionMessage() : NonintrusiveMessage(10, 5)
-			{
-			}
-			virtual ~GetLocomotionMessage()
-			{
-			}
+	}
 
-			LocomotionState state;  // +0xC
-		};
+	// The message (type 10, id 5) that asks for the locomotion state
+	struct AnimationQueryLocomotionStateMessage : public NonintrusiveMessage
+	{
+		AnimationQueryLocomotionStateMessage() : NonintrusiveMessage(10, 5)
+		{
+		}
+		virtual ~AnimationQueryLocomotionStateMessage()
+		{
+		}
+
+		animation::LocomotionState state;  // +0xC
+	};
+
+	namespace animation
+	{
+		// The message (type 0x11, id 8) that asks whether the limbs are inverse kinematics driven
 		struct GetIkLimbsMessage : public Message
 		{
 			bool ikLimbsEnabled;  // +0xC

@@ -118789,4 +118789,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?gFMVState@engine@@3PAVFMVState@1@A = 0x11318048 ; data | referred to by physicalcontrollermanager.cpp (name guess)
 ?Unknown1082F010@engine@@YAXPBD_N1H@Z = 0x1082F010 ; function size:0x5 | engine::Unknown1082F010 (name unknown) (name guess)
 ??_R0?AVFMVState@engine@@@8 = 0x111D4A20 ; data size:0x8 | engine::FMVState RTTI type descriptor
-??_R0?AUGetLocomotionMessage@animation@engine@@@8 = 0x10FEB144 ; data size:0x8 | engine::animation::GetLocomotionMessage RTTI type descriptor
+??_R0?AUAnimationQueryLocomotionStateMessage@engine@@@8 = 0x10FEB144 ; data size:0x8 | engine::AnimationQueryLocomotionStateMessage RTTI type descriptor

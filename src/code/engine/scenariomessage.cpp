@@ -55,7 +55,7 @@ namespace engine
 		{
 		case 0:
 		{
-			animation::GetLocomotionMessage message;
+			AnimationQueryLocomotionStateMessage message;
 			object->PostMessage(&message);
 			velocity->x = message.state.linearVelocity[0];
 			velocity->y = message.state.linearVelocity[1];

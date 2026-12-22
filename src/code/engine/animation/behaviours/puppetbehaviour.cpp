@@ -193,7 +193,7 @@ namespace engine
 			case 10:
 				if (message->id == 5)
 				{
-					GetLocomotionMessage* locomotion = (GetLocomotionMessage*)message;
+					AnimationQueryLocomotionStateMessage* locomotion = (AnimationQueryLocomotionStateMessage*)message;
 					locomotion->state.linearVelocity[0] = locomotionState.linearVelocity[0];
 					locomotion->state.linearVelocity[1] = locomotionState.linearVelocity[1];
 					locomotion->state.linearVelocity[2] = locomotionState.linearVelocity[2];
