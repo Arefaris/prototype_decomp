@@ -162,6 +162,15 @@ namespace ravenphysics
 		void AddConstraintRef(CollisionObject* object);
 		void UpdateConstraint(Constraint* constraint);
 
+		// 0x10684390: the slot of an object in the tables the detection walks (name guess)
+		unsigned short Unknown10684390(PhysicsObject* object);
+		// 0x10682520: moves the object of one place in the table to another (name guess)
+		void Unknown10682520(unsigned short from, unsigned short to);
+		// 0x10684580: files an object out of the tables the detection walks (name guess)
+		void Unknown10684580(PhysicsObject* object);
+		// 0x10682600: what a changed collision object in that slot needs (name guess)
+		void Unknown10682600(unsigned short slot, CollisionObject* object);
+
 		unsigned char unknown0[0x18];
 		BroadPhaseBox* boxes;            // 0x18
 		unsigned char unknown1C[0x24 - 0x1C];
