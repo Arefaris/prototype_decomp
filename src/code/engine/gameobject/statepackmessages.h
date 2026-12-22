@@ -64,6 +64,9 @@ namespace engine
 		{
 		}
 
+		// 0x102D9170 (LOD unit): takes the value modulo count out of the packed value (name guess)
+		unsigned char UnpackIndex(unsigned char count);
+
 		unsigned char value;  // +0xC
 	};
 
