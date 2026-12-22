@@ -2083,4 +2083,24 @@ namespace om
 	template void DynamicArray<mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::CopyElements(mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel*, mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel const*, unsigned short);
 	// FUNCTION: ENGINE 0x10B53750
 	template void DynamicArray<mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel,unsigned short>::Resize(unsigned short, mgraph::Switch<mgraph::Packet<mgraph::TriggerData> >::Channel const&);
+
+	// FUNCTION: ENGINE 0x10AB24C0 @ public: virtual void * __thiscall mgraph::Packet<class mgraph::EnvelopeData>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4CC20 @ public: virtual void * __thiscall mgraph::UnaryMath<struct mgraph::BoolNot>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4A5D0 @ public: virtual void * __thiscall mgraph::CommutativeMath<struct mgraph::BoolOr>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4AA70 @ public: virtual void * __thiscall mgraph::CommutativeMath<struct mgraph::BoolAnd>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4B850 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::GreaterThanOrEqual<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4BC00 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::LessThanOrEqual<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4C210 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::LessThan<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4C5A0 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::Equal<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4C930 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::NotEqual<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B4B240 @ public: virtual void * __thiscall mgraph::Operator2<struct mgraph::GreaterThan<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B52B10 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<bool> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B45960 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<unsigned int> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B45E20 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<unsigned __int64> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B46330 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class om::String> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B47030 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class om::Complex> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B52F80 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B53400 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class om::Vector> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B53880 @ public: virtual void * __thiscall mgraph::Switch<class mgraph::Packet<class mgraph::TriggerData> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10B32D60 @ public: virtual void * __thiscall mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >::`scalar deleting destructor'(unsigned int)
 }

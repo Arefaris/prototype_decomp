@@ -9209,6 +9209,33 @@ namespace mgraph
 	template NodeTypeBase* CachedNodeType<ListEntry<EnvelopeData> >();
 	// FUNCTION: ENGINE 0x10ADDF10
 	template NodeTypeBase* CachedNodeType<Switch<Packet<EnvelopeData> > >();
+
+	// FUNCTION: ENGINE 0x10AE55A0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<bool,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE55D0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<bool> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5630 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<float,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5660 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<float> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE56C0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<unsigned int,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE56F0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<unsigned int> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5750 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<unsigned __int64,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5780 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<unsigned __int64> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE57E0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<class om::String,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5810 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::String> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5870 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<class om::Vector,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE58A0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::Vector> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5900 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<class mgraph::TriggerData,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5930 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class mgraph::TriggerData> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5990 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<class om::Complex,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE59C0 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::Complex> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5A20 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> > >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5A50 @ public: virtual void * __thiscall om::MetaSimpleType<class mgraph::Packet<class mgraph::EnvelopeData> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5600 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<float,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5690 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<unsigned int,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5720 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<unsigned __int64,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE57B0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class om::String,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5840 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class om::Vector,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE58D0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class mgraph::TriggerData,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE5960 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class om::Complex,unsigned short> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10AE59F0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::DynamicArray<class mgraph::EnvelopeData,unsigned short> >::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

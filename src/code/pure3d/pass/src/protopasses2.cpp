@@ -1053,6 +1053,9 @@ namespace pure3d
 	void ProtoMidgroundPass::VisitChildren(void* context)
 	{
 	}
+
+	// FUNCTION: ENGINE 0x1076F9C0 @ public: virtual void * __thiscall pure3d::ProtoMidgroundPass::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10772100 @ public: virtual void * __thiscall pure3d::ProtoTranslucentPass::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

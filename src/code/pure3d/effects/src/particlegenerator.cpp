@@ -878,4 +878,10 @@ namespace pure3d
 	{
 		return 1;
 	}
+
+	// FUNCTION: ENGINE 0x10747750 @ public: virtual void * __thiscall pure3d::ParticlePointGenerator::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10747770 @ public: virtual void * __thiscall pure3d::ParticlePlaneGenerator::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10747790 @ public: virtual void * __thiscall pure3d::ParticleSphereGenerator::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x107477B0 @ public: virtual void * __thiscall pure3d::ParticleGridGenerator::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x107477D0 @ public: virtual void * __thiscall pure3d::ParticleMeshGenerator::`scalar deleting destructor'(unsigned int)
 }

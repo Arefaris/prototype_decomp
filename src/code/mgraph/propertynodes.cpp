@@ -85,6 +85,8 @@ namespace mgraph
 	template void mgraph::PropertyNode<mgraph::Packet<unsigned __int64> >::operator delete(void*);
 	// FUNCTION: ENGINE 0x10B16320
 	template void mgraph::PropertyNode<mgraph::Packet<Complex> >::operator delete(void*);
+
+	// FUNCTION: ENGINE 0x10B50B20 @ public: virtual void * __thiscall mgraph::PropertyNode<class mgraph::Packet<class om::DynamicArray<class om::String,unsigned short> > >::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

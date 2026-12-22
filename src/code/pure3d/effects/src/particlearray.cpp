@@ -615,6 +615,8 @@ namespace pure3d
 	void Unknown10748140()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x100C0F00 @ public: virtual void * __thiscall pure3d::RefCounted::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

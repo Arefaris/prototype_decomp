@@ -439,6 +439,21 @@ namespace om
 	template void MetaSimpleType<Name<CaseSensitive32BitKey> >::Slot6(void*);
 	// FUNCTION: ENGINE 0x10A9C970
 	template const type_info* MetaSimpleType<Name<CaseSensitive32BitKey> >::GetType();
+
+	// FUNCTION: ENGINE 0x10A9DE90 @ public: virtual void * __thiscall om::MetaSimpleType<unsigned __int64>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DF80 @ public: virtual void * __thiscall om::MetaSimpleType<float>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DFB0 @ public: virtual void * __thiscall om::MetaSimpleType<bool>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DFE0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::String>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9E010 @ public: virtual void * __thiscall om::MetaSimpleType<class om::Vector>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DF50 @ public: virtual void * __thiscall om::MetaSimpleType<__int64>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DE00 @ public: virtual void * __thiscall om::MetaSimpleType<unsigned char>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DE30 @ public: virtual void * __thiscall om::MetaSimpleType<unsigned short>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DE60 @ public: virtual void * __thiscall om::MetaSimpleType<unsigned int>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DEC0 @ public: virtual void * __thiscall om::MetaSimpleType<char>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DEF0 @ public: virtual void * __thiscall om::MetaSimpleType<short>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9DF20 @ public: virtual void * __thiscall om::MetaSimpleType<int>::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9E070 @ public: virtual void * __thiscall om::MetaSimpleType<class om::Name<struct om::CaseSensitive64BitKey> >::`scalar deleting destructor'(unsigned int)
+	// FUNCTION: ENGINE 0x10A9E0D0 @ public: virtual void * __thiscall om::MetaSimpleType<class om::Dictionary<class om::Name<struct om::CaseSensitive64BitKey>,class om::Name<struct om::CaseSensitive64BitKey>,struct om::Comparer<class om::Name<struct om::CaseSensitive64BitKey> > > >::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits

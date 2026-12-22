@@ -535,9 +535,6 @@ namespace mgraph
 	{
 	public:
 		Switch(Graph* newGraph, const om::ClassName& newName);
-		virtual ~Switch()
-		{
-		}
 		virtual void SetNumChannels(unsigned int newCount);
 		virtual void Slot16(EvaluationFrame* frame);
 		OM_ALLOCATION(Switch);

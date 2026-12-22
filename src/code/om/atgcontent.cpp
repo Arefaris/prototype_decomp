@@ -144,6 +144,8 @@ namespace om
 		return "";
 	}
 
+
+	// FUNCTION: ENGINE 0x10AAC6D0 @ public: virtual void * __thiscall om::AtgContentEntityBase::`scalar deleting destructor'(unsigned int)
 }
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
