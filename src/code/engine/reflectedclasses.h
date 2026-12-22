@@ -165,7 +165,11 @@ namespace animation
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
-		unsigned char unknown8[0x14];
+		float maxLinearVelocity;  // +8
+		float maxLinearAcceleration;
+		float maxAngularVelocity;
+		float maxAngularAcceleration;
+		float linearAlignmentRigidity;  // +0x18
 	};
 
 }

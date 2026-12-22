@@ -15,6 +15,11 @@ namespace engine
 
 	namespace animation
 	{
+		struct AttachmentPhysicsProperties;
+	}
+
+	namespace animation
+	{
 		// AttachableBehaviour: constructor 0x1083E5C0, reflection 0x1083BBA0 / 0x1083CB80
 		class AttachableBehaviour : public engine::Behaviour
 		{
@@ -46,7 +51,7 @@ namespace engine
 			void* unknown14;  // +0x14
 			bool unknown18;  // +0x18
 			unsigned char unknown19[0x1F];
-			int unknown38;  // +0x38
+			AttachmentPhysicsProperties* physicsProperties;  // +0x38
 			unsigned char unknown3C[0x8];
 		};
 	}

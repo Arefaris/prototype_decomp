@@ -419,6 +419,16 @@ namespace content
 		return &sType;
 	}
 
+	// The same for a class that reflects several members of one type through accessors (Id tells them apart)
+	template<class C, class T, int Id> ReferenceMetaType* GetReferenceMemberMetaTypeAt(T* (C::*getter)() const,
+		void (C::*setter)(T*), const char* code)
+	{
+		static ReferenceMemberGetSetter<C, T> sGetSetter(getter, setter);
+		static LoadInventory::DynamicCaster<T> sCaster;
+		static ReferenceMetaTypeGetSet sType(&sCaster, &sGetSetter, code);
+		return &sType;
+	}
+
 	// The same with an identifier, for a class that reflects several members of one type
 	template<class C, class T, int Id> ReferenceMetaType* GetReferenceMemberMetaType(T* (C::*getter)() const,
 		void (C::*setter)(T*), const char* code)
