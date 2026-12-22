@@ -39,6 +39,9 @@ public:
 	virtual bool Object4C(void* argument0, void* argument1, void* argument2, void* argument3);
 	virtual bool Object50(void* argument0, void* argument1);
 
+	// 0x10A343E0: the sprite this is, or nothing
+	GFxASCharacter* ToSprite();
+
 	GASObject* mProto; // 0x04
 };
 
@@ -119,6 +122,8 @@ public:
 	void Unknown10A0B560();
 	// 0x10A0E880
 	GFxImportData* Unknown10A0E880();
+	// 0x10A0FD80: the number of the built in member that a name names, or -1
+	int FindBuiltinMember(void* name);
 
 	int mUnknown74;                 // 0x74
 	GFxASCharacterData* mData;      // 0x78

@@ -137,6 +137,8 @@ public:
 	void DropRefs();
 	// 0x10A27120
 	GASString ToString(GASEnvironment* environment, int precision) const;
+	// 0x10A26760
+	GASFunctionRef ToFunction(GASEnvironment* environment) const;
 	void SetInt(int value)
 	{
 		if (mType >= String)

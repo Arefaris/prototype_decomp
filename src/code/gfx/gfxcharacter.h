@@ -130,6 +130,8 @@ public:
 
 	// 0x109D09C0
 	void* Unknown9D09C0();
+	// 0x109C5820
+	bool Unknown9C5820(GFxASCharacter* character);
 	// 0x109F00B0
 	void Unknown9F00B0(GFxCharacter* character);
 	// 0x109E7230
@@ -169,7 +171,10 @@ public:
 	unsigned char unknown9CB[0x9D4 - 0x9CB];
 	LogPtr mLog;                 // 0x9D4
 	unsigned char unknown9D8[0x9DC - 0x9D8];
-	unsigned char mExternalRetVal[0xAE9 - 0x9DC]; // 0x9DC
+	unsigned char mExternalRetVal[0xAC4 - 0x9DC]; // 0x9DC
+	GWeakProxy* mUnknownAC4;     // 0xAC4
+	GFxASCharacter* mUnknownAC8; // 0xAC8
+	unsigned char unknownACC[0xAE9 - 0xACC];
 	bool mUnknownAE9;            // 0xAE9
 };
 
@@ -282,7 +287,10 @@ public:
 
 	unsigned char unknown14[0x24 - 0x14];
 	GFxCharacter* mParent; // 0x24
-	unsigned char unknown28[0x6A - 0x28];
+	unsigned char unknown28[0x40 - 0x28];
+	float mUnknown40; // 0x40
+	float mUnknown44; // 0x44
+	unsigned char unknown48[0x6A - 0x48];
 	unsigned char mUnknown6A; // 0x6A
 	unsigned char unknown6B;
 };
