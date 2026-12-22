@@ -381,6 +381,9 @@ namespace proto
 		unsigned char unknownTail[0x84 - sizeof(proto::WeaponBehaviour)];
 	};
 
+	class HelicopterSolverGenericProperties;
+	class HelicopterSolverProperties;
+
 	class HelicopterSolverBehaviour : public engine::Behaviour
 	{
 	public:
@@ -388,7 +391,18 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 	
-		unsigned char unknownTail[0x180 - sizeof(engine::Behaviour)];
+		unsigned char unknownC[0x84 - sizeof(engine::Behaviour)];
+		HelicopterSolverGenericProperties* genericProperties;  // +0x84
+		HelicopterSolverProperties* humanProperties;  // +0x88
+		HelicopterSolverProperties* aiProperties;  // +0x8C
+		unsigned char unknown90[0xE8 - 0x90];
+		ravenphysics::AbstractPhysicsObjectFactory* rotorPhysicsObject;  // +0xE8
+		unsigned char unknownEC[0xF0 - 0xEC];
+		core::Name<core::CaseSensitiveKey> rotorJointName;  // +0xF0
+		unsigned char unknownF4[0xFC - 0xF0 - sizeof(core::Name<core::CaseSensitiveKey>)];
+		unsigned char wheels[0x128 - 0xFC];  // +0xFC (a WheelWeightDistributionContainer)
+		core::Name<core::CaseSensitiveKey> rotorPitchControlJointName;  // +0x128
+		unsigned char unknownTail[0x180 - 0x128 - sizeof(core::Name<core::CaseSensitiveKey>)];
 	};
 
 	class LODAIBehaviour : public engine::Behaviour

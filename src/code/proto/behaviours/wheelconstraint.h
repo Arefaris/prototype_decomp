@@ -72,6 +72,7 @@ namespace proto
 	{
 	public:
 		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
 	};
 }
 

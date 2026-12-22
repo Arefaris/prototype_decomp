@@ -1,4 +1,7 @@
 #include "code/proto/reflectedstubs.h"
+#include "code/proto/behaviours/helicoptersolverproperties.h"
+#include "code/proto/behaviours/wheelconstraint.h"
+#include "code/ravenphysics/physicsobjectfactory.h"
 
 namespace proto
 {
@@ -10,6 +13,39 @@ namespace proto
 		sInfo.name = "proto::HelicopterSolverBehaviour";
 		sInfo.code = "p";
 		return &sInfo;
+	}
+
+#define PROTO_OFFSET(type, member) \
+	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
+
+	// FUNCTION: ENGINE 0x1031CBB0
+	content::MemberList* HelicopterSolverBehaviour::GetMembers()
+	{
+		static content::MemberList sList;
+		sList.baseType = content::GetClassMetaType<engine::Behaviour>();
+		static content::BaseClassCasterImpl<engine::Behaviour, HelicopterSolverBehaviour> sCaster;
+		sList.baseCaster = &sCaster;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetReferenceMetaType<HelicopterSolverBehaviour, ravenphysics::AbstractPhysicsObjectFactory>("p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, rotorPhysicsObject), "rotorPhysicsObject" },
+			{ content::GetMemberNameMetaType<HelicopterSolverBehaviour, 1>(true, true, "p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, rotorJointName), "rotorJointName" },
+			{ content::GetReferenceMetaType<HelicopterSolverBehaviour, HelicopterSolverGenericProperties>("p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, genericProperties), "genericProperties" },
+			{ content::GetMemberReferenceMetaType<HelicopterSolverBehaviour, HelicopterSolverProperties, 1>("p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, humanProperties), "humanProperties" },
+			{ content::GetMemberReferenceMetaType<HelicopterSolverBehaviour, HelicopterSolverProperties, 2>("p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, aiProperties), "aiProperties" },
+			{ content::GetClassMetaType<WheelWeightDistributionContainer>(),
+				content::MemberOffset((WheelWeightDistributionContainer*)&((HelicopterSolverBehaviour*)0)->wheels,
+					(int)&((HelicopterSolverBehaviour*)0)->wheels), "wheels" },
+			{ content::GetMemberNameMetaType<HelicopterSolverBehaviour, 2>(true, true, "p"),
+				PROTO_OFFSET(HelicopterSolverBehaviour, rotorPitchControlJointName), "rotorPitchControlJointName" }
+		};
+		sList.members = sMembers;
+		sList.count = 7;
+		return &sList;
 	}
 
 	// FUNCTION: ENGINE 0x1031DFE0
