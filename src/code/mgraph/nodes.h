@@ -455,7 +455,11 @@ namespace mgraph
 	{
 		typedef ValueInTemporary Kind;
 	};
-	template<> struct PropertyValueAccess<om::DynamicArray<om::String, unsigned short> >
+	template<class E> struct PropertyValueAccess<om::DynamicArray<E, unsigned short> >
+	{
+		typedef ValueInTemporary Kind;
+	};
+	template<> struct PropertyValueAccess<EnvelopeData>
 	{
 		typedef ValueInTemporary Kind;
 	};
