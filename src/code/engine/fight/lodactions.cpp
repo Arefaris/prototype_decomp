@@ -8,6 +8,18 @@
 
 namespace engine
 {
+	// Copies three floats (by value, which keeps the engine's loads before its stores; name guessed)
+	inline void CopyVector(math::Vector from, math::Vector* to)
+	{
+		to->Set(from.x, from.y, from.z);
+	}
+
+	// Adds a record for the effect (the handle passes by value, which lets it share a stack slot; name guessed)
+	inline void AddEffectLOD(unsigned int effect, EffectLOD* lod)
+	{
+		render::GetEffectManager()->AddLOD(&effect, lod);
+	}
+
 	// What the tracks run for, seen the way the bias and disable actions test it: an IRefCount-derived object whose
 	// kind says where its owner is kept (the engine's class is not named)
 	struct LodOwner : core::IRefCount
@@ -49,7 +61,6 @@ namespace engine
 	}
 
 	// FUNCTION: ENGINE 0x108B97D0
-	// EQUIVALENT: stack slots: the engine keeps the effect handle in the slot of the elapsed time (frame of 8 bytes), ours uses a third slot (96.7 %)
 	bool EffectLODDisableAction::Slot5(int arg, float value)
 	{
 		if (unknown34 != 0)
@@ -57,8 +68,7 @@ namespace engine
 			float elapsed = ((EffectParams*)unknown34)->unknown10;
 			float start = link.object->lodStartDistance;
 			EffectLOD* lod = new (10) EffectLODDisable(start + elapsed);
-			unsigned int effect = ((EffectParams*)unknown34)->unknownC;
-			render::GetEffectManager()->AddLOD(&effect, lod);
+			AddEffectLOD(((EffectParams*)unknown34)->unknownC, lod);
 		}
 		return false;
 	}
@@ -66,6 +76,83 @@ namespace engine
 	// FUNCTION: ENGINE 0x108B98C0
 	void EffectLODSwitchAction::Slot6()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x108BA160
+	bool EffectLODBiasAction::Slot5(int arg, float value)
+	{
+		if (unknown28 != 0)
+		{
+			float elapsed = ((EffectParams*)unknown28)->unknown10;
+			float start = link.object->lodStartDistance;
+			EffectLODBias* lod = new (10) EffectLODBias(start + elapsed, link.object->lodUpdateRateMilliseconds);
+			if (link.object->biases)
+			{
+				lod->hasBiases = true;
+				lod->biases.values[0] = link.object->biasesEmissionRate;
+				lod->biases.values[1] = link.object->biasesSize1D;
+				lod->biases.values[2] = link.object->biasesGeneratorWidth;
+				lod->biases.values[3] = link.object->biasesGeneratorHeight;
+				lod->biases.values[4] = link.object->biasesLifeSpan;
+				lod->biases.values[5] = link.object->biasesSpeed;
+				lod->biases.values[6] = link.object->biasesSpin1D;
+				lod->biases.values[7] = link.object->biasesWeight;
+				lod->biases.values[8] = link.object->biasesAngle;
+				lod->biases.values[9] = link.object->biasesGravity;
+				lod->biases.values[10] = link.object->biasesDrag;
+				lod->biases.values[11] = link.object->biasesColourRed;
+				lod->biases.values[12] = link.object->biasesColourGreen;
+				lod->biases.values[13] = link.object->biasesColourBlue;
+				lod->biases.values[14] = link.object->biasesAlpha;
+				lod->biases.values[15] = link.object->biasesColourOverLifeRed;
+				lod->biases.values[16] = link.object->biasesColourOverLifeGreen;
+				lod->biases.values[17] = link.object->biasesColourOverLifeBlue;
+				lod->biases.values[18] = link.object->biasesAlphaOverLife;
+				lod->biases.values[23] = link.object->biasesLifeSpanVariance;
+				lod->biases.values[24] = link.object->biasesSpeedVariance;
+				lod->biases.values[25] = link.object->biasesSize1DVariance;
+				lod->biases.values[26] = link.object->biasesSpin1DVariance;
+				lod->biases.values[27] = link.object->biasesWeightVariance;
+				lod->biases.values[28] = link.object->biasesAngleVariance;
+				lod->biases.values[29] = link.object->biasesColourVariance;
+				lod->biases.values[30] = link.object->biasesAlphaVariance;
+				lod->biases.values[19] = link.object->biasesGeneratorRadius;
+				lod->biases.values[20] = link.object->biasesGeneratorRadial;
+				lod->biases.values[21] = link.object->biasesGeneratorHorizSpread;
+				lod->biases.values[22] = link.object->biasesGeneratorVertSpread;
+				CopyVector(link.object->biasesMeshGeneratorScale, reinterpret_cast<math::Vector*>(&lod->biases.values[31]));
+			}
+			if (link.object->overrides)
+			{
+				lod->hasOverrides = true;
+				lod->overrides.values[0] = link.object->overridesEmissionRate;
+				lod->overrides.values[1] = link.object->overridesEmissionRatePerMeter;
+				lod->overrides.values[2] = link.object->overridesLifeSpan;
+				lod->overrides.values[3] = link.object->overridesSpeed;
+				lod->overrides.values[4] = link.object->overridesSize1D;
+				lod->overrides.values[5] = link.object->overridesSpin1D;
+				lod->overrides.values[6] = link.object->overridesWeight;
+				lod->overrides.values[7] = link.object->overridesAngle;
+				lod->overrides.values[8] = link.object->overridesGravity;
+				lod->overrides.values[9] = link.object->overridesDrag;
+				lod->overrides.values[10] = link.object->overridesColourRed;
+				lod->overrides.values[11] = link.object->overridesColourGreen;
+				lod->overrides.values[12] = link.object->overridesColourBlue;
+				lod->overrides.values[13] = link.object->overridesAlpha;
+				lod->overrides.values[14] = link.object->overridesGeneratorWidth;
+				lod->overrides.values[15] = link.object->overridesGeneratorHeight;
+				lod->overrides.values[16] = link.object->overridesLifeSpanVariance;
+				lod->overrides.values[17] = link.object->overridesSpeedVariance;
+				lod->overrides.values[18] = link.object->overridesSize1DVariance;
+				lod->overrides.values[19] = link.object->overridesSpin1DVariance;
+				lod->overrides.values[20] = link.object->overridesWeightVariance;
+				lod->overrides.values[21] = link.object->overridesAngleVariance;
+				lod->overrides.values[22] = link.object->overridesColourVariance;
+				lod->overrides.values[23] = link.object->overridesAlphaVariance;
+			}
+			AddEffectLOD(((EffectParams*)unknown28)->unknownC, lod);
+		}
+		return false;
 	}
 
 	// FUNCTION: ENGINE 0x108B9FA0
