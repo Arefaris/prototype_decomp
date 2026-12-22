@@ -17,8 +17,8 @@ namespace pure3d
 		virtual bool Slot1() = 0;
 		virtual bool Slot2() = 0;
 		virtual void Slot3() = 0;
-		virtual void Slot4() = 0;
-		virtual void Slot5() = 0;
+		virtual void Slot4(unsigned int flags, unsigned int colour, float z, unsigned int stencil, const int* rect) = 0;
+		virtual bool Slot5(int first, int second, int third, int fourth, int fifth) = 0;
 		virtual void Slot6() = 0;
 		virtual bool Slot7() = 0;
 	};
@@ -29,8 +29,8 @@ namespace pure3d
 		virtual bool Slot1();
 		virtual bool Slot2();
 		virtual void Slot3();  // 0x1062BD70
-		virtual void Slot4();  // 0x1062BDE0
-		virtual void Slot5();  // 0x1062BDB0
+		virtual void Slot4(unsigned int flags, unsigned int colour, float z, unsigned int stencil, const int* rect);  // 0x1062BDE0
+		virtual bool Slot5(int first, int second, int third, int fourth, int fifth);  // 0x1062BDB0
 		virtual void Slot6();
 		virtual bool Slot7();  // 0x1062BE20
 
@@ -61,6 +61,9 @@ namespace pure3d
 		virtual int Slot6();
 		virtual int Slot7();
 	};
+
+	// 0x10627380 (not reconstructed)
+	void* Unknown10627380(int first, int second, int third, int fourth, int fifth);
 
 	// 0x110BC3B8 / 0x110BC3B4: how many vertex buffers the stream keeps and how many bytes each holds
 	extern int gStreamBufferCount;
@@ -135,6 +138,23 @@ namespace pure3d
 	bool dxExtDX9Control::Slot2()
 	{
 		return unknown5;
+	}
+
+	// FUNCTION: ENGINE 0x1062BDB0
+	bool dxExtDX9Control::Slot5(int first, int second, int third, int fourth, int fifth)
+	{
+		void* result = Unknown10627380(first, second != 0, third, fourth, fifth);
+		if (result != 0)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x1062BDE0
+	void dxExtDX9Control::Slot4(unsigned int flags, unsigned int colour, float z, unsigned int stencil, const int* rect)
+	{
+		gContext->Unknown1061F8B0(flags, colour, z, stencil, rect);
 	}
 
 	// FUNCTION: ENGINE 0x1062BE10

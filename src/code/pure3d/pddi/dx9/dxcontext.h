@@ -297,7 +297,7 @@ namespace pure3d
 		void Unknown10622980();
 		// 0x1061F8B0: clears the buffers the flags name (1 colour, 2 z, 4 stencil) to that colour, depth and stencil,
 		// inside the rectangle when there is one (the answers of the device are dropped)
-		void Unknown1061F8B0(unsigned int flags, unsigned int colour, const int* rect, float z, unsigned int stencil);
+		void Unknown1061F8B0(unsigned int flags, unsigned int colour, float z, unsigned int stencil, const int* rect);
 		// 0x1061F940: tells the tracker (its argument is not used)
 		void Unknown1061F940(int unused);
 		// 0x1061F950: the viewport's rectangle (name guess)

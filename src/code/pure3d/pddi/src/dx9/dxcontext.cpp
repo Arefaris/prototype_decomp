@@ -982,9 +982,9 @@ namespace pure3d
 	}
 
 	// FUNCTION: ENGINE 0x1061F8B0
-	// EQUIVALENT: register allocation: the engine loads the colour into a register before the rectangle is copied and keeps three registers over the call, 33.1 %
-	void dxContext::Unknown1061F8B0(unsigned int flags, unsigned int colour, const int* rect, float z,
-		unsigned int stencil)
+	// EQUIVALENT: register allocation: the engine loads the colour into a register before the rectangle is copied and keeps three registers over the call, 33.8 %
+	void dxContext::Unknown1061F8B0(unsigned int flags, unsigned int colour, float z, unsigned int stencil,
+		const int* rect)
 	{
 		unsigned int d3dFlags = 0;
 		if (flags & 1)
