@@ -117938,3 +117938,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?ApplyColour@FlashStyleState@scaleformp3d@@QAEXPAVFlashRenderer@2@@Z = 0x10967F40 ; function size:0x50 | referred to by flashstylestate.cpp (name guess)
 ?ApplyGouraud@FlashStyleState@scaleformp3d@@QAEXPAVFlashRenderer@2@@Z = 0x10967F90 ; function size:0xA7 | referred to by flashstylestate.cpp (name guess)
 ?Transform@GCxform@@QBE?AVGColor@@V2@@Z = 0x10968740 ; function size:0xCF | referred to by flashrenderer.cpp (name guess)
+?LogMessageVarg@FlashPlayerLog@scaleformp3d@@UAEXHPBDPAD@Z = 0x109601E0 ; function size:0x28 | FlashPlayerLog::LogMessageVarg (name guess)
+?IsVerboseAction@?$GFxLogBase@VGFxLog@@@@UBE_NXZ = 0x109605F0 ; function size:0x3 | GFxLogBase<class GFxLog>::IsVerboseAction (name guess)
