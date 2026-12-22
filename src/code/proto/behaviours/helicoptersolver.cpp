@@ -18,6 +18,22 @@ namespace proto
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
+	// FUNCTION: ENGINE 0x1031C150
+	content::MemberList* WheelWeightDistributionContainer::GetMembers()
+	{
+		static content::MemberList sList;
+		static content::MemberInfo sMembers[] =
+		{
+			{ content::GetArrayDynamicMetaType<WheelWeightDistributionContainer,
+				container::ArrayDynamic<WheelConstraint, container::AllocatorNew> >(
+				content::GetClassMetaType<WheelConstraint>(), "p"), PROTO_OFFSET(WheelWeightDistributionContainer, wheels),
+				"array" }
+		};
+		sList.members = sMembers;
+		sList.count = 1;
+		return &sList;
+	}
+
 	// FUNCTION: ENGINE 0x1031CBB0
 	content::MemberList* HelicopterSolverBehaviour::GetMembers()
 	{
