@@ -118777,3 +118777,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?gLastScriptOwnerId@engine@@3HA = 0x1130D3AC ; data | referred to by scriptowner.cpp (name guess)
 ??0?$ConstAttribute@VMatrix@math@@@engine@@QAE@XZ = 0x108DE470 ; function size:0xD9 | engine::ConstAttribute<math::Matrix> constructor (name guess) (name guess)
 ??0?$ConstAttribute@VGenericScriptValue@engine@@@engine@@QAE@XZ = 0x108E0B30 ; function size:0x44 | engine::ConstAttribute<engine::GenericScriptValue> constructor (name guess) (name guess)
+?Get@?$Attribute@VVector@math@@@engine@@UAEAAVVector@math@@XZ = 0x10591ED0 ; function size:0x4 | engine::Attribute<math::Vector>::Get vftable slot 1 (name guess) (name guess)
