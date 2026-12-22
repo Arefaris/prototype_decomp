@@ -1,5 +1,21 @@
 // Fight items of the alert group: InsideAlertedAreaCondition, ShouldCallStrikeTeamCondition, RadioedCondition, GraceSwitchDisguisesCondition, PlayerSeenCondition, FriendlyFireVariableCondition, AlertVariableCondition, HostileWithMilitaryCondition, InsideAlertCircleCondition, PursuitGuysCondition, AllyWithMilitaryCondition, AlertVariableIncreasedSinceCondition, BeginCombatGuysCondition, ValidMilitaryDisguiseCondition, SeenCondition, PursuitTimeCondition, AlertCircleDistanceCondition, MilitaryDisguiseCondition, ReportBackToIdleTrack, ReportEnterBeginCombatTrack, RadioedSetTrack, DisablePoliceTrack, AlertReportTrack, CallStrikeTeamTrack, PlayerCallStrikeTeamTrack, SetInPursuitTrack, StartStrikeTeamMeterTrack, SetAlertVariableTrack, ResetAlertVariablesTrack, ScenarioMessageTrack, StopStrikeTeamMeterTrack, HoldOnAlertEventsTrack (unit 0x1026E0E0 - 0x10275910; no assert path, the file name is a guess).
 #include "code/proto/fightitems/alert/alert_alert.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
+#include "code/proto/scenariomessages.h"
+
+namespace engine
+{
+	extern MessageListeners gScenario46;
+}
+
+namespace proto
+{
+	namespace ai
+	{
+		// 0x103B9F90: folded with other bodies that answer false; the call here passes the object and a flag (name guess)
+		bool Unknown103B9F90();
+	}
+}
 
 namespace proto
 {
@@ -2490,6 +2506,33 @@ namespace proto
 				return new CallStrikeTeamAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x1026C810
+			bool CallStrikeTeamAction::Slot5(int arg, float value)
+			{
+				if (link.object == 0)
+				{
+					return false;
+				}
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				{
+					engine::GameObject* enemy = Unknown103B8B80(object).Get();
+					if (enemy == 0)
+					{
+						return false;
+					}
+					{
+						((bool (*)(engine::GameObject*, bool))proto::ai::Unknown103B9F90)(object, true);
+						BaseAlert* alert = gAISystem->baseAlert;
+						alert->CallStrikeTeam(enemy, 0, false);
+					}
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x1026C8C0
 			PlayerCallStrikeTeamAction::PlayerCallStrikeTeamAction(PlayerCallStrikeTeamTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0xE00), link(newTrack), target(newTarget)
 			{
@@ -2636,6 +2679,45 @@ namespace proto
 				}
 			}
 
+			static inline bool IsInsideAlertedArea(engine::GameObject* object, bool playerOnly)
+			{
+				const math::Matrix& matrix = object->transform->value;
+				math::Vector position(matrix.m[3][0], matrix.m[3][1], matrix.m[3][2]);
+				BaseAlert* alert = gAISystem->baseAlert;
+				return alert->InsideAlertedArea(&position, playerOnly);
+			}
+
+			// FUNCTION: ENGINE 0x1026B550
+			bool InsideAlertedAreaCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(ai::AsOwner(c)).Get();
+				if (object != 0)
+				{
+					result = IsInsideAlertedArea(object, playerOnly) == inside;
+				}
+				return result;
+			}
+
+			// FUNCTION: ENGINE 0x1026B620
+			bool ShouldCallStrikeTeamCondition::Evaluate(int a, int b, int c, int d)
+			{
+				bool result = false;
+				engine::GameObject* object = engine::GetObjectHandle(ai::AsOwner(c)).Get();
+				if (object != 0)
+				{
+					engine::GameObject* target = Unknown103B8B80(object).Get();
+					bool call = false;
+					if (target)
+					{
+						BaseAlert* alert = gAISystem->baseAlert;
+						call = alert->ShouldCallStrikeTeam(object, target);
+					}
+					result = call == should;
+				}
+				return result;
+			}
+
 			// FUNCTION: ENGINE 0x1026B6F0
 			bool ValidMilitaryDisguiseCondition::Evaluate(int a, int b, int c, int d)
 			{
@@ -2666,6 +2748,40 @@ namespace proto
 			{
 				engine::GameObjectHandle handle = engine::GetObjectHandle(owner);
 				return new ScenarioMessageAction(this, handle);
+			}
+
+			// FUNCTION: ENGINE 0x1026C200
+			void ScenarioMessageAction::SendEventMessage()
+			{
+				switch (link.object->event)
+				{
+				case 0:
+					{
+						engine::GameObjectHandle player = target;
+						EnterAlertScenarioMsg message;
+						message.handles[0] = player;
+						engine::SendMessage(&message, &engine::gScenario46);
+					}
+					break;
+				case 1:
+					{
+						engine::GameObjectHandle player = target;
+						LeaveAlertScenarioMsg message;
+						message.handles[0] = player;
+						engine::SendMessage(&message, &engine::gScenario46);
+					}
+					break;
+				case 2:
+					return;
+				case 3:
+					{
+						engine::GameObjectHandle player = target;
+						PlayerEngagedScenarioMsg message;
+						message.handles[0] = player;
+						engine::SendMessage(&message, &engine::gScenario46);
+					}
+					break;
+				}
 			}
 
 			// FUNCTION: ENGINE 0x1026C3A0

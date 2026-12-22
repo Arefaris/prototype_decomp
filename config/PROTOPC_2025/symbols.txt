@@ -117814,3 +117814,6 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Unknown100B25C0@DetectAction@motion@fightitems@proto@@QAEXPAVGameObject@engine@@@Z = 0x100B25C0 ; function size:0xD5 | referred to by motion_detect.cpp (name guess)
 ??0TendrilAction@motion@fightitems@proto@@QAE@PAVTendrilTrack@123@PAUTrackOwner@123@PAUIRefCount@core@@PAVTrack@fight@@@Z = 0x10139B50 ; function size:0x68 | referred to by motion_whipfist.cpp (name guess)
 ??0TendrilFromParentAction@motion@fightitems@proto@@QAE@PAVTendrilFromParentTrack@123@PAUTrackOwner@123@PAUIRefCount@core@@PAVTrack@fight@@@Z = 0x10139DB0 ; function size:0x68 | referred to by motion_whipfist.cpp (name guess)
+?CallStrikeTeam@BaseAlert@proto@@QAEXPAVGameObject@engine@@0_N@Z = 0x1037EB70 ; function size:0xF8 | referred to by alert_alert.cpp (name guess)
+?InsideAlertedArea@BaseAlert@proto@@QAE_NPBVVector@math@@_N@Z = 0x1037C7B0 ; function size:0x8D | referred to by alert_alert.cpp (name guess)
+?ShouldCallStrikeTeam@BaseAlert@proto@@QAE_NPAVGameObject@engine@@0@Z = 0x1037C860 ; function size:0x113 | referred to by alert_alert.cpp (name guess)
