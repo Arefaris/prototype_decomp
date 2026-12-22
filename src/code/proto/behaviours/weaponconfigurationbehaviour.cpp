@@ -131,6 +131,43 @@ namespace proto
 	void Unknown10475A00()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x104758A0
+	void WeaponConfigurationBehaviour::OnMessage(engine::Message* message)
+	{
+		if (message->type == 0x22)
+		{
+			unsigned short id = message->id;
+			if (id == 0x11)
+			{
+				Unknown10474FD0(message);
+			}
+			else if (id == 0x12)
+			{
+				Unknown10475020(message);
+			}
+			else if (id == 0x10)
+			{
+				Unknown10475060(message);
+			}
+			else if (id == 0x13)
+			{
+				Unknown10474BE0(message);
+			}
+			else if (id == 0x14)
+			{
+				Unknown104750E0(message);
+			}
+			else if (id == 0x15)
+			{
+				Unknown104751E0(message);
+			}
+			else if (id == 0x16)
+			{
+				Unknown10475260(message);
+			}
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

@@ -142,6 +142,14 @@ namespace proto
 		virtual void Slot1();
 		// vftable slot 6 (0x104758A0), left to the engine
 		virtual void OnMessage(engine::Message* message);
+		// The handlers of OnMessage (names unknown)
+		void Unknown10474FD0(engine::Message* message);
+		void Unknown10475020(engine::Message* message);
+		void Unknown10475060(engine::Message* message);
+		void Unknown10474BE0(engine::Message* message);
+		void Unknown104750E0(engine::Message* message);
+		void Unknown104751E0(engine::Message* message);
+		void Unknown10475260(engine::Message* message);
 
 		ConfigurationArray configurations;  // +0xC
 		// The word behind the array

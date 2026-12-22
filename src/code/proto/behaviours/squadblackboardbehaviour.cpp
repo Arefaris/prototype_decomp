@@ -2,6 +2,21 @@
 
 namespace proto
 {
+	// The messages of type 0x27 the blackboard answers (names unknown)
+	struct UnknownBlackboardQueryMessage : public engine::IntrusiveMessage
+	{
+		float first;  // +0xC
+		float second;  // +0x10
+		unsigned char third[0x20 - 0x14];  // +0x14
+		unsigned char fourth[0x2c - 0x20];  // +0x20
+		unsigned char fifth[0x38 - 0x2c];  // +0x2C
+		bool result;  // +0x38
+	};
+	struct UnknownBlackboardHandleMessage : public engine::IntrusiveMessage
+	{
+		engine::GameObjectHandle object;  // +0xC
+	};
+
 	// FUNCTION: ENGINE 0x103F83B0
 	content::ClassInfo* SquadBlackboardBehaviour::GetClassInfo()
 	{
@@ -58,6 +73,34 @@ namespace proto
 	int Unknown103F8410()
 	{
 		return 25;
+	}
+
+	// FUNCTION: ENGINE 0x103F8950
+	void SquadBlackboardBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 2:
+			Reset();
+			break;
+		case 0x27:
+			switch ((unsigned short)message->id)
+			{
+			case 0xe:
+			{
+				UnknownBlackboardQueryMessage* query = (UnknownBlackboardQueryMessage*)message;
+				query->result = Unknown103F87C0(query->third, query->fourth, query->first, query->second, query->fifth);
+				break;
+			}
+			case 0xf:
+				((UnknownBlackboardHandleMessage*)message)->object = unknown148;
+				break;
+			case 0x10:
+				unknown148 = ((UnknownBlackboardHandleMessage*)message)->object;
+				break;
+			}
+			break;
+		}
 	}
 }
 

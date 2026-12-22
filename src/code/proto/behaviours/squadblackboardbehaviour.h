@@ -47,6 +47,8 @@ namespace proto
 		virtual void Slot1();
 		virtual void Update(float dt, unsigned short mask);
 		virtual void OnMessage(engine::Message* message);
+		// 0x103F87C0 (name unknown)
+		bool Unknown103F87C0(void* first, void* second, float third, float fourth, void* fifth);
 
 		// 0x103F85D0: forgets the points and the object
 		void Reset();

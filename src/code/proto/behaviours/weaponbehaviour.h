@@ -227,6 +227,9 @@ namespace proto
 		// vftable slot 4 (0x10473610) / 6 (0x104735C0), left to the engine
 		virtual void Update(float dt, unsigned short mask);
 		virtual void OnMessage(engine::Message* message);
+		// The handlers of OnMessage (names unknown)
+		void Unknown10470F50(engine::Message* message);
+		void Unknown10470620(engine::Message* message);
 
 		float viewportOffsetX;  // +0xC
 		float viewportOffsetY;  // +0x10

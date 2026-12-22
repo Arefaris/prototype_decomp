@@ -85,6 +85,8 @@ namespace proto
 		virtual void Update(float dt, unsigned short mask);
 		// vftable slot 6 (0x10559B70)
 		virtual void OnMessage(engine::Message* message);
+		// 0x105599F0 (name unknown)
+		void Unknown105599F0(engine::Message* message);
 		// vftable slots 9, 10 and 12 (0x10559AA0, 0x10559AB0, 0x10559A90): the encounter spawner's
 		virtual void Slot9();
 		virtual void Slot10();
