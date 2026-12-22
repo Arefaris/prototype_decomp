@@ -111,3 +111,7 @@ namespace engine
 
 // Kept copies (the meta type of the member, a template instance of this unit):
 // FUNCTION: ENGINE 0x1083CAD0
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x1083C000
+// FUNCTION: ENGINE 0x1083C7D0

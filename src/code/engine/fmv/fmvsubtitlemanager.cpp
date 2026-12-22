@@ -298,3 +298,6 @@ namespace content
 // FUNCTION: ENGINE 0x108C1300 Insert (one copy)
 
 // FUNCTION: ENGINE 0x108C1480 @ public: virtual void * __thiscall engine::FmvSubtitleManager::`scalar deleting destructor'(unsigned int)
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x104E1D50

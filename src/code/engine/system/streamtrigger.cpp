@@ -361,3 +361,10 @@ template engine::StreamTriggerHull&
 
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x10836620
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x108C6AA0
+// FUNCTION: ENGINE 0x108C6B40
+// FUNCTION: ENGINE 0x108C6B50
+// FUNCTION: ENGINE 0x108C6B60
+// FUNCTION: ENGINE 0x108C6FB0

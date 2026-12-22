@@ -907,3 +907,6 @@ namespace engine
 // FUNCTION: ENGINE 0x104E13C0
 // FUNCTION: ENGINE 0x104E13D0
 // FUNCTION: ENGINE 0x104E13E0
+
+// Kept copies (compiler-generated and template members this unit emits):
+// FUNCTION: ENGINE 0x104AA9E0
