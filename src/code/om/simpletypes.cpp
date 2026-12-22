@@ -2,6 +2,9 @@
 // functions that make one description when there is none yet and let go of a user of it, per type, in the order the
 // compiler emitted them (a guess: the translation unit of the dynamic properties).
 #include "code/om/memorytracker.h"
+#include "code/movie/audiorenderer.h"
+#include "code/core/criticalsection.h"
+#include "code/core/interlocked.h"
 #include "code/om/dictionary.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/metaenum.h"
@@ -10,6 +13,91 @@
 #include "code/om/vector.h"
 
 #pragma warning(disable: 4661)
+
+namespace movie
+{
+	// FUNCTION: ENGINE 0x10A9B110
+	void AudioRenderer::Open(int newChannelCount, int newSampleRate)
+	{
+		sampleRate = newSampleRate;
+		channelCount = newChannelCount;
+		frameSize = newChannelCount * 2;
+		readFrame = 0;
+		usedFrames = 0;
+		frameCount = (newSampleRate * 600u / 1000 + 0x3FF) & ~0x3FF;
+		writtenFrames = 0;
+		delete[] buffer;
+		buffer = new char[frameCount * frameSize];
+		volume = 1.0f;
+		pan = 0.0f;
+		Start();
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1A0
+	void AudioRenderer::SetPaused(bool newPaused)
+	{
+		_InterlockedExchange(&paused, newPaused != 0);
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1C0
+	int AudioRenderer::GetError()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1D0
+	void AudioRenderer::SetVolume(float newVolume)
+	{
+		volume = newVolume;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1E0
+	void AudioRenderer::SetPan(float newPan)
+	{
+		pan = newPan;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1F0
+	void AudioRenderer::SetChannelMap(const int* channels, unsigned int count)
+	{
+		channelMapCount = count;
+		for (unsigned int i = 0; i < count; i++)
+		{
+			channelMap[i] = channels[i];
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10A9B220
+	int AudioRenderer::GetBufferSize()
+	{
+		return frameCount * frameSize;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B230
+	void AudioRenderer::Lock(void** data, int* size)
+	{
+		core::CriticalSectionEnter(lock);
+		unsigned int count = frameCount - usedFrames;
+		unsigned int writeFrame = (readFrame + usedFrames) % frameCount;
+		if (writeFrame + count > frameCount)
+		{
+			count = frameCount - writeFrame;
+		}
+		*data = buffer + frameSize * writeFrame;
+		*size = frameSize * count;
+		core::CriticalSectionLeave(lock);
+	}
+
+	// FUNCTION: ENGINE 0x10A9B290
+	void AudioRenderer::Unlock(unsigned int size)
+	{
+		core::CriticalSectionEnter(lock);
+		unsigned int count = size / frameSize;
+		usedFrames += count;
+		writtenFrames += count;
+		core::CriticalSectionLeave(lock);
+	}
+}
 
 namespace om
 {
