@@ -138,6 +138,10 @@ namespace engine
 	public:
 		// 0x1092F2B0
 		PowerRagdollByPoseAction(PowerRagdollByPoseTrack* newTrack, GameObjectHandle newTarget);
+		// 0x1092EA60
+		virtual ~PowerRagdollByPoseAction();
+		// vftable slot 5 (0x1092F3C0, not reconstructed)
+		virtual bool Slot5(int arg, float value);
 
 		// vftable slot 6 (0x1092E070) and slot 7 (0x1092E060)
 		virtual void Slot6();
@@ -155,6 +159,11 @@ namespace engine
 	public:
 		// 0x1092F510
 		PowerRagdollByAnimationAction(PowerRagdollByAnimationTrack* newTrack, GameObjectHandle newTarget);
+		// 0x1092EAB0
+		virtual ~PowerRagdollByAnimationAction();
+		// vftable slot 5 (0x1092F620, not reconstructed) and slot 7 (0x1092E080)
+		virtual bool Slot5(int arg, float value);
+		virtual bool Slot7(int arg, float value);
 
 		// vftable slot 6 (0x1092E0F0)
 		virtual void Slot6();

@@ -6,6 +6,13 @@
 #include "code/core/refptr.h"
 #include "code/pure3d/pose.h"
 #include "code/pure3d/primitive.h"
+#include "code/pure3d/framecontroller.h"
+
+namespace pure3d
+{
+	// Releases a reference held through the core interface (another unit)
+	void ReleaseCoreRef(core::IRefCount*& pointer);
+}
 
 namespace proto
 {
@@ -345,6 +352,34 @@ namespace engine
 		pure3d::Pose* source = *(attribute != 0 ? &attribute->value : 0);
 		core::RefAssign(pose, source->CreateInstance(3));
 		pure3d::RefCounted::Assign(controller, (pure3d::FrameController*)new pure3d::PoseAnimationController());
+	}
+
+	// FUNCTION: ENGINE 0x1092EA60
+	PowerRagdollByPoseAction::~PowerRagdollByPoseAction()
+	{
+		pure3d::RefCounted::Release(controller);
+		pure3d::ReleaseCoreRef((core::IRefCount*&)pose);
+	}
+
+	// FUNCTION: ENGINE 0x1092EAB0
+	PowerRagdollByAnimationAction::~PowerRagdollByAnimationAction()
+	{
+		pure3d::RefCounted::Release(controller);
+		pure3d::ReleaseCoreRef((core::IRefCount*&)pose);
+	}
+
+	// FUNCTION: ENGINE 0x1092E080
+	// Advances the animation by the time, applies it to the pose and answers whether something is left to play
+	bool PowerRagdollByAnimationAction::Slot7(int arg, float value)
+	{
+		if (controller != 0 && pose != 0 && ((pure3d::AnimationFrameController*)controller)->GetAnimation() != 0)
+		{
+			controller->Advance(value * 1000.0f, true);
+			controller->Unknown5();
+			pose->Update();
+			return !controller->Unknown20();
+		}
+		return false;
 	}
 
 	// FUNCTION: ENGINE 0x1092F800
