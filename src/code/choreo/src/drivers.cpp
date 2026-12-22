@@ -1,5 +1,6 @@
 // choreo drivers (the driver tables, the functions that forward to the driver classes' own, the clones of the drivers
 // and the strafe adjust root driver; 0x10956050 - 0x109573C0, file name guessed). Names are guesses.
+#include <math.h>
 #include "code/choreo/drivers.h"
 #include "code/choreo/blenddriver.h"
 #include "code/choreo/poseblendjob.h"
@@ -346,11 +347,52 @@ namespace choreo
 		Unknown1094A430(active);
 	}
 
+	// FUNCTION: ENGINE 0x10957010
+	void StrafeAdjustRootDriver::UpdateAngle()
+	{
+		double bz = mVectorB.z;
+		double ax = mVectorA.x;
+		double bx = mVectorB.x;
+		double az = mVectorA.z;
+		float angle = (float)atan2(ax * bz - az * bx, az * bz + ax * bx);
+		unknown3C = WrapFrame(-3.14159274f, 3.14159274f, angle);
+	}
+
 	// FUNCTION: ENGINE 0x10957060
 	void StrafeAdjustRootDriver::SetJoint(unsigned int joint)
 	{
 		mJoint = joint;
 		UpdateActive();
+	}
+
+	// FUNCTION: ENGINE 0x10957070
+	void StrafeAdjustRootDriver::SetDirection(const math::Vector& direction)
+	{
+		math::Vector horizontal = direction;
+		horizontal.y = 0.0f;
+		if (horizontal.Normalize() > 0.00001f)
+		{
+			mVectorA.x = horizontal.x;
+			mVectorA.y = horizontal.y;
+			mVectorA.z = horizontal.z;
+			UpdateActive();
+			UpdateAngle();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x109570F0
+	void StrafeAdjustRootDriver::SetOriginalDirection(const math::Vector& direction)
+	{
+		math::Vector horizontal = direction;
+		horizontal.y = 0.0f;
+		if (horizontal.Normalize() > 0.00001f)
+		{
+			mVectorB.x = horizontal.x;
+			mVectorB.y = horizontal.y;
+			mVectorB.z = horizontal.z;
+			UpdateActive();
+			UpdateAngle();
+		}
 	}
 
 	// FUNCTION: ENGINE 0x10957170

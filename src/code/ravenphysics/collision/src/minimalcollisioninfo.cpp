@@ -96,6 +96,19 @@ namespace ravenphysics
 		core::FreeAligned(block);
 	}
 
+	// FUNCTION: ENGINE 0x10653310
+	void CollisionObjectTable::FillFreeList()
+	{
+		unsigned int slot = slotCount;
+		free.size = 0;
+		while (slot-- != 0)
+		{
+			entries.begin[slot].serial = 0xffffffff;
+			entries.begin[slot].object = 0;
+			free.Push((unsigned short)slot);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10653360
 	inline CollisionSlotStack::CollisionSlotStack()
 	{

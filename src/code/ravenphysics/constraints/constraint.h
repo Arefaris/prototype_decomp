@@ -47,6 +47,8 @@ namespace ravenphysics
 
 		// 0x1065CDB0: the constraint's own handle
 		CollisionHandle GetHandle() const;
+		// 0x1065E430: takes a slot of the handle table for the constraint (name guess)
+		void Register();
 
 		// 0: 0 for the first handle, 1 for the second, -1 for another (0x1065ACB0)
 		virtual int GetSide(const CollisionHandle* handle);

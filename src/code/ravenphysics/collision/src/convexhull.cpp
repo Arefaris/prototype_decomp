@@ -80,6 +80,12 @@ namespace ravenphysics
 		data->AddRef();
 	}
 
+	// FUNCTION: ENGINE 0x1067FB80
+	void CollisionVolume4::UpdateBounds()
+	{
+		reinterpret_cast<math::Cylinder*>(&unknown3C)->GetAABB(bounds);
+	}
+
 	// FUNCTION: ENGINE 0x1067FBA0
 	void CollisionVolume3::Move(const math::Matrix& transform)
 	{
@@ -239,6 +245,37 @@ namespace ravenphysics
 		local.x = other.local.x;
 		local.y = other.local.y;
 		local.z = other.local.z;
+	}
+
+	// FUNCTION: ENGINE 0x106805D0
+	void ConvexHullData::Release()
+	{
+		refCount--;
+		if (refCount == 0)
+		{
+			delete this;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10680600
+	ConvexHullHolder::~ConvexHullHolder()
+	{
+		data->Release();
+	}
+
+	// FUNCTION: ENGINE 0x10681C40
+	CollisionVolume3::~CollisionVolume3()
+	{
+		hull->Release();
+		hull = 0;
+	}
+
+	// FUNCTION: ENGINE 0x10681EE0
+	CollisionVolume4::CollisionVolume4(const math::Cylinder& cylinder) :
+		CollisionVolume(4), materials((ConvexHullData*)0)
+	{
+		SetVolume6(&cylinder);
+		UpdateBounds();
 	}
 }
 

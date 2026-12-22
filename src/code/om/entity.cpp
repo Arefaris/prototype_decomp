@@ -55,6 +55,24 @@ namespace om
 		return GetEntityType()->GetMetaType()->WriteBinary((BinaryStream*)argument, this);
 	}
 
+	// 0x105B4C40: what the allocations of the registries' lock are counted as (name guess)
+	const char* Unknown105B4C40();
+
+	// FUNCTION: ENGINE 0x105B51A0
+	void StartRegistries()
+	{
+		void* lock = Allocate(Unknown105B4C40(), 0x18, 1);
+		if (lock != 0)
+		{
+			core::CriticalSectionInit(lock);
+			gEntityLock = lock;
+		}
+		else
+		{
+			gEntityLock = 0;
+		}
+	}
+
 	// FUNCTION: ENGINE 0x105B5210
 	Entity::Entity(const ClassName& newName) :
 		name(newName)

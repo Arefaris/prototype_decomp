@@ -137,6 +137,12 @@ namespace pure3d
 		return unknown5;
 	}
 
+	// FUNCTION: ENGINE 0x1062BE10
+	void dxExtDX9Control::Slot6()
+	{
+		gContext->Unknown10622980();
+	}
+
 	// FUNCTION: ENGINE 0x1062BE50
 	int pddiExtMemoryImager::Slot2(int argument0, int argument1, int argument2)
 	{

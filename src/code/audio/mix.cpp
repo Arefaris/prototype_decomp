@@ -317,6 +317,7 @@ namespace om
 	template MetaTypeBase* DelegateProperty<bool>::GetMetaType();
 	// FUNCTION: ENGINE 0x105CDF00
 	template DelegateProperty<bool>::~DelegateProperty();
+
 	// FUNCTION: ENGINE 0x105CE0D0
 	template void MetaClass<audio::MixStrip>::Create(const ClassName&, MetaClassBase*);
 	// FUNCTION: ENGINE 0x105CE310
@@ -773,6 +774,59 @@ namespace om
 
 namespace audio
 {
+	// FUNCTION: ENGINE 0x105CCBD0
+	void MixStrip::Unknown105CCBD0()
+	{
+		for (MixStrip* strip = Unknown105CC2A0(); strip != 0; strip = Unknown105CC2B0(strip))
+		{
+			strip->mix->Unknown105C2850();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105CCC00
+	void MixStrip::Unknown105CCC00()
+	{
+		for (MixStrip* strip = Unknown105CC2A0(); strip != 0; strip = Unknown105CC2B0(strip))
+		{
+			strip->mix->Unknown105C2860();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105CCC30
+	void MixStrip::Unknown105CCC30()
+	{
+		for (MixStrip* strip = Unknown105CC2A0(); strip != 0; strip = Unknown105CC2B0(strip))
+		{
+			strip->mix->Unknown105C2870();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105CCC60
+	void MixStrip::Unknown105CCC60()
+	{
+		for (MixStrip* strip = Unknown105CC2A0(); strip != 0; strip = Unknown105CC2B0(strip))
+		{
+			strip->mix->Unknown105C2880();
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105CE090
+	void MixStrip::SetMuted(bool newMuted)
+	{
+		if (newMuted != muted)
+		{
+			muted = newMuted;
+			if (newMuted)
+			{
+				Unknown105CCC30();
+			}
+			else
+			{
+				Unknown105CCC60();
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x105CE040
 	void Mix::RemoveStripFromTree(MixStrip* strip)
 	{

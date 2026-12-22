@@ -6,10 +6,40 @@
 
 namespace om
 {
-	// Left to the engine (mapped): the fill of these channel arrays does not match (the engine keeps the count in cx)
-	template<> void DynamicArray<mgraph::PropertyChannel<bool>,unsigned short>::FillElements(mgraph::PropertyChannel<bool>*, unsigned short, const mgraph::PropertyChannel<bool>&);
-	template<> void DynamicArray<mgraph::PropertyChannel<float>,unsigned short>::FillElements(mgraph::PropertyChannel<float>*, unsigned short, const mgraph::PropertyChannel<float>&);
-	template<> void DynamicArray<mgraph::PropertyChannel<Vector>,unsigned short>::FillElements(mgraph::PropertyChannel<Vector>*, unsigned short, const mgraph::PropertyChannel<Vector>&);
+	// FUNCTION: ENGINE 0x10B37EA0
+	template<> void DynamicArray<mgraph::PropertyChannel<bool>,unsigned short>::FillElements(mgraph::PropertyChannel<bool>* destination, unsigned short count, const mgraph::PropertyChannel<bool>& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::PropertyChannel<bool>(value);
+			}
+		}
+	}
+	// FUNCTION: ENGINE 0x10B394C0
+	template<> void DynamicArray<mgraph::PropertyChannel<float>,unsigned short>::FillElements(mgraph::PropertyChannel<float>* destination, unsigned short count, const mgraph::PropertyChannel<float>& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::PropertyChannel<float>(value);
+			}
+		}
+	}
+	// FUNCTION: ENGINE 0x10B3DD90
+	template<> void DynamicArray<mgraph::PropertyChannel<Vector>,unsigned short>::FillElements(mgraph::PropertyChannel<Vector>* destination, unsigned short count, const mgraph::PropertyChannel<Vector>& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::PropertyChannel<Vector>(value);
+			}
+		}
+	}
+	// Left to the engine (mapped): the copy and the resize of this channel array do not match
 	template<> void DynamicArray<mgraph::PropertyChannel<DynamicArray<bool,unsigned short> >,unsigned short>::CopyElements(mgraph::PropertyChannel<DynamicArray<bool,unsigned short> >*, const mgraph::PropertyChannel<DynamicArray<bool,unsigned short> >*, unsigned short);
 	template<> void DynamicArray<mgraph::PropertyChannel<DynamicArray<bool,unsigned short> >,unsigned short>::Resize(unsigned short, const mgraph::PropertyChannel<DynamicArray<bool,unsigned short> >&);
 }

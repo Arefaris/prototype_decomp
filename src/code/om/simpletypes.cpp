@@ -1,6 +1,10 @@
 // The description of the whole numbers and the other plain values the om library reflects (0x10AA2770 - 0x10AA2E90): the
 // functions that make one description when there is none yet and let go of a user of it, per type, in the order the
 // compiler emitted them (a guess: the translation unit of the dynamic properties).
+#include "code/om/memorytracker.h"
+#include "code/movie/audiorenderer.h"
+#include "code/core/criticalsection.h"
+#include "code/core/interlocked.h"
 #include "code/om/dictionary.h"
 #include "code/om/dynamicproperty.h"
 #include "code/om/metaenum.h"
@@ -9,6 +13,91 @@
 #include "code/om/vector.h"
 
 #pragma warning(disable: 4661)
+
+namespace movie
+{
+	// FUNCTION: ENGINE 0x10A9B110
+	void AudioRenderer::Open(int newChannelCount, int newSampleRate)
+	{
+		sampleRate = newSampleRate;
+		channelCount = newChannelCount;
+		frameSize = newChannelCount * 2;
+		readFrame = 0;
+		usedFrames = 0;
+		frameCount = (newSampleRate * 600u / 1000 + 0x3FF) & ~0x3FF;
+		writtenFrames = 0;
+		delete[] buffer;
+		buffer = new char[frameCount * frameSize];
+		volume = 1.0f;
+		pan = 0.0f;
+		Start();
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1A0
+	void AudioRenderer::SetPaused(bool newPaused)
+	{
+		_InterlockedExchange(&paused, newPaused != 0);
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1C0
+	int AudioRenderer::GetError()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1D0
+	void AudioRenderer::SetVolume(float newVolume)
+	{
+		volume = newVolume;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1E0
+	void AudioRenderer::SetPan(float newPan)
+	{
+		pan = newPan;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B1F0
+	void AudioRenderer::SetChannelMap(const int* channels, unsigned int count)
+	{
+		channelMapCount = count;
+		for (unsigned int i = 0; i < count; i++)
+		{
+			channelMap[i] = channels[i];
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10A9B220
+	int AudioRenderer::GetBufferSize()
+	{
+		return frameCount * frameSize;
+	}
+
+	// FUNCTION: ENGINE 0x10A9B230
+	void AudioRenderer::Lock(void** data, int* size)
+	{
+		core::CriticalSectionEnter(lock);
+		unsigned int count = frameCount - usedFrames;
+		unsigned int writeFrame = (readFrame + usedFrames) % frameCount;
+		if (writeFrame + count > frameCount)
+		{
+			count = frameCount - writeFrame;
+		}
+		*data = buffer + frameSize * writeFrame;
+		*size = frameSize * count;
+		core::CriticalSectionLeave(lock);
+	}
+
+	// FUNCTION: ENGINE 0x10A9B290
+	void AudioRenderer::Unlock(unsigned int size)
+	{
+		core::CriticalSectionEnter(lock);
+		unsigned int count = size / frameSize;
+		usedFrames += count;
+		writtenFrames += count;
+		core::CriticalSectionLeave(lock);
+	}
+}
 
 namespace om
 {
@@ -43,6 +132,83 @@ namespace om
 	template<> void MetaSimpleType<__int64>::WriteText(TextValue*, void const*);
 	template<> bool MetaSimpleType<__int64>::ReadBinary(BinaryStream*, void*);
 	template<> bool MetaSimpleType<__int64>::WriteBinary(BinaryStream*, void const*);
+
+	// FUNCTION: ENGINE 0x10A9C320
+	template<> bool MetaSimpleType<unsigned __int64>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Read(value, 8);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C340
+	template<> bool MetaSimpleType<unsigned __int64>::WriteBinary(BinaryStream* stream, const void* value)
+	{
+		unsigned __int64 copy = *static_cast<const unsigned __int64*>(value);
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Write(&copy, 8);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C730
+	template<> bool MetaSimpleType<bool>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		StreamBuffer* buffer = stream->buffer;
+		char byte;
+		bool read = buffer->Read(&byte, 1);
+		*static_cast<bool*>(value) = byte != 0;
+		return read;
+	}
+
+	// FUNCTION: ENGINE 0x10A9C760
+	template<> bool MetaSimpleType<bool>::WriteBinary(BinaryStream* stream, const void* value)
+	{
+		unsigned char byte = *static_cast<const bool*>(value) != 0;
+		StreamBuffer* buffer = stream->buffer;
+		return buffer->Write(&byte, 1);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C680
+	template<> int MetaSimpleType<float>::Slot5()
+	{
+		return reinterpret_cast<int>(new float);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C690
+	template<> void MetaSimpleType<float>::Slot6(void* value)
+	{
+		delete static_cast<float*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C790
+	template<> int MetaSimpleType<bool>::Slot5()
+	{
+		return reinterpret_cast<int>(new bool);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C7A0
+	template<> void MetaSimpleType<bool>::Slot6(void* value)
+	{
+		delete static_cast<bool*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9C830
+	template<> int MetaSimpleType<String>::Slot5()
+	{
+		return reinterpret_cast<int>(new String);
+	}
+
+	// FUNCTION: ENGINE 0x10A9D640
+	template<> void MetaSimpleType<String>::Slot6(void* value)
+	{
+		delete static_cast<String*>(value);
+	}
+
+	// FUNCTION: ENGINE 0x10A9D6A0
+	template<> bool MetaSimpleType<Vector>::ReadBinary(BinaryStream* stream, void* value)
+	{
+		Vector* vector = static_cast<Vector*>(value);
+		return om::ReadBinary(stream, &vector->values[0]) && om::ReadBinary(stream, &vector->values[1])
+			&& om::ReadBinary(stream, &vector->values[2]);
+	}
 
 	// The text and binary forms of the 64-bit numbers go through the cached description of the type (the engine jumps into it)
 	// FUNCTION: ENGINE 0x10AA6E10
@@ -185,6 +351,36 @@ namespace om
 
 	// FUNCTION: ENGINE 0x10A9BFC0
 	void Unknown10A9BFC0()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9BFE0
+	void MemoryTracker::Slot4()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C000
+	void AtgCoreMemoryMonitorMemoryTracker::Slot1(int a, int b)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C010
+	void AtgCoreMemoryMonitorMemoryTracker::Slot4()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C050
+	void AtgCoreMemoryMonitorMemoryTracker::Slot0(int a, int b, int c, int d, int e)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C060
+	void AtgCoreMemoryMonitorMemoryTracker::Slot2(int a, int b, int c)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10A9C070
+	void AtgCoreMemoryMonitorMemoryTracker::Slot3(int a)
 	{
 	}
 

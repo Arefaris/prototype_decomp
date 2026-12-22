@@ -449,6 +449,15 @@ namespace content
 		int Unknown9(int a, int b);
 		// 0x105FCDF0 (slot 11): the name's key is written as it is
 		void WriteBinaryShort(WriteContext* context, unsigned int key);
+		// 0x105FD2C0 (slot 0) / 0x105FD1D0 (slot 1): a quoted name / a length and the characters
+		bool ReadText(TextReadStream* reader, void* object, int a, int b);
+		void ReadBinary(ReadContext* context, void* object, int a, int b);
+		// 0x105FD330 (slot 2) / 0x105FD230 (slot 3)
+		void WriteText(TextWriter* writer, const void* object, int a);
+		void WriteBinary(WriteContext* context, const void* object, int a);
+		// 0x105FCEF0 / 0x105FCF30: the text of the name at object and its new value (name guesses)
+		const char* GetNameText(const void* object) const;
+		void SetNameText(void* object, const char* text);
 
 		bool flag8;
 		bool flag9;

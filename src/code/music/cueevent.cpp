@@ -1,5 +1,7 @@
 // The music library's cue events (0x105D2880 - 0x105D56F0, between the cell player's code): the base class and the
 // events that set the current cue player, cell and cue and the one that synchronises.
+#include "code/om/allocation.h"
+#include "code/om/rpc.h"
 #include "code/music/cueevent.h"
 #include "code/om/delegate.h"
 #include "code/om/metaenum.h"
@@ -1221,6 +1223,56 @@ namespace om
 	// FUNCTION: ENGINE 0x105E5150
 	void Unknown105E5150()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x105F8880
+	void RpcLoopbackDriver::GetByteCounts(int* sent, int* received)
+	{
+		*sent = *received = byteCount;
+	}
+
+	// FUNCTION: ENGINE 0x105F8BB0
+	RpcDriverHarness* RpcDriver::GetHarness() const
+	{
+		return harness;
+	}
+
+	// FUNCTION: ENGINE 0x105F8BC0
+	RpcLoopbackDriver::~RpcLoopbackDriver()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F8BF0
+	int RpcLoopbackDriver::Slot2()
+	{
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105F8C00
+	void RpcLoopbackDriver::Slot3()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F8C10
+	void RpcLoopbackDriver::Slot4()
+	{
+	}
+
+	// FUNCTION: ENGINE 0x105F8C20
+	bool RpcLoopbackDriver::Slot5()
+	{
+		return true;
+	}
+
+	// 0x105F98F0: the compiler's scalar deleting destructor of the driver
+	// FUNCTION: ENGINE 0x105F98F0
+
+	// FUNCTION: ENGINE 0x105F8C30
+	bool RpcLoopbackDriver::Send(const int* message)
+	{
+		GetHarness()->Receive(message);
+		byteCount += *message;
+		return true;
 	}
 
 	// FUNCTION: ENGINE 0x105F88F0

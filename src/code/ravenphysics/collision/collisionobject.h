@@ -219,6 +219,8 @@ namespace ravenphysics
 		ConvexHullData();
 		~ConvexHullData();
 		void AddRef();
+		// Drops an owner and deletes the hull with the last one (0x106805D0; name guess)
+		void Release();
 
 		math::AABB bounds;             // 0x00
 		math::Vector centre;           // 0x18
@@ -285,6 +287,8 @@ namespace ravenphysics
 	{
 		// A cylinder volume (0x10681EE0, another unit)
 		explicit CollisionVolume4(const math::Cylinder& cylinder);
+		// The bounds of the cylinder the volume holds at 0x3C (0x1067FB80; name guess)
+		void UpdateBounds();
 		// A copy (0x10664B20)
 		CollisionVolume4(const CollisionVolume4& other);
 		// The volume of the faces' materials (0x10663E20)

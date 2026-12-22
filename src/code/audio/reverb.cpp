@@ -1,6 +1,8 @@
 // The reverberation effect of the mixer (0x105C3940 - 0x105C4A30).
 #include "code/audio/reverb.h"
 #include "code/audio/dtask.h"
+#include "code/audio/master.h"
+#include "code/audio/remoteplayerevent.h"
 #include "code/om/refcount.h"
 #include "code/om/tree.h"
 #include <math.h>
@@ -11,6 +13,30 @@ namespace audio
 	// The delays in samples of the early and the late reflections of the four lines (0x10E2F008 and 0x10E2F048)
 	extern const unsigned int gReverbEarlyDelays[4][4];
 	extern const unsigned int gReverbLateDelays[4][4];
+
+	// FUNCTION: ENGINE 0x105BB3E0
+	void StartRemotePlayers(unsigned int playerCount)
+	{
+		new RemotePlayerTable(playerCount);
+	}
+
+	// FUNCTION: ENGINE 0x105BB410
+	void ShutdownReverbs()
+	{
+		delete gRemotePlayers;
+	}
+
+	// FUNCTION: ENGINE 0x105BBAD0
+	void StartEffects()
+	{
+		new Master;
+	}
+
+	// FUNCTION: ENGINE 0x105BBB00
+	void ShutdownMixVoices()
+	{
+		delete gMaster;
+	}
 
 	// FUNCTION: ENGINE 0x105C3940
 	void Reverb::SetUnknown2C(float value)

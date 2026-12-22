@@ -187,6 +187,8 @@ namespace choreo
 		// 0x10957070 / 0x109570F0: the two directions (normalised before they are kept; a direction without length is ignored)
 		void SetDirection(const math::Vector& direction);
 		void SetOriginalDirection(const math::Vector& direction);
+		// 0x10957010: the angle from the direction to the original one, about the up axis (name guess)
+		void UpdateAngle();
 		// 0x10957170: turns the angle on by the speed
 		void Update(float dt);
 		// 0x109571B0: the task that applies the driver to the root

@@ -71,5 +71,9 @@ namespace core
 		return copy;
 	}
 
-	// 0x1063B7E0 is one more forwarder, a jump to 0x1063AC00 (another unit); not reconstructed
+	// FUNCTION: ENGINE 0x1063B7E0
+	void StrFree(char* string)
+	{
+		Free(string);
+	}
 }

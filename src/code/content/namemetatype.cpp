@@ -4,7 +4,25 @@
 #include "code/core/hash.h"
 #include "code/core/heap.h"
 #include "code/core/name.h"
+#include "code/core/strings.h"
+#include <string.h>
 #include "code/scaleformp3d/flashfilecache.h"
+
+namespace core
+{
+	// The 64-bit names that ignore case (name guess)
+	struct CaseInsensitiveKey;
+}
+
+namespace fight
+{
+	// The fight unit's 32-bit name that keeps the case of its text
+	struct Name32Text : public core::Name<core::CaseInsensitiveKey32>
+	{
+		// 0x105AB760
+		void SetText(const char* text);
+	};
+}
 
 namespace content
 {
@@ -68,6 +86,84 @@ namespace content
 	{
 		unsigned int value = key;
 		context->writer->Write(&value, 1, 4);
+	}
+
+	// FUNCTION: ENGINE 0x105FCF30
+	void NameMetaType::SetNameText(void* object, const char* text)
+	{
+		if (flag8)
+		{
+			if (flag9)
+			{
+				static_cast<core::Name<core::CaseSensitiveKey>*>(object)->SetText(text);
+			}
+			else
+			{
+				static_cast<fight::Name32Text*>(object)->SetText(text);
+			}
+		}
+		else
+		{
+			if (flag9)
+			{
+				static_cast<core::Name<core::CaseInsensitiveKey>*>(object)->SetText(text);
+			}
+			else
+			{
+				static_cast<core::Name<core::CaseInsensitiveKey32>*>(object)->SetText(text);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105FD1D0
+	void NameMetaType::ReadBinary(ReadContext* context, void* object, int a, int b)
+	{
+		char buffer[0x80];
+		int length;
+		context->reader->Read(&length, 1, 4);
+		context->reader->Read(buffer, length, 1);
+		buffer[length] = 0;
+		SetNameText(object, buffer);
+	}
+
+	// FUNCTION: ENGINE 0x105FD230
+	void NameMetaType::WriteBinary(WriteContext* context, const void* object, int a)
+	{
+		const char* text = GetNameText(object);
+		char buffer[0x80];
+		if (text != 0)
+		{
+			core::StrNCpy(buffer, text, 0x80u);
+		}
+		else
+		{
+			core::StrNCpy(buffer, "\"\"", 0x80u);
+		}
+		int length = strlen(buffer);
+		context->writer->Write(&length, 1, 4);
+		if (length != 0)
+		{
+			context->writer->Write(buffer, length, 1);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x105FD2C0
+	bool NameMetaType::ReadText(TextReadStream* reader, void* object, int a, int b)
+	{
+		char buffer[0x80];
+		if (!reader->ReadToken(buffer, 0x80, true))
+		{
+			reader->Error("Expecting a quoted \"\" name at line %d", reader->GetLine());
+			return false;
+		}
+		SetNameText(object, buffer);
+		return true;
+	}
+
+	// FUNCTION: ENGINE 0x105FD330
+	void NameMetaType::WriteText(TextWriter* writer, const void* object, int a)
+	{
+		writer->Write(GetNameText(object), true);
 	}
 
 	// FUNCTION: ENGINE 0x105FD350

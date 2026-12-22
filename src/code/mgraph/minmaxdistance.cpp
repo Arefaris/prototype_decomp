@@ -16,6 +16,46 @@ namespace mgraph
 {
 	using namespace om;
 
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B73B70
+	template<> void DynamicArray<mgraph::MinMaxDistance::Channel,unsigned short>::FillElements(mgraph::MinMaxDistance::Channel* destination, unsigned short count, const mgraph::MinMaxDistance::Channel& value)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::MinMaxDistance::Channel(value);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
+}
+
+namespace om
+{
+	// FUNCTION: ENGINE 0x10B73BB0
+	template<> void DynamicArray<mgraph::MinMaxDistance::Channel,unsigned short>::CopyElements(mgraph::MinMaxDistance::Channel* destination, const mgraph::MinMaxDistance::Channel* source, unsigned short count)
+	{
+		for (unsigned short i = 0; i < count; i++)
+		{
+			if (destination + i != 0)
+			{
+				::new (destination + i) mgraph::MinMaxDistance::Channel(source[i]);
+			}
+		}
+	}
+}
+
+namespace mgraph
+{
+
 	// FUNCTION: ENGINE 0x10B74130
 	const char* MinMaxDistance::AllocationTag()
 	{

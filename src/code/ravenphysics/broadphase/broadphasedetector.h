@@ -89,6 +89,8 @@ namespace ravenphysics
 	};
 
 	// What the broad phase keeps per detector (RTTI class BroadPhaseDetector, vftable at 0)
+	class Constraint;
+
 	class BroadPhaseDetector
 	{
 	public:
@@ -154,6 +156,11 @@ namespace ravenphysics
 		// Tells the detector that a collision object of one of its bodies changed (0x10683510, another unit; name
 		// guess)
 		void UpdateCollisionObject(CollisionObject* object);
+		// Takes away and adds one constraint of the object's count (0x10683570, 0x10683530) and tells the detector
+		// that a constraint changed (0x10683640); name guesses
+		void ReleaseConstraintRef(CollisionObject* object);
+		void AddConstraintRef(CollisionObject* object);
+		void UpdateConstraint(Constraint* constraint);
 
 		unsigned char unknown0[0x18];
 		BroadPhaseBox* boxes;            // 0x18

@@ -37,6 +37,12 @@ namespace audio
 		// cleared (name guess)
 		void Unknown105CCBD0();
 		void Unknown105CCC00();
+		// 0x105CCC30 / 0x105CCC60: the same walk after the strip was muted / unmuted (name guess)
+		void Unknown105CCC30();
+		void Unknown105CCC60();
+		// 0x105CC2A0 / 0x105CC2B0: the strips the walk goes through, one after another (name guess)
+		MixStrip* Unknown105CC2A0();
+		MixStrip* Unknown105CC2B0(MixStrip* strip);
 		// 0x105C2600 / 0x105CC0A0
 		float GetReverb1() const;
 		void SetReverb1(float newReverb1);
@@ -77,6 +83,11 @@ namespace audio
 		virtual bool Slot5(void* argument);
 		// 0x105CF7C0: walks the tree at +0x30 (meaning unknown)
 		void Unknown105CF7C0();
+		// 0x105C2850 to 0x105C2880: what the walks of a strip do to each mix (name guess)
+		void Unknown105C2850();
+		void Unknown105C2860();
+		void Unknown105C2870();
+		void Unknown105C2880();
 		virtual bool Slot6(void* argument);
 		virtual bool Slot7(void* argument);
 		virtual om::EntityTypeBase* GetEntityType();

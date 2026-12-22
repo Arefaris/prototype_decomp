@@ -268,6 +268,18 @@ namespace audio
 		core::SemaphoreRelease(semaphore, 1);
 	}
 
+	// FUNCTION: ENGINE 0x105C5360
+	void SetUnknownMode(unsigned int size)
+	{
+		Unknown105C52C0(size);
+	}
+
+	// FUNCTION: ENGINE 0x105C5370
+	void ShutdownStreams()
+	{
+		Unknown105C52F0();
+	}
+
 	// FUNCTION: ENGINE 0x105C53E0
 	void Unknown105C53E0(void* memory)
 	{

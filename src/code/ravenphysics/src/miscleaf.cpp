@@ -7,6 +7,7 @@
 #include "code/math/obb.h"
 #include "code/math/plane.h"
 #include "code/ravenphysics/collision/collisioninfo.h"
+#include "code/ravenphysics/collision/meshfaceref.h"
 
 namespace math
 {
@@ -17,6 +18,12 @@ namespace math
 
 namespace ravenphysics
 {
+	// FUNCTION: ENGINE 0x106A7F00
+	CollisionVolume6* MeshHandle::Get() const
+	{
+		return static_cast<CollisionVolume6*>(gCollisionObjectTable->entries.begin[index].object);
+	}
+
 	// The plane tests with their arguments the other way round
 	// FUNCTION: ENGINE 0x106B20D0
 	int IntersectsCapsulePlane(const math::Capsule& capsule, const math::Plane& plane)
