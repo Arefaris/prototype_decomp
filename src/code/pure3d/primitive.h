@@ -1360,10 +1360,14 @@ namespace pure3d
 		float unknown24C;
 		float unknown250;
 		float unknown254;
-		unsigned char unknown258[8];
+		float unknown258;
+		float unknown25C;
 		float unknown260;
 		float unknown264;
-		unsigned char unknown268[0x10];
+		float unknown268;
+		float unknown26C;
+		float unknown270;
+		float unknown274;
 		// The most particles the generator keeps alive
 		int particleCount;
 		// Set from the state that holds the generator (0x1070AF70)
