@@ -65,7 +65,7 @@ public:
 	virtual GFxASCharacter* Unknown58() const;
 	virtual int GetObjectType() const;
 	virtual bool Unknown98() const;
-	virtual void Unknown9C(int argument);
+	virtual void Unknown9C(unsigned char argument);
 	virtual unsigned char UnknownA0() const;
 
 	// slot 41
@@ -135,7 +135,7 @@ public:
 	unsigned char unknown80[0x8C - 0x80];
 	unsigned short mASFlags;        // 0x8C
 	unsigned char mUnknown8E;       // 0x8E
-	unsigned char unknown8F;
+	unsigned char mUnknown8F;       // 0x8F
 	Callback mCallback;             // 0x90
 };
 

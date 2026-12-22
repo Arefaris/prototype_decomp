@@ -179,7 +179,7 @@ bool GFxCharacter::Unknown98() const
 }
 
 // FUNCTION: ENGINE 0x109E4070
-void GFxCharacter::Unknown9C(int argument)
+void GFxCharacter::Unknown9C(unsigned char argument)
 {
 }
 

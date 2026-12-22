@@ -33,7 +33,7 @@ public:
 	virtual bool Unknown84(const GFxEventId& event);
 	virtual bool Unknown88(const GFxEventId& event, int argument);
 	virtual int GetObjectType() const;
-	virtual void Unknown9C(int argument);
+	virtual void Unknown9C(unsigned char argument);
 	virtual void UnknownA4(bool visible);
 	virtual void UnknownAC();
 	virtual bool UnknownB4() const;
@@ -130,7 +130,7 @@ public:
 	virtual void Unknown68(bool value, int argument1);
 	virtual bool Unknown78(const GFxEventId& event, int argument);
 	virtual int GetObjectType() const;
-	virtual void Unknown9C(int argument);
+	virtual void Unknown9C(unsigned char argument);
 	virtual void UnknownAC();
 	virtual void UnknownC4();
 	virtual bool UnknownC8(int argument0, int argument1);
@@ -146,7 +146,7 @@ public:
 	virtual bool Object10(GASEnvironment* environment, void* name, void* value);
 
 	// slots 73 and 74
-	virtual void Unknown124(int argument0, int argument1);
+	virtual GRectF Unknown124(const GMatrix2D& matrix, int record) const;
 	virtual void Unknown128(int argument0, int argument1);
 
 	GFxCharacterDef* mDef;          // 0x98

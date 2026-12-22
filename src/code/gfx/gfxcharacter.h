@@ -159,7 +159,9 @@ public:
 	bool mUnknownE4;             // 0xE4
 	unsigned char unknownE5[0xE8 - 0xE5];
 	bool mUnknownE8;             // 0xE8
-	unsigned char unknownE9[0x8F4 - 0xE9];
+	unsigned char unknownE9[0xEC - 0xE9];
+	float mUnknownEC;            // 0xEC
+	unsigned char unknownF0[0x8F4 - 0xF0];
 	GColor mBackgroundColor;     // 0x8F4
 	unsigned char unknown8F8[0x910 - 0x8F8];
 	MouseState mMouse[3];        // 0x910
@@ -298,7 +300,7 @@ public:
 	virtual bool Unknown90() const;
 	virtual int GetObjectType() const;
 	virtual bool Unknown98() const;
-	virtual void Unknown9C(int argument);
+	virtual void Unknown9C(unsigned char argument);
 	virtual unsigned char UnknownA0() const;
 
 	void SetUnknown6A(bool value)
@@ -318,7 +320,11 @@ public:
 	unsigned char unknown28[0x40 - 0x28];
 	float mUnknown40; // 0x40
 	float mUnknown44; // 0x44
-	unsigned char unknown48[0x6A - 0x48];
+	unsigned char unknown48[0x6A - 0x48];  // 0x48: the matrix it is placed with
+	const class GMatrix2D& GetMatrix() const
+	{
+		return *(const class GMatrix2D*)unknown48;
+	}
 	unsigned char mUnknown6A; // 0x6A
 	unsigned char unknown6B;
 };

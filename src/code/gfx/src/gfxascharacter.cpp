@@ -221,9 +221,9 @@ int GFxASCharacter::Unknown120() const
 }
 
 // FUNCTION: ENGINE 0x109B8E30
-void GFxASCharacter::Unknown9C(int argument)
+void GFxASCharacter::Unknown9C(unsigned char argument)
 {
-	mUnknown8E = (unsigned char)argument;
+	mUnknown8E = argument;
 }
 
 // FUNCTION: ENGINE 0x109B8E40

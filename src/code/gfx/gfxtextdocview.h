@@ -61,6 +61,8 @@ class GFxTextEditorKit
 public:
 	// 0x10A32310 / 0x10A332A0
 	void Unknown10A32310(int argument0, int argument1);
+	// 0x10A33A60
+	void Unknown10A33A60(float time);
 	void Unknown10A332A0(unsigned int argument0, int argument1);
 	// 0x10A32300 / 0x10A342E0 / 0x10A326A0
 	int GetCursorPos();
@@ -163,6 +165,8 @@ public:
 		// slot 9
 		virtual GString Unknown24();
 
+		// 0x109C4CD0
+		void Unknown9C4CD0();
 		// the field this listener is part of
 		GFxEditTextCharacter* GetCharacter();
 	};
@@ -212,12 +216,17 @@ public:
 	void CreateEditorKit();
 	// 0x109C15E0
 	void Unknown9C15E0();
+	// 0x109C2700 / 0x109C2BF0
+	void Unknown9C2700(const void* argument0, unsigned char argument1);
+	void Unknown9C2BF0();
 
 	GFxEditTextCharacterDef* mDef; // 0x98
 	GFxTextDocView* mDocView;      // 0x9C
 	unsigned char unknownA0[0xC4 - 0xA0];
-	unsigned char mTextFlags;      // 0xC4
-	unsigned char unknownC5[0xCC - 0xC5];
+	unsigned short mTextFlags;     // 0xC4
+	unsigned char unknownC6[2];
+	char* mUnknownC8;              // 0xC8
+
 	TextDocumentListener mListener; // 0xCC
 	unsigned char unknownDC[0xE4 - 0xDC];
 	int mUnknownE4;                // 0xE4

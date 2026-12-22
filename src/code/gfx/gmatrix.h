@@ -26,6 +26,8 @@ public:
 	GMatrix2D& Translate(float x, float y);
 	// 0x10965FD0
 	void SetIdentity();
+	// 0x10966450: this becomes the matrix applied before this one
+	void Prepend(const GMatrix2D& matrix);
 
 	// 0x10966A10: the box of the rectangle's corners as the matrix moves them
 	GRectF EncloseTransform(const GRectF& rect) const;

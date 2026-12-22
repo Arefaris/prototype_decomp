@@ -177,9 +177,9 @@ void GFxSprite::Unknown3C()
 }
 
 // FUNCTION: ENGINE 0x109FAF50
-void GFxSprite::Unknown9C(int argument)
+void GFxSprite::Unknown9C(unsigned char argument)
 {
-	mUnknown8E = (unsigned char)argument;
+	mUnknown8E = argument;
 	for (int i = 0, count = mChildCount; i < count; i++)
 	{
 		mChildren[i].mCharacter->Unknown9C(argument);
@@ -386,6 +386,20 @@ void GFxButtonCharacter::Unknown3C()
 	}
 }
 
+// FUNCTION: ENGINE 0x10A06760
+void GFxButtonCharacter::Unknown64()
+{
+	mUnknownAC = 0;
+	mUnknownB0 = 0;
+	mUnknownB4 = 0;
+	mUnknown8F = 0;
+	for (unsigned int i = 0, count = mRecordCount; i < count; i++)
+	{
+		mRecords[i]->Unknown64();
+	}
+	GetMovieRoot()->mUnknown9CA = true;
+}
+
 // FUNCTION: ENGINE 0x10A06C10
 int GFxButtonCharacter::UnknownD8() const
 {
@@ -423,9 +437,9 @@ bool GFxButtonCharacter::Object10(GASEnvironment* environment, void* name, void*
 }
 
 // FUNCTION: ENGINE 0x10A06E50
-void GFxButtonCharacter::Unknown9C(int argument)
+void GFxButtonCharacter::Unknown9C(unsigned char argument)
 {
-	mUnknown8E = (unsigned char)argument;
+	mUnknown8E = argument;
 	for (unsigned int i = 0, count = mRecordCount; i < count; i++)
 	{
 		GFxCharacter* child = mRecords[i];
@@ -435,3 +449,23 @@ void GFxButtonCharacter::Unknown9C(int argument)
 		}
 	}
 }
+
+// FUNCTION: ENGINE 0x10A07040
+GRectF GFxButtonCharacter::Unknown124(const GMatrix2D& matrix, int record) const
+{
+	GRectF bounds(0.0f, 0.0f, 0.0f, 0.0f);
+	float values[6];
+	GMatrix2D& transform = *(GMatrix2D*)values;
+	transform.SetIdentity();
+	if (mRecords[record])
+	{
+		for (int i = 0; i < 6; i++)
+		{
+			values[i] = ((const float*)matrix.M)[i];
+		}
+		transform.Prepend(mRecords[record]->GetMatrix());
+		bounds = mRecords[record]->GetBounds(transform);
+	}
+	return bounds;
+}
+

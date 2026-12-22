@@ -269,3 +269,42 @@ void GFxEditTextCharacter::UnknownC0(int argument0, int argument1, int argument2
 		GFxASCharacter::UnknownC0(argument0, argument1, argument2);
 	}
 }
+
+// FUNCTION: ENGINE 0x109C7F60
+void GFxEditTextCharacter::Unknown68(bool value, int argument1)
+{
+	unsigned char mask = UnknownA0();
+	if (mask & 3)
+	{
+		if (mDocView)
+		{
+			mDocView->mDirtyBits |= 2;
+			mListener.Unknown9C4CD0();
+			Unknown9C2700(mUnknownC8 + 0xC, (unsigned char)(mTextFlags >> 12) & 1);
+		}
+	}
+	mask &= ~3;
+	Unknown9C(mask);
+	if (value)
+	{
+		Unknown9C2BF0();
+		mTextFlags |= 0x40;
+	}
+	else
+	{
+		mTextFlags &= ~0x40;
+	}
+	if (mDocView->mEditorKit)
+	{
+		GFxMovieRoot* root = GetMovieRoot();
+		GFxTextEditorKit* kit = mDocView->mEditorKit;
+		if (root->Unknown9C5820(this) || (bool)((kit->mFlags >> 5) & 1))
+		{
+			kit->Unknown10A33A60(root->mUnknownEC);
+			if ((bool)(~kit->mFlags & 1))
+			{
+				root->mUnknown9CA = true;
+			}
+		}
+	}
+}
