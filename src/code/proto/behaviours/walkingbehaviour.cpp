@@ -1,5 +1,7 @@
 #include "code/proto/reflectedstubs.h"
 #include "code/ravenphysics/context.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/physics/setintersectionpropertiesmessage.h"
 
 #define ENGINE_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
@@ -17,6 +19,29 @@ namespace proto
 		sInfo.name = "WalkingBehaviour";
 		sInfo.code = "pn";
 		return &sInfo;
+	}
+
+	// FUNCTION: ENGINE 0x104053E0
+	void WalkingBehaviour::Slot1()
+	{
+		MovementBehaviour::Slot1();
+		engine::SetIntersectionPropertiesMessage intersection(0x80000, true, 0, false);
+		owner->SendMessage(&intersection);
+	}
+
+	// FUNCTION: ENGINE 0x10405450
+	void WalkingBehaviour::Update(float dt, unsigned short mask)
+	{
+		MovementBehaviour::Update(dt, mask);
+	}
+
+	// FUNCTION: ENGINE 0x104054C0
+	void WalkingBehaviour::Slot10()
+	{
+		MovementBehaviour::Slot10();
+		unknown258 = 0.0f;
+		unknown25C = 0.0f;
+		unknown254 = 0.0f;
 	}
 
 	// FUNCTION: ENGINE 0x10405CE0

@@ -104,6 +104,76 @@ namespace proto
 	void Unknown102C3740()
 	{
 	}
+
+	// FUNCTION: ENGINE 0x102C28D0
+	void PrototypeHealthBehaviour::Slot1()
+	{
+		AdvancedHealthBehaviour::Slot1();
+		baseMaxHealth = maxHealth;
+		baseRegenRate = regenRate;
+		baseRegenTimeWithNoDamage = regenTimeWithNoDamage;
+	}
+
+	// FUNCTION: ENGINE 0x102C2C30
+	void PrototypeHealthBehaviour::Slot11(CheckpointStream* stream)
+	{
+		AdvancedHealthBehaviour::Slot11(stream);
+		unknown200 = -1.0f;
+		unknown1F0 = false;
+		if (defaultHealthPercentage > 0.0f)
+		{
+			SetHealth(maxHealth * defaultHealthPercentage);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102C2CA0
+	void PrototypeHealthBehaviour::Slot12()
+	{
+		ownerKind = 1;
+	}
+
+	// FUNCTION: ENGINE 0x102C3C60
+	void PrototypeHealthBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 2:
+			Unknown102C2900(message);
+			return;
+		case 0xe:
+			Unknown102C3BD0(message);
+			return;
+		case 0x14:
+			switch ((unsigned short)message->id)
+			{
+			case 0:
+				Unknown102C2F00(message);
+				return;
+			case 0x1e:
+				Unknown102C2970(message);
+				return;
+			case 0x22:
+				Unknown102C2A00(message);
+				return;
+			case 0x21:
+				Unknown102C3190(message);
+				return;
+			case 0x20:
+				Unknown102C29B0(message);
+				return;
+			case 0x25:
+				Unknown102C3090(message);
+				return;
+			case 0x1f:
+				Unknown102C2FF0(message);
+			default:
+				AdvancedHealthBehaviour::OnMessage(message);
+				return;
+			}
+		default:
+			AdvancedHealthBehaviour::OnMessage(message);
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

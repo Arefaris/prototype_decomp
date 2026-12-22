@@ -1,4 +1,17 @@
 #include "code/proto/behaviours/healthbehaviour.h"
+#include "code/proto/behaviours/fightvariablesbehaviour.h"
+#include "code/proto/faction.h"
+
+namespace engine
+{
+	extern core::Name<core::CaseSensitiveKey> gFaction;
+	extern core::Name<core::CaseSensitiveKey> gPhysicsObjectAttributeName;
+}
+
+namespace proto
+{
+	bool IsPlayerOrDrivenByPlayer(engine::GameObject* object);
+}
 
 namespace content
 {
@@ -132,6 +145,62 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 1;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x102BD740
+	void HealthBehaviour::Slot10(CheckpointStream* stream)
+	{
+		stream->WriteFloat(&health);
+		stream->WriteFloat(&damageScale);
+		stream->WriteFloat(&minHealth);
+		stream->WriteFloat(&maxHealth);
+		stream->WriteBool(&dead);
+		stream->WriteBool(&broadcastDamageMessages);
+	}
+
+	// FUNCTION: ENGINE 0x102BD7B0
+	void HealthBehaviour::Slot11(CheckpointStream* stream)
+	{
+		stream->ReadFloat(&health);
+		undamageable = 0;
+		stream->ReadFloat(&damageScale);
+		stream->ReadFloat(&minHealth);
+		stream->ReadFloat(&maxHealth);
+		stream->ReadBool(&dead);
+		stream->ReadBool(&broadcastDamageMessages);
+		Slot12();
+	}
+
+	// FUNCTION: ENGINE 0x102BDFB0
+	void HealthBehaviour::Slot1()
+	{
+		if (owner->FindAttribute(engine::gFaction) != 0)
+		{
+			Listen(1, true);
+		}
+		Slot12();
+		physicsObject = owner->FindAttribute(engine::gPhysicsObjectAttributeName);
+	}
+
+	// FUNCTION: ENGINE 0x102BEA20
+	void HealthBehaviour::Slot12()
+	{
+		ownerKind = 0;
+		if (IsPlayerOrDrivenByPlayer(owner))
+		{
+			ownerKind = 1;
+			return;
+		}
+		engine::Attribute<core::Name<core::CaseSensitiveKey> >* attribute =
+			(engine::Attribute<core::Name<core::CaseSensitiveKey> >*)owner->FindAttribute(engine::gFaction);
+		if (attribute != 0)
+		{
+			Faction faction = *(const Faction*)&attribute->value;
+			if (faction.IsInfected() || faction.IsMilitary())
+			{
+				ownerKind = 2;
+			}
+		}
 	}
 }
 

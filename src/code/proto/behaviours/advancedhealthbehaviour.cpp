@@ -1,4 +1,5 @@
 #include "code/proto/behaviours/advancedhealthbehaviour.h"
+#include "code/proto/behaviours/fightvariablesbehaviour.h"
 
 namespace proto
 {
@@ -255,6 +256,58 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 13;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x102B6000
+	void AdvancedHealthBehaviour::Slot10(CheckpointStream* stream)
+	{
+		HealthBehaviour::Slot10(stream);
+		stream->WriteFloat(&npcDamageMultiplier);
+		stream->WriteBool(&proportionalDamageScale);
+	}
+
+	// FUNCTION: ENGINE 0x102B6040
+	void AdvancedHealthBehaviour::Slot11(CheckpointStream* stream)
+	{
+		HealthBehaviour::Slot11(stream);
+		stream->ReadFloat(&npcDamageMultiplier);
+		stream->ReadBool(&proportionalDamageScale);
+	}
+
+	// FUNCTION: ENGINE 0x102B6080
+	bool AdvancedHealthBehaviour::Unknown102B6080()
+	{
+		return accumDamageExpiryTime > 0.0f || accumDamageDecayRate > 0.0f || unknown17C > 0.0f ||
+			(regenRate > 0.0f && regenMaxHealthPercentage > 0.0f);
+	}
+
+	// FUNCTION: ENGINE 0x102B6210
+	void AdvancedHealthBehaviour::Slot1()
+	{
+		HealthBehaviour::Slot1();
+		if (Unknown102B6080())
+		{
+			Listen2(8, true);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x102B78A0
+	void AdvancedHealthBehaviour::Update(float dt, unsigned short mask)
+	{
+		if (mask == 8)
+		{
+			Unknown102B6240(dt);
+			if (accumDamageExpiryTime > 0.0f && unknown178 > accumDamageExpiryTime)
+			{
+				accumDamage = 0.0f;
+				return;
+			}
+			accumDamage -= accumDamageDecayRate * unknown178 * dt;
+			if (0.0f > accumDamage)
+			{
+				accumDamage = 0.0f;
+			}
+		}
 	}
 }
 

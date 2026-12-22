@@ -3,9 +3,32 @@
 #include "code/proto/camera/chasecamera.h"
 #include "code/proto/camera/framercam.h"
 #include "code/proto/camera/vehiclecamera.h"
+#include "code/pure3d/camera.h"
 
 namespace proto
 {
+	// FUNCTION: ENGINE 0x10351220
+	void GameCamera::Unknown10351220(float value)
+	{
+		if (value != unknown4C)
+		{
+			unknown4C = value;
+			float vertical;
+			float horizontal;
+			pure3d::ConvertFov(value, 16.0f / 9.0f, camera->unknown1C, &vertical, &horizontal);
+			camera->SetFovHorizontal(horizontal);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x103512A0
+	void GameCamera::OnKindEvent(float param)
+	{
+		Camera::OnKindEvent(param);
+		float value = unknown4C;
+		unknown4C = 0.0f;
+		Unknown10351220(value);
+	}
+
 	// FUNCTION: ENGINE 0x10351130
 	void GameCamera::Slot15(engine::GameObjectHandle object, int hint)
 	{

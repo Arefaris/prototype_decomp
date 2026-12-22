@@ -12,6 +12,8 @@
 
 namespace proto
 {
+	struct CheckpointStream;
+
 	enum DamageType
 	{
 		DAMAGE_TYPE_NONE = 0,
@@ -91,6 +93,15 @@ namespace proto
 		ATTACK_TYPE_OBSTACLE_BASH = 33
 	};
 
+	// RTTI proto::ApplyDamageMessage: the damage of the engine's message with where it came from
+	struct ApplyDamageMessage : public engine::IntrusiveMessage
+	{
+		float amount;  // +0xC
+		float applied;  // +0x10
+		AttackType attackType;  // +0x14
+		DamageType damageType;  // +0x18
+	};
+
 	class HealthBehaviour : public engine::HealthBehaviour
 	{
 	public:
@@ -99,8 +110,24 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
+		// Slot1 0x102BDFB0, Update 0x102BE000, OnMessage 0x102BE4D0, OnDeath 0x102BE2D0
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~HealthBehaviour();
+		virtual void OnDeath(engine::Message* cause);
+		// 0x102BD740 / 0x102BD7B0: the state saved into and loaded from a checkpoint; 0x102BEA20: what the owner is
+		// (name guesses)
+		virtual void Slot10(CheckpointStream* stream);
+		virtual void Slot11(CheckpointStream* stream);
+		virtual void Slot12();
+
 		bool broadcastDamageMessages;  // +0x28
-		unsigned char unknown29[0x50 - 0x29];
+		unsigned char unknown29[0x38 - 0x29];
+		int ownerKind;  // +0x38: 1 for the player, 2 for the factions that fight
+		unsigned char unknown3C[0x44 - 0x3C];
+		engine::BaseAttribute* physicsObject;  // +0x44
+		unsigned char unknown48[0x50 - 0x48];
 	};
 }
 

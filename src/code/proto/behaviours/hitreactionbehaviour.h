@@ -20,6 +20,9 @@ namespace proto
 
 		// vftable slot 6 (0x102BF810): the hit messages (type 0x14) of the reaction
 		virtual void OnMessage(engine::Message* message);
+		// The handlers of OnMessage (names unknown)
+		void Unknown102BEB40(engine::Message* message);
+		void Unknown102BF460(engine::Message* message);
 		// vftable slots 9 - 11 (0x102BEB20, 0x102BEB30, 0x102BF110): the impulse scale of a hit, whether it interrupts the
 		// reaction and the impulse it applies (names guessed)
 		virtual float GetImpulseScale(const void* hit);

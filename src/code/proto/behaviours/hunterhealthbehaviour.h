@@ -32,6 +32,11 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
+		// OnMessage 0x102BFA70; 0x102BF980 limits the damage by its attack type (name unknown)
+		virtual void OnMessage(engine::Message* message);
+		virtual ~HunterHealthBehaviour();
+		void Unknown102BF980(ApplyDamageMessage* message);
+
 		MinHealthOverride minHealthOverride;  // +0x1A4
 		float damageOverrideThreshold;  // +0x22C
 		float damageOverrideMinHealth;  // +0x230

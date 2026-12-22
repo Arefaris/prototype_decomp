@@ -2,6 +2,11 @@
 
 namespace proto
 {
+	struct UnknownHitFlagMessage : public engine::IntrusiveMessage
+	{
+		bool value;  // +0xC
+	};
+
 #define PROTO_OFFSET(type, member) \
 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
@@ -58,6 +63,31 @@ namespace proto
 		return uninterruptible > 0;
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x102BF810
+	void HitReactionBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x14:
+			switch ((unsigned short)message->id)
+			{
+			case 9:
+				Unknown102BEB40(message);
+				break;
+			case 10:
+				Unknown102BF460(message);
+				break;
+			case 0x19:
+				((UnknownHitFlagMessage*)message)->value = uninterruptible > 0;
+				break;
+			}
+			break;
+		default:
+			engine::HitReactionBehaviour::HandleMessage(message);
+			break;
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

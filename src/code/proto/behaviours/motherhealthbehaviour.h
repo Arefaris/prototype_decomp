@@ -6,6 +6,8 @@
 #define PROTO_BEHAVIOURS_MOTHERHEALTHBEHAVIOUR_H
 
 #include "code/content/metatype.h"
+#include "code/container/arrayfixed.h"
+#include "code/engine/gameobject/gameobjecthandle.h"
 #include "code/proto/behaviours/advancedhealthbehaviour.h"
 
 namespace proto
@@ -18,7 +20,13 @@ namespace proto
 		// 0x102C02F0
 		static content::MemberList* GetMembers();
 
-		unsigned char unknown1A4[0x1B4 - 0x1A4];
+		// OnMessage 0x102C0950, Slot10 0x102C0120, Slot11 0x102C0AA0
+		virtual void OnMessage(engine::Message* message);
+		virtual ~MotherHealthBehaviour();
+		virtual void Slot10(CheckpointStream* stream);
+		virtual void Slot11(CheckpointStream* stream);
+
+		container::ArrayFixed<engine::GameObjectHandle, 3> parts;  // +0x1A4
 		float redirectMultiplier;  // +0x1B4
 		bool alwaysDoOwn;  // +0x1B8
 	};

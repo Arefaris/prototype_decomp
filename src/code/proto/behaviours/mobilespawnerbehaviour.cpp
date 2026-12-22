@@ -11,6 +11,17 @@ namespace engine
 
 namespace proto
 {
+	// The messages of type 0x29 the spawner answers (names unknown)
+	struct UnknownSpawnerNameMessage : public engine::IntrusiveMessage
+	{
+		int unknownC;
+		core::Name<core::CaseSensitiveKey> name;  // +0x10
+	};
+	struct UnknownSpawnerKindMessage : public engine::IntrusiveMessage
+	{
+		int kind;  // +0xC
+	};
+
 	// FUNCTION: ENGINE 0x10559900
 	content::ClassInfo* MobileSpawnerBehaviour::GetClassInfo()
 	{
@@ -84,6 +95,41 @@ namespace proto
 		static content::BaseClassCasterImpl<EncounterSpawnerBehaviour, MobileSpawnerBehaviour> sCaster;
 		sList.baseCaster = &sCaster;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10559B70
+	void MobileSpawnerBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 2:
+			Slot12();
+			break;
+		case 0x29:
+			switch ((unsigned short)message->id)
+			{
+			case 9:
+				Unknown105599F0(message);
+				break;
+			case 0xc:
+				((UnknownSpawnerNameMessage*)message)->name = templateName;
+				break;
+			case 1:
+				readyToSpawn = false;
+				EncounterSpawnerBehaviour::OnMessage(message);
+				break;
+			case 0x11:
+				((UnknownSpawnerKindMessage*)message)->kind = 3;
+				break;
+			default:
+				EncounterSpawnerBehaviour::OnMessage(message);
+				break;
+			}
+			break;
+		default:
+			EncounterSpawnerBehaviour::OnMessage(message);
+			break;
+		}
 	}
 }
 

@@ -20,6 +20,16 @@ namespace choreo
 
 namespace proto
 {
+	// The answer of 0x10468090 (name unknown)
+	struct UnknownTripleMessage : public engine::IntrusiveMessage
+	{
+		struct Triple
+		{
+			unsigned int words[3];
+		};
+		Triple value;  // +0xC
+	};
+
 	// The reply the owner sends with the attachment state: its handle is at +0xC of the message
 	struct OwnerReply : public engine::Message
 	{
@@ -294,6 +304,12 @@ namespace proto
 		sList.members = sMembers;
 		sList.count = 28;
 		return &sList;
+	}
+
+	// FUNCTION: ENGINE 0x10468090
+	void MissileBehaviour::Unknown10468090(engine::Message* message)
+	{
+		((UnknownTripleMessage*)message)->value = *(const UnknownTripleMessage::Triple*)&unknownF0;
 	}
 }
 

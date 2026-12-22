@@ -535,6 +535,26 @@ namespace proto
 	{
 	}
 #endif
+
+	// FUNCTION: ENGINE 0x104735C0
+	void FreeAimingBehaviour::OnMessage(engine::Message* message)
+	{
+		switch (message->type)
+		{
+		case 0x22:
+			if (message->id == 0x1b)
+			{
+				Unknown10470620(message);
+			}
+			break;
+		case 0x2f:
+			if (message->id == 1)
+			{
+				Unknown10470F50(message);
+			}
+			break;
+		}
+	}
 }
 
 // Kept copies (inline members, template instances and compiler-generated functions of this unit):

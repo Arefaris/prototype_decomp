@@ -115,6 +115,12 @@ namespace proto
 		// 0x1047D880 / 0x1047D8A0 (names guessed): one byte
 		void WriteBool(bool* value);
 		void ReadBool(bool* value);
+		// 0x1047D940 / 0x1047D960 (names guessed): one float
+		void WriteFloat(float* value);
+		void ReadFloat(float* value);
+		// 0x1047EDE0 / 0x1047E0E0 (names guessed): a game object as its name
+		void WriteHandle(engine::GameObjectHandle handle);
+		void ReadHandle(engine::GameObjectHandle* handle);
 		// 0x1047D3A0 / 0x1047D3D0 (names guessed): copy the bytes into or out of the stream
 		void Write(const void* data, int size);
 		void Read(void* data, int size);
