@@ -1719,6 +1719,8 @@ namespace pure3d
 		struct Indices
 		{
 			void Resize(unsigned int count);
+			// 0x1060FEE0: a new block of count copies of fill; false when there is one already
+			bool Allocate(unsigned int count, const unsigned int& fill);
 
 			unsigned int* begin;
 			unsigned int* end;

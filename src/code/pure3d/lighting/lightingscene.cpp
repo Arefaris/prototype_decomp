@@ -58,6 +58,64 @@ namespace pure3d
 		return true;
 	}
 
+	// FUNCTION: ENGINE 0x10756830
+	void LightArray::Resize(unsigned int count, Light* const& fill)
+	{
+		if (begin == 0)
+		{
+			Reserve(count);
+		}
+		unsigned int size = end - begin;
+		if (count > size)
+		{
+			Insert(end, count - size, fill);
+		}
+		else if (count < size)
+		{
+			Erase(begin + count, end);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10756890
+	bool LightingScene::AddLight(Light* light)
+	{
+		if (light == 0)
+		{
+			return false;
+		}
+		bool isUnbounded = light->GetDecay()->GetKind() == 0;
+		LightArray* list = isUnbounded ? &unbounded : &bounded;
+		if (list->end == list->capacity)
+		{
+			return false;
+		}
+		if (list->end < list->capacity)
+		{
+			Light** place = list->end++;
+			if (place != 0)
+			{
+				*place = light;
+			}
+		}
+		if (!isUnbounded)
+		{
+			visibility::Client client = server->FindUnusedClient(4);
+			if (client.IsRegistered())
+			{
+				client.Register(true);
+				light->SetClient(&client);
+				Unknown107566A0(light);
+			}
+		}
+		else
+		{
+			visibility::Client client;
+			light->SetClient(&client);
+		}
+		light->AddRef();
+		return true;
+	}
+
 	// FUNCTION: ENGINE 0x10756AA0
 	// EQUIVALENT: the engine's copy loop is unrolled four times (the members loaded once for the unrolled part);
 	// our compiler keeps the plain loop for every form tried

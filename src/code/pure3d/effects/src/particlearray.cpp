@@ -85,6 +85,32 @@ namespace pure3d
 		return slot;
 	}
 
+}
+
+namespace core
+{
+	// FUNCTION: ENGINE 0x10747F10
+	template<> int BitField<unsigned int>::CountSet() const
+	{
+		unsigned int bit0 = mBits;
+		unsigned int bit1 = bit0 >> 1;
+		unsigned int bit2 = bit0 >> 2;
+		unsigned int bit3 = bit0 >> 3;
+		int count = 0;
+		while (bit0 != 0)
+		{
+			count = ((bit3 & 1) + (bit2 & 1) + (bit1 & 1)) + ((bit0 & 1) + count);
+			bit0 >>= 4;
+			bit1 >>= 4;
+			bit2 >>= 4;
+			bit3 >>= 4;
+		}
+		return count;
+	}
+}
+
+namespace pure3d
+{
 	// FUNCTION: ENGINE 0x10748150
 	unsigned int ParticleSlotTable::GetSlot0(int kind)
 	{

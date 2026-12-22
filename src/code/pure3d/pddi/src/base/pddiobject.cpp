@@ -2,6 +2,8 @@
 // name is guessed, no assert path survives).
 #include "code/core/interlocked.h"
 #include "code/pure3d/pddi.h"
+#include "code/pure3d/pddi/vertexdeclaration.h"
+#include "code/pure3d/shaderparameters.h"
 
 namespace pure3d
 {
@@ -20,6 +22,16 @@ namespace pure3d
 	void pddiObject::Unknown3()
 	{
 		Release();
+	}
+
+	// FUNCTION: ENGINE 0x10611B10
+	int ShaderParameters::GetElementSize(unsigned int index)
+	{
+		if (parameters[index].unknown8 == 8)
+		{
+			return 4;
+		}
+		return gVertexKindSizes[parameters[index].unknown8] * parameters[index].unknownA;
 	}
 
 	// FUNCTION: ENGINE 0x10611FC0
