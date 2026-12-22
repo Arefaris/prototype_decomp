@@ -1,6 +1,9 @@
 // engine::OLSGame: see olsgame.h.
 #include "code/engine/online/olsgame.h"
 #include "code/engine/online/olsfriend.h"
+#include "code/engine/database/gamedatabase.h"
+#include "code/engine/gamelink.h"
+#include "code/engine/luascriptmanager.h"
 #include "code/engine/system/engineflags.h"
 
 namespace engine
@@ -60,6 +63,24 @@ namespace engine
 			}
 		}
 		OLS::Get()->userTable->unknown38 = true;
+	}
+
+	// FUNCTION: ENGINE 0x10888210
+	void OLSGame::Slot8()
+	{
+		GameDatabase* database = gGameDatabase;
+		database->inputMode = false;
+		database->onlineHelper.Unknown10893CD0();
+		OLS::Get()->RemoveCallback(this);
+		delete[] settings;
+		settings = 0;
+		settingCount = 0;
+		LuaScriptManager* scripts = GetScriptManager();
+		scripts->Unregister(this);
+		if (GetGameLinkManager() != 0)
+		{
+			GetGameLinkManager()->Disconnect();
+		}
 	}
 
 	// FUNCTION: ENGINE 0x10888280

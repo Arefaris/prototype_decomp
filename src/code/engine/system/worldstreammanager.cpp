@@ -115,11 +115,14 @@ namespace engine
 	bool Unknown1082C7B0();
 	bool Unknown1082C860(int* unused, core::Name<core::CaseSensitiveKey>* name);
 
-	// FUNCTION: ENGINE 0x10854080
-	StreamMessage::StreamMessage(short newId, int newValue) : IntrusiveMessage(0x18, newId)
+	// The engine's out-of-line copy of the inline constructor of the stream message (0x10854080) comes from a call that
+	// is not expanded
+#pragma inline_depth(0)
+	void KeepStreamMessageCopies()
 	{
-		value = newValue;
+		StreamMessage message(0, 0);
 	}
+#pragma inline_depth()
 
 	// FUNCTION: ENGINE 0x108541F0
 	// Copies the first run of digits of the text and, unless omitLetter, the first lowercase letter behind it
@@ -346,3 +349,6 @@ template engine::StreamTrigger*& container::ArrayFixed<engine::StreamTrigger*, 1
 // FUNCTION: ENGINE 0x108547F0
 // FUNCTION: ENGINE 0x1027E680
 // FUNCTION: ENGINE 0x1027F470
+
+// Kept copy of the inline constructor of the stream message:
+// FUNCTION: ENGINE 0x10854080

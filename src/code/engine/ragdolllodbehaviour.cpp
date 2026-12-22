@@ -1,4 +1,8 @@
 #include "code/engine/ragdolllodbehaviour.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
+#include "code/ravenphysics/collision/collisionobject.h"
+#include "code/ravenphysics/physicsobject.h"
 #include "code/engine/physics/ragdollmessages.h"
 #include "code/engine/reflectedclasses.h"
 #include "code/ravenphysics/context.h"
@@ -7,6 +11,22 @@ namespace engine
 {
 	// The collision objects of the handle are emptied (defined in render/decals.cpp)
 	void ResetObjectCollisions(ravenphysics::ObjectHandle handle);
+	// 0x1085C5A0 / 0x1085C620: enter a character into the list of the low-detail ragdolls and take it out (names guessed)
+	void AddRagdollLOD(GameObjectHandle owner, int collisionObject, int ragdollObject, int drawable);
+	void RemoveRagdollLOD(GameObjectHandle owner, bool restore);
+	// 0x1084C690: gives the pose of a physics object back to the animation (name guess)
+	void RestoreFromRagdoll(ravenphysics::PhysicsObject* object);
+
+	extern content::ObjectName gPhysicsObjectAttributeName;
+}
+
+namespace proto
+{
+	extern content::ObjectName gDrawableAttributeName;
+}
+
+namespace engine
+{
 
 #define ENGINE_OFFSET(type, member) 	content::MemberOffset(&((type*)0)->member, (int)&((type*)0)->member)
 
@@ -45,6 +65,12 @@ namespace engine
 		return &sInfo;
 	}
 
+	// FUNCTION: ENGINE 0x10925240
+	void RagdollLODBehaviour::Unknown10925240()
+	{
+		unknown18 = lowLODRagdollFactory->CreatePhysicsObject().value;
+	}
+
 	// FUNCTION: ENGINE 0x10925260
 	void RagdollLODBehaviour::Unknown10925260()
 	{
@@ -62,6 +88,22 @@ namespace engine
 	}
 #endif
 
+	// FUNCTION: ENGINE 0x109263C0
+	void RagdollLODBehaviour::Unknown109263C0(bool active)
+	{
+		if (((ravenphysics::ObjectHandle*)&unknown18)->IsValid())
+		{
+			if (active)
+			{
+				AddRagdollLOD(GetHandle(owner), unknown1C, unknown18, unknown10);
+			}
+			else
+			{
+				RemoveRagdollLOD(GetHandle(owner), false);
+			}
+		}
+	}
+
 	// FUNCTION: ENGINE 0x10926440
 	void RagdollLODBehaviour::OnActiveChanged(bool active)
 	{
@@ -77,6 +119,67 @@ namespace engine
 			OnActiveChanged(false);
 		}
 		return true;
+	}
+
+	// FUNCTION: ENGINE 0x109270C0
+	void RagdollLODBehaviour::Slot1()
+	{
+		unknownC = (int)owner->FindAttribute(gPhysicsObjectAttributeName);
+		unknown10 = (int)owner->FindAttribute(proto::gDrawableAttributeName);
+		Unknown10925240();
+		unknown1C = ((int*)unknownC)[1];
+		if (requested.Test(7))
+		{
+			Unknown109263C0(true);
+		}
+		Unknown10925260();
+	}
+
+	// FUNCTION: ENGINE 0x10926460
+	void RagdollLODBehaviour::Unknown10926460(Message* message)
+	{
+		if (requested.Test(7) && ((ravenphysics::ObjectHandle*)&unknown1C)->IsValid() && unknownC != 0)
+		{
+			ravenphysics::ObjectHandle handle;
+			handle.value = ((int*)unknownC)[1];
+			if (handle.value == unknown1C)
+			{
+				ravenphysics::PhysicsObject* object = handle.GetObject();
+				if (object->asleep)
+				{
+					RestoreFromRagdoll(object);
+				}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x109276D0
+	void RagdollBehaviour::Update(float dt, unsigned short mask)
+	{
+		if (!(0.00001f >= dt))
+		{
+			if (mask == 0x20)
+			{
+				Unknown109266C0(dt);
+			}
+			else if (mask == 0x40)
+			{
+				Unknown10926790(dt);
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x10927CC0
+	void RagdollBehaviour::Slot1()
+	{
+		physicsObjectAttribute = owner->FindAttribute(gPhysicsObjectAttributeName);
+		drawableAttribute = owner->FindAttribute(proto::gDrawableAttributeName);
+		if (createRagdollPhysicsObject)
+		{
+			Unknown10927A30();
+		}
+		Unknown10925140();
+		Unknown10927A00();
 	}
 
 	// FUNCTION: ENGINE 0x109274D0

@@ -22,10 +22,13 @@ namespace engine
 	}
 #pragma inline_depth()
 
-	// FUNCTION: ENGINE 0x1088ACA0
-	OLSProfileStorageMessage::OLSProfileStorageMessage(short newId) : OLSMessageWords(0xB, newId)
+	// The same for the profile storage message (0x1088ACA0)
+#pragma inline_depth(0)
+	void KeepProfileStorageMessageCopies()
 	{
+		OLSProfileStorageMessage message(0);
 	}
+#pragma inline_depth()
 
 	// FUNCTION: ENGINE 0x1088AD10
 	void Unknown1088AD10()
@@ -138,3 +141,6 @@ namespace engine
 // FUNCTION: ENGINE 0x10888190
 // FUNCTION: ENGINE 0x1088ACE0
 // FUNCTION: ENGINE 0x1088AF20
+
+// Kept copy of the inline constructor of the profile storage message:
+// FUNCTION: ENGINE 0x1088ACA0

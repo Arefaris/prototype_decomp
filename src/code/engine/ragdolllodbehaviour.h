@@ -35,6 +35,8 @@ namespace engine
 		void Unknown10925260();
 		// 0x10926460: takes the collision state of the object back when the message is the one it waits for (name guess)
 		void Unknown10926460(Message* message);
+		// 0x10925240: makes a physics object of the low-detail factory and keeps its handle in unknown18 (name guess)
+		void Unknown10925240();
 
 		int unknownC;
 		int unknown10;

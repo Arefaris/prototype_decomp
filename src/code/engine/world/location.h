@@ -6,6 +6,7 @@
 
 #include "code/content/loadinventory.h"
 #include "code/content/metatype.h"
+#include "code/engine/render/async/drawable.h"
 
 namespace engine
 {
@@ -25,7 +26,14 @@ namespace engine
 			void Unknown108D6170(StreamPackageInstance* instance);
 			void Unknown108D61E0(StreamPackageInstance* instance);
 
-			unsigned char unknown8[0x3C];
+			// vftable slot 3 (0x108D5FC0): makes the instances of the two drawables
+			virtual void Slot3(int unused);
+
+			render::DrawableArchetype* unknown8;
+			render::Drawable unknownC;
+			render::DrawableArchetype* unknown10;
+			render::Drawable unknown14;
+			unsigned char unknown18[0x2C];
 		};
 	}
 }

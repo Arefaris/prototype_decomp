@@ -1,6 +1,7 @@
 #include "code/core/debug.h"
 #include "code/engine/gameobject/details/mastertable.h"
 #include "code/engine/gameobject/gameobjectmessages.h"
+#include <math.h>
 
 #define MASTERTABLE_FILE "..\\..\\..\\code\\engine\\gameobject\\details\\mastertable.cpp"
 
@@ -200,6 +201,21 @@ namespace engine
 	// FUNCTION: ENGINE 0x107E21C0
 	void Unknown107E21C0()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x107E25D0
+	void CharacterIntentionAxis::Set(float elapsed, float newValue)
+	{
+		if (0.05f >= fabsf(x - newValue))
+		{
+			y += elapsed;
+			x = newValue;
+		}
+		else
+		{
+			y = elapsed;
+			x = newValue;
+		}
 	}
 
 	// FUNCTION: ENGINE 0x107E2920

@@ -244,6 +244,16 @@ namespace engine
 		void ObserveTimestamp();
 		// 0x108A5BE0: writes the values of player of subject at buffer, returns the bytes written
 		int WriteSubject(unsigned int player, DBSubject* subject, void* buffer);
+		// A block of values of a loaded profile: the key, the bytes of values that follow and how many there are
+		struct ProfileRecord
+		{
+			unsigned __int64 key;
+			int size;
+			int count;
+			int unknown10[2];
+		};
+		// 0x108A5890: tells the callback about a record; returns the bytes the record takes (name guess)
+		int ReadRecord(unsigned int player, const ProfileRecord* record);
 
 		virtual void OnDBSlot0(int a, int b);
 		virtual void OnDBSlot1(int a, int b);
@@ -299,7 +309,16 @@ namespace engine
 		DBSubject** subjects;  // +0x18: the subjects by the number they were given
 		int subjectCount;  // +0x1C
 		DataCallback* callback;
-		int unknown24[16];
+		class NetConnection* connection;  // +0x24
+		class NetSession* session;  // +0x28
+		unsigned char port;  // +0x2C
+		int unknown30;
+		int capacity;  // +0x34
+		int unknown38;
+		int sendCount;  // +0x3C
+		int state;  // +0x40: 0 closed, 1 open
+		int unknown44[2];
+		int allocator[6];  // +0x4C: the net message allocator of the connection
 	};
 
 	// Told about storage operations (GameDatabase forwards the storage callbacks to it; interface name unknown)

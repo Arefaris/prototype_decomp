@@ -89,11 +89,15 @@ namespace engine
 
 	struct OLSProfileStorageMessage : public OLSMessageWords
 	{
-		// 0x1088ACA0
-		explicit OLSProfileStorageMessage(short newId);
+		// 0x1088ACA0 (the engine kept an out-of-line copy as well, olsmessages.cpp)
+		explicit OLSProfileStorageMessage(short newId) : OLSMessageWords(0xB, newId)
+		{
+		}
 		virtual ~OLSProfileStorageMessage()
 		{
 		}
+
+		int unknown18;
 
 	public:
 		int Unknown1088ACD0();

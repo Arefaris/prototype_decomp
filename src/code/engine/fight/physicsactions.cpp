@@ -1,9 +1,33 @@
 // The actions of the physics and collision tracks and the decal and effect timer tracks (unit 0x108AAFB0 - 0x108AD070, no assert path; file name guessed). The tracks are in physicstracks.cpp and effecttimertracks.cpp.
 #include "code/engine/fight/physicsactions.h"
 #include "code/engine/physics/physicsmessages.h"
+#include "code/ravenphysics/collision/collisionobject.h"
+#include "code/ravenphysics/physicsobject.h"
+
+namespace proto
+{
+	extern content::ObjectName gDrawableAttributeName;
+}
 
 namespace engine
 {
+	extern content::ObjectName gPhysicsObjectAttributeName;
+
+	// RTTI: engine::PhysicsSetCollisionObjectEnabledMessage: switches one collision object of a physics object (names
+	// guessed)
+	struct PhysicsSetCollisionObjectEnabledMessage : public IntrusiveMessage
+	{
+		PhysicsSetCollisionObjectEnabledMessage(int newIndex, bool newEnabled);
+		virtual ~PhysicsSetCollisionObjectEnabledMessage()
+		{
+		}
+
+		int unknownC;
+		core::Name<core::CaseSensitiveKey> name;  // +0x10
+		int index;  // +0x18
+		bool enabled;  // +0x1C
+	};
+
 	// FUNCTION: ENGINE 0x108ABB90
 	PhysicsEnableAction::PhysicsEnableAction(PhysicsEnableTrack* newTrack, GameObjectHandle newTarget)
 		: fight::Action(0x600), link(newTrack), target(newTarget), unknown2c(false)
@@ -150,6 +174,106 @@ namespace engine
 	// FUNCTION: ENGINE 0x108AAFE0
 	CollisionEnableBaseAction::~CollisionEnableBaseAction()
 	{
+	}
+
+	// FUNCTION: ENGINE 0x108AB160
+	PhysicsSetCollisionObjectEnabledMessage::PhysicsSetCollisionObjectEnabledMessage(int newIndex, bool newEnabled)
+		: IntrusiveMessage(3, 0x13)
+	{
+		index = newIndex;
+		enabled = newEnabled;
+	}
+
+	// FUNCTION: ENGINE 0x108AB590
+	static ravenphysics::PhysicsObject* GetPhysicsObject(GameObject* object)
+	{
+		BaseAttribute* attribute = object->FindAttribute(gPhysicsObjectAttributeName);
+		ravenphysics::ObjectHandle* value = attribute != 0 ? (ravenphysics::ObjectHandle*)((char*)attribute + 4) : 0;
+		if (value == 0)
+		{
+			return 0;
+		}
+		ravenphysics::ObjectHandle handle = *value;
+		if (!handle.IsValid())
+		{
+			return 0;
+		}
+		return handle.GetObject();
+	}
+
+	// FUNCTION: ENGINE 0x108AB6C0
+	void CollisionEnableBaseAction::Slot6()
+	{
+		if (unknown20 >= 0)
+		{
+			GameObject* object = target.Get();
+			if (object != 0)
+			{
+				switch (GetActionOnEnd())
+				{
+				case 3:
+				{
+					PhysicsSetCollisionObjectEnabledMessage message(unknown20, false);
+					object->SendMessage(&message);
+					break;
+				}
+				case 2:
+				{
+					PhysicsSetCollisionObjectEnabledMessage message(unknown20, true);
+					object->SendMessage(&message);
+					break;
+				}
+				case 1:
+				{
+					PhysicsSetCollisionObjectEnabledMessage message(unknown20, unknown24);
+					object->SendMessage(&message);
+					break;
+				}
+				}
+			}
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108AC140
+	void CollisionEnableFromRootJointAction::Slot6()
+	{
+		if (link.object != 0)
+		{
+			GameObject* object = target.Get();
+			if (object != 0)
+			{
+				ravenphysics::PhysicsObject* body = GetPhysicsObject(object);
+				if (body != 0 && body->id == unknown2c)
+				{
+					int action = link.object->actionOnEnd;
+					CollisionSwitch* end = switches.end;
+					for (CollisionSwitch* entry = switches.begin; entry != end; entry++)
+					{
+						switch (action)
+						{
+						case 3:
+						{
+							PhysicsSetCollisionObjectEnabledMessage message(entry->index, false);
+							object->SendMessage(&message);
+							break;
+						}
+						case 2:
+						{
+							PhysicsSetCollisionObjectEnabledMessage message(entry->index, true);
+							object->SendMessage(&message);
+							break;
+						}
+						case 1:
+						{
+							PhysicsSetCollisionObjectEnabledMessage message(entry->index, entry->enabled);
+							object->SendMessage(&message);
+							break;
+						}
+						}
+					}
+				}
+			}
+		}
 	}
 
 	// FUNCTION: ENGINE 0x108ABD70

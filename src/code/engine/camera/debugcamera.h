@@ -5,6 +5,7 @@
 #define ENGINE_CAMERA_DEBUGCAMERA_H
 
 #include "code/engine/camera/camera.h"
+#include "code/math/matrix.h"
 
 namespace engine
 {
@@ -15,6 +16,8 @@ namespace engine
 		public:
 			// vftable slot 5: the kind of camera (1 here)
 			virtual int GetType();
+			// Camera::Reset: back at the origin, following nothing
+			virtual void Reset();
 			virtual void SetEnabled(bool value);
 			// 0x10896860 (not reconstructed): takes or gives back the input of the camera (name guessed)
 			void Unknown10896860(int enabled);
@@ -24,8 +27,19 @@ namespace engine
 			// 0x1084DE30: the value at 0x94 (3: the camera follows no object)
 			int GetUnknown94() const;
 
-			unsigned char unknown48[0x94 - 0x48];
+			math::Matrix transform;  // +0x48
+			unsigned char unknown88[0x94 - 0x88];
 			int unknown94;
+			int unknown98;
+			unsigned char unknown9C[0xC];
+			float unknownA8[3];
+			float unknownB4;
+			float unknownB8;
+			float unknownBC;
+			unsigned char unknownC0[9];
+			bool unknownC9;
+			unsigned char unknownCA[3];
+			bool unknownCD;
 		};
 	}
 }

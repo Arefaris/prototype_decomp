@@ -1,9 +1,19 @@
 // The states of a stream package's load state machine (RTTI names engine::streampackagestates::*; unit 0x108A6010 -
 // 0x108A6D90, no assert path; file name guessed). The machine itself is StreamPackageInstance in streampackage.cpp.
+#include "code/content/loadmanager.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
+#include "code/engine/scenariomessage.h"
 #include "code/engine/system/streampackage.h"
+#include "code/engine/system/streamtriggermessages.h"
 
 namespace engine
 {
+	// 0x10861900: lets go of what was made from the objects of an inventory (name guess)
+	void ReleaseInventoryResources(content::LoadInventory* inventory);
+	// 0x1130D3A0 / 0x113180F0: the listeners of the stream system and of the scenario
+	extern MessageListeners gStreamListeners;
+	extern MessageListeners gScenario21;
+
 	// 0x11318098: the state that is loading now (name guess)
 	streampackagestates::Loading* gLoadingState;
 	// 0x11318118: the slot group the prerequisites are asked to load in (name guess)
@@ -103,6 +113,34 @@ namespace engine
 		{
 		}
 
+		// FUNCTION: ENGINE 0x108A6B80
+		int CancelLoading::Update()
+		{
+			StreamPackageInstance::LoaderList& loaders = instance->loaders;
+			unknownC = false;
+			for (int i = loaders.Size(); i != 0; )
+			{
+				i--;
+				int status = ((content::LoadJob*)loaders[i])->GetStatus();
+				if (status != 5 && status != 3)
+				{
+					return StreamPackageInstance::STATE_NONE;
+				}
+			}
+			if (instance->inventory != 0)
+			{
+				instance->inventory->Clear();
+				ReleaseInventoryResources(instance->inventory);
+				instance->ReleaseInventory();
+			}
+			if (!instance->slot->IsHeapEmpty() && !instance->slot->unknownC)
+			{
+				return StreamPackageInstance::STATE_NONE;
+			}
+			unknownC = true;
+			return StreamPackageInstance::STATE_UNLOADED;
+		}
+
 		// FUNCTION: ENGINE 0x108A6B40
 		bool CancelLoading::Exit(int next)
 		{
@@ -144,6 +182,23 @@ namespace engine
 		// FUNCTION: ENGINE 0x108A65E0
 		Loaded::Loaded(StreamPackageInstance* newInstance) : StreamPackageState("Loaded", newInstance)
 		{
+		}
+
+		// FUNCTION: ENGINE 0x108A6780
+		bool Loaded::Exit(int next)
+		{
+			if (instance->group->unknown67)
+			{
+				content::gRootInventory->Remove(instance->package->name, instance->inventory, true);
+			}
+			StreamMessage message(0, (int)instance);
+			SendMessage(&message, &gStreamListeners);
+			if (instance->group->unknown68)
+			{
+				ScenarioStreamPackageUnloadedMessage unloaded(instance->package->name);
+				SendMessage(&unloaded, &gScenario21);
+			}
+			return true;
 		}
 
 		// FUNCTION: ENGINE 0x108A6600

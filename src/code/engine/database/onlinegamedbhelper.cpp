@@ -2,12 +2,41 @@
 // and the sharing tests of engine::DBSubject, then engine::OnlineGameDBHelper); unit 0x10893240 - 0x10894440 (no
 // assert path; the file name is a guess). Names other than the RTTI ones are guesses.
 #include "code/engine/controller/inputsystem.h"
+#include "code/container/slist.h"
 #include "code/engine/database/gamedatabase.h"
+#include "code/engine/gamelink.h"
 #include "code/engine/online/replay.h"
 #include "code/engine/system/engineflags.h"
 
 namespace engine
 {
+	// What the transport keeps of its listeners (name guessed)
+	class OnlineListener : public container::SListLite<OnlineListener>::Node
+	{
+	};
+
+	// The part of the online manager's transport the helper is entered in (names guessed)
+	class OnlineTransport
+	{
+	public:
+		// 0x108C5260: enters a listener by priority
+		void AddListener(OnlineGameDBHelper* listener, int priority);
+		void RemoveListener(OnlineListener* listener)
+		{
+			listeners.Remove(listener);
+		}
+
+		unsigned char unknown0[0x4C];
+		container::SListLite<OnlineListener> listeners;  // +0x4C
+	};
+	struct OnlineManagerView
+	{
+		unsigned char unknown0[0x70];
+		NetSession* session;  // +0x70
+		OnlineTransport* transport;  // +0x74
+	};
+	extern OnlineManagerView* gOnlineManager;
+
 	// FUNCTION: ENGINE 0x10893240
 	DBSubjectBase::DBSubjectBase()
 	{
@@ -110,6 +139,19 @@ namespace engine
 		{
 			subjects[subject->unknown0] = 0;
 			subject->unknown0 = -1;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x108939A0
+	void OnlineGameDBHelper::Unknown108939A0()
+	{
+		if (connection == 0)
+		{
+			session = gOnlineManager->session;
+			gOnlineManager->transport->AddListener(this, 10);
+			connection = session->Open(port, -1, capacity);
+			*(int**)(*(int*)connection + 0x1C) = allocator;
+			state = 1;
 		}
 	}
 

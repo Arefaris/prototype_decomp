@@ -9,6 +9,7 @@
 namespace pure3d
 {
 	class Animation;
+	class Camera;
 	class CameraAnimationController;
 }
 
@@ -32,17 +33,20 @@ namespace engine
 			virtual bool Slot4();
 			// vftable slot 5: the kind of camera (3 here)
 			virtual int GetType();
+			// Camera::Reset: stops the animation as well
+			virtual void Reset();
 
 			pure3d::CameraAnimationController* controller;  // +0x48
-			unsigned char unknown4C[0x50 - 0x4c];
+			pure3d::Camera* view;  // +0x4C
 			math::Matrix transform;  // +0x50
 			// The animation's handle (an object handle: index and tag; name guessed)
 			unsigned short handleIndex;  // +0x90
 			unsigned short handleTag;
-			unsigned char unknown94[0x9c - 0x94];
+			float unknown94;
+			float unknown98;
 			bool unknown9C;
 			bool unknown9D;
-			unsigned char unknown9E;
+			bool unknown9E;
 			// Read and cleared by the camera clipping plane action (name guessed)
 			bool unknown9F;
 		};

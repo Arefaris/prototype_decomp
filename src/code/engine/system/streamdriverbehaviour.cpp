@@ -9,6 +9,11 @@
 #include "code/engine/system/streamtrigger.h"
 #include <algorithm>
 #include "code/engine/gameobject/messagerouter.h"
+#include "code/engine/trigger/volume.h"
+#include "code/ravenphysics/context.h"
+#include "code/ravenphysics/physicsobject.h"
+#include "code/ravenphysics/common/stackallocator.h"
+#include "code/ravenphysics/collision/collisionobject.h"
 
 namespace engine
 {
@@ -348,6 +353,61 @@ namespace engine
 	// FUNCTION: ENGINE 0x10899CD0
 	void Unknown10899CD0()
 	{
+	}
+}
+
+namespace engine
+{
+	// What the trigger volumes are simulated with (names guessed)
+	struct TriggerFrame
+	{
+		unsigned char unknown0[0xC];
+		ravenphysics::ScratchStackFrame scratch;
+	};
+
+	extern container::ArrayDynamicHeap<trigger::Volume*>* gTriggerVolumes;  // 0x11317920
+	extern ravenphysics::Context* gTriggerContext;                                     // 0x11317924
+	extern TriggerFrame* gTriggerFrame;                                                // 0x11317928
+	extern bool gTriggerCollisionPending;                                              // 0x1131792C
+	extern bool gTriggerCollisionDone;                                                 // 0x1131792D
+	extern int gOwnerVolumeCount;                                                      // 0x11317958
+	extern int gOtherVolumeCount;                                                      // 0x1131795C
+
+	// FUNCTION: ENGINE 0x10899F60
+	void Unknown10899F60()
+	{
+		if (gTriggerCollisionPending)
+		{
+			gTriggerContext->Collide();
+			gTriggerCollisionPending = false;
+			delete gTriggerFrame;
+			gTriggerFrame = 0;
+		}
+		gTriggerCollisionDone = true;
+	}
+
+	namespace trigger
+	{
+		// FUNCTION: ENGINE 0x10899FB0
+		void AddVolume(Volume* volume)
+		{
+			ravenphysics::ObjectHandle* handle = volume->GetHandle();
+			if (handle->IsValid())
+			{
+				((ravenphysics::TriggerObject*)(void*)handle->GetObjectUnchecked())->unknown44 = (int)volume;
+				ravenphysics::ObjectHandle woken = *handle;
+				gTriggerContext->WakeObject(woken);
+			}
+			gTriggerVolumes->PushBack(volume);
+			if (volume->kind == 0)
+			{
+				gOwnerVolumeCount++;
+			}
+			else
+			{
+				gOtherVolumeCount++;
+			}
+		}
 	}
 }
 
