@@ -118783,3 +118783,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?WriteBinary@NameMetaType@content@@QAEXPAUWriteContext@2@PBXH@Z = 0x105FD230 ; function size:0x88 | content::NameMetaType::WriteBinary (name guess)
 ?ReadText@NameMetaType@content@@QAE_NPAVTextReadStream@2@PAXHH@Z = 0x105FD2C0 ; function size:0x6D | content::NameMetaType::ReadText (name guess)
 ?WriteText@NameMetaType@content@@QAEXPAVTextWriter@2@PBXH@Z = 0x105FD330 ; function size:0x19 | content::NameMetaType::WriteText (name guess)
+?UpdateAngle@StrafeAdjustRootDriver@choreo@@QAEXXZ = 0x10957010 ; function size:0x4E | choreo::StrafeAdjustRootDriver::UpdateAngle (name guess)
