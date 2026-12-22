@@ -3,6 +3,8 @@
 #include "code/om/dynamicarray.h"
 #include "code/om/dynamicobject.h"
 #include "code/om/dynamicproperty.h"
+#include "code/om/treeinsert.h"
+#include "code/om/treesearch.h"
 #include "code/om/vector.h"
 #include "code/engine/camera/cinematographer.h"
 #include "code/engine/physicsbehaviour.h"
@@ -1709,3 +1711,134 @@ namespace engine
 // FUNCTION: ENGINE 0x10A9E960
 // FUNCTION: ENGINE 0x10B00170
 // FUNCTION: ENGINE 0x10B2E580
+
+namespace om
+{
+	typedef FactoryBase<DynamicPropertyBase> PropertyFactory;
+
+	// The factory behind its second registry's node, and the order of two types
+	static __forceinline PropertyFactory* FactoryOfTypeNode(TreeNode* node)
+	{
+		return node != 0 ? reinterpret_cast<PropertyFactory*>(reinterpret_cast<char*>(node) - 0x20) : 0;
+	}
+
+	static __forceinline int CompareFactoryTypes(const type_info& first, const type_info& second)
+	{
+		if (first.before(second))
+		{
+			return 1;
+		}
+		if (second.before(first))
+		{
+			return -1;
+		}
+		return 0;
+	}
+
+	// FUNCTION: ENGINE 0x105B97A0
+	int CompareNameToFactory(const ClassName* name, PropertyFactory* other)
+	{
+		return CompareNames(*name, other->GetKey());
+	}
+
+	// FUNCTION: ENGINE 0x10A9D420
+	int CompareTypeToFactory(const type_info* type, PropertyFactory* other)
+	{
+		return CompareFactoryTypes(*type, *other->GetType());
+	}
+
+	// How the factories are found from their tree nodes and ordered
+	struct FactoryByName
+	{
+		typedef PropertyFactory Object;
+		static TreeNode* NodeOf(Object* object)
+		{
+			return &object->nameNode;
+		}
+		static Object* ObjectOf(TreeNode* node)
+		{
+			return node != 0 ? reinterpret_cast<Object*>(reinterpret_cast<char*>(node) - 0x10) : 0;
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			const ClassName& newKey = object->GetKey();
+			const ClassName& otherKey = other->GetKey();
+			return CompareNames(newKey, otherKey);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			const ClassName* newKey = &object->GetKey();
+			return CompareNameToFactory(newKey, other);
+		}
+	};
+	struct FactoryByType
+	{
+		typedef PropertyFactory Object;
+		static TreeNode* NodeOf(Object* object)
+		{
+			return &object->typeNode;
+		}
+		static Object* ObjectOf(TreeNode* node)
+		{
+			return FactoryOfTypeNode(node);
+		}
+		static int Compare(Object* object, Object* other)
+		{
+			const type_info& newType = *object->GetType();
+			const type_info& otherType = *other->GetType();
+			return CompareFactoryTypes(newType, otherType);
+		}
+		static int CompareAtLeaf(Object* object, Object* other)
+		{
+			const type_info* newType = object->GetType();
+			return CompareTypeToFactory(newType, other);
+		}
+	};
+
+	// FUNCTION: ENGINE 0x10AA51A0
+	bool TreeHead::InsertDynamicPropertyFactoryByName(PropertyFactory* factory)
+	{
+		OM_INSERT_INTO_TREE(FactoryByName, factory)
+	}
+
+	// FUNCTION: ENGINE 0x10A9F660
+	bool TreeHead::InsertDynamicPropertyFactoryByType(PropertyFactory* factory)
+	{
+		OM_INSERT_INTO_TREE(FactoryByType, factory)
+	}
+
+	// FUNCTION: ENGINE 0x10A9EB50
+	PropertyFactory* TreeHead::FindDynamicPropertyFactory(const type_info& type)
+	{
+		TreeNode* found = root;
+		while (found != &nil)
+		{
+			PropertyFactory* other = FactoryOfTypeNode(found);
+			int difference = CompareFactoryTypes(type, *other->GetType());
+			if (difference < 0)
+			{
+				found = found->left;
+			}
+			else if (difference > 0)
+			{
+				found = found->right;
+			}
+			else
+			{
+				TreeNode* before = Previous(found);
+				while (before != 0)
+				{
+					PropertyFactory* earlier = FactoryOfTypeNode(before);
+					if (CompareFactoryTypes(type, *earlier->GetType()) != 0)
+					{
+						break;
+					}
+					found = before;
+					before = Previous(before);
+				}
+				return FactoryOfTypeNode(found);
+			}
+		}
+		return 0;
+	}
+}
