@@ -157,8 +157,36 @@ namespace proto
 		LightDecalInfo();
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x20 - sizeof(content::MetaLoadObject)];
+
+		// A drawable the decal light is for (reflected name; the only member is the name)
+		class DrawableInfo
+		{
+		public:
+			static content::ClassInfo* GetClassInfo();
+			static content::MemberList* GetMembers();
+
+			core::Name<core::CaseSensitiveKey> name;
+		};
+
+		core::Name<core::CaseSensitiveKey> lightName;  // +0x8
+		container::ArrayDynamic<DrawableInfo, container::AllocatorNew> drawables;  // +0x10
+		unsigned char unknownTail[0x10 - sizeof(container::ArrayDynamic<DrawableInfo, container::AllocatorNew>)];
+	};
+
+	// One light of the decal light behaviour (reflected name)
+	struct ProtoLightManagerDecalLight
+	{
+		static content::ClassInfo* GetClassInfo();
+		static content::MemberList* GetMembers();
+
+		math::Matrix transform;
+		math::Colour128 colour;  // +0x40
+		float intensity;  // +0x50
+		float umbra;  // +0x54
+		float penumbra;  // +0x58
+		float innerDecay;  // +0x5C
+		float outerDecay;  // +0x60
+		float ambientShade;  // +0x64
 	};
 
 	class PedBehaviourTunables : public content::MetaLoadObject
@@ -445,8 +473,10 @@ namespace proto
 		explicit LightDecalBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
-	
-		unsigned char unknownTail[0x20 - sizeof(engine::Behaviour)];
+
+		container::ArrayDynamic<ProtoLightManagerDecalLight, container::AllocatorNew> lights;  // +0xC
+		unsigned char unknownTail[0x20 - sizeof(engine::Behaviour) -
+			sizeof(container::ArrayDynamic<ProtoLightManagerDecalLight, container::AllocatorNew>)];
 	};
 
 	class MissileBehaviour : public proto::WeaponBehaviour
