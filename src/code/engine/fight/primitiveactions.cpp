@@ -6,6 +6,14 @@
 
 namespace engine
 {
+	// FUNCTION: ENGINE 0x1046D720
+	SetPrimitiveVisibilityMessage::SetPrimitiveVisibilityMessage(const core::Name<core::CaseSensitiveKey>& newName,
+		bool newVisible, bool newFlag) : IntrusiveMessage(8, 0), name(newName)
+	{
+		visible = newVisible;
+		flag = newFlag;
+	}
+
 	// FUNCTION: ENGINE 0x108EE7F0
 	PrimitiveVisibilityAction::PrimitiveVisibilityAction(PrimitiveVisibilityTrack* newTrack, GameObjectHandle newTarget)
 		: fight::Action(0xE00), link(newTrack), target(newTarget)

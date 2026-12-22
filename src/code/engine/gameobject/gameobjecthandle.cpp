@@ -27,6 +27,12 @@ namespace engine
 		engine::DeferUpdate(*this, force);
 	}
 
+	// FUNCTION: ENGINE 0x107FC6D0
+	bool GameObjectHandle::Unknown107FC6D0() const
+	{
+		return Get() != 0;
+	}
+
 	// FUNCTION: ENGINE 0x10885E10
 	// NONMATCHING: the engine reads the handle's words and the Flash table in another order (30.6 % so far); the table is the Flash movie table
 #ifdef NONMATCHING

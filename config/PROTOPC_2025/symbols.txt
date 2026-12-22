@@ -117871,3 +117871,5 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ??$GetMemberPrimitiveMetaType@UAttachmentPhysicsProperties@animation@engine@@M$02@content@@YAPAV?$PrimitiveMetaType@M@0@PBD@Z = 0x1083C740 ; function size:0x32 | engine::animation::UAttachmentPhysicsProperties::$GetMemberPrimitiveMetaType (name guess)
 ??$GetMemberPrimitiveMetaType@UAttachmentPhysicsProperties@animation@engine@@M$03@content@@YAPAV?$PrimitiveMetaType@M@0@PBD@Z = 0x1083C780 ; function size:0x32 | engine::animation::UAttachmentPhysicsProperties::$GetMemberPrimitiveMetaType (name guess)
 ??$GetReferenceMetaType@VAttachableBehaviour@animation@engine@@UAttachmentPhysicsProperties@23@@content@@YAPAVReferenceMetaType@0@PBD@Z = 0x1083CAD0 ; function size:0x41 | engine::animation::VAttachableBehaviour::$GetReferenceMetaType (name guess)
+?Unknown1083BC90@AttachableBehaviour@animation@engine@@QAEXXZ = 0x1083BC90 ; function size:0x6A | referred to by attachablebehaviour.cpp (name guess)
+?DestroyRagdollObject@engine@@YAXUObjectHandle@ravenphysics@@@Z = 0x10925700 ; function size:0x63 | referred to by ragdolllodbehaviour.cpp (name guess)

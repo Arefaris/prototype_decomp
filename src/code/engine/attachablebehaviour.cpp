@@ -3,6 +3,7 @@
 // records are reconstructed so far.
 #include "code/engine/fight/effecttrack.h"
 #include "code/engine/gameobject/gameobject.h"
+#include "code/core/refptr.h"
 #include "code/engine/reflectedclasses.h"
 #include "code/engine/reflectedclasses2.h"
 
@@ -13,6 +14,13 @@ namespace engine
 {
 	namespace animation
 	{
+		// FUNCTION: ENGINE 0x1083C070
+		AttachableBehaviour::~AttachableBehaviour()
+		{
+			Unknown1083BC90();
+			core::SafeRelease(physicsProperties);
+		}
+
 		// FUNCTION: ENGINE 0x1083C980
 		void AttachableBehaviour::Slot1()
 		{

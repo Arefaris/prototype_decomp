@@ -27,6 +27,8 @@ namespace engine
 			AttachableBehaviour(engine::GameObject* owner);
 			// 0x1083C070 (the deleting destructor is 0x1083C960)
 			virtual ~AttachableBehaviour();
+			// 0x1083BC90 (name unknown): what the destructor does first
+			void Unknown1083BC90();
 			static content::ClassInfo* GetClassInfo();
 			static content::MemberList* GetMembers();
 
