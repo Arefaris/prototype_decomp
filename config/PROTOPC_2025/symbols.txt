@@ -118770,3 +118770,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?ReserveStrafeRun@ReserveVolumeAction@ai@fightitems@proto@@QAEXPBVVector@math@@@Z = 0x10202AB0 ; function size:0x18B | referred to by ai_destination.cpp (name guess)
 ?ReserveVolume@StrafeRunTokens@proto@@QAEXPBVVector@math@@MVGameObjectHandle@engine@@@Z = 0x103850B0 ; function size:0x78 | referred to by ai_destination.cpp (name guess)
 ?IsReservedAt@ReserveVolumeAction@ai@fightitems@proto@@QBE_NPBVVector@math@@@Z = 0x101FED70 ; function size:0x3F | proto::fightitems::ai::ReserveVolumeAction::IsReservedAt (name guess)
+??0PlayBranchMessage@engine@@QAE@PAVBranch@fight@@HH_N@Z = 0x100A6B20 ; function size:0x41 | engine::0PlayBranchMessage (name guess)

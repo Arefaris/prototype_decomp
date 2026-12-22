@@ -3354,6 +3354,24 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x100CAAB0
+			bool GrabbedExecuteOnParentAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				engine::GameObject* object = target.Get();
+				if (object == 0)
+					return false;
+				engine::GameObject* parent = engine::GetAttachmentParent(object).Get();
+				fight::Branch* branch = link.Get()->receiverBranch.GetBranch();
+				if (parent != 0 && branch != 0)
+				{
+					engine::PlayBranchMessage message(branch, 0, link.Get()->interruptPriority, false);
+					parent->SendMessage(&message);
+				}
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x100CAB90
 			GrabbedExecuteUsingParentAction::GrabbedExecuteUsingParentAction(GrabbedExecuteUsingParentTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x740), link(newTrack), target(newTarget), params(0)
 			{
@@ -3377,6 +3395,27 @@ namespace proto
 			void GrabbedExecuteUsingParentAction::Slot6()
 			{
 				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100CAC90
+			bool GrabbedExecuteUsingParentAction::Slot5(int arg, float value)
+			{
+				if (link.Get() == 0)
+					return false;
+				if (target.Get() == 0)
+					return false;
+				fight::Branch* branch = link.Get()->branch.GetBranch();
+				if (branch == 0)
+					return false;
+				engine::GameObjectHandle parent = engine::GetAttachmentParent(target.Get());
+				if (!parent.Exists())
+					return false;
+				static_cast<engine::GameObjectParams*>(params)->handle = parent;
+				fight::Branch* started = branch->Slot10(&sequencer, params, 0, false);
+				if (started == 0)
+					return false;
+				sequencer.SetPending(started, (int)&sequencer, params, 0);
+				return sequencer.Unknown105A45A0(true);
 			}
 
 			// FUNCTION: ENGINE 0x100CADB0
