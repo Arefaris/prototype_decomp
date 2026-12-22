@@ -2,11 +2,26 @@
 // the unit (0x108C6xxx - 0x108C7xxx) is reconstructed here; the rest is not done yet. Names are guesses.
 #include "code/engine/system/streamtrigger.h"
 #include "code/engine/gamestate.h"
+#include "code/engine/audio/audiomessage.h"
+#include "code/engine/nismessages.h"
+#include "code/engine/gameobject/gameobjectsystem.h"
 
 void* operator new(unsigned int size, int heap);
 
 namespace engine
 {
+	// The names of the sounds a sequence still has to play
+	struct NISNameQueue
+	{
+		void Clear()
+		{
+			end = names;
+		}
+
+		AudioName names[2];
+		AudioName* end;  // +0x10
+	};
+
 	// RTTI: engine::NISGameState (0xB0 bytes): the game state a non-interactive sequence runs in
 	class NISGameState : public GameState
 	{
@@ -17,7 +32,11 @@ namespace engine
 		virtual void Leave();
 		virtual ~NISGameState();
 
-		unsigned char unknown54[0x5C];
+		AudioSoundList sounds;  // +0x58
+		NISNameQueue queue;  // +0x80: the sounds waiting to play
+		int unknown94;
+		AudioName sequence;  // +0x98
+		unsigned char unknownA0[0x10];
 	};
 
 	class OnlineClock;
@@ -25,6 +44,8 @@ namespace engine
 	// 0x10836B40 / 0x10837B10 (the game state table, another unit)
 	void AddGameState(void* stateObject, int id, int priority, int flag, int mode, int parent);
 	void FreeGameState(int id);
+
+	extern MessageListeners gNISListeners;
 
 	// The hull pool the unit works through (0x113188C8; name guessed)
 	void* gStreamHullPool;
@@ -35,6 +56,16 @@ namespace engine
 		FreeGameState(((NISGameState*)gOnlineClock)->id);
 		delete (NISGameState*)gOnlineClock;
 		gOnlineClock = 0;
+	}
+
+	// FUNCTION: ENGINE 0x108C7530
+	void NISGameState::Leave()
+	{
+		NISMessage message(9, sequence);
+		SendMessage(&message, &gNISListeners);
+		sounds.RemoveAll(0);
+		queue.Clear();
+		sequence = AudioName();
 	}
 
 	// FUNCTION: ENGINE 0x108C76B0
