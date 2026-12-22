@@ -3,6 +3,7 @@
 #include "code/proto/fightitems/motion/motionmessages.h"
 #include "code/engine/gameobject/gameobjectparams.h"
 #include "code/proto/camera/cameramanager.h"
+#include "code/engine/fight/branch.h"
 
 namespace engine
 {
@@ -1560,6 +1561,22 @@ namespace proto
 			void DevastatorTargetSpawnAction::Slot6()
 			{
 				sequencer.Reset();
+			}
+
+			// FUNCTION: ENGINE 0x100B3E30
+			bool DevastatorTargetSpawnAction::Slot5(int arg, float value)
+			{
+				void* data = params;
+				if (data != 0)
+				{
+					fight::Branch* run = branch;
+					if (run != 0)
+					{
+						run->Slot11(&sequencer, data, 0);
+						return sequencer.Unknown105A45A0(true);
+					}
+				}
+				return false;
 			}
 
 			// FUNCTION: ENGINE 0x100B3D50

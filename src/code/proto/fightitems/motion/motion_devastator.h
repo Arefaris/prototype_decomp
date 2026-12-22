@@ -537,7 +537,6 @@ namespace proto
 				bool scriptedCamera;  // +0x50
 				unsigned char unknown51[0x58 - 0x51];
 				fight::Sequencer sequencer;  // +0x58
-				unsigned char unknownAfterSequencer[0xA0 - 0x58 - sizeof(fight::Sequencer)];
 			};
 
 			// The action of TendrilDevastatorTrack (0x78 bytes; the constructor 0x100B4DF0, name guess)
@@ -566,10 +565,12 @@ namespace proto
 			public:
 				virtual ~DevastatorTargetSpawnAction();
 				virtual fight::Sequencer* GetChild();  // 0x100B2E20
-				virtual bool Slot5(int arg, float value);  // 0x100B3E30, not reconstructed
+				virtual bool Slot5(int arg, float value);  // 0x100B3E30
 				virtual void Slot6();  // 0x100B2E30
 
-				unsigned char unknown1C[0x30 - 0x1C];
+				void* params;  // +0x1C
+				fight::Branch* branch;  // +0x20: run on the sequencer when the action begins
+				unsigned char unknown24[0x30 - 0x24];
 				fight::Sequencer sequencer;  // +0x30
 			};
 
