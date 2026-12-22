@@ -45,6 +45,9 @@ namespace ravenphysics
 		// A copy of another constraint's handles and objects (0x1065EEE0)
 		Constraint(const Constraint& other);
 
+		// 0x1065CDB0: the constraint's own handle
+		CollisionHandle GetHandle() const;
+
 		// 0: 0 for the first handle, 1 for the second, -1 for another (0x1065ACB0)
 		virtual int GetSide(const CollisionHandle* handle);
 		// 1: 1 for the first handle, 0 for the second, -1 for another (0x1065ACE0)

@@ -285,3 +285,18 @@ namespace pure3d
 // Kept copies of inline functions, template members and compiler-generated destructors this unit emits
 // FUNCTION: ENGINE 0x1074EB50
 // FUNCTION: ENGINE 0x1074E7E0
+
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x1074E220
+	int CompareParameter(const void* key, const container::TreeBase::Node* node)
+	{
+		const ParameterTree::ParameterName& name = *(const ParameterTree::ParameterName*)key;
+		const ParameterTree::ParameterName& nodeName = ((const ParameterHandlerTypeless::Node*)node)->name;
+		if (name < nodeName)
+		{
+			return -1;
+		}
+		return nodeName < name ? 1 : 0;
+	}
+}

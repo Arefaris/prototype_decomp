@@ -408,3 +408,7 @@ namespace pure3d
 // FUNCTION: ENGINE 0x107060E0
 // FUNCTION: ENGINE 0x10705200
 // FUNCTION: ENGINE 0x10705230
+
+// Copies the unit emits of inline functions, template members and compiler-generated functions
+// FUNCTION: ENGINE 0x102E8B80
+// FUNCTION: ENGINE 0x10707240

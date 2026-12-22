@@ -60,6 +60,8 @@ namespace pure3d
 	// 0x1060F840: the indices of the set bits of the 128-bit groups of masks, in order
 	unsigned int BuildLightIndices(unsigned int* out, unsigned int* masks, unsigned int count);
 
+	class LightGroup;
+
 	// The named groups the scene's lights are filed in (the scene keeps it at +0xDC; the unit is 0x10757A00 -
 	// 0x10758300, the names are guesses)
 	class LightGroupTable
@@ -75,6 +77,8 @@ namespace pure3d
 		int GetLightCount();
 		// 0x10757AC0: the group of that name (the last one found is tried first), null when there is none
 		Entity* FindGroup(const core::Name<core::CaseSensitiveKey>* name);
+		// 0x10757B30: a free group of the table (name unknown)
+		LightGroup* Unknown10757B30();
 
 		unsigned char unknown0[8];
 		LightingScene* scene;

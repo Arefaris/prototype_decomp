@@ -178,3 +178,6 @@ namespace pure3d
 		*name = content::ObjectName(text, 1);
 	}
 }
+
+// Copies the unit emits of inline functions, template members and compiler-generated functions
+// FUNCTION: ENGINE 0x10B90C40

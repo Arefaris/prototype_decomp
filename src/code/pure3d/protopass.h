@@ -167,6 +167,9 @@ namespace pure3d
 		virtual ~FastZPass();
 		// Slot 4 (0x10774E60)
 		virtual void Render(PassContext* context);
+
+		// The batches of the parts the pass draws this frame
+		const void* batches[2048]; // +0xB0
 	};
 
 	// What a Z pass is made from (RTTI pure3d::ZPassDesc, a struct; vftable 0x10E5FD98; names guessed)

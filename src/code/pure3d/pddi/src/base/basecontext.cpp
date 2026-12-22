@@ -994,6 +994,12 @@ namespace pure3d
 		top = 0;
 	}
 
+	// The copies of Top out of line
+	// FUNCTION: ENGINE 0x106151D0
+	// FUNCTION: ENGINE 0x106151F0
+	// FUNCTION: ENGINE 0x10615210
+	// FUNCTION: ENGINE 0x10615220
+
 	template class pddiStack<pddiViewState>;
 	template class pddiStack<pddiRenderState>;
 	template class pddiStack<pddiZState>;

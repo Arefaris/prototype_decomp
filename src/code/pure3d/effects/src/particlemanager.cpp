@@ -432,6 +432,23 @@ namespace pure3d
 	{
 	}
 
+	void Unknown106EC300();
+	void Unknown106EC3A0();
+
+	// FUNCTION: ENGINE 0x106EC370
+	// Starts the particle module (name guess)
+	void Unknown106EC370()
+	{
+		Unknown106EC300();
+	}
+
+	// FUNCTION: ENGINE 0x106EC3E0
+	// Stops the particle module (name guess)
+	void Unknown106EC3E0()
+	{
+		Unknown106EC3A0();
+	}
+
 	// FUNCTION: ENGINE 0x106EDB90
 	void Unknown106EDB90()
 	{

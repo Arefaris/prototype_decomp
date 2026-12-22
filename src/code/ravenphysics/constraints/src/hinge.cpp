@@ -5,6 +5,329 @@
 
 namespace ravenphysics
 {
+	// The handle a factory answers, from the new constraint's own (defined in constraints.cpp)
+	CollisionHandle Unknown1065A370(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A3E0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A450(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A4C0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A530(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A5A0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A610(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A680(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A6F0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A760(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A7D0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A840(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A8B0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A920(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065A990(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065AA00(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065AA70(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065AAE0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065AB50(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065ABC0(const CollisionHandle& handle, int kind);
+	CollisionHandle Unknown1065AC30(const CollisionHandle& handle, int kind);
+
+	extern const CollisionHandle gInvalidCollisionHandle;
+
+	// The factories of the constraints: one between the objects of the two handles, and below one between none
+	// FUNCTION: ENGINE 0x1065AE70
+	CollisionHandle CreateBallInSocketConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintBallInSocket(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A370(handle, 1);
+	}
+
+	// FUNCTION: ENGINE 0x1065AED0
+	CollisionHandle CreateAlign2AxesConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintAlign2Axes(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A3E0(handle, 2);
+	}
+
+	// FUNCTION: ENGINE 0x1065AF30
+	CollisionHandle CreateAngularFrictionConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintAngularFriction(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A450(handle, 3);
+	}
+
+	// FUNCTION: ENGINE 0x1065AF90
+	CollisionHandle CreateAngularSpringConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintAngularSpring(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A4C0(handle, 4);
+	}
+
+	// FUNCTION: ENGINE 0x1065AFF0
+	CollisionHandle CreateLimitConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintAngularVelocity(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A530(handle, 5);
+	}
+
+	// FUNCTION: ENGINE 0x1065B050
+	CollisionHandle CreateDeformableFixDistanceAlongAxisConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintDeformableFixDistanceAlongAxis(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A5A0(handle, 6);
+	}
+
+	// FUNCTION: ENGINE 0x1065B0B0
+	CollisionHandle CreateDeformableOrientationConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintDeformableOrientation(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A610(handle, 7);
+	}
+
+	// FUNCTION: ENGINE 0x1065B110
+	CollisionHandle CreateFixDistanceConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintFixDistance(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A680(handle, 8);
+	}
+
+	// FUNCTION: ENGINE 0x1065B170
+	CollisionHandle CreateFixDistanceAlongAxisConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintFixDistanceAlongAxis(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A6F0(handle, 9);
+	}
+
+	// FUNCTION: ENGINE 0x1065B1D0
+	CollisionHandle CreateHingeConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintHinge(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A760(handle, 10);
+	}
+
+	// FUNCTION: ENGINE 0x1065B230
+	CollisionHandle CreateInsideOfConeConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintInsideOfCone(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A7D0(handle, 11);
+	}
+
+	// FUNCTION: ENGINE 0x1065B290
+	CollisionHandle CreateInsideOfSphereConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintInsideOfSphere(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A840(handle, 12);
+	}
+
+	// FUNCTION: ENGINE 0x1065B2F0
+	CollisionHandle CreateLinearVelocityConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintLinearVelocity(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A8B0(handle, 13);
+	}
+
+	// FUNCTION: ENGINE 0x1065B350
+	CollisionHandle CreatePerpendicular2AxesConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintPerpendicular2Axes(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A920(handle, 14);
+	}
+
+	// FUNCTION: ENGINE 0x1065B3B0
+	CollisionHandle CreateMotorConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintPoweredConstraint(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065A990(handle, 15);
+	}
+
+	// FUNCTION: ENGINE 0x1065B410
+	CollisionHandle CreatePoweredLinearConstraintConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintPoweredLinearConstraint(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065AA00(handle, 16);
+	}
+
+	// FUNCTION: ENGINE 0x1065B470
+	CollisionHandle CreateRigidJointConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintRigidJoint(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065AA70(handle, 17);
+	}
+
+	// FUNCTION: ENGINE 0x1065B4D0
+	CollisionHandle CreateSliderConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintSlider(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065AAE0(handle, 18);
+	}
+
+	// FUNCTION: ENGINE 0x1065B530
+	CollisionHandle CreateSpringAlongAxisConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintSpringAlongAxis(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065AB50(handle, 19);
+	}
+
+	// FUNCTION: ENGINE 0x1065B590
+	CollisionHandle CreateSpringConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintSpring(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065ABC0(handle, 20);
+	}
+
+	// FUNCTION: ENGINE 0x1065B5F0
+	CollisionHandle CreateUniversalJointConstraint(const CollisionHandle* first, const CollisionHandle* second)
+	{
+		Constraint* constraint = new ConstraintUniversalJoint(first, second);
+		CollisionHandle handle = constraint->GetHandle();
+		return Unknown1065AC30(handle, 21);
+	}
+
+	// FUNCTION: ENGINE 0x1065B6E0
+	CollisionHandle CreateBallInSocketConstraint()
+	{
+		return CreateBallInSocketConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B700
+	CollisionHandle CreateAlign2AxesConstraint()
+	{
+		return CreateAlign2AxesConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B720
+	CollisionHandle CreateAngularFrictionConstraint()
+	{
+		return CreateAngularFrictionConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B740
+	CollisionHandle CreateAngularSpringConstraint()
+	{
+		return CreateAngularSpringConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B760
+	CollisionHandle CreateLimitConstraint()
+	{
+		return CreateLimitConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B780
+	CollisionHandle CreateDeformableFixDistanceAlongAxisConstraint()
+	{
+		return CreateDeformableFixDistanceAlongAxisConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B7A0
+	CollisionHandle CreateDeformableOrientationConstraint()
+	{
+		return CreateDeformableOrientationConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B7C0
+	CollisionHandle CreateFixDistanceConstraint()
+	{
+		return CreateFixDistanceConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B7E0
+	CollisionHandle CreateFixDistanceAlongAxisConstraint()
+	{
+		return CreateFixDistanceAlongAxisConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B800
+	CollisionHandle CreateHingeConstraint()
+	{
+		return CreateHingeConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B820
+	CollisionHandle CreateInsideOfConeConstraint()
+	{
+		return CreateInsideOfConeConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B840
+	CollisionHandle CreateInsideOfSphereConstraint()
+	{
+		return CreateInsideOfSphereConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B860
+	CollisionHandle CreateLinearVelocityConstraint()
+	{
+		return CreateLinearVelocityConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B880
+	CollisionHandle CreatePerpendicular2AxesConstraint()
+	{
+		return CreatePerpendicular2AxesConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B8A0
+	CollisionHandle CreateMotorConstraint()
+	{
+		return CreateMotorConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B8C0
+	CollisionHandle CreatePoweredLinearConstraintConstraint()
+	{
+		return CreatePoweredLinearConstraintConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B8E0
+	CollisionHandle CreateRigidJointConstraint()
+	{
+		return CreateRigidJointConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B900
+	CollisionHandle CreateSliderConstraint()
+	{
+		return CreateSliderConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B920
+	CollisionHandle CreateSpringAlongAxisConstraint()
+	{
+		return CreateSpringAlongAxisConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B940
+	CollisionHandle CreateSpringConstraint()
+	{
+		return CreateSpringConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+
+	// FUNCTION: ENGINE 0x1065B960
+	CollisionHandle CreateUniversalJointConstraint()
+	{
+		return CreateUniversalJointConstraint(&gInvalidCollisionHandle, &gInvalidCollisionHandle);
+	}
+}
+
+namespace ravenphysics
+{
 	template struct content::BaseClassCasterImpl<Constraint, ConstraintBallInSocket>;
 
 	// FUNCTION: ENGINE 0x1065B9B0

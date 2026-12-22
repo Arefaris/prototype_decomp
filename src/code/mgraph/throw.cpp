@@ -948,3 +948,6 @@ namespace om
 	// FUNCTION: ENGINE 0x10B4F8E0
 	template DynamicArray<mgraph::Packet<mgraph::EnvelopeData>,unsigned short>::~DynamicArray();
 }
+
+// Copies the unit emits of inline functions, template members and compiler-generated functions
+// FUNCTION: ENGINE 0x10B5BC60

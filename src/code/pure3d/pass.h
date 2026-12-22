@@ -22,7 +22,7 @@ namespace pure3d
 	struct PassEntry
 	{
 		unsigned int unknown0;
-		unsigned int unknown4;
+		bool unknown4;
 	};
 
 	// What a pass keeps at +0x28 (the destructor 0x10610240 sits in another unit): the filter the scene applies when

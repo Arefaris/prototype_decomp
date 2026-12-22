@@ -4,6 +4,20 @@
 
 namespace pure3d
 {
+	// FUNCTION: ENGINE 0x1060FDB0
+	void PassEntries::AddEntry(int id, bool flag)
+	{
+		PassEntry entry;
+		entry.unknown0 = id;
+		entry.unknown4 = flag;
+		list.PushBack(entry);
+	}
+
+	// FUNCTION: ENGINE 0x10610220
+	PassEntries::PassEntries() : unknown0(0)
+	{
+	}
+
 	// FUNCTION: ENGINE 0x10610240
 	PassEntries::~PassEntries()
 	{

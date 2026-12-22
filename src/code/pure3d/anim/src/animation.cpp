@@ -853,6 +853,64 @@ namespace pure3d
 	}
 #endif
 
+	// The end of the rings of the pools (name guess)
+	extern AnimationDataHeader gAnimationRingEnd;
+
+	// FUNCTION: ENGINE 0x106E7330
+	void AnimationPool::Unlink(AnimationDataHeader* header)
+	{
+		header->mPrevious->mNext = header->mNext;
+		header->mNext->mPrevious = header->mPrevious;
+		if (mUsedFirst == header)
+		{
+			mUsedFirst = header->mNext;
+		}
+		header->mPrevious = mFreeLast;
+		header->mNext = &gAnimationRingEnd;
+		mFreeLast->mNext = header;
+		mUsed--;
+		mFreeLast = header;
+		if (mFreeFirst == &gAnimationRingEnd)
+		{
+			mFreeFirst = header;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x106E7380
+	void AnimationPool::Link(AnimationDataHeader* header)
+	{
+		header->mPrevious->mNext = header->mNext;
+		header->mNext->mPrevious = header->mPrevious;
+		if (mFreeFirst == header)
+		{
+			mFreeFirst = header->mNext;
+		}
+		if (mFreeLast == header)
+		{
+			mFreeLast = header->mPrevious;
+		}
+		header->mPrevious = &gAnimationRingEnd;
+		header->mNext = mUsedFirst;
+		mUsedFirst->mPrevious = header;
+		mUsedFirst = header;
+		mUsed++;
+		if (mMostUsed < mUsed)
+		{
+			mMostUsed = mUsed;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x106E7720
+	void AnimationMemoryManager::Unknown106E7720(AnimationDataHeader* header)
+	{
+		if (header->stream)
+		{
+			Unknown106E7640(header->stream);
+		}
+		header->owner->mBlock->mData = 0;
+		pools[header->pool].Unknown106E72D0(header);
+	}
+
 	// FUNCTION: ENGINE 0x106E76C0
 	void AnimationMemoryManager::Touch(void* data)
 	{
@@ -931,6 +989,20 @@ namespace pure3d
 		if (manager && mBlock)
 		{
 			manager->Release(mBlock->mData);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x106E9180
+	void AnimationMemoryManager::Load(Animation* animation)
+	{
+		int base = Unknown106E8C00(animation);
+		for (int i = 0; i < animation->mGroupCount; i++)
+		{
+			AnimationGroup* group = animation->mGroups[i];
+			for (unsigned int j = 0; j < group->mChannelCount; j++)
+			{
+				group->mChannels[j]->Relocate(base);
+			}
 		}
 	}
 

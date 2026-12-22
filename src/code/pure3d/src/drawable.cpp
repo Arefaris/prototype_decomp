@@ -9,6 +9,9 @@
 #include "code/math/sphere.h"
 #include "code/pure3d/context.h"
 #include "code/pure3d/drawable.h"
+#include "code/container/arraydynamicstatic.h"
+#include "code/pure3d/framecontroller.h"
+#include "code/pure3d/primitive.h"
 #include "code/pure3d/shader.h"
 
 #include <math.h>
@@ -45,6 +48,76 @@ template void core::BitField<unsigned short>::Clear(unsigned short bit);
 
 // FUNCTION: ENGINE 0x10433D90
 template void core::BitField<unsigned int>::ClearAll();
+
+namespace pure3d
+{
+	// FUNCTION: ENGINE 0x10433D70
+	pddiBaseContext::DrawFlags::DrawFlags() : mBits(0)
+	{
+	}
+
+	// FUNCTION: ENGINE 0x10433DA0
+	bool PrimitiveFlagWord::Test(int bit)
+	{
+		return (bits & (1 << bit)) != 0;
+	}
+
+	template<class T> void RefCounted::Assign(T*& pointer, T* object)
+	{
+		if (object != 0)
+		{
+			object->AddRef();
+		}
+		if (pointer != 0)
+		{
+			pointer->Release();
+		}
+		pointer = object;
+	}
+
+	template<class T> void RefCounted::Release(T*& pointer)
+	{
+		if (pointer != 0)
+		{
+			pointer->Release();
+			pointer = 0;
+		}
+	}
+
+	template<class T> bool CompDrawVisibilityAnimationController::OwnedArray<T>::Allocate(unsigned int count, const T* value)
+	{
+		if (begin != 0)
+		{
+			return false;
+		}
+		if (count > 0)
+		{
+			begin = (T*)::operator new[](count * sizeof(T));
+			if (begin != 0)
+			{
+				end = begin + count;
+				container::ConstructFill(begin, count, *value);
+				return true;
+			}
+		}
+		begin = 0;
+		end = 0;
+		return false;
+	}
+
+	// FUNCTION: ENGINE 0x106DFA70
+	template void RefCounted::Assign<FrameController>(FrameController*& pointer, FrameController* object);
+
+	// FUNCTION: ENGINE 0x106DFAD0
+	template void RefCounted::Release<FrameController>(FrameController*& pointer);
+
+	// FUNCTION: ENGINE 0x106DFAF0
+	template void RefCounted::Release<VertexOffsetExpressionMixer>(VertexOffsetExpressionMixer*& pointer);
+
+	// FUNCTION: ENGINE 0x106E1950
+	template bool CompDrawVisibilityAnimationController::OwnedArray<unsigned short>::Allocate(unsigned int count,
+		const unsigned short* value);
+}
 
 namespace math
 {
