@@ -1,6 +1,7 @@
 #include "code/engine/driving/wheelcollectiondata.h"
 #include "code/core/refptr.h"
 #include "code/ravenphysics/physicsobjectfactory.h"
+#include "code/math/vector.h"
 #include <new>
 
 namespace engine
@@ -55,6 +56,32 @@ namespace engine
 		{
 			core::SafeRelease(skeleton);
 			core::SafeRelease(physicsObject);
+		}
+
+		// FUNCTION: ENGINE 0x10907C40
+		void WheelCollectionData::CreateDefaultWheels()
+		{
+			if (skeleton != 0 && physicsObject != 0)
+			{
+				wheels.Create(4);
+				wheels.Resize(4);
+				float bounds[6];
+				physicsObject->GetBounds(bounds);
+				float radius = 0.5f;
+				float height = bounds[1] - radius;
+				math::Vector corners[4];
+				corners[0].Set(bounds[0], height, bounds[2]);
+				corners[1].Set(bounds[3], height, bounds[2]);
+				corners[2].Set(bounds[3], height, bounds[5]);
+				corners[3].Set(bounds[0], height, bounds[5]);
+				for (int i = 0; i < 4; i++)
+				{
+					wheels[i].unknown44 = 0xffff;
+					math::Vector& position = *reinterpret_cast<math::Vector*>(&wheels[i].unknown4C);
+					position.Set(corners[i].x, corners[i].y, corners[i].z);
+					wheels[i].unknown64 = radius;
+				}
+			}
 		}
 
 		// FUNCTION: ENGINE 0x10907DB0
