@@ -118774,3 +118774,4 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?Clear@OLSProfileEntry@engine@@QAEXXZ = 0x10889260 ; function size:0x51 | engine::OLSProfileEntry::Clear (name guess) (name guess)
 ??1OLSProfileEntry@engine@@QAE@XZ = 0x10889C40 ; function size:0x5 | engine::OLSProfileEntry destructor (name guess) (name guess)
 ?Unknown108BF410@OnlineManagerView@engine@@QAE_NXZ = 0x108BF410 ; function size:0x10 | engine::OnlineManagerView::Unknown108BF410 (name unknown) (name guess)
+?gLastScriptOwnerId@engine@@3HA = 0x1130D3AC ; data | referred to by scriptowner.cpp (name guess)
