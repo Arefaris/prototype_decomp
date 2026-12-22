@@ -3,6 +3,7 @@
 #include "code/core/debug.h"
 #include "code/core/refptr.h"
 #include "code/ravenphysics/collision/collisionobject.h"
+#include "code/ravenphysics/constraints/constraint.h"
 #include "code/ravenphysics/physicsobject.h"
 
 #define PHYSICSOBJECT_FILE "..\\..\\..\\code\\ravenphysics\\src\\physicsobject.cpp"
@@ -12,6 +13,35 @@
 
 namespace ravenphysics
 {
+	extern const CollisionHandle gInvalidCollisionHandle;
+
+	// FUNCTION: ENGINE 0x1065EE40
+	Constraint::Constraint(const CollisionHandle* newFirst, const CollisionHandle* newSecond, int newKind) :
+		kind((unsigned short)newKind), unknownC(0), detector(0)
+	{
+		first = *newFirst;
+		second = *newSecond;
+		firstObject = newFirst->value != gInvalidCollisionHandle.value
+			? static_cast<CollisionObject*>(gCollisionObjectTable->entries.begin[newFirst->index].object) : 0;
+		secondObject = newSecond->value != gInvalidCollisionHandle.value
+			? static_cast<CollisionObject*>(gCollisionObjectTable->entries.begin[newSecond->index].object) : 0;
+		Register();
+	}
+
+	// FUNCTION: ENGINE 0x1065EEE0
+	Constraint::Constraint(const Constraint& other)
+	{
+		handle = other.handle;
+		kind = other.kind;
+		unknownC = other.unknownC;
+		firstObject = other.firstObject;
+		secondObject = other.secondObject;
+		first = other.first;
+		second = other.second;
+		detector = other.detector;
+		Register();
+	}
+
 	// FUNCTION: ENGINE 0x1065FCB0
 	PhysicsLink::PhysicsLink()
 	{

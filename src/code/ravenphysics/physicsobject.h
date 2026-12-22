@@ -128,11 +128,16 @@ namespace ravenphysics
 		virtual void Slot2() = 0;
 		virtual ~PhysicsJoint() = 0;
 		virtual void Slot4() = 0;
-		virtual void Slot5() = 0;
+		virtual void Slot5(const void* query) = 0;
 		virtual void Update(const void* argument) = 0;
 
 		// Hands a query on to the joint (0x1065CDE0, another unit; name guess)
 		void SetQuery(const void* query);
+
+		int unknown4;
+		int unknown8;
+		int unknownC;
+		int unknown10;
 	};
 
 	class PhysicsObject;

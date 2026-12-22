@@ -6,9 +6,23 @@
 
 namespace ravenphysics
 {
+	// Works on one pair of collision objects of two bodies (0x106A5240, another unit; name unknown)
+	void Unknown106A5240(PhysicsObject* firstBody, PhysicsObject* secondBody, CollisionObject* first,
+		CollisionObject* second, int a, int b, int d, int c);
+
 	// The bit of a pair of objects in a mask (another unit, 0x1065FC30 / 0x1065FB20)
 	int GetPairIndex(int count, unsigned int first, unsigned int second);
 	void SetBit(unsigned char* bits, unsigned int index, bool value);
+
+	// FUNCTION: ENGINE 0x106A5590
+	void ProcessObjectPair(PhysicsObject* body, CollisionObject* first, CollisionObject* second, int a, int b, int c,
+		int d)
+	{
+		if ((first->state & 0x80000000) != 0 && (second->state & 0x80000000) != 0)
+		{
+			Unknown106A5240(body, body, first, second, a, b, d, c);
+		}
+	}
 
 	// FUNCTION: ENGINE 0x106A5730
 	ConstraintListFactory::ConstraintSpec::ConstraintSpec()

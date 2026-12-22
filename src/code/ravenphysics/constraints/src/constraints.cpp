@@ -2,10 +2,23 @@
 // code/ravenphysics/constraints/src/constraints.cpp).
 #include "code/content/vectormetatype.h"
 #include "code/math/sincos.h"
+#include "code/ravenphysics/broadphase/broadphasedetector.h"
 #include "code/ravenphysics/constraints/constraints.h"
+#include "code/ravenphysics/physicsobject.h"
 
 namespace ravenphysics
 {
+	extern const CollisionHandle gInvalidCollisionHandle;
+
+	// FUNCTION: ENGINE 0x1065CDE0
+	void PhysicsJoint::SetQuery(const void* query)
+	{
+		if (unknown10 == 0)
+		{
+			Slot5(query);
+		}
+	}
+
 	// FUNCTION: ENGINE 0x1065E3E0
 	// EQUIVALENT: the same stores in the same order; the engine keeps the kind in cx and minus one in edx, ours the other way round, 46.8 %
 	Constraint::Constraint(int newKind)
@@ -31,6 +44,27 @@ namespace ravenphysics
 
 	// The reflection of the bases' casters, kept as out-of-line instances
 	template struct content::BaseClassCasterImpl<Constraint, ConstraintInsideOfSphere>;
+
+	// FUNCTION: ENGINE 0x1065E430
+	void Constraint::Register()
+	{
+		gCollisionObjectTable->Add(this, &handle);
+	}
+
+	// FUNCTION: ENGINE 0x1065E450
+	void Constraint::SetObject(int side, const CollisionHandle* newHandle)
+	{
+		CollisionObject* old = (&firstObject)[side];
+		(&first)[side] = *newHandle;
+		(&firstObject)[side] = newHandle->value != gInvalidCollisionHandle.value
+			? static_cast<CollisionObject*>(gCollisionObjectTable->entries.begin[newHandle->index].object) : 0;
+		if (detector != 0)
+		{
+			static_cast<BroadPhaseDetector*>(detector)->ReleaseConstraintRef(old);
+			static_cast<BroadPhaseDetector*>(detector)->AddConstraintRef((&firstObject)[side]);
+			static_cast<BroadPhaseDetector*>(detector)->UpdateConstraint(this);
+		}
+	}
 
 	// FUNCTION: ENGINE 0x10661540
 	content::ClassInfo* ConstraintInsideOfSphere::GetClassInfo()

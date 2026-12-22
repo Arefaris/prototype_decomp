@@ -29,6 +29,17 @@ namespace ravenphysics
 		this->unknown30 = unknown30;
 	}
 
+	// FUNCTION: ENGINE 0x10690190
+	void BatchTask::Set(int newType, const Batch* newBatch, void* newQueue, const int* newIds, long* newCounter)
+	{
+		type = newType;
+		batch = *newBatch;
+		queue = newQueue;
+		ids[0] = newIds[0];
+		ids[1] = newIds[1];
+		counter = newCounter;
+	}
+
 	// FUNCTION: ENGINE 0x106909A0
 	// NONMATCHING: the counter is loaded after the saved registers, the engine loads it first (89.6 %)
 #ifdef NONMATCHING

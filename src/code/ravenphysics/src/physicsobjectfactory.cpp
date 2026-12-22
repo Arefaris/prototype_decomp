@@ -597,6 +597,25 @@ namespace ravenphysics
 		}
 	}
 
+	// Puts a copy behind the last element when the reserved room is not used up
+	static inline void AppendVolume(PhysicsObjectFactory::VolumeArray& volumes,
+		const PhysicsObjectFactory::VolumeDescription& description)
+	{
+		if (volumes.end < volumes.capacity)
+		{
+			new (volumes.end++) PhysicsObjectFactory::VolumeDescription(description);
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1066E000
+	int PhysicsObjectFactory::ObjectDescription::AddVolume(CollisionVolumeFactory* factory)
+	{
+		int index = volumes.Size();
+		AppendVolume(volumes, VolumeDescription());
+		volumes.end[-1].SetFactory(factory);
+		return index;
+	}
+
 	// FUNCTION: ENGINE 0x1066E050
 	void PhysicsObjectFactory::Slot3(int unused)
 	{

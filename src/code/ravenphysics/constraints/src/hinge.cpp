@@ -30,6 +30,52 @@ namespace ravenphysics
 
 	extern const CollisionHandle gInvalidCollisionHandle;
 
+	// FUNCTION: ENGINE 0x1065ACB0
+	int Constraint::GetSide(const CollisionHandle* handle)
+	{
+		if (handle->value == first.value)
+		{
+			return 0;
+		}
+		return handle->value == second.value ? 1 : -1;
+	}
+
+	// FUNCTION: ENGINE 0x1065ACE0
+	int Constraint::GetOtherSide(const CollisionHandle* handle)
+	{
+		if (handle->value == first.value)
+		{
+			return 1;
+		}
+		return handle->value == second.value ? 0 : -1;
+	}
+
+	// FUNCTION: ENGINE 0x1065AD00
+	void Constraint::GetSides(const CollisionHandle* handle, int* side, int* other)
+	{
+		if (handle->value == first.value)
+		{
+			*side = 0;
+			*other = 1;
+		}
+		else if (handle->value == second.value)
+		{
+			*side = 1;
+			*other = 0;
+		}
+		else
+		{
+			*side = -1;
+			*other = -1;
+		}
+	}
+
+	// FUNCTION: ENGINE 0x1065AE40
+	void CollisionHandle::Destroy()
+	{
+		delete static_cast<Constraint*>(GetObject());
+	}
+
 	// The factories of the constraints: one between the objects of the two handles, and below one between none
 	// FUNCTION: ENGINE 0x1065AE70
 	CollisionHandle CreateBallInSocketConstraint(const CollisionHandle* first, const CollisionHandle* second)
