@@ -285,11 +285,48 @@ namespace proto
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
 
-		unsigned char unknownC[0x2C - sizeof(engine::Behaviour)];
+		// 0x103EC700 / 0x103EDE60 / 0x103ED760
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~MovementBehaviour();
+		// The movement of one update pass, by moveState (the derived classes; names unknown). Slot9 0x103ED260,
+		// Slot10 0x103EDF40, Slot11 0x103EC730, Slot12 0x103EC5C0, Slot13 0x103EC7E0, Slot14 0x103D80E0
+		virtual void Slot8(float dt) = 0;
+		virtual void Slot9(float dt);
+		virtual void Slot10();
+		virtual void Slot11(const math::Vector* destination, float maxSpeed, bool newBrake, bool newFlag);
+		virtual void Slot12(int value);
+		virtual void Slot13(float distanceSquared, math::Vector* velocity);
+		virtual void Slot14();
+
+		// 0x103EC5D0 / 0x103ED370 (names unknown)
+		void Unknown103EC5D0();
+		void Unknown103ED370();
+
+		unsigned char unknownC[0x18 - sizeof(engine::Behaviour)];
+		math::Vector destination;  // +0x18
+		float maxSpeedSquared;  // +0x24
+		int moveState;  // +0x28
 		float speed;  // +0x2C
 		float brakingDistance;
-		unsigned char unknown34[0xFA - 0x34];
+		bool brake;  // +0x34
+		bool unknown35;
+		bool stopped;  // +0x36
+		engine::GameObjectHandle followTarget;  // +0x38
+		unsigned char unknown3C[0xF9 - 0x3C];
+		bool following;  // +0xF9
 		bool softRestriction;  // +0xFA
+		bool unknownFB;
+		bool unknownFC;
+		unsigned char unknownFD[0xFF - 0xFD];
+		bool unknownFF;
+		unsigned char unknown100[0x104 - 0x100];
+		bool suspended;  // +0x104
+		bool started;  // +0x105
+		bool unknown106;
+		unsigned char unknown107[0x10C - 0x107];
+		int unknown10C;
 	};
 
 	class FlyingBehaviour : public proto::MovementBehaviour
@@ -298,10 +335,35 @@ namespace proto
 		explicit FlyingBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x103D7A40, OnActiveChanged 0x103D78C0, Update 0x103D78F0, OnMessage 0x103D9B80
+		virtual void Slot1();
+		virtual void OnActiveChanged(bool active);
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~FlyingBehaviour();
+		// Slot8 0x103D9E70, Slot9 0x103D7B90, Slot10 0x103D7C00, Slot11 0x103D80F0, Slot12 0x103D7910, Slot15
+		// 0x103D7CA0
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
+		virtual void Slot10();
+		virtual void Slot11(const math::Vector* destination, float maxSpeed, bool newBrake, bool newFlag);
+		virtual void Slot12(int value);
+		virtual void Slot15(float speedScale, const math::Vector* position);
 	
-		unsigned char unknownC[0x1D0 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknown110[0x1D0 - sizeof(proto::MovementBehaviour)];
 		float minHeight;  // +0x1D0
-		unsigned char unknownTail[0x534 - 0x1D4];
+		float unknown1D4;
+		float unknown1D8;
+		float unknown1DC;
+		float unknown1E0;
+		float unknown1E4;
+		float targetHeight;  // +0x1E8
+		unsigned char unknown1EC[0x23C - 0x1EC];
+		math::Vector positionSamples[31];  // +0x23C
+		math::Vector velocitySamples[31];  // +0x3B0
+		int unknown524;
+		math::Vector velocity;  // +0x528
 	};
 
 	class WeaponBehaviour : public engine::Behaviour
@@ -603,6 +665,17 @@ namespace proto
 		explicit WalkingBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x104053E0, OnActiveChanged 0x10405EE0, Update 0x10405450, OnMessage 0x104055B0
+		virtual void Slot1();
+		virtual void OnActiveChanged(bool active);
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~WalkingBehaviour();
+		// Slot8 0x10406330, Slot9 0x10405470, Slot10 0x104054C0
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
+		virtual void Slot10();
 	
 		unsigned char unknownC[0x240 - sizeof(proto::MovementBehaviour)];
 		float minHeight;  // +0x240
@@ -610,7 +683,10 @@ namespace proto
 		float width;  // +0x248
 		float radius;  // +0x24C
 		float maxTimeBlocked;  // +0x250
-		unsigned char unknown254[0x268 - 0x254];
+		float unknown254;
+		float unknown258;
+		float unknown25C;
+		unsigned char unknown260[0x268 - 0x260];
 		void* intersectionProperties;  // +0x268
 		unsigned char unknownTail[0x558 - 0x26C];
 	};
@@ -621,6 +697,17 @@ namespace proto
 		explicit TankMovementBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x103FC4F0, OnActiveChanged 0x103FDDB0, Update 0x103FC9A0, OnMessage 0x103FC690
+		virtual void Slot1();
+		virtual void OnActiveChanged(bool active);
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~TankMovementBehaviour();
+		// Slot8 0x103FE5E0, Slot9 0x103FCCF0, Slot14 0x103FD6C0
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
+		virtual void Slot14();
 	
 		unsigned char unknownC[0x23C - sizeof(proto::MovementBehaviour)];
 		float minHeight;  // +0x23C
@@ -630,7 +717,10 @@ namespace proto
 		float lookAheadDistance;  // +0x24C
 		int unknown250;
 		float maxTimeBlocked;  // +0x254
-		unsigned char unknown258[0x828 - 0x258];
+		unsigned char unknown258[0x26C - 0x258];
+		math::Vector positionSamples[61];  // +0x26C
+		math::Vector velocitySamples[61];  // +0x548
+		unsigned char unknown824[0x828 - 0x824];
 		void* combatIntersectionProperties;  // +0x828
 		void* idleIntersectionProperties;
 		unsigned char unknownTail[0x848 - 0x830];
@@ -642,14 +732,30 @@ namespace proto
 		explicit HelicopterMovementBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x103DDE00, OnActiveChanged 0x103E0CB0, Update 0x103DDEE0, OnMessage 0x103E33F0
+		virtual void Slot1();
+		virtual void OnActiveChanged(bool active);
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~HelicopterMovementBehaviour();
+		// Slot8 0x103E0DC0, Slot9 0x103DE1F0, Slot11 0x103DDA10, Slot15 0x103DE430. The engine's vftable holds
+		// MovementBehaviour::Slot10 in slot 10.
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
+		virtual void Slot11(const math::Vector* destination, float maxSpeed, bool newBrake, bool newFlag);
+		virtual void Slot15(float speedScale, const math::Vector* position);
+		// 0x103DD8B0 (name unknown)
+		void Unknown103DD8B0(float dt);
 	
 		// 0x103DDCC0 / 0x103DDCE0: the angle as degrees
 		float GetMinAngleToOrient() const;
 		void SetMinAngleToOrient(float degrees);
 
-		unsigned char unknown530[0x535 - sizeof(proto::FlyingBehaviour)];
+		bool unknown534;  // +0x534
 		bool canOrientBeforeMoving;  // +0x535
-		unsigned char unknown536[0x5D8 - 0x536];
+		unsigned char unknown536[0x5D4 - 0x536];
+		float turnFactor;  // +0x5D4
 		float lookAheadDistance;  // +0x5D8
 		float avoidObstaclesLookAhead;  // +0x5DC
 		float defaultTurnFactor;  // +0x5E0
@@ -669,6 +775,22 @@ namespace proto
 		explicit HunterMovementBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x103E4400, OnActiveChanged 0x103E5A20, Update 0x103E4A20, OnMessage 0x103E4620
+		virtual void Slot1();
+		virtual void OnActiveChanged(bool active);
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~HunterMovementBehaviour();
+		// Slot8 0x103E6C90, Slot9 0x103E3870, Slot10 0x103E3890
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
+		virtual void Slot10();
+		// 0x103E4F50 / 0x103E4B80 / 0x103E6250 / 0x103E69A0 (names unknown)
+		void Unknown103E4F50();
+		void Unknown103E4B80();
+		void Unknown103E6250(float dt);
+		void Unknown103E69A0(float dt);
 	
 		// 0x103E3D60 / 0x103E51E0: the fight branch played when the hunter jumps (watched, so that it is released)
 		void SetJumpToBranch(fight::Branch* branch);
@@ -679,7 +801,6 @@ namespace proto
 		void SetJumpHorizontalThreshold(float threshold);
 		float GetJumpHorizontalThreshold() const;
 
-		unsigned char unknownC[0x110 - sizeof(proto::MovementBehaviour)];
 		fight::BranchWatch jumpToBranch;  // +0x110
 		unsigned char unknownAfterBranch[0x12C - 0x110 - sizeof(fight::BranchWatch)];
 		float jumpHorizontalThreshold;  // +0x12C
@@ -705,8 +826,18 @@ namespace proto
 		explicit HydraMovementBehaviour(engine::GameObject* newOwner);
 		static content::ClassInfo* GetClassInfo();
 		static content::MemberList* GetMembers();
+
+		// Slot1 0x103E6FB0, Update 0x103E70C0, OnMessage 0x103E82E0, Slot8 0x103E7AD0, Slot9 0x103E70E0
+		virtual void Slot1();
+		virtual void Update(float dt, unsigned short mask);
+		virtual void OnMessage(engine::Message* message);
+		virtual ~HydraMovementBehaviour();
+		virtual void Slot8(float dt);
+		virtual void Slot9(float dt);
 	
-		unsigned char unknownC[0x128 - sizeof(proto::MovementBehaviour)];
+		unsigned char unknown110[0x120 - sizeof(proto::MovementBehaviour)];
+		float timeInPosition;  // +0x120
+		unsigned char unknown124[0x128 - 0x124];
 		float maxTimeInPosition;  // +0x128
 		float minTimeInPosition;  // +0x12C
 		float weightTimeInPosition;  // +0x130
