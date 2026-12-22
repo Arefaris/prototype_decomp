@@ -2,6 +2,22 @@
 #include "code/proto/fightitems/motion/motion_groundspike.h"
 #include "code/math/random.h"
 #include "code/proto/fightitems/motion/motionmessages3.h"
+#include "code/engine/gameobject/gameobject.h"
+#include "code/engine/gameobject/gameobjectparams.h"
+#include "code/proto/fightitems/motion/motionaction.h"
+
+namespace proto
+{
+	// RTTI: proto::GroundSpikeGetParentMessage: the spike answers its parent object
+	struct GroundSpikeGetParentMessage : public GroundSpikeMessage
+	{
+		GroundSpikeGetParentMessage() : GroundSpikeMessage(0xb)
+		{
+		}
+
+		engine::GameObjectHandle parent;  // +0xC
+	};
+}
 
 namespace proto
 {
@@ -10,6 +26,28 @@ namespace proto
 		namespace motion
 		{
 			fight::Property** gGroundSpikeParentConditionGroupConditionProperties;  // 0x1125469C
+
+			// FUNCTION: ENGINE 0x100CF6D0
+			bool GroundSpikeParentConditionGroupCondition::Evaluate(int a, int b, int c, int d)
+			{
+				engine::GameObject* object = engine::GetObjectHandle(AsOwner(c)).Get();
+				if (object == 0)
+				{
+					return false;
+				}
+				GroundSpikeGetParentMessage message;
+				object->SendMessage(&message);
+				if (message.parent.Get() == 0)
+				{
+					return false;
+				}
+				engine::GameObjectParams* params = new engine::GameObjectParams(0x10001);
+				params->handle = message.parent;
+				params->AddRef();
+				bool result = conditions.Evaluate(a, 0, (int)params, d);
+				params->Release();
+				return result;
+			}
 
 			// FUNCTION: ENGINE 0x101753C0
 			fight::ConditionList* GroundSpikeParentConditionGroupCondition::SetConditions()
