@@ -188,6 +188,8 @@ namespace engine
 	{
 		// 0x107E2580 (another unit; name guess): presses the button (state 1) or releases it (state 3) with a value
 		void Press(float newValue);
+		// 0x107E2490 (name guess): back to not pressed
+		void Reset();
 
 		int state;
 		float value;
@@ -200,9 +202,20 @@ namespace engine
 		// 0x107E25D0 (another unit; name guess): sets the value; the second member counts the time it stays within
 		// 0.05 of the old one (else it restarts with the given time)
 		void Set(float elapsed, float newValue);
+		// 0x107E25C0 (name guess)
+		void Reset();
 
 		float x;
 		float y;
+	};
+
+	// An entry of the third table of the intention (four floats; what they are is unknown)
+	struct CharacterIntentionUnknown28
+	{
+		// 0x107E2620 (name guess)
+		void Reset();
+
+		float values[4];
 	};
 
 	// What a character's intention query answers with (the layout beyond the two tables is unknown)
@@ -225,8 +238,15 @@ namespace engine
 		unsigned char unknown0[8];
 		core::Name<core::CaseSensitiveKey> stateName;  // +8
 		CharacterIntentionButton* buttons;  // +0x10
-		unsigned char unknown14[8];
+		CharacterIntentionButton* buttonsEnd;  // +0x14
+		unsigned char unknown18[4];
 		CharacterIntentionAxis* axes;  // +0x1C
+		CharacterIntentionAxis* axesEnd;  // +0x20
+		unsigned char unknown24[4];
+		CharacterIntentionUnknown28* unknown28;  // +0x28
+		CharacterIntentionUnknown28* unknown2C;  // +0x2C
+		unsigned char unknown30[4];
+		CharacterIntentionButton unknown34;  // +0x34
 	};
 
 	// Asks for the character's intention (answered through a pointer in the message)

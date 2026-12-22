@@ -119210,3 +119210,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?gMusicChannel@engine@@3PAVMusicChannel@1@A = 0x11316C70 ; data | referred to by audiocue.cpp (name guess)
 ?Play@MusicChannel@engine@@QAEXABV?$Name@UCaseSensitiveKey@core@@@core@@00H_N@Z = 0x1087EFF0 ; function size:0x25 | engine::MusicChannel::Play (name guess)
 ?PlayCue@MusicChannel@engine@@QAEXABV?$Name@UCaseSensitiveKey@core@@@core@@00PBUMusicFade@2@1H_N@Z = 0x1087EF30 ; function size:0x6C | engine::MusicChannel::PlayCue (name guess)
+?Reset@CharacterIntentionButton@engine@@QAEXXZ = 0x107E2490 ; function size:0x14 | engine::CharacterIntentionButton::Reset (name guess)
+?Reset@CharacterIntentionAxis@engine@@QAEXXZ = 0x107E25C0 ; function size:0xD | engine::CharacterIntentionAxis::Reset (name guess)
+?Reset@CharacterIntentionUnknown28@engine@@QAEXXZ = 0x107E2620 ; function size:0x17 | engine::CharacterIntentionUnknown28::Reset (name guess)
+?Reset@CharacterIntention@engine@@QAEXXZ = 0x107E31F0 ; function size:0x9C | engine::CharacterIntention::Reset (name guess)
