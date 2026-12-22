@@ -194,12 +194,12 @@ namespace engine
 				if (message->id == 5)
 				{
 					GetLocomotionMessage* locomotion = (GetLocomotionMessage*)message;
-					locomotion->linearVelocity[0] = locomotionState.linearVelocity[0];
-					locomotion->linearVelocity[1] = locomotionState.linearVelocity[1];
-					locomotion->linearVelocity[2] = locomotionState.linearVelocity[2];
-					locomotion->angularVelocity[0] = locomotionState.angularVelocity[0];
-					locomotion->angularVelocity[1] = locomotionState.angularVelocity[1];
-					locomotion->angularVelocity[2] = locomotionState.angularVelocity[2];
+					locomotion->state.linearVelocity[0] = locomotionState.linearVelocity[0];
+					locomotion->state.linearVelocity[1] = locomotionState.linearVelocity[1];
+					locomotion->state.linearVelocity[2] = locomotionState.linearVelocity[2];
+					locomotion->state.angularVelocity[0] = locomotionState.angularVelocity[0];
+					locomotion->state.angularVelocity[1] = locomotionState.angularVelocity[1];
+					locomotion->state.angularVelocity[2] = locomotionState.angularVelocity[2];
 				}
 				break;
 			case 0x11:

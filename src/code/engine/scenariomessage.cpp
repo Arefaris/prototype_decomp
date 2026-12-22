@@ -1,6 +1,8 @@
 #include "code/core/strings.h"
 #include "code/engine/gameobject/gameobjectsystem.h"
 #include "code/engine/scenariomessage.h"
+#include "code/engine/animation/behaviours/puppetbehaviour.h"
+#include "code/engine/physics/physicsmessages.h"
 #include "code/math/vector.h"
 #include <math.h>
 
@@ -45,6 +47,34 @@ namespace fight
 
 namespace engine
 {
+	// FUNCTION: ENGINE 0x107F19D0
+	// The velocity of an object: of the motion it plays (0) or of its physics (1)
+	bool GetObjectVelocity(GameObject* object, int type, math::Vector* velocity)
+	{
+		switch (type)
+		{
+		case 0:
+		{
+			animation::GetLocomotionMessage message;
+			object->PostMessage(&message);
+			velocity->x = message.state.linearVelocity[0];
+			velocity->y = message.state.linearVelocity[1];
+			velocity->z = message.state.linearVelocity[2];
+			return true;
+		}
+		case 1:
+		{
+			PhysicsGetLinearVelocityMessage message;
+			object->PostMessage(&message);
+			velocity->x = message.velocity.x;
+			velocity->y = message.velocity.y;
+			velocity->z = message.velocity.z;
+			return true;
+		}
+		}
+		return false;
+	}
+
 	// FUNCTION: ENGINE 0x107F09E0
 	content::ClassInfo* EnterTriggerMessage::GetClassInfo()
 	{

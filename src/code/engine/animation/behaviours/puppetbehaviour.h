@@ -31,10 +31,16 @@ namespace engine
 
 		// The message (type 10, id 5) that asks for the locomotion state, and (type 0x11, id 8) for whether the limbs
 		// are inverse kinematics driven
-		struct GetLocomotionMessage : public Message
+		struct GetLocomotionMessage : public NonintrusiveMessage
 		{
-			float linearVelocity[3];  // +0xC
-			float angularVelocity[3];  // +0x18
+			GetLocomotionMessage() : NonintrusiveMessage(10, 5)
+			{
+			}
+			virtual ~GetLocomotionMessage()
+			{
+			}
+
+			LocomotionState state;  // +0xC
 		};
 		struct GetIkLimbsMessage : public Message
 		{
