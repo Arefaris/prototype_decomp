@@ -115,6 +115,14 @@ namespace engine
 		virtual ~PhysicsGetLinearVelocityMessage()
 		{
 		}
+		// The same with another starting value of the word (the jump action passes 0)
+		explicit PhysicsGetLinearVelocityMessage(int newUnknown) : NonintrusiveMessage(3, 6)
+		{
+			unknownC = newUnknown;
+			velocity.x = 0.0f;
+			velocity.y = 0.0f;
+			velocity.z = 0.0f;
+		}
 
 		int unknownC;
 		math::Vector velocity;

@@ -4,8 +4,17 @@
 #include "code/engine/fight/driverrefs.h"
 #include "code/engine/physics/supportinglimbmessages.h"
 #include "code/choreo/rootdriver.h"
+#include "code/content/loadinventory.h"
 #include "code/core/utility.h"
+#include "code/engine/physics/physicsmessages.h"
+#include <math.h>
 #include "code/engine/fight/supportingsurface.h"
+
+namespace choreo
+{
+	// 0x10D94FF8: -1.0f
+	extern const float gMinusOne;
+}
 
 namespace engine
 {
@@ -182,6 +191,38 @@ namespace engine
 				ReleaseDriverRef(driver);
 			}
 		}
+	}
+
+	// FUNCTION: ENGINE 0x109316D0
+	bool CharacterJumpAction::Slot5(int arg, float value)
+	{
+		if (link.object == 0)
+		{
+			return false;
+		}
+		if (target.Get() == 0)
+		{
+			return false;
+		}
+		GameObject* object = target.Get();
+		choreo::Puppet* puppet = GetPuppet(object);
+		if (content::gRootInventory == 0)
+		{
+			return false;
+		}
+		PhysicsGetLinearVelocityMessage query(0);
+		object->PostMessage(&query);
+		AssignDriverRef(driver, new choreo::RootDriver);
+		driver->SetMask(3);
+		float lifetime = link.object->Slot10();
+		puppet->SetDriver(driver, lifetime, link.object->priority, 1.0f, link.object->blendInTime,
+			link.object->blendOutTime, choreo::gMinusOne);
+		landed = false;
+		velocity.Set(query.velocity.x, query.velocity.y, query.velocity.z);
+		velocity.y = sqrtf(2.0f * (link.object->jumpHeight * link.object->gravity));
+		StickToSupportingSurfaceMessage stick(false);
+		object->SendMessage(&stick);
+		return true;
 	}
 
 	// FUNCTION: ENGINE 0x10931880
