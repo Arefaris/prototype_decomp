@@ -88,7 +88,7 @@ namespace proto
 	{
 		unknown365 = false;
 		unknown35C = -1;
-		engine::Unknown10872840(engine::Unknown10864330(), "AS_CallASFunction", "%s%s%s%s%s", sButtonHintClip, "ButtonHint", "", "", "");
+		engine::Unknown10872840(engine::Unknown10864330(), "AS_CallASFunction", "%s%s%s%s%s", sButtonHintClip, "ButtonHint", "OFF", "OFF", "OFF");
 		visible.Set(FlashValue(false));
 		frontText.Set(FlashValue(""));
 		backText.Set(FlashValue(""));

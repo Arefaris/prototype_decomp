@@ -96,7 +96,13 @@ def checkConstants(coff, symbol, original, image, base, known=None):
 			width = sec["size"] - value - skip
 			expected = int.from_bytes(coff.data[sec["raw"] + value + skip:sec["raw"] + value + skip + width], "little")
 			if width == 1 and expected == 0:
-				continue  # "": a developer message of the original's that the repository leaves out
+				# "": a developer message of the original's that the repository leaves out. Text without a space is no
+				# message but a value (a type code, a member name, "OFF") and must be there
+				at = struct.unpack_from("<I", original, offset)[0] - base
+				text = bytes(image[at:at + 256]).split(b"\0")[0] if 0 <= at < len(image) else b""
+				if text and b" " not in text:
+					problems.append(f"+0x{offset:X}: \"\" where the original reads \"{text.decode('latin1')}\"")
+				continue
 		elif name in defined and not coff.sections[defined[name][1] - 1]["name"].startswith(".text"):
 			# A constant of our own object (e.g. a namespace-scope const float): compare its first four bytes
 			value, section = defined[name]

@@ -44,7 +44,7 @@ namespace engine
 		static content::MemberList sList;
 		static content::MemberInfo sMembers[] =
 		{
-			{ content::GetNameMetaType<Collection>(true, true, "p"), ENGINE_NAME_OFFSET(Collection, name), "" },
+			{ content::GetNameMetaType<Collection>(true, true, "p"), ENGINE_NAME_OFFSET(Collection, name), "name" },
 			{ content::GetArrayDynamicMetaType<Collection, FileArray>(content::GetClassMetaType<FileName>(), "p"),
 				ENGINE_OFFSET(Collection, files), "files" }
 		};
@@ -226,7 +226,7 @@ namespace engine
 			{ content::GetMemberPrimitiveMetaType<ContentPackageDefinition, unsigned int, 1>("p"),
 				ENGINE_OFFSET(ContentPackageDefinition, category), "category" },
 			{ content::GetStringMemberMetaType<ContentPackageDefinition, 0>(&ContentPackageDefinition::GetCategoryName,
-				&ContentPackageDefinition::SetCategoryName, "p"), 0, "" },
+				&ContentPackageDefinition::SetCategoryName, "p"), 0, "name" },
 			{ content::GetMemberPrimitiveMetaType<ContentPackageDefinition, bool, 0>("p"),
 				ENGINE_OFFSET(ContentPackageDefinition, transferable), "transferable" },
 			{ content::GetMemberPrimitiveMetaType<ContentPackageDefinition, bool, 1>("p"),
@@ -314,7 +314,7 @@ namespace engine
 		static content::MemberList sList;
 		static content::MemberInfo sMembers[] =
 		{
-			{ content::GetStringMemberMetaType<FileName, 0>(&FileName::GetText, &FileName::SetText, "p"), 0, "" }
+			{ content::GetStringMemberMetaType<FileName, 0>(&FileName::GetText, &FileName::SetText, "p"), 0, "name" }
 		};
 		sList.members = sMembers;
 		sList.count = 1;

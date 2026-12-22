@@ -34,7 +34,7 @@ namespace engine
 		static content::ClassInfo sInfo;
 		sInfo.version = 1;
 		sInfo.name = "engine::FmvSubtitleManager::SubTitleEnty";
-		sInfo.code = "";
+		sInfo.code = "p";
 		return &sInfo;
 	}
 
@@ -44,7 +44,7 @@ namespace engine
 		static content::ClassInfo sInfo;
 		sInfo.version = 1;
 		sInfo.name = "engine::FmvSubtitleManager";
-		sInfo.code = "";
+		sInfo.code = "p";
 		return &sInfo;
 	}
 
@@ -54,11 +54,11 @@ namespace engine
 		static content::MemberList sList;
 		// The tag of each member's meta type only tells the two float members' instances apart
 		static content::MemberInfo sMembers[3] = {
-			{ content::GetStringMetaType(STRING_CAPACITY, ""),
+			{ content::GetStringMetaType(STRING_CAPACITY, "p"),
 				content::MemberOffset(&((SubTitleEnty*)0)->subtitleId, 0), "subtitleId" },
-			{ content::GetMemberPrimitiveMetaType<SubTitleEnty, float, 32>(""),
+			{ content::GetMemberPrimitiveMetaType<SubTitleEnty, float, 32>("p"),
 				content::MemberOffset(&((SubTitleEnty*)0)->startTime, 0x100), "startTime" },
-			{ content::GetMemberPrimitiveMetaType<SubTitleEnty, float, 35>(""),
+			{ content::GetMemberPrimitiveMetaType<SubTitleEnty, float, 35>("p"),
 				content::MemberOffset(&((SubTitleEnty*)0)->endTime, 0x104), "endTime" },
 		};
 		sList.members = sMembers;
