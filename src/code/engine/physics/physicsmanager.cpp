@@ -298,6 +298,37 @@ namespace engine
 	int gDebugTrackObject = -1;   // 0x111BC380
 	int gDebugTrackMode;          // 0x11283564
 
+	// One line of the list of commands
+#define PM_PRINT(line, text) \
+	do \
+	{ \
+		static bool sLog = true; \
+		if (sLog && core::Report(0, " Pre ", "..\\..\\..\\code\\engine\\physics\\physicsmanager.cpp", line, 0, text, 0) == 3) \
+		{ \
+			sLog = false; \
+		} \
+	} while (0)
+
+	// FUNCTION: ENGINE 0x107E40B0
+	void pm_Help()
+	{
+		PM_PRINT(2625, "List of physics diagnostic commands: ");
+		PM_PRINT(2626, "pm_ListObjects() - List all objects in the Context.");
+		PM_PRINT(2627, "pm_ListStaticObjects() - List static objects in the Context.");
+		PM_PRINT(2628, "pm_ListMovableObjects() - List movable objects in the Context.");
+		PM_PRINT(2629, "pm_ListPhysicsObjects() - List PhysicsObjects in the Context.");
+		PM_PRINT(2630, "pm_ListTriggerObjects() - List TriggerObjects in the Context.");
+		PM_PRINT(2631, "pm_ListAwakePhysicsObjects() - List the awake PhysicsObjects in the Context (trigger objects are always awake).");
+		PM_PRINT(2632, "pm_ListAsleepObjects() - List the asleep objects in the Context.");
+		PM_PRINT(2633, "pm_ListAllConstraints() - List all the constraints in the Context.");
+		PM_PRINT(2635, "pm_ListCollisionObjects( int UID ) - List CollisionObjects in the physics object with UID.");
+		PM_PRINT(2636, "pm_ListVolumes( int UID ) - List CollisionVolumes in the object with UID (either CollisionObject of PhysicsObject UID).");
+		PM_PRINT(2637, "pm_ListConstraints( int UID ) - List constraints with the physics object with UID.");
+		PM_PRINT(2639, "pm_ObjectInfo( int UID ) - Dump a lot of info about the object with UID (CollisionObject or PhysicsObject).");
+	}
+
+#undef PM_PRINT
+
 	// FUNCTION: ENGINE 0x107E3F20
 	void pm_DrawInertia(int value)
 	{
