@@ -1264,6 +1264,9 @@ namespace om
 		return true;
 	}
 
+	// 0x105F98F0: the compiler's scalar deleting destructor of the driver
+	// FUNCTION: ENGINE 0x105F98F0
+
 	// FUNCTION: ENGINE 0x105F8C30
 	bool RpcLoopbackDriver::Send(const int* message)
 	{
