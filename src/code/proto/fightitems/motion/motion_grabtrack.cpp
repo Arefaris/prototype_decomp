@@ -3580,6 +3580,17 @@ namespace proto
 				return new GrabObjectFromChildGrabSlotAction(this, handle);
 			}
 
+			// FUNCTION: ENGINE 0x100C9E80
+			void GrabSlotDetachThrowAction::Slot6()
+			{
+				if (link.Get() != 0)
+				{
+					engine::GameObject* object = target.Get();
+					if (object != 0 && unknown74 >= choreo::gZero)
+						Unknown100C97A0(object);
+				}
+			}
+
 			// FUNCTION: ENGINE 0x100C9EE0
 			GrabSlotExecuteAction::GrabSlotExecuteAction(GrabSlotExecuteTrack* newTrack, engine::GameObjectHandle newTarget) : fight::Action(0x200), link(newTrack), target(newTarget)
 			{

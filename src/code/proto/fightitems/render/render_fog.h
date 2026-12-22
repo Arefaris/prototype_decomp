@@ -14,6 +14,15 @@ namespace proto
 	{
 		namespace render
 		{
+			// RTTI: proto::fightitems::render::FogAction; only the overrides that do nothing are written
+			class FogAction : public fight::Action
+			{
+			public:
+				virtual bool Slot5(int arg, float value);  // 0x10261280
+				virtual void Slot6();  // 0x10260ED0
+				virtual bool Slot7(int arg, float value);  // 0x10261290
+			};
+
 			// RTTI: proto::fightitems::render::FogTrack (16 vftable slots, 0xA8 bytes)
 			class FogTrack : public fight::Track
 			{

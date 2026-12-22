@@ -234,6 +234,7 @@ namespace proto
 			public:
 				// 0x100D4600
 				HitReactionAction(HitReactionTrack* newTrack, core::IRefCount* owner, core::IRefCount* effect);
+				virtual fight::Sequencer* GetChild();  // 0x100D4090
 
 				unsigned char unknown1C[0x64];
 			};
@@ -244,6 +245,7 @@ namespace proto
 			public:
 				// 0x100D4D20
 				ReactionHitExecuteAction(fight::Track* listener, ReactionHitExecuteTrack* newTrack, core::IRefCount* owner, core::IRefCount* effect);
+				virtual fight::Sequencer* GetChild();  // 0x100D40A0
 
 				unsigned char unknown1C[0x74];
 			};

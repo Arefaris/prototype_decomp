@@ -456,6 +456,19 @@ namespace proto
 			{
 			}
 
+			// FUNCTION: ENGINE 0x10265770
+			bool OnlineSyncLocalWorldCellStreamingAction::Slot5(int arg, float value)
+			{
+				if (unknown20 == 0 || (int)unknown24 >= 0)
+					unknown28 = true;
+				return true;
+			}
+
+			// FUNCTION: ENGINE 0x10265790
+			void OnlineSyncLocalWorldCellStreamingAction::Slot6()
+			{
+			}
+
 			// FUNCTION: ENGINE 0x102657A0
 			void Unknown102657A0()
 			{

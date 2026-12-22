@@ -138,6 +138,12 @@ namespace proto
 			{
 				return (void*)((char*)this + 0x50);
 			}
+			// FUNCTION: ENGINE 0x101D7C70
+			bool StateMachineStopAction::Slot5(int arg, float value)
+			{
+				return true;
+			}
+
 			// FUNCTION: ENGINE 0x101D7D40
 			StateMachineStopAction::~StateMachineStopAction()
 			{

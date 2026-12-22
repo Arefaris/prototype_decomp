@@ -9,6 +9,18 @@ namespace proto
 		{
 			fight::Property** gFogTrackProperties;  // 0x11255DD0
 
+			// FUNCTION: ENGINE 0x10261280
+			bool FogAction::Slot5(int arg, float value)
+			{
+				return false;
+			}
+
+			// FUNCTION: ENGINE 0x10261290
+			bool FogAction::Slot7(int arg, float value)
+			{
+				return false;
+			}
+
 			// FUNCTION: ENGINE 0x102630C0
 			bool FogTrack::SetWait(float newValue)
 			{
@@ -308,6 +320,11 @@ namespace proto
 			template class fight::PropertyColour<FogTrack>;
 			template class fight::TrackFactoryTemplate<FogTrack>;
 			template class fight::TrackFactoryCasterTemplate<FogTrack>;
+
+			// FUNCTION: ENGINE 0x10260ED0
+			void FogAction::Slot6()
+			{
+			}
 
 			// FUNCTION: ENGINE 0x10261270
 			// NONMATCHING: identical in objcmp, but left to the engine until it is checked in the game

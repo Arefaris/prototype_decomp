@@ -1648,8 +1648,14 @@ namespace proto
 			public:
 				// 0x100C95E0
 				GrabSlotDetachThrowAction(GrabSlotDetachThrowTrack* newTrack, engine::GameObjectHandle newTarget);
+				virtual void Slot6();  // 0x100C9E80
+				// 0x100C97A0: lets go of what the object throws (name guess)
+				void Unknown100C97A0(engine::GameObject* object);
 
-				unsigned char unknown1C[0x5C];
+				core::Link<GrabSlotDetachThrowTrack> link;  // +0x1C
+				engine::GameObjectHandle target;  // +0x28
+				unsigned char unknown2C[0x74 - 0x2C];
+				float unknown74;  // +0x74
 			};
 
 			// RTTI: proto::fightitems::motion::GrabbedExecuteUsingParentAction (0x78 bytes); its constructor stays the engine's

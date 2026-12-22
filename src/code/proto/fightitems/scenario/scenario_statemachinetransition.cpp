@@ -99,6 +99,11 @@ namespace proto
 			template class fight::PropertyBranch<StateMachineTransitionTrack>;
 			template class fight::TrackFactoryTemplate<StateMachineTransitionTrack>;
 			template class fight::TrackFactoryCasterTemplate<StateMachineTransitionTrack>;
+			// FUNCTION: ENGINE 0x101D7FC0
+			void StateMachineTransitionAction::Slot6()
+			{
+			}
+
 			// FUNCTION: ENGINE 0x101D8080
 			StateMachineTransitionAction::~StateMachineTransitionAction()
 			{
