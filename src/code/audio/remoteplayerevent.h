@@ -218,8 +218,24 @@ namespace audio
 		unsigned char unknown4[0x44];
 	};
 
+	// 0x105BAA90: the tag the table is allocated under
+	const char* Unknown105BAA90();
+
 	struct RemotePlayerTable
 	{
+		// 0x105BB2E0: makes a table of that many players and keeps it in gRemotePlayers; 0x105BAE00: lets it go
+		explicit RemotePlayerTable(unsigned int playerCount);
+		~RemotePlayerTable();
+
+		static void* operator new(size_t size)
+		{
+			return om::Allocate(Unknown105BAA90(), static_cast<unsigned int>(size), 4);
+		}
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(RemotePlayerTable), 4);
+		}
+
 		// 0x105BAE40: makes a remote player (the audio thread is told to make it) and answers its handle (name guessed;
 		// the arguments after the parameters are not recovered, the type is the class of the game's player that asks)
 		unsigned int Create(const RemotePlayerParams& params, int unknown1, int unknown2, int unknown3, const type_info* owner, int unknown4);
@@ -255,6 +271,7 @@ namespace audio
 		unsigned short capacity;  // 6
 		unsigned int firstFree;  // 8: the handle of the first free entry (-1 when there is none)
 		void* lock;  // 0xC: a critical section
+		unsigned char unknown10[0x24 - 0x10];
 	};
 	extern RemotePlayerTable* gRemotePlayers;
 

@@ -3,6 +3,8 @@
 #ifndef AUDIO_MASTER_H
 #define AUDIO_MASTER_H
 
+#include "code/om/allocation.h"
+
 namespace audio
 {
 	class Filter
@@ -12,11 +14,28 @@ namespace audio
 		void Set(int kind, float cutoff, float quality);
 	};
 
+	// 0x105BB600: the tag the object is allocated under
+	const char* Unknown105BB600();
+
 	class Master
 	{
 	public:
+		// 0x105BB930 / 0x105BB510
+		Master();
+		~Master();
+
+		static void* operator new(size_t size)
+		{
+			return om::Allocate(Unknown105BB600(), static_cast<unsigned int>(size), 4);
+		}
+		static void operator delete(void* memory)
+		{
+			om::Release(memory, sizeof(Master), 4);
+		}
+
 		unsigned char unknown0[0x2420];
 		Filter filter;  // +0x2420
+		unsigned char unknown2421[0x14020 - 0x2421];
 	};
 
 	extern Master* gMaster;

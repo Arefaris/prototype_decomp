@@ -118772,3 +118772,7 @@ _sCementProgress = 0x1131AC88 ; data size:0x4 | cementloader.cpp: percent done (
 ?ReleaseConstraintRef@BroadPhaseDetector@ravenphysics@@QAEXPAVCollisionObject@2@@Z = 0x10683570 ; function size:0x36 | referred to by constraints.cpp (name guess)
 ?Unknown106A5240@ravenphysics@@YAXPAVPhysicsObject@1@0PAVCollisionObject@1@1HHHH@Z = 0x106A5240 ; function size:0x33B | referred to by constraintlistfactory.cpp (name guess)
 ?UpdateConstraint@BroadPhaseDetector@ravenphysics@@QAEXPAVConstraint@2@@Z = 0x10683640 ; function size:0x20 | referred to by constraints.cpp (name guess)
+??0Master@audio@@QAE@XZ = 0x105BB930 ; function size:0xDB | referred to by reverb.cpp (name guess)
+??0RemotePlayerTable@audio@@QAE@I@Z = 0x105BB2E0 ; function size:0xFD | referred to by reverb.cpp (name guess)
+??1Master@audio@@QAE@XZ = 0x105BB510 ; function size:0x3C | referred to by reverb.cpp (name guess)
+??1RemotePlayerTable@audio@@QAE@XZ = 0x105BAE00 ; function size:0x31 | referred to by reverb.cpp (name guess)
